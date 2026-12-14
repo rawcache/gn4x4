@@ -1,0 +1,334 @@
+{
+ "configs": {
+  "d10": {
+   "tool": "bt49_gate",
+   "config": "d10",
+   "bt_tables_equal_geom": "54/54 centre, 54/54 wing",
+   "sym_centre_equal_r54": "48/48",
+   "sym_wing_even": "48/48",
+   "move_squares": "2592/2592 (bijective per symmetry)",
+   "target_covariance_Good6": "864/864",
+   "context_s": 2.52151,
+   "u4_build_wall_s": 1.50919,
+   "u4_g4": {
+    "min": 2666,
+    "median": 5440,
+    "max": 127154
+   },
+   "u4_g5": {
+    "min": 21930,
+    "median": 46175,
+    "max": 806777
+   },
+   "row_depth": 10,
+   "layer_size": 2113678,
+   "rows": 200,
+   "seed": 20261220,
+   "families": [
+    {
+     "L": 6,
+     "g": 5,
+     "split": "10+5"
+    },
+    {
+     "L": 7,
+     "g": 4,
+     "split": "11+4"
+    }
+   ],
+   "quick_nodes": 2000000,
+   "pc_nodes": 200000000,
+   "F1": {
+    "pass": 200,
+    "PIG": 200,
+    "PEEL": 0,
+    "UNSAT_SEARCH": 0,
+    "SAT": 0,
+    "UNKNOWN": 0,
+    "hits_median": 775,
+    "hits_max": 1563,
+    "R_median": 1004,
+    "R_max": 1023
+   },
+   "F1_or_F2": {
+    "pass": 200,
+    "rows_reaching_F2": 0,
+    "PIG": 0,
+    "PEEL": 0,
+    "UNSAT_SEARCH": 0,
+    "SAT": 0,
+    "UNKNOWN": 0,
+    "hits_median": 0,
+    "R_median": 0
+   },
+   "OPEN_F1": 0,
+   "OPEN_F1_or_F2": 0,
+   "row_ms_mean": 60.7663,
+   "row_ms_max": 176.581,
+   "wall_s": 1.53797,
+   "projected_layer_cpu_h": 35.6779
+  },
+  "d4": {
+   "tool": "bt49_gate",
+   "config": "d4",
+   "bt_tables_equal_geom": "54/54 centre, 54/54 wing",
+   "sym_centre_equal_r54": "48/48",
+   "sym_wing_even": "48/48",
+   "move_squares": "2592/2592 (bijective per symmetry)",
+   "target_covariance_Good6": "864/864",
+   "context_s": 3.71304,
+   "u4_build_wall_s": 7.8566,
+   "u4_g5": {
+    "min": 21930,
+    "median": 46175,
+    "max": 806777
+   },
+   "u4_g6": {
+    "min": 188318,
+    "median": 333456,
+    "max": 1341010
+   },
+   "row_depth": 4,
+   "layer_size": 30808,
+   "rows": 23,
+   "rows_sampled": 200,
+   "rows_not_run_deadline": 177,
+   "deadline_s": 220,
+   "seed": 20261220,
+   "families": [
+    {
+     "L": 0,
+     "g": 6,
+     "split": "4+6"
+    },
+    {
+     "L": 1,
+     "g": 5,
+     "split": "5+5"
+    }
+   ],
+   "quick_nodes": 2000000,
+   "pc_nodes": 200000000,
+   "peel_max_residual": -1,
+   "F1": {
+    "pass": 17,
+    "PIG": 0,
+    "PEEL": 16,
+    "UNSAT_SEARCH": 1,
+    "SAT": 4,
+    "UNKNOWN": 2,
+    "hits_median": 1,
+    "hits_max": 1,
+    "R_median": 796299,
+    "R_max": 1163760
+   },
+   "F1_or_F2": {
+    "pass": 20,
+    "rows_reaching_F2": 4,
+    "PIG": 0,
+    "PEEL": 3,
+    "UNSAT_SEARCH": 0,
+    "SAT": 1,
+    "UNKNOWN": 0,
+    "hits_median": 14,
+    "R_median": 75176
+   },
+   "OPEN_F1": 6,
+   "OPEN_F1_or_F2": 3,
+   "row_ms_mean": 221600,
+   "row_ms_max": 1231440.0,
+   "wall_s": 1255.61,
+   "projected_layer_cpu_h": 1896.41
+  },
+  "d5": {
+   "tool": "bt49_gate",
+   "config": "d5",
+   "bt_tables_equal_geom": "54/54 centre, 54/54 wing",
+   "sym_centre_equal_r54": "48/48",
+   "sym_wing_even": "48/48",
+   "move_squares": "2592/2592 (bijective per symmetry)",
+   "target_covariance_Good6": "864/864",
+   "context_s": 3.7991,
+   "u4_build_wall_s": 7.84625,
+   "u4_g5": {
+    "min": 21930,
+    "median": 46175,
+    "max": 806777
+   },
+   "u4_g6": {
+    "min": 188318,
+    "median": 333456,
+    "max": 1341010
+   },
+   "row_depth": 5,
+   "layer_size": 713511,
+   "rows": 18,
+   "rows_sampled": 200,
+   "rows_not_run_deadline": 182,
+   "deadline_s": 220,
+   "seed": 20261220,
+   "families": [
+    {
+     "L": 1,
+     "g": 6,
+     "split": "5+6"
+    },
+    {
+     "L": 2,
+     "g": 5,
+     "split": "6+5"
+    }
+   ],
+   "quick_nodes": 2000000,
+   "pc_nodes": 200000000,
+   "peel_max_residual": -1,
+   "F1": {
+    "pass": 13,
+    "PIG": 0,
+    "PEEL": 13,
+    "UNSAT_SEARCH": 0,
+    "SAT": 4,
+    "UNKNOWN": 1,
+    "hits_median": 1,
+    "hits_max": 6,
+    "R_median": 1005900,
+    "R_max": 1163760
+   },
+   "F1_or_F2": {
+    "pass": 16,
+    "rows_reaching_F2": 4,
+    "PIG": 0,
+    "PEEL": 3,
+    "UNSAT_SEARCH": 0,
+    "SAT": 1,
+    "UNKNOWN": 0,
+    "hits_median": 16,
+    "R_median": 967132
+   },
+   "OPEN_F1": 5,
+   "OPEN_F1_or_F2": 2,
+   "row_ms_mean": 215791,
+   "row_ms_max": 1079190.0,
+   "wall_s": 1130.28,
+   "projected_layer_cpu_h": 42769.3
+  },
+  "d9": {
+   "tool": "bt49_gate",
+   "config": "d9",
+   "bt_tables_equal_geom": "54/54 centre, 54/54 wing",
+   "sym_centre_equal_r54": "48/48",
+   "sym_wing_even": "48/48",
+   "move_squares": "2592/2592 (bijective per symmetry)",
+   "target_covariance_Good6": "864/864",
+   "context_s": 3.75285,
+   "u4_build_wall_s": 7.84611,
+   "u4_g6": {
+    "min": 188318,
+    "median": 333456,
+    "max": 1341010
+   },
+   "row_depth": 9,
+   "layer_size": 3135725464,
+   "rows": 200,
+   "rows_sampled": 200,
+   "rows_not_run_deadline": 0,
+   "deadline_s": 220,
+   "seed": 20261220,
+   "families": [
+    {
+     "L": 5,
+     "g": 6,
+     "split": "9+6"
+    }
+   ],
+   "quick_nodes": 2000000,
+   "pc_nodes": 200000000,
+   "peel_max_residual": -1,
+   "F1": {
+    "pass": 200,
+    "PIG": 129,
+    "PEEL": 71,
+    "UNSAT_SEARCH": 0,
+    "SAT": 0,
+    "UNKNOWN": 0,
+    "hits_median": 46,
+    "hits_max": 352,
+    "R_median": 973,
+    "R_max": 709726
+   },
+   "F1_or_F2": {
+    "pass": 200,
+    "rows_reaching_F2": 0,
+    "PIG": 0,
+    "PEEL": 0,
+    "UNSAT_SEARCH": 0,
+    "SAT": 0,
+    "UNKNOWN": 0,
+    "hits_median": 0,
+    "R_median": 0
+   },
+   "OPEN_F1": 0,
+   "OPEN_F1_or_F2": 0,
+   "row_ms_mean": 687.666,
+   "row_ms_max": 33692.1,
+   "wall_s": 39.4866,
+   "projected_layer_cpu_h": 598981
+  }
+ },
+ "d10_bt10_cert_engine_g5": {
+  "bt_tables_equal_geom": "54/54 centre, 54/54 wing",
+  "sym_centre_equal_r54": "48/48",
+  "sym_wing_even": "48/48",
+  "move_squares": "2592/2592 (bijective per symmetry)",
+  "target_covariance_Good6": "864/864",
+  "context_s": 2.23931,
+  "u4_build_wall_s": 1.23626,
+  "rows": 200,
+  "ids": "sample:200:20261220",
+  "kmax": 2000,
+  "pool": 64,
+  "pc_nodes": 0,
+  "PIG10": 200,
+  "PIG10_DEEP": 0,
+  "UNSAT_PC10": 0,
+  "OPEN": 0,
+  "hits_total": 41152,
+  "hits_median": 206,
+  "hits_p99": 249,
+  "hits_max": 269,
+  "max_final_R_certified": 1023,
+  "row_thread_s_total": 14.757,
+  "row_ms_mean": 73.7851,
+  "row_ms_max": 165.707,
+  "sweep_wall_s": 1.49646
+ },
+ "decision_table": [
+  {
+   "criterion": "depth 10 passes 200/200 at 10+5",
+   "value": "200/200",
+   "met": true
+  },
+  {
+   "criterion": "depth-10 projection <= 25 CPU-h",
+   "value": 35.68,
+   "met": false
+  },
+  {
+   "criterion": "depth 4 passes 200/200 at 4+6 u 5+5",
+   "value": "20/200 sampled (23 run), projected 1896.41 CPU-h",
+   "met": false
+  },
+  {
+   "criterion": "depth 5 passes 200/200 at 5+6 u 6+5",
+   "value": "16/200 sampled (18 run), projected 42769.3 CPU-h",
+   "met": false
+  },
+  {
+   "criterion": "depth 9 direct 9+6 (reference)",
+   "value": "200/200",
+   "met": true
+  }
+ ],
+ "decision": "NO-GO",
+ "note": "Families are the word families defined in src/e014/bt49_gate.cpp; a SAT row is an uncovered pairing for that family only (family-limited negative), not a proof that the class needs more moves."
+}

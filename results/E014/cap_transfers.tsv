@@ -1,0 +1,2 @@
+from	to	cpu_s	reason
+E014-A	E014-C	8000	E014-A finished at about 5,340 of 18,000 CPU-s (B_7 proofs far cheaper than budgeted); shallow-layer gate rows cost 10-540 CPU-s each (core peeling on ~1M-mask residuals), two diagnostic runs hit their job caps

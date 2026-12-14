@@ -1,0 +1,47 @@
+{
+ "raw_states": 56,
+ "raw_label_15": 56,
+ "raw_neighbours_label_14": 1624,
+ "raw_neighbours": 1624,
+ "cost_histogram": {
+  "0": 4,
+  "1": 72,
+  "2": 172,
+  "3": 8
+ },
+ "cases": 42336,
+ "violations": 0,
+ "max_over_cases_of_best_bound": 14,
+ "best_bound_histogram": {
+  "11": 5856,
+  "12": 16192,
+  "13": 16960,
+  "14": 3328
+ },
+ "per_axis": {
+  "U": {
+   "vectors": 252,
+   "cases": 14112,
+   "violations": 0,
+   "max_best": 14
+  },
+  "R": {
+   "vectors": 252,
+   "cases": 14112,
+   "violations": 0,
+   "max_best": 14
+  },
+  "F": {
+   "vectors": 252,
+   "cases": 14112,
+   "violations": 0,
+   "max_best": 14
+  }
+ },
+ "translate_label_histogram": {
+  "14": 5088,
+  "13": 2640,
+  "15": 168
+ },
+ "status": "PASS"
+}

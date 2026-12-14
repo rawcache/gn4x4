@@ -1,0 +1,37 @@
+{
+ "program": "src/e017/indep_s3_bt_bfs.cpp",
+ "status": "PASS",
+ "config": {"tables": "artifacts/E017/s3coord", "workdir": "artifacts/E017/tmp", "threads": 4, "max_depth": 7, "disk_from": 10, "pull_from": 12, "window": -1, "prefetch": true},
+ "audit": {
+  "check_center3_tables_consistent": true,
+  "check_class_map_sample": true,
+  "check_classes_14999140": true,
+  "check_identity_is_class0_full_stab": true,
+  "check_mutation_caught_5_of_5": true,
+  "check_orbit_sum_equals_even_perms": true,
+  "check_psi_formulas_group_consistent": true,
+  "check_psi_vectors_physical": true,
+  "check_rank_bijection_exhaustive": true,
+  "check_rank_random_even_roundtrip": true,
+  "check_stab_hist_expected": true,
+  "check_unrank_even_parity_sampled": true,
+  "classes": 14999140,
+  "psi_vectors_checked": 90000,
+  "rank_roundtrip_checked": 239500800,
+  "stab_hist": {"1": 14939278, "2": 58290, "4": 1450, "8": 110, "16": 12}
+ },
+ "layers": [
+  {"depth": 0, "cells": 1, "raw": 1, "byun_cells": 1, "byun_raw": 1, "match": true, "descent_checked": 1, "descent_failures": 0, "wall_s": 0.0, "method": "ram-seed", "closure_added": -1},
+  {"depth": 1, "cells": 2, "raw": 3, "byun_cells": 2, "byun_raw": 3, "match": true, "descent_checked": 2, "descent_failures": 0, "wall_s": 0.0, "method": "ram-push", "closure_added": 400},
+  {"depth": 2, "cells": 21, "raw": 49, "byun_cells": 21, "byun_raw": 49, "match": true, "descent_checked": 21, "descent_failures": 0, "wall_s": 0.0, "method": "ram-push", "closure_added": 512},
+  {"depth": 3, "cells": 161, "raw": 600, "byun_cells": 161, "byun_raw": 600, "match": true, "descent_checked": 161, "descent_failures": 0, "wall_s": 0.0, "method": "ram-push", "closure_added": 4476},
+  {"depth": 4, "cells": 1241, "raw": 7814, "byun_cells": 1241, "byun_raw": 7814, "match": true, "descent_checked": 1241, "descent_failures": 0, "wall_s": 0.0, "method": "ram-push", "closure_added": 29584},
+  {"depth": 5, "cells": 11370, "raw": 102809, "byun_cells": 11370, "byun_raw": 102809, "match": true, "descent_checked": 11370, "descent_failures": 0, "wall_s": 0.0, "method": "ram-push", "closure_added": 159258},
+  {"depth": 6, "cells": 118119, "raw": 1348606, "byun_cells": 118119, "byun_raw": 1348606, "match": true, "descent_checked": 118119, "descent_failures": 0, "wall_s": 0.0, "method": "ram-push", "closure_added": 851382},
+  {"depth": 7, "cells": 1343991, "raw": 17868420, "byun_cells": 1343991, "byun_raw": 17868420, "match": true, "descent_checked": 1343991, "descent_failures": 0, "wall_s": 0.2, "method": "ram-push", "closure_added": 4585844}
+ ],
+ "totals": {"cells": 1474906, "raw": 19328302, "expected_cells": 440974716000, "expected_raw": 7041323520000, "complete": false},
+ "mutation": {"layer": 7, "insert_cells": [548, 188996648, 1425342859, 3179383270, 10458821280], "inserted": 5, "descent_rows_rechecked": 5, "descent_cells_rechecked": 881, "descent_failures": 5, "failing_cells": [548, 188996648, 1425342859, 3179383270, 10458821280], "caught_by_descent": true, "mutated_cells": 1343996, "caught_by_accounting": true, "remove5_cells": 1343986, "remove5_caught_by_accounting": true, "caught": "5/5"},
+ "peak_rss_bytes": 3060563968,
+ "wall_s": 13.5545
+}

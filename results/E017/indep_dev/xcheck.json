@@ -1,0 +1,12 @@
+{
+ "n": 20000,
+ "seed": 7171,
+ "key_states_checked": 60000,
+ "key_mismatches": 0,
+ "examples": [],
+ "lead_c3_size": 29400,
+ "c3_sets_equal": true,
+ "solved_equal": true,
+ "status": "PASS",
+ "wall_s": 10.0
+}

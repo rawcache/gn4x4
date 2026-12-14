@@ -1,0 +1,21 @@
+{
+ "program": "src/e017/indep_s3_bt_bfs.cpp",
+ "status": "BENCH",
+ "config": {"tables": "artifacts/E017/s3coord", "workdir": "artifacts/E017/tmp_indep_smoke", "threads": 4, "max_depth": 15, "disk_from": 10, "pull_from": 12, "window": -1, "prefetch": true},
+ "audit": {
+  "check_center3_tables_consistent": true,
+  "check_psi_formulas_group_consistent": true,
+  "check_psi_vectors_physical": true,
+  "check_rank_bijection_exhaustive": true,
+  "check_rank_random_even_roundtrip": true,
+  "check_unrank_even_parity_sampled": true,
+  "iobench": {"bytes": 1799995392, "write_GBps": 4.031488, "read_GBps": 2.968152},
+  "psi_vectors_checked": 90000,
+  "rank_roundtrip_checked": 239500800
+ },
+ "layers": [
+ ],
+ "totals": {"cells": 0, "raw": 0, "expected_cells": 440974716000, "expected_raw": 7041323520000, "complete": false},
+ "peak_rss_bytes": 1805549568,
+ "wall_s": 7.23668
+}

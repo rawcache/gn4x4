@@ -1,0 +1,28 @@
+{
+ "program": "src/e017/indep_s3_bt_bfs.cpp",
+ "status": "BENCH",
+ "config": {"tables": "artifacts/E017/s3coord", "workdir": "artifacts/E017/tmp", "threads": 4, "max_depth": 15, "disk_from": 10, "pull_from": 12, "window": -1, "prefetch": true},
+ "audit": {
+  "bench": {"rows": 200000, "push_ns_per_op_thread": 2.293242, "pull_ns_per_check_thread": 1.784720},
+  "check_center3_tables_consistent": true,
+  "check_class_map_sample": true,
+  "check_classes_14999140": true,
+  "check_identity_is_class0_full_stab": true,
+  "check_orbit_sum_equals_even_perms": true,
+  "check_psi_formulas_group_consistent": true,
+  "check_psi_vectors_physical": true,
+  "check_rank_bijection_exhaustive": true,
+  "check_rank_random_even_roundtrip": true,
+  "check_stab_hist_expected": true,
+  "check_unrank_even_parity_sampled": true,
+  "classes": 14999140,
+  "psi_vectors_checked": 90000,
+  "rank_roundtrip_checked": 239500800,
+  "stab_hist": {"1": 14939278, "2": 58290, "4": 1450, "8": 110, "16": 12}
+ },
+ "layers": [
+ ],
+ "totals": {"cells": 0, "raw": 0, "expected_cells": 440974716000, "expected_raw": 7041323520000, "complete": false},
+ "peak_rss_bytes": 5001510912,
+ "wall_s": 51.0591
+}

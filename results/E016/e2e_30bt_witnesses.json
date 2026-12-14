@@ -1,0 +1,402 @@
+{
+ "cubes": 100,
+ "by_source": {
+  "E013": {
+   "cubes": 50,
+   "pass": 50
+  },
+  "E014": {
+   "cubes": 50,
+   "pass": 50
+  }
+ },
+ "stage3_word_found": 100,
+ "end_in_R": 100,
+ "collapse_legal": 100,
+ "total_le_30": 100,
+ "pass": 100,
+ "lemma_J_cases": 0,
+ "max_total": 29,
+ "max_stage3": 14,
+ "total_hist": {
+  "29": 26,
+  "27": 3,
+  "28": 20,
+  "26": 7,
+  "18": 8,
+  "17": 3,
+  "19": 1,
+  "16": 1,
+  "20": 6,
+  "21": 8,
+  "22": 3,
+  "23": 5,
+  "25": 6,
+  "24": 3
+ },
+ "stage3_depth_hist": {
+  "13": 57,
+  "11": 3,
+  "12": 37,
+  "10": 2,
+  "14": 1
+ },
+ "mutations": {
+  "mutated": 10,
+  "rejected": 10,
+  "rule": "substitution changes the stage-3 key at its step",
+  "log": [
+   {
+    "j": 0,
+    "pos": 5,
+    "len": 13,
+    "from": "Rw2",
+    "to": "Fw2",
+    "rejected": true
+   },
+   {
+    "j": 1,
+    "pos": 7,
+    "len": 13,
+    "from": "D",
+    "to": "Bw2",
+    "rejected": true
+   },
+   {
+    "j": 2,
+    "pos": 3,
+    "len": 11,
+    "from": "B",
+    "to": "b2",
+    "rejected": true
+   },
+   {
+    "j": 3,
+    "pos": 8,
+    "len": 12,
+    "from": "r2",
+    "to": "b2",
+    "rejected": true
+   },
+   {
+    "j": 4,
+    "pos": 12,
+    "len": 13,
+    "from": "Rw2",
+    "to": "M_R2",
+    "rejected": true
+   },
+   {
+    "j": 5,
+    "pos": 3,
+    "len": 13,
+    "from": "u2",
+    "to": "b2",
+    "rejected": true
+   },
+   {
+    "j": 6,
+    "pos": 1,
+    "len": 13,
+    "from": "F'",
+    "to": "b2",
+    "rejected": true
+   },
+   {
+    "j": 7,
+    "pos": 2,
+    "len": 13,
+    "from": "B'",
+    "to": "M_U2",
+    "rejected": true
+   },
+   {
+    "j": 8,
+    "pos": 11,
+    "len": 13,
+    "from": "U'",
+    "to": "Bw2",
+    "rejected": true
+   },
+   {
+    "j": 9,
+    "pos": 1,
+    "len": 10,
+    "from": "Rw2",
+    "to": "Uw2",
+    "rejected": true
+   }
+  ]
+ },
+ "bridge1": {
+  "low_class_cut_mask": "0xfff000",
+  "low_class_cut_is_0xFFF_or_complement": true,
+  "random_states": 2000,
+  "odd_pi_states": 1000,
+  "violations": 0,
+  "entry_states": {
+   "states": 100,
+   "pi_even": 100,
+   "f_low_cut_zero": 100
+  }
+ },
+ "samples": [
+  {
+   "src": "E013",
+   "id": 918345161,
+   "phase1_depth": 10,
+   "phase1_bt_moves": [
+    23,
+    12,
+    36,
+    3,
+    49,
+    31,
+    0,
+    53,
+    24,
+    12
+   ],
+   "finish_frame_k": 35,
+   "stage2": [
+    "F[3]2",
+    "R",
+    "F'",
+    "U[2]2",
+    "B",
+    "R"
+   ],
+   "stage3_rotation_k": 2,
+   "stage3": [
+    "U2",
+    "F",
+    "r2",
+    "D'",
+    "u2",
+    "Rw2",
+    "U2",
+    "F'",
+    "U",
+    "M_F2",
+    "U",
+    "r2",
+    "Fw2"
+   ],
+   "total_bt_moves": 29
+  },
+  {
+   "src": "E013",
+   "id": 4451002929,
+   "phase1_depth": 10,
+   "phase1_bt_moves": [
+    48,
+    5,
+    48,
+    12,
+    35,
+    44,
+    18,
+    11,
+    23,
+    14
+   ],
+   "finish_frame_k": 0,
+   "stage2": [
+    "Fw2",
+    "R2",
+    "U'",
+    "L'",
+    "U[2]2",
+    "R"
+   ],
+   "stage3_rotation_k": 2,
+   "stage3": [
+    "U2",
+    "M_R2",
+    "B'",
+    "U",
+    "Fw2",
+    "l2",
+    "M_F2",
+    "D",
+    "F'",
+    "Rw2",
+    "B",
+    "b2",
+    "Uw2"
+   ],
+   "total_bt_moves": 29
+  },
+  {
+   "src": "E013",
+   "id": 4678678459,
+   "phase1_depth": 10,
+   "phase1_bt_moves": [
+    25,
+    53,
+    32,
+    49,
+    24,
+    50,
+    11,
+    26,
+    43,
+    26
+   ],
+   "finish_frame_k": 22,
+   "stage2": [
+    "F2",
+    "R[2]3",
+    "D'",
+    "L",
+    "D",
+    "R[3]1"
+   ],
+   "stage3_rotation_k": 2,
+   "stage3": [
+    "F",
+    "r2",
+    "D2",
+    "B",
+    "r2",
+    "B",
+    "d2",
+    "Fw2",
+    "D",
+    "B'",
+    "Uw2"
+   ],
+   "total_bt_moves": 27
+  },
+  {
+   "src": "E013",
+   "id": 5555607051,
+   "phase1_depth": 10,
+   "phase1_bt_moves": [
+    24,
+    10,
+    49,
+    19,
+    48,
+    1,
+    21,
+    5,
+    29,
+    3
+   ],
+   "finish_frame_k": 35,
+   "stage2": [
+    "L2",
+    "U",
+    "Fw2",
+    "Rw2",
+    "F'",
+    "L"
+   ],
+   "stage3_rotation_k": 0,
+   "stage3": [
+    "Uw2",
+    "F'",
+    "U",
+    "Rw2",
+    "U2",
+    "b2",
+    "d2",
+    "F'",
+    "r2",
+    "D",
+    "Rw2",
+    "Fw2"
+   ],
+   "total_bt_moves": 28
+  },
+  {
+   "src": "E013",
+   "id": 3067058813,
+   "phase1_depth": 10,
+   "phase1_bt_moves": [
+    1,
+    39,
+    12,
+    22,
+    33,
+    14,
+    27,
+    49,
+    42,
+    30
+   ],
+   "finish_frame_k": 35,
+   "stage2": [
+    "D",
+    "R",
+    "Rw2",
+    "D",
+    "Fw2",
+    "R"
+   ],
+   "stage3_rotation_k": 0,
+   "stage3": [
+    "U2",
+    "F'",
+    "M_R2",
+    "F'",
+    "u2",
+    "l2",
+    "U'",
+    "F'",
+    "Rw2",
+    "f2",
+    "D",
+    "B'",
+    "Rw2"
+   ],
+   "total_bt_moves": 29
+  },
+  {
+   "src": "E013",
+   "id": 3608417549,
+   "phase1_depth": 10,
+   "phase1_bt_moves": [
+    29,
+    45,
+    50,
+    22,
+    5,
+    50,
+    1,
+    19,
+    14,
+    21
+   ],
+   "finish_frame_k": 35,
+   "stage2": [
+    "B",
+    "Uw2",
+    "L2",
+    "U",
+    "F[3]2",
+    "L"
+   ],
+   "stage3_rotation_k": 0,
+   "stage3": [
+    "F",
+    "f2",
+    "U",
+    "u2",
+    "B",
+    "Fw2",
+    "Uw2",
+    "l2",
+    "F",
+    "u2",
+    "L2",
+    "U",
+    "Rw2"
+   ],
+   "total_bt_moves": 29
+  }
+ ],
+ "failures": [],
+ "status": "PASS"
+}

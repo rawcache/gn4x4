@@ -1,0 +1,259 @@
+{
+ "question": "B_7^BT(c) = empty: every pairing of the 24 wing slots has a legal (bit 0) cut with canonical mask in Good_7^BT(c)",
+ "solver_1": "build/e014/bt7_pc: double-exchange core peeling (src/e014/unsat_pc.hpp), UNSAT_PC iff core < 1024",
+ "solver_2": "build/e009/indep_pc2_fast --stop-first (zero shared code), exhaustive; node limit => UNKNOWN",
+ "unsat_pc_selftest": {
+  "cases": 22,
+  "false_unsat": 0,
+  "status": "PASS",
+  "planted_cores": [
+   1024,
+   1024,
+   1024,
+   1024,
+   1024,
+   1024
+  ],
+  "e012_witness_cases": 14
+ },
+ "families": [
+  {
+   "family": "code 0",
+   "family_size": 562706,
+   "residual": 789372,
+   "bt7_pc_core_peeling": {
+    "initial_residual": 789372,
+    "core": 0,
+    "rounds": 3,
+    "mask_checks": 1176706,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     406516,
+     378362,
+     4494
+    ],
+    "wall_s": 9.46201
+   },
+   "bt7_pc_verdict": "UNSAT_PC",
+   "indep_pc2_fast_stop_first": {
+    "bit0": {
+     "status": "UNSAT",
+     "nodes": 19364826011,
+     "residual": 789372,
+     "node_limit": 20000000000
+    },
+    "bit1": {
+     "status": "UNSAT",
+     "nodes": 19364826011,
+     "residual": 789372,
+     "node_limit": 20000000000
+    }
+   },
+   "verdict": "B7_EMPTY (both solvers)"
+  },
+  {
+   "family": "code 18",
+   "family_size": 707848,
+   "residual": 644230,
+   "bt7_pc_core_peeling": {
+    "initial_residual": 644230,
+    "core": 186,
+    "rounds": 2,
+    "mask_checks": 818086,
+    "early_stop_lt_1024": true,
+    "removed_per_round": [
+     470374,
+     173670
+    ],
+    "wall_s": 6.39316
+   },
+   "bt7_pc_verdict": "UNSAT_PC",
+   "indep_pc2_fast_stop_first": {
+    "bit0": {
+     "status": "UNSAT",
+     "nodes": 198372912,
+     "residual": 644230,
+     "node_limit": 20000000000
+    },
+    "bit1": {
+     "status": "UNSAT",
+     "nodes": 198372912,
+     "residual": 644230,
+     "node_limit": 20000000000
+    }
+   },
+   "verdict": "B7_EMPTY (both solvers)"
+  },
+  {
+   "family": "code 28",
+   "family_size": 631056,
+   "residual": 721022,
+   "bt7_pc_core_peeling": {
+    "initial_residual": 721022,
+    "core": 0,
+    "rounds": 3,
+    "mask_checks": 1022946,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     420968,
+     298184,
+     1870
+    ],
+    "wall_s": 8.4098
+   },
+   "bt7_pc_verdict": "UNSAT_PC",
+   "indep_pc2_fast_stop_first": {
+    "bit0": {
+     "status": "UNSAT",
+     "nodes": 873414041,
+     "residual": 721022,
+     "node_limit": 20000000000
+    },
+    "bit1": {
+     "status": "UNSAT",
+     "nodes": 873414041,
+     "residual": 721022,
+     "node_limit": 20000000000
+    }
+   },
+   "verdict": "B7_EMPTY (both solvers)"
+  },
+  {
+   "family": "code 46",
+   "family_size": 848012,
+   "residual": 504066,
+   "bt7_pc_core_peeling": {
+    "initial_residual": 504066,
+    "core": 0,
+    "rounds": 2,
+    "mask_checks": 537134,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     470998,
+     33068
+    ],
+    "wall_s": 3.0582
+   },
+   "bt7_pc_verdict": "UNSAT_PC",
+   "indep_pc2_fast_stop_first": {
+    "bit0": {
+     "status": "UNSAT",
+     "nodes": 23919491,
+     "residual": 504066,
+     "node_limit": 20000000000
+    },
+    "bit1": {
+     "status": "UNSAT",
+     "nodes": 23919491,
+     "residual": 504066,
+     "node_limit": 20000000000
+    }
+   },
+   "verdict": "B7_EMPTY (both solvers)"
+  },
+  {
+   "family": "code 54",
+   "family_size": 631056,
+   "residual": 721022,
+   "bt7_pc_core_peeling": {
+    "initial_residual": 721022,
+    "core": 0,
+    "rounds": 3,
+    "mask_checks": 1022946,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     420968,
+     298184,
+     1870
+    ],
+    "wall_s": 8.45119
+   },
+   "bt7_pc_verdict": "UNSAT_PC",
+   "indep_pc2_fast_stop_first": {
+    "bit0": {
+     "status": "UNSAT",
+     "nodes": 852217370,
+     "residual": 721022,
+     "node_limit": 20000000000
+    },
+    "bit1": {
+     "status": "UNSAT",
+     "nodes": 852217370,
+     "residual": 721022,
+     "node_limit": 20000000000
+    }
+   },
+   "verdict": "B7_EMPTY (both solvers)"
+  },
+  {
+   "family": "code 56",
+   "family_size": 707848,
+   "residual": 644230,
+   "bt7_pc_core_peeling": {
+    "initial_residual": 644230,
+    "core": 186,
+    "rounds": 2,
+    "mask_checks": 818086,
+    "early_stop_lt_1024": true,
+    "removed_per_round": [
+     470374,
+     173670
+    ],
+    "wall_s": 6.34176
+   },
+   "bt7_pc_verdict": "UNSAT_PC",
+   "indep_pc2_fast_stop_first": {
+    "bit0": {
+     "status": "UNSAT",
+     "nodes": 188521703,
+     "residual": 644230,
+     "node_limit": 20000000000
+    },
+    "bit1": {
+     "status": "UNSAT",
+     "nodes": 188521703,
+     "residual": 644230,
+     "node_limit": 20000000000
+    }
+   },
+   "verdict": "B7_EMPTY (both solvers)"
+  },
+  {
+   "family": "intersection of the 6 codes",
+   "family_size": 440080,
+   "residual": 911998,
+   "bt7_pc_core_peeling": {
+    "initial_residual": 911998,
+    "core": 24,
+    "rounds": 3,
+    "mask_checks": 1763390,
+    "early_stop_lt_1024": true,
+    "removed_per_round": [
+     180374,
+     611580,
+     120020
+    ],
+    "wall_s": 13.2316
+   },
+   "bt7_pc_verdict": "UNSAT_PC",
+   "indep_pc2_fast_stop_first": {
+    "bit0": {
+     "status": "UNKNOWN",
+     "nodes": 20000000001,
+     "residual": 911998,
+     "node_limit": 20000000000
+    },
+    "bit1": {
+     "status": "UNKNOWN",
+     "nodes": 20000000001,
+     "residual": 911998,
+     "node_limit": 20000000000
+    }
+   },
+   "verdict": "B7_EMPTY (core peeling; indep_pc2_fast UNKNOWN)"
+  }
+ ],
+ "all_six_codes_B7_empty_both_solvers": true,
+ "import_i_discharged": true,
+ "label": "LOCALLY CERTIFIED + INDEPENDENTLY VERIFIED"
+}

@@ -1,0 +1,92 @@
+{
+ "pins": {
+  "artifacts/E012/bt_r54_depth.nib": {
+   "sha256": "d9ae3b101e366b2f634b2f6251e91ccbb7812b3dfa03262775fd7e5e76dabeb1",
+   "pinned": "d9ae3b101e366b2f634b2f6251e91ccbb7812b3dfa03262775fd7e5e76dabeb1",
+   "equal": true
+  },
+  "artifacts/E012/bt_max_layer_ids.bin": {
+   "sha256": "9e6143b303d895d2b8fe95a1c192a53284429f317e0c2e694d917d60578298e2",
+   "pinned": "9e6143b303d895d2b8fe95a1c192a53284429f317e0c2e694d917d60578298e2",
+   "equal": true
+  },
+  "artifacts/E013/certs/bt10_certs.bin": {
+   "sha256": "f6f72d42ee45521bfeaab9914cffab36b3a003493b0c6f1e3f566f57282e0fa6",
+   "pinned": "f6f72d42ee45521bfeaab9914cffab36b3a003493b0c6f1e3f566f57282e0fa6",
+   "equal": true
+  },
+  "artifacts/E014/p2bt_geom.txt": {
+   "sha256": "25f3535eab7089ea1297249de8bfa8fbd2f8cd569112111f60856364e489ceab",
+   "pinned": "25f3535eab7089ea1297249de8bfa8fbd2f8cd569112111f60856364e489ceab",
+   "equal": true
+  }
+ },
+ "good6_sha256": {
+  "artifacts/E012/good_bt/d6/good_masks_code0.txt": "98a4ccfd83829d4577b6958cd3410de65c6cfd6dfd8b981e89762f78647b3faf",
+  "artifacts/E012/good_bt/d6/good_masks_code18.txt": "67c42c47cfe40eca9bae80d39ca3749fa7eee891d80f78843cb9f9ef4748f6c3",
+  "artifacts/E012/good_bt/d6/good_masks_code28.txt": "330fd6e16db52a675e5d2fc87209cb56445759f16065528992dece2f2fcf8a1d",
+  "artifacts/E012/good_bt/d6/good_masks_code46.txt": "f6932becb1dcbdb46a189a0ef0beda6f53a09f78a32de1010e1f765b8e49da19",
+  "artifacts/E012/good_bt/d6/good_masks_code54.txt": "06206dda5d3ea4969fe5bcb86058428a76a03d0803c4dc93a95e9f9f948cecb8",
+  "artifacts/E012/good_bt/d6/good_masks_code56.txt": "f0a8b2ee6f5ad7bcaba44ee4662c85aea0a4ca1fc17ef577a580b0a00a3ba977"
+ },
+ "e014_indep_p2_bt_record": {
+  "good_0_6_files_equal_E012": "42/42",
+  "good6_sizes": {
+   "0": 119786,
+   "18": 131338,
+   "28": 121012,
+   "46": 201532,
+   "54": 121012,
+   "56": 131338
+  },
+  "good7_sizes": {
+   "0": 562706,
+   "18": 707848,
+   "28": 631056,
+   "46": 848012,
+   "54": 631056,
+   "56": 707848
+  },
+  "good7_residual_sizes": {
+   "0": 789372,
+   "18": 644230,
+   "28": 721022,
+   "46": 504066,
+   "54": 721022,
+   "56": 644230
+  },
+  "good7_intersection": 440080,
+  "good7_intersection_residual": 911998,
+  "good7_forward_recheck": {
+   "masks": 4088526,
+   "failures": 0
+  },
+  "good7_files_sha256": {
+   "0": "f48c861714c02c13dd87e9cdfdd8177c1caa179931cfb5fe7f716561c67e3aac",
+   "18": "d84ee261fbb4e3f33fc1261139594e9127ac62c81312b35fb563eab36e887959",
+   "28": "5d04aea5048ca2274e0a8edc2dec2bb04024fd47d4a181f139ec69710ae98902",
+   "46": "96326065ba18ca5bfe958335e01598852aba2abed021aeab41f4c071c8174c25",
+   "54": "05140684caac8384359c118c9c74423c258e4affdd6091fff8c37aaba39fc060",
+   "56": "079e7010f1201822fdf715922f982081f1307c72aed1ae1324a2db0619ef0d9e"
+  },
+  "good7_intersection_sha256": "d973831c0da3f5b10c5a5e9bef37c162404f4a1dcaecff330e01a66ddd58e590",
+  "status": "PASS"
+ },
+ "p2_anchoring": {
+  "cw": {
+   "centre_moves_used": 28,
+   "centre_bijections": 1,
+   "wing_bijections": 1
+  },
+  "ccw": {
+   "centre_moves_used": 28,
+   "centre_bijections": 0,
+   "wing_bijections": 0
+  }
+ },
+ "p2_convention_used": "cw",
+ "move2_bt_equal_p2_tables": "38/38",
+ "p2bt_cube3d_sha256": "25f3535eab7089ea1297249de8bfa8fbd2f8cd569112111f60856364e489ceab",
+ "p2bt_cube3d_equals_E014_p2bt_geom": true,
+ "status": "PASS"
+}

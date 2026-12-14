@@ -1,0 +1,171 @@
+{
+ "tool": "e017_stage12_combine",
+ "checks": {
+  "inputs_pass": true,
+  "bellman_moves_cube3d": true,
+  "bellman_full_pass": true,
+  "bellman_classes": true,
+  "bellman_edges": true,
+  "bellman_orbits": true,
+  "bellman_zero_violations": true,
+  "bellman_histogram_d10": true,
+  "bellman_mutations": true,
+  "bt10_tool": true,
+  "bt10_pass": true,
+  "bt10_records": true,
+  "bt10_rejected": true,
+  "bt10_prefixes": true,
+  "bt10_maxids": true,
+  "bt10_max_residual": true,
+  "bt10_mutations": true
+ },
+ "pinned_inputs": {
+  "artifacts/E012/bt_r54_depth.nib": {
+   "sha256": "d9ae3b101e366b2f634b2f6251e91ccbb7812b3dfa03262775fd7e5e76dabeb1",
+   "pinned": "d9ae3b101e366b2f634b2f6251e91ccbb7812b3dfa03262775fd7e5e76dabeb1",
+   "equal": true
+  },
+  "artifacts/E012/bt_max_layer_ids.bin": {
+   "sha256": "9e6143b303d895d2b8fe95a1c192a53284429f317e0c2e694d917d60578298e2",
+   "pinned": "9e6143b303d895d2b8fe95a1c192a53284429f317e0c2e694d917d60578298e2",
+   "equal": true
+  },
+  "artifacts/E013/certs/bt10_certs.bin": {
+   "sha256": "f6f72d42ee45521bfeaab9914cffab36b3a003493b0c6f1e3f566f57282e0fa6",
+   "pinned": "f6f72d42ee45521bfeaab9914cffab36b3a003493b0c6f1e3f566f57282e0fa6",
+   "equal": true
+  },
+  "artifacts/E014/p2bt_geom.txt": {
+   "sha256": "25f3535eab7089ea1297249de8bfa8fbd2f8cd569112111f60856364e489ceab",
+   "pinned": "25f3535eab7089ea1297249de8bfa8fbd2f8cd569112111f60856364e489ceab",
+   "equal": true
+  }
+ },
+ "cube3d_table_sha256": {
+  "bt_moves_r54_cube3d.txt": "e067ab0721371761f2c289b4c04c5ac5bddd55a71bd2c7e74f2b13ea9afe5113",
+  "bt_wing_cube3d.txt": "95c1d4945c75018fd9d89d0bbc75bf02b7ed0ece022e5eb287d9c763e928cb05",
+  "sym_tables_cube3d.txt": "0c0b3c6335ce27b4571d32d12f3f90ebad63f86f8186f88190aca1eaf03d6ab6",
+  "targets_cube3d.txt": "4869eb83d99a596977dbcb19eaf7f35db7819fe3ef2d13d995a37fac0562759a"
+ },
+ "bellman": {
+  "classes_checked": 6902491710,
+  "edges_checked": 372734552340,
+  "orbits_checked": 15582,
+  "histogram": [
+   4,
+   12,
+   107,
+   1497,
+   30808,
+   713511,
+   16523281,
+   331895704,
+   3415487644,
+   3135725464,
+   2113678
+  ],
+  "wall_s": 359.134
+ },
+ "bellman_mutations": [
+  {
+   "id": 3563438548,
+   "from": 9,
+   "to": 10,
+   "caught_at_mutated_class": true
+  },
+  {
+   "id": 4367532114,
+   "from": 9,
+   "to": 8,
+   "caught_at_mutated_class": true
+  },
+  {
+   "id": 6199438456,
+   "from": 9,
+   "to": 10,
+   "caught_at_mutated_class": true
+  },
+  {
+   "id": 452095190,
+   "from": 8,
+   "to": 7,
+   "caught_at_mutated_class": true
+  },
+  {
+   "id": 5449427925,
+   "from": 8,
+   "to": 9,
+   "caught_at_mutated_class": true
+  }
+ ],
+ "bt10": {
+  "records": 2113678,
+  "prefixes_replayed": 31483144,
+  "max_residual": 1023,
+  "rows_rejected": 0,
+  "tags": {
+   "OPEN": 0,
+   "PIG10": 2113678,
+   "PIG10_DEEP": 0,
+   "UNSAT_PC10": 0
+  },
+  "wall_s": 3781.74
+ },
+ "bt10_mutations": {
+  "rejected": 10,
+  "of": 10,
+  "cases": [
+   {
+    "kind": "corrupted_prefix_move",
+    "rejected": true,
+    "reason": "prefix end not depth 4"
+   },
+   {
+    "kind": "corrupted_prefix_move",
+    "rejected": true,
+    "reason": "prefix end not depth 4"
+   },
+   {
+    "kind": "truncated_prefix_list",
+    "rejected": true,
+    "reason": "residual size differs from record"
+   },
+   {
+    "kind": "truncated_prefix_list",
+    "rejected": true,
+    "reason": "residual size differs from record"
+   },
+   {
+    "kind": "swapped_dense_id",
+    "rejected": true,
+    "reason": "prefix end not depth 4"
+   },
+   {
+    "kind": "swapped_dense_id",
+    "rejected": true,
+    "reason": "prefix end not depth 4"
+   },
+   {
+    "kind": "fake_final_R",
+    "rejected": true,
+    "reason": "residual size differs from record"
+   },
+   {
+    "kind": "fake_final_R",
+    "rejected": true,
+    "reason": "residual size differs from record"
+   },
+   {
+    "kind": "altered_mask_bit",
+    "rejected": true,
+    "reason": "mutated table changes the residual"
+   },
+   {
+    "kind": "altered_mask_bit",
+    "rejected": true,
+    "reason": "mutated table changes the residual"
+   }
+  ]
+ },
+ "status": "PASS"
+}

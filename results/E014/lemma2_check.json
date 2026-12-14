@@ -1,0 +1,12 @@
+{
+ "random_pairs": 3000,
+ "moves": 38,
+ "legality_invariant_move_checks": 114000,
+ "legality_invariant_failures": 0,
+ "complement_cut_failures": 0,
+ "transposition_checks": 3000,
+ "transposition_failures": 0,
+ "complement_commutation_failures": 0,
+ "good0_is_solved_mask_only": true,
+ "status": "PASS"
+}

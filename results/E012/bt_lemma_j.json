@@ -1,0 +1,51 @@
+{
+ "vectors": 256,
+ "classes_mod_rotation": 64,
+ "reduced_alphabet_same_costs": true,
+ "cost_histogram_over_256_vectors": {
+  "0": 4,
+  "1": 72,
+  "2": 172,
+  "3": 8
+ },
+ "H3_BT_size": 29,
+ "all_reduced_block_half_turns_in_H3_BT_all_axes": true,
+ "per_axis": {
+  "U": {
+   "nonzero_vectors": 252,
+   "case_i_available": 180,
+   "case_ii_only": 72,
+   "no_generator": 0,
+   "minimal_decompositions_checked": 596,
+   "decomposition_blocks_failing": 0
+  },
+  "R": {
+   "nonzero_vectors": 252,
+   "case_i_available": 180,
+   "case_ii_only": 72,
+   "no_generator": 0,
+   "minimal_decompositions_checked": 596,
+   "decomposition_blocks_failing": 0
+  },
+  "F": {
+   "nonzero_vectors": 252,
+   "case_i_available": 180,
+   "case_ii_only": 72,
+   "no_generator": 0,
+   "minimal_decompositions_checked": 596,
+   "decomposition_blocks_failing": 0
+  }
+ },
+ "status": "PASS",
+ "H3_BT_in_OBTM_stage3_group": {
+  "half_turn_words_equal": "17/17",
+  "outer_UF_quarters_equal": true,
+  "status": "PASS"
+ },
+ "labels": {
+  "syllable_table": "LOCALLY CERTIFIED (exhaustive, 3 axes x 256 vectors)",
+  "H3_BT_move_list": "RECONSTRUCTED from the 29-move count (11 U + 11 F + 7 R); membership in <H3> checked on geom",
+  "BT_stage3_diameter_15_and_56_strict_maxima": "IMPORTED (Byun P3, not recomputed)",
+  "junction_bound_D4_le_K_plus_14_plus_20": "CONDITIONAL on the IMPORTED items and Theorem L2-BT"
+ }
+}
