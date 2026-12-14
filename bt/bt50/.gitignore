@@ -1,0 +1,7 @@
+build/
+out/
+zenodo_staging/files/
+zenodo_staging/*.tar*
+__pycache__/
+*.pyc
+.DS_Store
