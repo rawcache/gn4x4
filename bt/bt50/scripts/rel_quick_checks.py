@@ -2,7 +2,7 @@
 
     python3 -I scripts/rel_quick_checks.py <step> <outdir>
 steps: s3coord | bfs7 | good | b7 | junction | refusal | r54small | recorded | zenodo
-Each step prints one JSON line and exits 0 (PASS) or 1 (FAIL).  Standard library only."""
+An unstaged archive reports SKIP. Other checks exit 0 (PASS) or 1 (FAIL).  Standard library only."""
 import hashlib
 import json
 import os
@@ -108,9 +108,13 @@ def main(step, out):
         sums = [l.rstrip("\n").split("  ", 1) for l in open(os.path.join(ROOT, "zenodo_staging", "SHA256SUMS.txt"))
                 if l.strip() and not l.startswith("#")]
         present = [(h, p) for h, p in sums if os.path.exists(os.path.join(z, p))]
+        if not present:
+            print(json.dumps(dict(step=step, status="SKIP", listed=len(sums), staged_present=0,
+                                  note="Archive absent. Quick audit only.")))
+            return
         bad = [p for h, p in present if sha(os.path.join(z, p)) != h]
-        done(step, not bad, listed=len(sums), staged_present=len(present), mismatched=bad,
-             note="files absent from zenodo_staging/files are skipped (download the archive to check them)")
+        done(step, not bad and len(present) == len(sums), listed=len(sums), staged_present=len(present), mismatched=bad,
+             note="When staging the archive, extract every listed file.")
     raise SystemExit(f"unknown step {step}")
 
 

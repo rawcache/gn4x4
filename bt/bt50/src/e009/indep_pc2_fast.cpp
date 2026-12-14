@@ -7,6 +7,7 @@
 // A node limit always yields UNKNOWN, never UNSAT.
 // Usage: indep_pc2_fast check (--stop-first|--exhaustive) <node_limit> <max_print> <dump> <maskdir> [<dump> <maskdir> ...]
 //        indep_pc2_fast selftest <seed>
+#include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -203,7 +204,8 @@ static int check(int argc, char** argv) {
     if (!ok) { std::printf("}\n"); return 3; }
   }
   std::printf("}\n");
-  return 0;
+  // Proof runs require UNSAT. Preserve JSON for diagnostics.
+  return found ? 4 : aborted ? 5 : 0;
 }
 
 // self-tests on planted coverage maps

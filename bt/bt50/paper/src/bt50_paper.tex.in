@@ -471,8 +471,11 @@ position of edge $i$. The three centre masks record, for each axis, which centre
 fourth key component is $\mathrm{par}(\text{corner permutation})\oplus\mathrm{par}(D)$, where $D$ is the permutation
 of the 12 edge slots that sends each edge slot to the home edge of the wing occupying its LOW slot. Let $s$ be the
 number of HIGH-home wings occupying LOW slots. $\Ethree$ is the set of states with paired-domain wings (each pair has
-one LOW and one HIGH slot, and $s$ is even) whose centres lie in a fixed orbit of @@sf.c3orbit@@ values. The target $R$ is the set of states with paired edges and
-centres solved up to $K_4$.
+one LOW and one HIGH slot, and $s$ is even) whose centres lie in a fixed orbit of @@sf.c3orbit@@ values. The target $R$ consists of the states in $\Ethree$ with paired edges,
+centres solved up to $K_4$, and $\mathrm{par}(\text{corner permutation})\oplus\mathrm{par}(D)=0$.
+Equivalently the stage-3 key equals the solved key. Pairing gives $\psi=\mathrm{id}$,
+the normalised centre masks agree with the solved masks, and the last bit is zero.
+The even-$s$ condition is inherited from $\Ethree$.
 
 \begin{proposition}[Bridge 1]\label{prop:bridge1}
 A state reached at the end of stage 2 lies in $\Ethree$ with $\psi$ even.
@@ -598,12 +601,21 @@ $R$ and of collapse legality, which hold for all 48 symmetries.
 
 \subsection{Bridge 2: from \texorpdfstring{$R$}{R} to the \texorpdfstring{$3\times3\times3$}{3x3x3}}
 \begin{lemma}[B2*]\label{lem:b2}
-A reduced $4\times4\times4$ state collapses to a legal $3\times3\times3$ position if and only if
+Consider a reachable reduced $4\times4\times4$ state with paired edges, centres solved
+up to a proper rotation $\rho$, and even $s$. After aligning the centres it collapses to a legal $3\times3\times3$ position if and only if
 $\mathrm{par}(\text{corner permutation})\oplus\mathrm{par}(D)=\chi(\rho)$, where $\chi(\rho)$ is the sign of the face
-permutation of its centre arrangement. On $K_4$, $\chi=0$, so every state of $R$ collapses to a legal position.
+permutation of its centre arrangement. On $K_4$, $\chi=0$ and the definition of $R$ requires the left side to vanish.
+Thus every state of $R$ collapses to a legal position.
 \end{lemma}
 
-The two orientation conditions of the collapse are invariants. The corner-twist sum is 0 modulo 3 in every
+To see the parity correction, a whole-cube quarter turn permutes corners in two
+four-cycles and edges in three four-cycles. It therefore toggles the permutation
+parity difference, just as it toggles the face parity by one four-cycle. These
+turns generate the rotation group. With paired edges, $D$ records the collapsed
+edge permutation, so aligning the centres changes the parity difference by
+$\chi(\rho)$. The aligned permutation parities must agree.
+
+The orientation hypotheses are essential. The corner-twist sum is 0 modulo 3 in every
 position, because every move preserves it. The edge-flip sum of the collapse is congruent to $s$ modulo 2, and
 $s\equiv0\pmod 2$ at the end of stage 2 (Proposition~\ref{prop:bridge1}) and is invariant under $\Hthree$, which maps LOW
 slots to LOW slots.

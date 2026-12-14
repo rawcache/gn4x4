@@ -14,8 +14,8 @@
  "unused_bib_entries": [],
  "tabulars": 9,
  "floats": 11,
- "words_estimate": 5275,
- "page_estimate_UNCOMPILED": 16.5,
- "tex_engine": "none installed (pdflatex/latexmk/tectonic/xelatex/lualatex not found)",
+ "words_estimate": 5403,
+ "page_estimate_UNCOMPILED": 16.8,
+ "tex_engine": "static checks only",
  "status": "PASS"
 }

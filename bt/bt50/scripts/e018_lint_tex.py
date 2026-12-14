@@ -1,4 +1,4 @@
-"""E018-B: static LaTeX checks for paper/bt50_paper.tex when no TeX engine is installed (none is on this machine).
+"""E018-B: static LaTeX checks for paper/bt50_paper.tex.
 
 Checks: ASCII only; balanced braces (unescaped) and brackets of \\begin/\\end environments; balanced inline math ($)
 per paragraph and \\[ \\] pairs; every \\ref/\\eqref has a \\label and labels are unique; every \\cite key exists in
@@ -113,7 +113,7 @@ def main(path, out):
     res = {"tex": os.path.relpath(path, ROOT), "errors": errs, "error_count": len(errs), "labels": len(labels),
            "citations": sorted(cites), "unused_bib_entries": unused, "tabulars": ntab, "floats": floats,
            "words_estimate": words, "page_estimate_UNCOMPILED": est,
-           "tex_engine": "none installed (pdflatex/latexmk/tectonic/xelatex/lualatex not found)",
+           "tex_engine": "static checks only",
            "status": "PASS" if not errs else "FAIL"}
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps({k: res[k] for k in ("error_count", "labels", "tabulars", "floats", "words_estimate",

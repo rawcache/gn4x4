@@ -30,8 +30,8 @@ Proof budget: 16 (stages 1+2) + 14 (stage 3 after the junction lemma) + 20 (stag
 
 ## Requirements
 
-A C++20 compiler (`c++`, clang >= 15 or g++ >= 12), `make`, Python >= 3.9 (standard library only; numpy only for
-the optional E016 table builder in the full run), `shasum`. Quick audit: < 8 GiB RAM, < 1 GB disk.
+A C++20 compiler (`c++`, clang >= 15 or g++ >= 12), `make`, Python >= 3.9 (standard library only; NumPy required for
+the E016 table builder in the full run), `shasum`. Quick audit: < 8 GiB RAM, < 1 GB disk.
 Full reproduction: about 40 CPU-hours, 24 GiB RAM, about 170 GiB of temporary disk.
 
 ## Quick verification (minutes)
@@ -48,6 +48,14 @@ staged in `zenodo_staging/files/`.  Output: `out/summary.jsonl`, logs in `out/lo
 
 ## Full verification
 
+From this directory, stage the original release archive. The full script checks
+all staged hashes before running the searches. Use a clean checkout with sufficient space.
+The original estimates are for macOS. Linux uses buffered disk I/O.
+
+    curl -fL https://github.com/rawcache/gn4x4/releases/download/bt50-v1.0/bt50_zenodo_v1.tar -o zenodo_staging/bt50_zenodo_v1.tar
+    echo "62afa30993ab3e08e517a43747df7ad21aead5fefa0697184cfdc2603f2b5d52  zenodo_staging/bt50_zenodo_v1.tar" | shasum -a 256 -c - &&
+      mkdir -p zenodo_staging/files &&
+      tar -xf zenodo_staging/bt50_zenodo_v1.tar -C zenodo_staging/files
     bash verify_bt50_full.sh              # prints the plan
     RUN_FULL=1 bash verify_bt50_full.sh   # runs it (needs the Zenodo archive in zenodo_staging/files/)
 
@@ -62,6 +70,14 @@ verifier (`verify_bt10_nosigtab`) does not need it.
 See `zenodo_staging/ZENODO_MANIFEST.json`. Place the files under `zenodo_staging/files/` with the listed relative
 paths; `verify_bt50_quick.sh` then checks their SHA-256. The 3.45 GB phase-1 table `bt_r54_depth.nib` is not in
 the archive: the full script regenerates it and checks its pinned SHA-256.
+
+## Revision notes
+
+The solved target requires even edge-flip parity and matching permutation parities
+after centre alignment. Run `python3 -IB scripts/check_parity.py` for both negative
+examples and the solved control. Lowercase moves turn only the adjacent inner slice.
+The new verifier accepts only the PIG10 certificates used in this release.
+The original results and CPU ledgers document the author’s earlier runs.
 
 ## Links
 

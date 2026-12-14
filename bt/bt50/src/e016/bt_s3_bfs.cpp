@@ -1,3 +1,5 @@
+#include <cstring>
+#include <cstdint>
 // E016-A: full exact BT stage-3 BFS over the 440,974,716,000 cells (14,999,140 Edge3 classes x 29,400 Center3).
 //   bt_s3_bfs <geomdir> <tabdir> <workdir> <threads> <mini.json-counts "r0,r1,..;c0,c1,.."> <out.json>
 // Phase 1 (RAM): depths 0..9 as sorted cell lists (key = e << 15 | c), with stabiliser duplicate closure; depths 0..7
@@ -25,7 +27,15 @@ using namespace s3bt;
 static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 static int T = 10;
 template <class F> static void par(F f) { std::vector<std::thread> th; for (int t = 0; t < T; t++) th.emplace_back(f, t); for (auto& x : th) x.join(); }
-static double rss_gib() { rusage r; getrusage(RUSAGE_SELF, &r); return r.ru_maxrss / 1073741824.0; }  // macOS: bytes
+static double rss_gib() {
+  rusage r;
+  getrusage(RUSAGE_SELF, &r);
+#ifdef __APPLE__
+  return r.ru_maxrss / 1073741824.0;
+#else
+  return r.ru_maxrss / 1048576.0; // Linux reports KiB
+#endif
+}
 static FILE* LOG = stderr;
 
 static const long BYUN_CELLS[16] = {1, 2, 21, 161, 1241, 11370, 118119, 1343991, 16060630, 193946480, 2292495217L,
@@ -45,7 +55,9 @@ static int open_big(const std::string& f, bool create) {
   int fd = open(f.c_str(), O_RDWR | (create ? O_CREAT : 0), 0644);
   if (fd < 0) { perror(f.c_str()); exit(3); }
   if (create && ftruncate(fd, (off_t)NCLS * SLICE_B)) { perror("ftruncate"); exit(3); }
+#ifdef F_NOCACHE
   fcntl(fd, F_NOCACHE, 1);
+#endif
   return fd;
 }
 static void rd(int fd, void* p, size_t n, off_t off) {
