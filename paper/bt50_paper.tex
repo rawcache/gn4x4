@@ -9,6 +9,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{textcomp}
+\usepackage{microtype}
 \usepackage[section]{placeins}
 \usepackage[hidelinks]{hyperref}
 
@@ -121,7 +122,7 @@ pigeonhole certificates~\cite{byun2026obtm} to the $\BT$ phase-1 table.
 
 \paragraph{Verification standard.} Every component of the proof carries one of three labels
 (Section~\ref{sec:tcb}): PROVED (a paper proof, with machine checks of its finite hypotheses),
-INDEPENDENTLY\_REPRODUCED (two implementations that share no search, dynamic-programming or indexing code agree
+INDEPENDENTLY\_\allowbreak REPRODUCED (two implementations that share no search, dynamic-programming or indexing code agree
 exactly), or CITED\_EXTERNAL (Theorem~\ref{thm:rokicki} only). Every move and symmetry table read by a
 verifier is generated from a 96-sticker three-dimensional model (Section~\ref{sec:model}), or checked byte for byte
 against tables generated from it.
@@ -144,7 +145,7 @@ the home slot of the sticker it holds, and applying a move $m$ gives $e\cdot m$.
 \subsection{Moves and symmetries}
 Number the layers perpendicular to an axis $1,\dots,4$ from the $U$, $R$ or $F$ face (the positive axis direction
 $+e_a$). A \emph{block} is a contiguous
-nonempty set of layers other than all four: $[1],[2],[3],[4],[12],[23],[34],[123],[234]$. A clockwise quarter turn of a
+nonempty set of layers other than all four: $[1]$, $[2]$, $[3]$, $[4]$, $[12]$, $[23]$, $[34]$, $[123]$, $[234]$. A clockwise quarter turn of a
 block about $+e_a$ is the integer rotation matrix about axis $a$ applied to $(p,n)$ of every sticker on the
 block. This gives the fixed-frame alphabet of \dv{c3.bt81}{81} $\BT$ moves (3 axes, 9 blocks, 3 powers). Since
 $[34]^k=\rho^k[12]^{-k}$, $[123]^k=\rho^k[4]^{-k}$ and $[234]^k=\rho^k[1]^{-k}$ for the whole-axis rotation $\rho$, the
@@ -156,8 +157,8 @@ alphabets are used:
 \begin{itemize}
 \item $\MoveTwo$: the \dv{c3.move2}{38} rotation-reduced moves that preserve the set of $R/L$ centre slots (stage 2);
 \item $\Hthree$: the \dv{c3.h3}{29} moves
-$U, U2, U', F, F2, F', D, D2, D', B, B2, B', R2, L2$, the wide half turns $Uw2, Rw2, Fw2, Dw2, Lw2, Bw2$, the inner
-half turns $u2, d2, f2, b2, r2, l2$, and the three middle-block half turns (stage 3).
+$U, U2, U', F, F2, F', D, D2, D', B, B2, B', R2, L2$, the wide half turns $Uw2$, $Rw2$, $Fw2$, $Dw2$, $Lw2$, $Bw2$, the inner
+half turns $u2$, $d2$, $f2$, $b2$, $r2$, $l2$, and the three middle-block half turns (stage 3).
 \end{itemize}
 
 \subsection{Machine checks of the model}
@@ -778,6 +779,8 @@ E017 & model, audits, second stage-3 search, re-verification & \dv{cpu.E017.h}{1
 \end{tabular}
 \end{table}
 
+\FloatBarrier
+
 \subsection{Reproducibility}
 A standalone release contains the sources of every program used by the proof, the sticker model, the verified result
 files, a quick verification script (minutes: it rebuilds the programs, re-derives the model tables, re-proves
@@ -785,7 +788,7 @@ $B_7=\emptyset$ from freshly computed $\Good$ tables, replays all \dv{je.scen}{4
 to depth 7 in memory) and a script documenting the full reproduction. The large artifacts (the depth-10 certificates,
 the $\Good$ tables and the model tables) are deposited separately with the SHA-256 hashes of
 Appendix~\ref{app:hashes}.
-The standalone release is available at \url{https://github.com/rawcache}, with the large artifact archive attached as a release asset.
+The standalone release is available at \url{https://github.com/rawcache/gn4x4}, with the large artifact archive attached as a release asset.
 
 \section*{Acknowledgements}
 The software, computations and a first draft of this text were produced with the assistance of an AI coding agent

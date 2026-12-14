@@ -65,4 +65,4 @@ the archive: the full script regenerates it and checks its pinned SHA-256.
 
 ## Links
 
-- Public repository: https://github.com/rawcache
+- Public repository: https://github.com/rawcache/gn4x4
