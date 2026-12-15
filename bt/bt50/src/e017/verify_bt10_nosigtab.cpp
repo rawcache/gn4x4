@@ -1,3 +1,4 @@
+#include "../depth_io.hpp"
 // E017-B verify_bt10_nosigtab: the E013 independent BT depth-10 certificate verifier (src/e013/verify_bt10_certs.cpp,
 // unchanged logic) with every geom.py / Byun sigtab.bin input replaced by cube3d-derived tables:
 //   * BT centre tables, BT wing tables and the 48 symmetries' centre/wing tables: artifacts/E017/cube3d_tables/r54/
@@ -444,11 +445,7 @@ int main(int argc, char** argv) {
   char* a[8] = {argv[1], argv[2], argv[3], argv[4], argv[5], argv[6], argv[7], argv[8]};
   load(X, a, js);
   X.nib.reset(new uint8_t[(NC + 1) / 2]);
-  {
-    std::ifstream f(argv[1], std::ios::binary);
-    f.read(reinterpret_cast<char*>(X.nib.get()), (NC + 1) / 2);
-    need(bool(f), "nib");
-  }
+  depth_io::load(argv[1], X.nib.get(), (NC + 1) / 2);
   scan(X, th, argv[2], js);
   rebuild_u4(X, th, js);
   std::vector<Rec> C = read_certs(argv[3]);

@@ -1,3 +1,4 @@
+#include "../depth_io.hpp"
 // E012 r54_bt_bfs: exact phase-1 BFS on the pinned r54 dense symmetry quotient (6,902,491,710 classes) for a chosen
 // move set: the 36 OBTM literal moves (self-test) or the 54 rotation-reduced BT moves.
 //
@@ -471,11 +472,7 @@ int main(int argc, char** argv) {
         js << ",\"max_layer_ids_file\":\"" << maxids << "\",\"max_layer_ids\":" << v.size();
       }
       if (std::string(argv[5]) != "-") {
-        std::ofstream f(std::string(argv[5]) + ".tmp", std::ios::binary);
-        f.write((const char*)B.D.nib.get(), (NCLS + 1) / 2);
-        require(bool(f), "table write");
-        f.close();
-        std::rename((std::string(argv[5]) + ".tmp").c_str(), argv[5]);
+        depth_io::save(argv[5], B.D.nib.get(), (NCLS + 1) / 2);
         js << ",\"table\":\"" << argv[5] << "\",\"table_bytes\":" << (NCLS + 1) / 2;
       }
       js << "}";
@@ -487,7 +484,7 @@ int main(int argc, char** argv) {
       require(argc == 7, "trace <bt|obtm> <nib> <n> <seed> <out.jsonl>");
       Engine E(std::string(argv[2]) == "bt" ? bt_moves() : obtm_moves());
       Table D(NCLS);
-      { std::ifstream f(argv[3], std::ios::binary); f.read((char*)D.nib.get(), (NCLS + 1) / 2); require(bool(f), "table read"); }
+      depth_io::load(argv[3], D.nib.get(), (NCLS + 1) / 2);
       const int n = std::stoi(argv[4]);
       int maxd = 0;
       for (u64 id = 0; id < NCLS; ++id) maxd = std::max(maxd, D.get(id) == 15 ? 99 : D.get(id));

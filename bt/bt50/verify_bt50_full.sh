@@ -24,6 +24,22 @@ plan() { cat <<PLAN
 PLAN
 }
 if [ "${RUN_FULL:-0}" != 1 ]; then echo "Full reproduction plan (set RUN_FULL=1 to execute):"; plan; exit 0; fi
+# Check the actual work volume before the expensive searches. The default
+# stage-3 search alone allocates about 155 GiB, plus tables and I/O headroom.
+"$PY" -I -B - "$WORK" <<'CHECKSPACE'
+import shutil, sys, tempfile
+from pathlib import Path
+work = Path(sys.argv[1]).resolve()
+work.mkdir(parents=True, exist_ok=True)
+with tempfile.TemporaryFile(dir=work) as probe:
+    probe.write(b"BT50")
+    probe.flush()
+free = shutil.disk_usage(work).free / (1 << 30)
+print(f"Work directory: {work} ({free:.1f} GiB free)")
+if free < 165:
+    sys.exit("Insufficient free space for a full run. Allow about 170 GiB or more. "
+             "Set WORK to a directory on a larger disk, or run bash verify_bt50_quick.sh.")
+CHECKSPACE
 mkdir -p "$WORK/tmp16" "$WORK/tmp17"
 need() { [ -e "$1" ] || { echo "missing input $1 (stage the Zenodo archive into $Z)"; exit 2; }; }
 pin() { [ "$(shasum -a 256 "$1" | cut -d' ' -f1)" = "$2" ] || { echo "SHA-256 mismatch: $1"; exit 1; }; echo "  sha ok $1"; }
@@ -77,6 +93,26 @@ from pathlib import Path
 work = Path(sys.argv[1])
 def read(path):
     return json.loads(path.read_text())
+def require_fields(name, **expected):
+    data = read(work / name)
+    for field, value in expected.items():
+        if data.get(field) != value:
+            sys.exit(f"{name}: expected {field}={value}, got {data.get(field)}")
+    print(f"PASS {name}")
+
+require_fields("r54_audit.json", status="PASS", own_orbits=6902491710)
+require_fields("bt_phase1_exact.json", visited=6902491710, diameter=10, table_bytes=3451245855)
+require_fields("bellman_full.json", status="PASS", classes_checked=6902491710, edges_checked=372734552340)
+require_fields("bt10_nosigtab.json", status="PASS", records=2113678, pigeonhole_rows_verified=2113678,
+               rows_rejected=0, prefixes_replayed=31483144, max_residual=1023)
+require_fields("ida_stats.json", targets=150, solved=150, word_length_equals_depth=150)
+targets = {line.split()[0]: (14 if "_m" in line.split()[0] else 15)
+           for line in Path("artifacts/E016/b/junction/ida_targets.tsv").read_text().splitlines()}
+answers = (work / "ida_out.tsv").read_text().splitlines()
+if len(answers) != 150 or {r.split()[0]: int(r.split()[1]) for r in answers} != targets:
+    sys.exit("Unexpected distances for stage-3 maxima or their neighbours")
+require_fields("junction.json", status="PASS", scenarios=42336, **{"pass": 42336})
+
 def counts(d):
     if d["status"] != "PASS" or len(d["layers"]) != 16:
         sys.exit("Incomplete stage-3 search")
@@ -89,4 +125,4 @@ keys = read(work / "keys56.json")
 if sorted(independent["depth15_raw_states"]) != sorted(keys["keys56"] if isinstance(keys, dict) else keys):
     sys.exit("Stage-3 maxima differ from junction keys")
 ENDCHECK
-echo "Full run completed. Review the logs and JSON under $WORK."
+echo "verify_bt50_full: PASS ($WORK)"

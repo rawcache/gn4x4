@@ -1,3 +1,4 @@
+#include "../depth_io.hpp"
 // E012 verify_bt_bellman: independent full-quotient Bellman verification of the 4-bit BT phase-1 depth table.
 // Shares ONLY the pinned r54 orbit indexing (full_orbit_index.cpp: 48 symmetries, A-orbit index, dense class index,
 // ranking).  The 54 BT move tables are read from results/E012/bt_moves_r54_geom.txt, which scripts/e012_bt_verify.py
@@ -157,7 +158,7 @@ int main(int argc, char** argv) {
     }
     require(C.targets.size() == 4, "target classes != 4");
     C.nib.reset(new uint8_t[(NCLS + 1) / 2]);
-    { std::ifstream f(argv[1], std::ios::binary); f.read((char*)C.nib.get(), (NCLS + 1) / 2); require(bool(f) && f.peek() == EOF, "table size"); }
+    depth_io::load(argv[1], C.nib.get(), (NCLS + 1) / 2);
     const unsigned th = std::stoi(argv[3]);
     std::vector<int> orbits;
     std::vector<std::pair<u64, int>> muts;
