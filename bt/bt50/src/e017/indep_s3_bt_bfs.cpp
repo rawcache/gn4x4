@@ -47,7 +47,11 @@
 #include <thread>
 #include <unistd.h>
 #include <vector>
+#ifdef __APPLE__
 #include <mach/mach.h>
+#else
+#include <sys/vfs.h>
+#endif
 
 namespace {
 
@@ -92,14 +96,24 @@ void say(const char* fmt, ...) {
 uint64_t peak_rss() {
     struct rusage ru;
     getrusage(RUSAGE_SELF, &ru);
-    return uint64_t(ru.ru_maxrss);  // bytes on macOS
+#ifdef __APPLE__
+    return uint64_t(ru.ru_maxrss);
+#else
+    return uint64_t(ru.ru_maxrss) * 1024; // KiB on Linux
+#endif
 }
 
 uint64_t cur_rss() {
+#ifdef __APPLE__
     mach_task_basic_info_data_t info;
     mach_msg_type_number_t cnt = MACH_TASK_BASIC_INFO_COUNT;
     if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO, (task_info_t)&info, &cnt) != KERN_SUCCESS) return 0;
     return info.resident_size;
+#else
+    uint64_t pages, resident;
+    std::ifstream stats("/proc/self/statm");
+    return (stats >> pages >> resident) ? resident * sysconf(_SC_PAGESIZE) : 0;
+#endif
 }
 
 int NT = 4;
@@ -656,7 +670,9 @@ struct Disk {
             for (int s = 0; s < nsh; s++) {
                 int f = open(fname(set, s).c_str(), O_RDWR | O_CREAT | O_TRUNC, 0644);
                 if (f < 0) die("open " + fname(set, s) + ": " + strerror(errno));
+#ifdef F_NOCACHE
                 if (fcntl(f, F_NOCACHE, 1) != 0) die("F_NOCACHE");
+#endif
                 if (ftruncate(f, off_t(rps * RB)) != 0) die("ftruncate");
                 fd[set][s] = f;
             }
@@ -1270,7 +1286,10 @@ int main(int argc, char** argv) {
         if (posix_memalign(&p, PAGE, n) != 0) die("alloc");
         memset(p, 0x5A, n);
         int f = open(fn.c_str(), O_RDWR | O_CREAT | O_TRUNC, 0644);
-        if (f < 0 || fcntl(f, F_NOCACHE, 1) != 0) die("iobench open");
+        if (f < 0) die("iobench open");
+#ifdef F_NOCACHE
+        if (fcntl(f, F_NOCACHE, 1) != 0) die("F_NOCACHE");
+#endif
         double t = now();
         for (uint64_t off = 0; off < n;) { ssize_t r = pwrite(f, (char*)p + off, std::min<uint64_t>(n - off, 256ull << 20), off_t(off)); if (r <= 0) die("w"); off += r; }
         fsync(f);

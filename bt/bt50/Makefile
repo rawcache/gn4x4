@@ -10,9 +10,9 @@ BINS = build/r54_bt_bfs build/verify_bt_bellman build/audit_r54_index build/p2bf
 
 all: $(BINS)
 
-build/r54_bt_bfs: src/e012/r54_bt_bfs.cpp
+build/r54_bt_bfs: src/e012/r54_bt_bfs.cpp src/depth_io.hpp
 	@mkdir -p build; $(CXX) $(CXXFLAGS) -I$(R54) -o $@ $<
-build/verify_bt_bellman: src/e012/verify_bt_bellman.cpp
+build/verify_bt_bellman: src/e012/verify_bt_bellman.cpp src/depth_io.hpp
 	@mkdir -p build; $(CXX) $(CXXFLAGS) -I$(R54) -o $@ $<
 build/audit_r54_index: src/e017/audit_r54_index.cpp
 	@mkdir -p build; $(CXX) $(CXXFLAGS) -I$(R54) -o $@ $<
@@ -26,7 +26,7 @@ build/indep_pc2_fast: src/e009/indep_pc2_fast.cpp
 	@mkdir -p build; $(CXX) $(CXXFLAGS) -o $@ $<
 build/bt10_cert: src/e013/bt10_cert.cpp src/e007/e007.cpp
 	@mkdir -p build; $(CXX) $(CXXFLAGS) -I$(R54) -o $@ $<
-build/verify_bt10_nosigtab: src/e017/verify_bt10_nosigtab.cpp
+build/verify_bt10_nosigtab: src/e017/verify_bt10_nosigtab.cpp src/depth_io.hpp
 	@mkdir -p build; $(CXX) $(CXXFLAGS) -I$(R54) -o $@ $<
 build/build_s3_tables: src/e016/build_s3_tables.cpp src/e016/s3bt.hpp src/e010/s3_core.hpp
 	@mkdir -p build; $(CXX) $(CXXFLAGS) -o $@ $<

@@ -21,7 +21,10 @@
 #include <unordered_set>
 #include <functional>
 #include <pthread.h>
+#include <filesystem>
+#ifdef __APPLE__
 #include <sys/qos.h>
+#endif
 #include <mutex>
 #include <atomic>
 
@@ -919,7 +922,9 @@ int main(int argc, char** argv) {
       std::mutex mu;
       std::atomic<size_t> next{0};
       auto worker = [&]() {
+#ifdef __APPLE__
         pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);  // prefer performance cores (macOS hint only)
+#endif
         for (size_t idx; (idx = next.fetch_add(1)) < rows.size();) {
           const uint64_t dn = rows[idx];
           const auto r0 = std::chrono::steady_clock::now();

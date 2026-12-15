@@ -16,6 +16,7 @@ step() {  # step <name> <command...>: run quietly, log to out/logs/<name>.log
 }
 check() { if "$PY" -I -B scripts/rel_quick_checks.py "$1" "$OUT" | tee -a "$OUT/summary.jsonl"; then :; else fail=1; fi; }
 echo "[1/9] build (make, $T jobs)";              step build make -j"$T"
+step parity "$PY" -I -B scripts/check_parity.py
 echo "[2/9] sticker model and r54 tables";      step cube3d "$PY" -I -B scripts/rel_cube3d_check.py "$OUT/cube3d" "$OUT/cube3d.json"
                                                 tail -1 "$OUT/logs/cube3d.log" | tee -a "$OUT/summary.jsonl"
 echo "[3/9] stage-3 coordinate tables";         step s3coord "$PY" -I -B scripts/e017_s3_coord.py "$OUT/s3coord" --checks 2000

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this research."
+title: "gn4x4: Computational verification of a 50-block-turn upper bound"
+authors:
+  - family-names: Seth
+    given-names: Satchit
+repository-code: "https://github.com/rawcache/gn4x4"
+preferred-citation:
+  type: generic
+  title: "The 4 × 4 × 4 Cube Can Be Solved in 50 Block Turns"
+  authors:
+    - family-names: Seth
+      given-names: Satchit
+  year: 2026
+  url: "https://zenodo.org/records/25182569"

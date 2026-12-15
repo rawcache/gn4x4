@@ -5,3 +5,4 @@ zenodo_staging/*.tar*
 __pycache__/
 *.pyc
 .DS_Store
+out_full/

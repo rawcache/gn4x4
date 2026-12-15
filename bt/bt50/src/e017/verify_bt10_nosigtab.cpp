@@ -1,3 +1,4 @@
+#include "../depth_io.hpp"
 // E017-B verify_bt10_nosigtab: the E013 independent BT depth-10 certificate verifier (src/e013/verify_bt10_certs.cpp,
 // unchanged logic) with every geom.py / Byun sigtab.bin input replaced by cube3d-derived tables:
 //   * BT centre tables, BT wing tables and the 48 symmetries' centre/wing tables: artifacts/E017/cube3d_tables/r54/
@@ -407,12 +408,14 @@ std::vector<Rec> read_certs(const std::string& p) {
   need(std::memcmp(mg, "G4BT10C1", 8) == 0, "cert magic");
   u64 n = 0;
   f.read(reinterpret_cast<char*>(&n), 8);
+  need(bool(f) && n == 2113678, "unexpected BT50 certificate count");
   std::vector<Rec> v(n);
   for (auto& r : v) {
     f.read(reinterpret_cast<char*>(&r.id), 8);
     f.read(reinterpret_cast<char*>(&r.tag), 1);
     f.read(reinterpret_cast<char*>(&r.nh), 1);
     f.read(reinterpret_cast<char*>(&r.R), 4);
+    need(bool(f) && r.tag == 1 && r.nh > 0 && r.nh <= 32 && r.R <= 1023, "expected a BT50 PIG10 record");
     r.w.resize(r.nh);
     for (auto& w : r.w) f.read(reinterpret_cast<char*>(w.data()), 6);
   }
@@ -442,11 +445,7 @@ int main(int argc, char** argv) {
   char* a[8] = {argv[1], argv[2], argv[3], argv[4], argv[5], argv[6], argv[7], argv[8]};
   load(X, a, js);
   X.nib.reset(new uint8_t[(NC + 1) / 2]);
-  {
-    std::ifstream f(argv[1], std::ios::binary);
-    f.read(reinterpret_cast<char*>(X.nib.get()), (NC + 1) / 2);
-    need(bool(f), "nib");
-  }
+  depth_io::load(argv[1], X.nib.get(), (NC + 1) / 2);
   scan(X, th, argv[2], js);
   rebuild_u4(X, th, js);
   std::vector<Rec> C = read_certs(argv[3]);
@@ -464,7 +463,6 @@ int main(int argc, char** argv) {
   std::vector<std::vector<u32>> Rb(th);
   std::atomic<u64> maxR{0};
   pfor(th, C.size(), [&](int t, u64 i) {
-    if (C[i].tag == 3) return;  // UNSAT_PC rows: separate exact check
     why[i] = check(X, C[i], Rb[t]);
     hits += C[i].nh;
     if (why[i].empty()) { ++okc; u64 m = maxR.load(); while (Rb[t].size() > m && !maxR.compare_exchange_weak(m, Rb[t].size())) {} }
@@ -478,7 +476,11 @@ int main(int argc, char** argv) {
   for (size_t i = 0; i < C.size() && shown < 10; ++i)
     if (!why[i].empty()) { js << (shown ? "," : "") << "{\"id\":" << C[i].id << ",\"why\":\"" << why[i] << "\"}"; ++shown; }
   js << "]";
+  bool mutation_ok = !mut;
   if (mut) {  // 10 mutations, each must be rejected
+    bool eligible = false;
+    for (const auto& r : C) if (r.nh >= 3) eligible = true;
+    need(eligible && !bad && seteq && !dup, "invalid input for mutation tests");
     std::mt19937_64 rng(20261214);
     std::vector<u32> R;
     int rej = 0;
@@ -526,9 +528,10 @@ int main(int argc, char** argv) {
       rej += rejected;
       mj << (t ? "," : "") << "{\"kind\":\"" << kind << "\",\"rejected\":" << (rejected ? "true" : "false") << ",\"reason\":\"" << res << "\"}";
     }
+    mutation_ok = (rej == 10);
     js << ",\"mutations\":{\"rejected\":" << rej << ",\"of\":10,\"cases\":[" << mj.str() << "]}";
   }
-  const bool pass = !dup && seteq && bad == 0 && tagc[0] == 0 && okc + tagc[3] == C.size();
+  const bool pass = !dup && seteq && bad == 0 && tagc[1] == C.size() && okc == C.size() && maxR <= 1023 && mutation_ok;
   const double wall = std::chrono::duration<double>(std::chrono::steady_clock::now() - T0).count();
   js << ",\"wall_s\":" << wall << ",\"status\":\"" << (pass ? "PASS" : "FAIL") << "\"}";
   std::ofstream(argv[10]) << js.str() << "\n";
