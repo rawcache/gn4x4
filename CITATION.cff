@@ -1,15 +1,29 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying preprint when using this research."
-title: "gn4x4: Computational verification of a 50-block-turn upper bound"
+message: "Please cite the relevant accompanying preprint when using this research."
+title: "gn4x4: Computer-assisted upper bounds for the 4×4×4 Rubik's Cube (OBTM ≤ 52 and BT ≤ 50)"
 authors:
   - family-names: Seth
     given-names: Satchit
+    affiliation: "Independent Researcher"
 repository-code: "https://github.com/rawcache/gn4x4"
+license: MIT
 preferred-citation:
-  type: generic
-  title: "The 4 × 4 × 4 Cube Can Be Solved in 50 Block Turns"
+  type: article
+  title: "An Upper Bound of 52 Outer Block Turns for the 4×4×4 Cube"
   authors:
     - family-names: Seth
       given-names: Satchit
+      affiliation: "Independent Researcher"
   year: 2026
-  url: "https://zenodo.org/records/25182569"
+  doi: "10.5281/zenodo.25441265"
+  url: "https://doi.org/10.5281/zenodo.25441265"
+references:
+  - type: article
+    title: "The 4×4×4 Cube Can Be Solved in 50 Block Turns"
+    authors:
+      - family-names: Seth
+        given-names: Satchit
+        affiliation: "Independent Researcher"
+    year: 2026
+    doi: "10.5281/zenodo.25182569"
+    url: "https://doi.org/10.5281/zenodo.25182569"

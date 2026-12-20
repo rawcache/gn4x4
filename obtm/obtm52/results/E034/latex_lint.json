@@ -2,7 +2,7 @@
  "tex": "paper/obtm52_paper.tex",
  "errors": [],
  "error_count": 0,
- "labels": 43,
+ "labels": 54,
  "citations": [
   "bloom1970",
   "byun2026bt",
@@ -15,10 +15,10 @@
   "zobrist1970"
  ],
  "unused_bib_entries": [],
- "tabulars": 11,
- "floats": 15,
- "words_estimate": 5922,
- "page_estimate_UNCOMPILED": 19.6,
+ "tabulars": 13,
+ "floats": 17,
+ "words_estimate": 9523,
+ "page_estimate_UNCOMPILED": 27.7,
  "tex_engine": "installed: tectonic",
  "status": "PASS",
  "tex_engines_found": {

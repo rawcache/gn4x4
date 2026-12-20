@@ -1,4 +1,4 @@
-"""E033-1: number audit of the generated paper/obtm52_paper.tex against the verified JSONs in results/E012..E032
+"""E033-1 / E034: number audit of the generated paper/obtm52_paper.tex against the verified JSONs in results/E012..E034
 (mirrors scripts/e018_check_paper_numbers.py).
 
 Four independent checks; any failure exits 1.
@@ -8,13 +8,15 @@ Four independent checks; any failure exits 1.
     each table row is parsed from the .tex and compared field by field across all JSONs that record it (E015 vs the
     E031 census vs the E032 checker for the phase-1 layers; E032 vs E019 vs the published counts for stage 3; the
     census vs the certificate summary for depth 11), and the arithmetic of the bound is re-checked.
- 3. Claim discipline: the main theorem is stated under both conditions; the label is exactly the one of the global
-    certificate; GLOBAL_CERTIFIED is never asserted; the refuted OBTM junction lemma (PO-17) is never cited; the TCB
-    table marks the sampled re-checks as SAMPLED; both owner TODOs are present.
+ 3. Claim discipline (E034): the main theorem is unconditional and its label is exactly the one of the E034 global
+    certificate (GLOBAL_CERTIFIED, PO-9 the only cited component, no reported or argued condition); the conditional
+    label appears only as the earlier version's; the proofs of Theorem T1, Lemma D, Lemma B1a and Lemma SS are present;
+    the result is called author-reported with independent review invited; the refuted OBTM junction lemma (PO-17) is
+    never cited; the TCB table marks the sampled re-checks as SAMPLED; no owner TODO is left.
  4. No untagged number: after removing \\dv payloads, comments, labels, citations, file names and layout lengths, any
     remaining number with >= 3 digits, a thousands separator or a decimal point is an error, except the documented
     constants in ALLOWED (years of cited works; 1,023 / 1,024 = 2^10 - 1 / 2^10, the number of legal cuts).
-Usage: python3 -I scripts/e033_check_paper_numbers.py [paper/obtm52_paper.tex] [results/E033/paper_number_audit.json]"""
+Usage: python3 -I scripts/e033_check_paper_numbers.py [paper/obtm52_paper.tex] [results/E034/paper_number_audit.json]"""
 import hashlib
 import json
 import os
@@ -41,7 +43,7 @@ def table_rows(tex, label):
     b = tex.index(r"\bottomrule", a)
     rows = []
     for r in tex[a:b].split(r"\\"):
-        r = r.replace(r"\midrule", "").strip()
+        r = re.sub(r"\\addlinespace(\[[^]]*\])?", "", r.replace(r"\midrule", "")).strip()   # row spacing only
         if r:
             rows.append([c.strip() for c in r.split("&")])
     return rows
@@ -153,16 +155,19 @@ def main(texpath, outpath):
     if seen != 6:
         errs.append("tab:d11 statuses")
     # composition
-    gc = R("E032/obtm52_global_certificate.json")
+    gc = R("E034/obtm52_global_certificate.json")
+    gc32 = R("E032/obtm52_global_certificate.json")
     d12 = R("E029/d12_full_certified.json")
     rows = table_rows(tex, "tab:composition")
     exp = [sum(hist[:11]), hist[11], hist[12], sum(hist)]
     got = [cells(r[1])[0] for r in rows]
     t_checked += len(rows)
-    if got != exp or [s["classes"] for s in gc["strata"]] != exp[:3] or d12["census"]["depth12_classes"] != hist[12]:
+    if got != exp or [s["classes"] for s in gc["strata"]] != exp[:3] or d12["census"]["depth12_classes"] != hist[12] \
+            or [(x["stratum"], x["classes"], x["stage12_max"]) for x in gc["strata"]] != \
+            [(x["stratum"], x["classes"], x["stage12_max"]) for x in gc32["strata"]]:
         errs.append(f"tab:composition {got} != {exp}")
     # TCB
-    tcb = {c["id"]: c["tag"] for c in R("E032/obtm52_proof_tcb_audit.json")["components"]}
+    tcb = {c["id"]: c["tag"] for c in R("E034/obtm52_proof_tcb_audit.json")["components"]}
     rows = table_rows(tex, "tab:tcb")
     for r in rows:
         t_checked += 1
@@ -209,7 +214,8 @@ def main(texpath, outpath):
     # headline arithmetic, from the raw files
     s12 = max(s["stage12_max"] for s in gc["strata"])
     s3d = max(x["depth"] for x in s32["layers"] if x["cells"] > 0)
-    tc = R("E032/obtm52_proof_tcb_audit.json")
+    tc = R("E034/obtm52_proof_tcb_audit.json")
+    tt, ti = R("E034/obtm_transport_check.json"), R("E034/e3_r_d4h_invariance.json")
     ss = sw["SS5_complete"]["verdicts"]
     rel = {
         "phase-1 diameter 12": ob["diameter"] == 12 and len(hist) == 13,
@@ -219,8 +225,23 @@ def main(texpath, outpath):
         "stage-3 diameter 16 (both searches)": s3d == 16 == s19["diameter"] == s32["diameter"],
         "17 + 15 = 16 + 16 = 32": s12 + (s3d - 1) == (s12 - 1) + s3d == 32,
         "32 + 20 = 52 = certificate": max(s12 + s3d - 1, s12 - 1 + s3d) + 20 == 52 == gc["bound"]["total"],
-        "label GLOBAL_LITERATURE_CONDITIONAL": gc["label"] == "GLOBAL_LITERATURE_CONDITIONAL",
-        "conditions PO-13d, PO-15b, PO-9": sorted(gc["conditions"]) == ["PO-13d", "PO-15b", "PO-9"],
+        "label GLOBAL_CERTIFIED (E034)": gc["label"] == "GLOBAL_CERTIFIED" and gc["status"] == "PASS",
+        "PO-9 the only external citation": sorted(gc["external_citation"]) == ["PO-9"],
+        "PO-13d, PO-15b, SwitchShift discharged": sorted(gc["discharged_conditions"]) == ["PO-13d", "PO-15b",
+                                                                                         "SwitchShift"]
+                                                  and all(v.startswith("PROVED") for v in
+                                                          gc["discharged_conditions"].values()),
+        "E032 record kept conditional": gc32["label"] == "GLOBAL_LITERATURE_CONDITIONAL",
+        "E034 checks all pass, sigtab not opened": tt["status"] == ti["status"] == "PASS"
+                                                   and all(tt["checks_pass"].values())
+                                                   and tt["sigtab_opened"] is False and ti["sigtab_opened"] is False,
+        "E3 / R invariant under all of D4h": ti["summary"]["E3_invariant"] == ti["summary"]["R_invariant"] == "16/16"
+                                             and ti["summary"]["C3_membership_violations"] == 0
+                                             and ti["summary"]["centre_key_checks"] == 16 * 2 * 70 ** 3,
+        "LOW-HIGH edge structure (F10)": ti["one_LOW_one_HIGH_per_edge"] and ti["partner_swaps_LOW_HIGH"],
+        "D4h LOW->LOW + LOW->HIGH = 16": ti["summary"]["LOW_to_LOW"] + ti["summary"]["LOW_to_HIGH"] == 16,
+        "squares 1728 = 48 x 36": tt["a_alphabet_and_squares"]["r54_squares_kprime_eq_k_unique"] == f"{48 * 36}/{48 * 36}",
+        "frames / targets 864 = 48 x 18": tt["b_targets_frames_parity"]["target_images_are_targets"] == f"{48 * 18}/{48 * 18}",
         "d11 dual + residual = layer": cen["totals"]["dual_verified"] + cen["totals"]["residual_certified"] == hist[11],
         "d11 PEEL + PIG = residual": sum(cen["residual_verdicts"].values()) == cen["totals"]["residual_certified"],
         "d11 zero missing/extra/dup/open/rejected": all(cen[k] == 0 for k in ("missing", "extra", "duplicates", "open",
@@ -232,21 +253,29 @@ def main(texpath, outpath):
         "SS5 complete 31,278 masks": sum(ss.values()) == sw["SS5_complete"]["masks"] == 31278,
         "B16 set equality": s32["b16_xmap"]["b16_set_equal"] and s32["b16_xmap"]["only_in_indep"] == 0
                             and s32["b16_xmap"]["only_in_e019_mapped"] == 0,
-        "TCB tag counts": tc["tag_counts"] == {"ARGUED_CONDITION": 1, "AUDITED": 1, "CITED_EXTERNAL": 1,
-                                               "INDEPENDENTLY_REPRODUCED": 3, "LOCAL_CERTIFIED": 6, "PROVED": 3,
-                                               "REPORTED_CONDITION": 1} and tc["status"] == "PASS",
-        "conditions tagged": (tcb["O13"], tcb["O14"], tcb["R"]) == ("REPORTED_CONDITION", "ARGUED_CONDITION",
-                                                                     "CITED_EXTERNAL"),
+        "TCB tag counts": tc["tag_counts"] == {"CITED_EXTERNAL": 1, "INDEPENDENTLY_REPRODUCED": 3,
+                                               "LOCAL_CERTIFIED": 7, "PROVED": 6} and tc["status"] == "PASS"
+                          and tc["literature_conditions"] == [] and tc["cited_external"] == ["R"],
+        "former conditions proved": (tcb["O7"], tcb["O13"], tcb["O14"], tcb["O15"], tcb["R"]) ==
+                                    ("PROVED", "PROVED", "PROVED", "LOCAL_CERTIFIED", "CITED_EXTERNAL"),
     }
     errs += [f"relation failed: {k}" for k, ok in rel.items() if not ok]
     # ---------------------------------------------------------------- 3. claim discipline
     thm = env(tex, "theorem", "thm:main")
+    flat = re.sub(r"\s+", " ", tex)
     claims = {
-        "main theorem conditional on both": "cond:13d" in thm and "cond:15b" in thm and "If Conditions" in thm,
-        "label printed": r"\dv{label}{GLOBAL\_LITERATURE\_CONDITIONAL}" in tex,
-        "GLOBAL_CERTIFIED never asserted": all("would" in tex[max(0, m.start() - 120):m.start()] or
-                                               "become" in tex[max(0, m.start() - 120):m.start()]
-                                               for m in re.finditer(r"GLOBAL\\_CERTIFIED", tex)),
+        "main theorem unconditional": "Condition" not in thm and "If " not in thm and r"\Dfour \le" in thm
+                                      and r"\newtheorem{condition}" not in tex and "cond:" not in tex,
+        "label printed": r"\dv{label}{GLOBAL\_CERTIFIED}" in tex,
+        "conditional label only as the earlier version": all(
+            "earlier version" in flat[max(0, m.start() - 80):m.start()]
+            for m in re.finditer(r"GLOBAL\\_LITERATURE\\_CONDITIONAL", flat)),
+        "proofs present": all(r"\label{" + x + "}" in tex for x in (
+            "thm:transport", "lem:d", "cor:t11", "cor:t12", "lem:b1a", "lem:ss", "thm:good17", "tab:facts_t1",
+            "tab:facts_cov", "rem:canon", "app:switchshift", "app:t1r")) and tex.count(r"\begin{proof}") >= 12,
+        "author-reported, review invited": "author-reported" in flat and "independent review is invited" in flat
+                                           and "not been independently reviewed" in flat,
+        "only PO-9 cited externally": "cites only~\\cite{rokicki2013}" in tex,
         "refuted junction lemma not cited": "PO-17" not in tex and "S8" not in tex,
         "PO-13d / PO-15b / PO-9 all named": all(x in tex for x in ("PO-13d", "PO-15b", "PO-9")),
         "author and affiliation": "Satchit Seth" in tex and "Independent Researcher" in tex,
@@ -254,7 +283,6 @@ def main(texpath, outpath):
             r"\url{https://doi.org/10.5281/zenodo.25441265}", r"\url{https://doi.org/10.5281/zenodo.25182569}",
             r"\url{https://github.com/rawcache/gn4x4}", "MIT License", "CC~BY~4.0")),
         "no owner TODO left": "TODO" + "(owner)" not in raw_tex,
-        "appendix on PO-15b and SwitchShift": r"\label{app:po15b}" in tex and r"\label{app:switchshift}" in tex,
     }
     errs += [f"claim check failed: {k}" for k, ok in claims.items() if not ok]
     # ---------------------------------------------------------------- 4. untagged numbers
@@ -298,4 +326,4 @@ def main(texpath, outpath):
 if __name__ == "__main__":
     a = sys.argv[1:] + [None, None]
     sys.exit(main(a[0] or os.path.join(ROOT, "paper/obtm52_paper.tex"),
-                  a[1] or os.path.join(ROOT, "results/E033/paper_number_audit.json")))
+                  a[1] or os.path.join(ROOT, "results/E034/paper_number_audit.json")))

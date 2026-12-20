@@ -1,0 +1,5 @@
+# E020 Good_2^obtm27(54): canonical TPR wing masks (hex), 4 masks
+000fff
+055faa
+50aa5f
+55fa0a

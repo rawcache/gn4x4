@@ -1,5 +1,5 @@
 {
- "title": "D4^OBTM <= 52 (GLOBAL_LITERATURE_CONDITIONAL): large verification artifacts",
+ "title": "D4^OBTM <= 52 (GLOBAL_CERTIFIED): large verification artifacts",
  "files": [
   {
    "path": "d11/ledger.jsonl",

@@ -96,8 +96,9 @@ def t_composition():
             + dv("tcb.O8"),
             r"12 & " + dv("gc.stratum2.classes") + r" & PIG or PEEL at $12+5$ (Thm.~\ref{thm:d12}) & " + dv("tcb.O9"),
             r"\midrule all & " + dv("gc.strata_sum") + r" & $=$ all phase-1 classes & "]
-    return table(r"Global composition: phase-1 strata, each closed at stage-1+2 length at most " + dv("bound.s12")
-                 + r" (outside $\Bsix$ at length " + dv("bound.s12") + r"), conditional on PO-13d and PO-15b.",
+    return table(r"Global composition: phase-1 strata, each closed for its class representatives at stage-1+2 length at "
+                 r"most " + dv("bound.s12") + r" (outside $\Bsix$ at length " + dv("bound.s12")
+                 + r") and extended to every position by Theorem~\ref{thm:good17}.",
                  "tab:composition", "lrp{0.42\\textwidth}l", r"stratum & classes & certificate & label", rows, r"\small")
 
 
@@ -112,23 +113,30 @@ def tcb_rows():
         ("O5", "depth 0--10 composition (PO-13c)", r"full: second C++ peeler and Python replay of every removal"),
         ("O6", r"$\Bsix$-safe families", r"$\SSf$ full (" + dv("sw5.masks") + r" masks); $\SSc$, $\SWs$ SAMPLED ("
          + dv("sw6.masks") + " and " + dv("sw7.masks") + " masks)"),
-        ("O7", "SwitchShift rule", r"two forms, one per implementation; physical audit SAMPLED"),
+        ("O7", r"switch rule (Lemma~\ref{lem:ss})", r"proof; two forms, one per implementation, equal by step 4; "
+         r"regression on " + dv("ss.cases") + " state pairs"),
         ("O8", "depth 11 (PO-13b)", r"full: independent verifier on every row; Python SAMPLED (" + dv("d11.py_rows")
          + " rows)"),
         ("O9", "depth 12 (PO-13e)", r"full: independent checker on every row; Python SAMPLED (" + dv("d12.py") + " rows)"),
-        ("O10", "Bridge 1 (B1a--B1c)", r"proof; physical replays SAMPLED"),
+        ("O10", "Bridge 1 (B1a restated, B1b, B1c)", r"proof; physical replays SAMPLED"),
         ("O11", r"stage 3 and $\Bsix$", r"full: second exhaustive search, $\Bsix$ equal as sets"),
         ("O12", "Bridge 2 (B2*)", r"proof; Schreier--Sims check of the predicate"),
-        ("O13", "PO-13d (Byun's Lemma 2)", "none: condition"),
-        ("O14", "PO-15b (non-shortest words)", "none: condition"),
+        ("O13", r"PO-13d, class transport (Thm.~\ref{thm:transport}, Cor.~\ref{cor:t11}, Lemma~\ref{lem:d})",
+         r"proof; finite hypotheses exhaustive (O15); coverage form re-derived (App.~\ref{app:t1r})"),
+        ("O14", r"PO-15b, non-shortest words (Cor.~\ref{cor:t12})", r"proof; no further hypothesis"),
+        ("O15", r"finite facts F1--F19 (Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov})",
+         r"exhaustive, one program; F18 and parts of F1, F13 also checked by earlier programs"),
         ("R", r"PO-9, $3\times3\times3$ diameter 20~\cite{rokicki2013}", "none: cited"),
     ]
 
 
 def t_tcb():
     rows = [f"{cid} & {name} & {dv('tcb.' + cid)} & {cov}" for cid, name, cov in tcb_rows()]
+    rows = rows[:1] + [r"\addlinespace[2pt]" + r for r in rows[1:]]      # air between the multi-line rows
+    rag = r">{\raggedright\arraybackslash}"
     return table(r"Trusted computing base: components, labels (automated audit) and the coverage of the second "
-                 r"implementation.", "tab:tcb", "llp{0.25\\textwidth}p{0.36\\textwidth}",
+                 r"implementation.", "tab:tcb", r"l" + rag + r"p{0.3\textwidth}" + rag + r"p{0.2\textwidth}" + rag
+                 + r"p{0.38\textwidth}",
                  r"ID & component & label & second implementation", rows, r"\footnotesize")
 
 
@@ -165,7 +173,8 @@ def t_hashes():
               + r" bytes; rebuilt, not deposited)"),
              ("s3.e19_b16_sha", r"$\Bsix$ cell file of the first stage-3 search (rebuilt, not deposited)")]
     rows = [f"{desc} & {dv(k)}" for k, desc in items]
-    return table("SHA-256 of the load-bearing artifacts.", "tab:hashes", r"p{0.42\textwidth}p{0.5\textwidth}",
+    return table("SHA-256 of the load-bearing artifacts.", "tab:hashes",
+                 r">{\raggedright\arraybackslash}p{0.42\textwidth}p{0.5\textwidth}",
                  r"artifact & SHA-256", rows, r"\footnotesize")
 
 

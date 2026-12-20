@@ -1,14 +1,16 @@
-# Fifty-two outer block turns, with two stated conditions: how the OBTM bound for the 4×4×4 cube works
+# Fifty-two outer block turns: how the OBTM bound for the 4×4×4 cube works
 
-*A technical companion to "A Conditional Upper Bound of 52 Outer Block Turns for the 4×4×4 Cube" (project G4), written for readers who know algorithms and data structures but not computational group theory.*
+*A technical companion to "An Upper Bound of 52 Outer Block Turns for the 4×4×4 Cube" (project G4), written for readers who know algorithms and data structures but not computational group theory.*
 
 *Satchit Seth, Independent Researcher.*
 
 ## The result in one paragraph
 
-Scramble a 4×4×4 cube as badly as you like. We show that it can always be solved in at most **52** moves in the *outer block turn metric* (OBTM), **provided two statements hold that we did not prove ourselves**. The first, called PO-13d in the project's bookkeeping, is a lemma from Jiwon Byun's 2026 preprint: it says that a certificate checked for one representative of a symmetry class also works for every other member of the class. The second, PO-15b, is our extension of that lemma to longer search words; we have an argument for it, but not a reviewed proof. The only other outside input is the 2013 theorem that every 3×3×3 position can be solved in at most 20 moves. Because the chain of computation is complete but rests on a reported lemma and an argued extension, the project labels the result **GLOBAL_LITERATURE_CONDITIONAL**, and we never state it as an unconditional theorem.
+Scramble a 4×4×4 cube as badly as you like. We show that it can always be solved in at most **52** moves in the *outer block turn metric* (OBTM). The proof is computer-assisted. Its only outside input is the 2013 theorem that every 3×3×3 position can be solved in at most 20 moves (called PO-9 in the project's bookkeeping). Every other step is either proved in the paper or computed and re-checked, so the project labels the result **GLOBAL_CERTIFIED**, the same standard as its companion block-turn bound. The proofs and programs are the author's own and have not yet been independently reviewed; we invite review and reproduction.
 
-> **If PO-13d and PO-15b hold, every position of the 4×4×4 cube can be solved in at most 52 outer block turns.**
+> **Every position of the 4×4×4 cube can be solved in at most 52 outer block turns.**
+
+An earlier version of this result was labelled GLOBAL_LITERATURE_CONDITIONAL. It relied on two statements we had not proved: a lemma from Jiwon Byun's 2026 preprint (PO-13d) and our extension of it to longer search words (PO-15b). Both now follow from a transport theorem proved in the paper (see "From one representative to the whole class" below).
 
 The previous published bound in this metric was 53 (Byun, 2026, a self-verified preprint). A companion result of the same project proves 50 moves in the more generous block-turn metric (BT), citing only the 2013 theorem.
 
@@ -76,24 +78,26 @@ Stage 3 works in a space of 7,041,323,520,000 positions. Two exhaustive breadth-
 
 **Figure 3.** How many stage-3 positions lie at each distance.
 
-**Escaping B16.** A stage-2 word of full length must not end in B16. Two devices guarantee it. A *flip* replaces a quarter turn at the end of the word by its inverse: same length, but the end moves by one stage-3 half turn, which can step out of B16. A *switch* uses a different legal cut of the same physical pairing, whose word ends somewhere else; where that other end lands is given by a formula, the SwitchShift rule. The families used at full length contain only cuts proven to escape B16 this way (labelled SAFE or SWITCH_SAFE). For the smallest family, used at depths 11 and 12, a second program re-checked all 31,278 verdicts. For the two larger families it re-checked seeded samples of 350 and 200 masks, all in agreement. These are samples (labelled SAMPLED), not a full second check, and the paper says so.
+**Escaping B16.** A stage-2 word of full length must not end in B16. Two devices guarantee it. A *flip* replaces a quarter turn at the end of the word by its inverse: same length, but the end moves by one stage-3 half turn, which can step out of B16. A *switch* uses a different legal cut of the same physical pairing, whose word ends somewhere else; where that other end lands is given by a formula, the switch rule, which the paper now proves (Lemma SS). The families used at full length contain only cuts proven to escape B16 this way (labelled SAFE or SWITCH_SAFE). For the smallest family, used at depths 11 and 12, a second program re-checked all 31,278 verdicts. For the two larger families it re-checked seeded samples of 350 and 200 masks, all in agreement. These are samples (labelled SAMPLED), not a full second check, and the paper says so.
 
-## What the conditions mean, and why they remain
+## From one representative to the whole class
 
-All the certificates above are computed for one *representative* of each symmetry class, in a fixed frame of reference. A real scrambled cube is usually some symmetric image of a representative. PO-13d says the certificate carries over through the symmetry: the symmetry relabels moves, targets and cuts consistently, and legal cuts stay legal. Byun states this as Lemma 2 of his preprint, for shortest stage-1 paths; we use it as reported and have not re-proved it. PO-15b says the same for stage-1 paths that are longer than the shortest ones, which our depth-1 families and the 12-move paths at depth 11 use. The argument is short (a symmetry maps paths to paths of the same length), but it has not been written out as a full proof with every hypothesis checked and reviewed.
+All the certificates above are computed for one *representative* of each symmetry class, in a fixed frame of reference. A real scrambled cube is usually some symmetric image of a representative, so the certificate has to be carried over. Checking every image directly would mean re-running the certificates on all 331,292,911,950 symmetric images, far beyond the project's resources.
 
-Why not just check it by computer? It would mean re-running the certificates on all 331,292,911,950 symmetric images of all classes, each with 1,024 cuts, far beyond the project's resources, and we found no shortcut that does not amount to the lemma itself. So the theorem is stated *conditionally*. Proving PO-13d and PO-15b, or finding a machine check for them, would upgrade the label to GLOBAL_CERTIFIED.
+The paper avoids this with a transport theorem. Each of the 48 symmetries of the class index is realised by an explicit map on actual cube states: turn the cube state by a symmetry, and, if the symmetry is a mirror image, also swap the names of the R and L face colours. This map sends any solution of a cube to a solution of its image with exactly the same number of moves, because conjugating a move by a symmetry gives another move. It also sends the stage-3 sets (the domain, the target and the hard depth-16 set B16) onto themselves, because the mirror and the colour swap belong to the 16 symmetries that fix the R/L axis. So a certificate for a representative is a certificate for every member of its class, whatever the length or shape of its words. This settles both former conditions at once: PO-13d for shortest words and PO-15b for longer ones.
+
+The theorem rests on a short list of finite facts about the 96-sticker model and the index tables, and a program checks each one on its whole finite set. For example, it checks all 1,728 pairs of a symmetry and a move, and makes 10,976,000 centre-key checks (every centre colouring, both parity bits, all 16 of those symmetries) for the invariance of the stage-3 sets. The same program also checks the covariance of 13 stage-2 families under all 864 pairs of a symmetry and a target.
 
 ## How we know the computations are right
 
-* **Independent re-checks.** The trust table of the paper lists 16 components. The heavy ones have a second implementation: the stage-3 search (complete), the depth-11 and depth-12 certificates (an independent verifier on every row), and the B16-escape verdicts (complete for the depth-11/12 family, sampled for the others).
+* **Independent re-checks.** The trust table of the paper lists 17 components; the only cited one is the 3×3×3 theorem, and none is an unproved condition. The heavy ones have a second implementation: the stage-3 search (complete), the depth-11 and depth-12 certificates (an independent verifier on every row), and the B16-escape verdicts (complete for the depth-11/12 family, sampled for the others).
 * **Physical replays.** Samples of every certificate type were replayed move by move on a 96-sticker three-dimensional model in plain Python, separately from the C++ code.
 * **Mutation tests.** Every verifier was fed deliberately corrupted certificates and had to reject them.
 * **Exact accounting.** Every class of every layer is accounted for exactly once: no missing, extra or duplicate rows.
 
 ## What this does and does not say
 
-It gives an upper bound of 52 moves in OBTM, conditional on PO-13d and PO-15b and on the cited 3×3×3 theorem. It does not give a lower bound (the counting lower bound reported for OBTM is 35), it does not say that 52 moves are ever needed, and it is not an unconditional theorem.
+It gives an upper bound of 52 moves in OBTM, citing only the 3×3×3 theorem (PO-9). It does not give a lower bound (the counting lower bound reported for OBTM is 35), and it does not say that 52 moves are ever needed. It is an author-reported, computer-assisted proof: the proofs and programs have not yet been independently reviewed or reproduced. Two kinds of residual trust remain, and the paper lists them: a few production programs whose second-implementation checks are samples (labelled SAMPLED), and one stage-2 table layer that has a single implementation.
 
 ## Availability and licence
 
@@ -101,4 +105,4 @@ The paper, the verification bundle and the certificate data are archived at http
 
 ## Credit
 
-The four-stage method goes back to Shuang Chen and Tomas Rokicki; the phase-1 index is Vladislav Kuznetsov's; the certificate transport lemma and the 53-move bound are Jiwon Byun's. The software, computations and a first draft of this text were produced with the assistance of an AI coding agent (Claude, Anthropic) under the author's direction.
+The four-stage method goes back to Shuang Chen and Tomas Rokicki; the phase-1 index is Vladislav Kuznetsov's; the certificate transport lemma that our transport theorem replaces, and the 53-move bound, are Jiwon Byun's. The software, computations and a first draft of this text were produced with the assistance of an AI coding agent (Claude, Anthropic) under the author's direction.

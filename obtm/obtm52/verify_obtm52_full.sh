@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Full re-verification of the conditional bound D4^OBTM <= 52, following the project's sessions E015-E032.
+# Full re-verification of the bound D4^OBTM <= 52, following the project's sessions E015-E032 and E034.
 # Default: print the plan.   RUN_FULL=1 bash verify_obtm52_full.sh   executes the steps marked [run].
 # Steps marked [plan] are listed with their programs and recorded results but are NOT executed by this script:
 # they need inputs that are not shipped (the E019 published-count file, the 296 MB E030 pruning table) or days of
 # CPU time.  Every [run] output is compared with a recorded result or SHA-256.
 # Needs about 3.5 GB for the phase-1 table, ~160 GiB free disk under $WORK for the stage-3 bitsets, 24 GiB RAM.
 # Inputs not produced here come from the Zenodo archive (stage it into zenodo_staging/files, see README).
-# Whatever this script prints, the result stays GLOBAL_LITERATURE_CONDITIONAL (PO-13d, PO-15b, PO-9 are not
-# computational claims).
+# The label GLOBAL_CERTIFIED also rests on the author-written proofs of E034 (Theorem T1, Lemma D, Lemma SS; their finite
+# hypotheses are re-checked by verify_obtm52_quick.sh) and on the cited PO-9, which no script re-checks.
 set -euo pipefail
 cd "$(dirname "$0")"
 PY="${PYTHON:-python3}"; T="${THREADS:-10}"; WORK="${WORK:-out_full}"; Z=zenodo_staging/files

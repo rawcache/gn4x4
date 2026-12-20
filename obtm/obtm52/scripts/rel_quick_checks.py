@@ -1,7 +1,7 @@
 """Evaluate the outputs of verify_obtm52_quick.sh against the recorded, verified results shipped in results/.
 
     python3 -I scripts/rel_quick_checks.py <step> <outdir>
-steps: s3coord | bfs7 | bridge | d11audit | d11mutate | refusal | recorded | paper | zenodo
+steps: s3coord | bfs7 | bridge | d11audit | d11mutate | refusal | transport | tcb | recorded | paper | zenodo
 Each step prints one JSON line and exits 0 (PASS) or 1 (FAIL).  Standard library only.
 
 What these steps do NOT re-check (see README, 'What the quick audit covers'): the 3.2 GB phase-1 table and the
@@ -15,9 +15,18 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LABEL = "GLOBAL_LITERATURE_CONDITIONAL"
-TCB = {"PROVED": 3, "INDEPENDENTLY_REPRODUCED": 3, "LOCAL_CERTIFIED": 6, "AUDITED": 1, "REPORTED_CONDITION": 1,
-       "ARGUED_CONDITION": 1, "CITED_EXTERNAL": 1}
+LABEL = "GLOBAL_CERTIFIED"            # E034; the E032 certificate (GLOBAL_LITERATURE_CONDITIONAL) is kept as a record
+TCB = {"PROVED": 6, "INDEPENDENTLY_REPRODUCED": 3, "LOCAL_CERTIFIED": 7, "CITED_EXTERNAL": 1}
+# fields of the E034 records that depend on the run (time, output path), not on the checked facts
+VOLATILE = {"seconds", "file"}
+
+
+def strip(o):
+    if isinstance(o, dict):
+        return {k: strip(v) for k, v in o.items() if k not in VOLATILE}
+    if isinstance(o, list):
+        return [strip(v) for v in o]
+    return o
 
 
 def R(rel):
@@ -115,6 +124,23 @@ def main(step, out):
                             os.devnull], capture_output=True, text=True)
         res["d11_dual_verify_v3"] = p.returncode != 0 and "refusing" in p.stderr
         done(step, all(res.values()), refused=res)
+    if step == "transport":
+        res = {}
+        for f in ("obtm_transport_check.json", "e3_r_d4h_invariance.json"):
+            o, rec = R(os.path.join(out, f)), R(os.path.join("results/E034", f))
+            res[f] = o.get("status") == "PASS" and o.get("sigtab_opened") is False and strip(o) == strip(rec)
+        t = R(os.path.join(out, "e3_r_d4h_invariance.json"))["summary"]
+        done(step, all(res.values()), equal_to_record=res, E3_invariant=t["E3_invariant"], R_invariant=t["R_invariant"],
+             centre_key_checks=t["centre_key_checks"], C3_violations=t["C3_membership_violations"])
+    if step == "tcb":
+        o, c = R(os.path.join(out, "obtm52_proof_tcb_audit.json")), R(os.path.join(out, "obtm52_global_certificate.json"))
+        rec = R("results/E034/obtm52_proof_tcb_audit.json")
+        tags = {x["id"]: x["tag"] for x in o["components"]}
+        ok = o["status"] == "PASS" and o["tag_counts"] == TCB and tags == {x["id"]: x["tag"] for x in rec["components"]} \
+            and o["literature_conditions"] == [] and o["cited_external"] == ["R"] and c["label"] == LABEL \
+            and c["status"] == "PASS" and sorted(c["external_citation"]) == ["PO-9"]
+        done(step, ok, tag_counts=o["tag_counts"], label=c["label"], cited=sorted(c["external_citation"]),
+             discharged=sorted(c["discharged_conditions"]))
     if step == "recorded":
         bad = []
         for line in open(os.path.join(ROOT, "RELEASE_MANIFEST.sha256")):
@@ -128,10 +154,13 @@ def main(step, out):
             "results/E031/d11_residual_phys.json", "results/E032/po13c_nosigtab.json",
             "results/E032/indep_obtm_stage3_exact.json", "results/E032/b16_xmap.json",
             "results/E032/indep_switch_stream_audit.json", "results/E032/obtm_sigtab_free_audit.json",
-            "results/E032/obtm52_proof_tcb_audit.json", "results/E032/obtm52_global_certificate.json")}
+            "results/E032/obtm52_proof_tcb_audit.json", "results/E032/obtm52_global_certificate.json",
+            "results/E034/obtm_transport_check.json", "results/E034/e3_r_d4h_invariance.json",
+            "results/E034/obtm52_proof_tcb_audit.json", "results/E034/obtm52_global_certificate.json")}
         d12 = R("results/E029/d12_full_certified.json")["status"]
-        tcb = R("results/E032/obtm52_proof_tcb_audit.json")["tag_counts"]
-        gc = R("results/E032/obtm52_global_certificate.json")
+        tcb = R("results/E034/obtm52_proof_tcb_audit.json")["tag_counts"]
+        gc = R("results/E034/obtm52_global_certificate.json")
+        gc32 = R("results/E032/obtm52_global_certificate.json")
         hist = gc["phase1_histogram"]
         s12 = max(s["stage12_max"] for s in gc["strata"])
         L = s3_layers()
@@ -141,12 +170,15 @@ def main(step, out):
         total = max(s12 + (s3 - 1), (s12 - 1) + s3) + 20
         comp_ok = sum(s["classes"] for s in gc["strata"]) == sum(hist) == 6902491710 and s12 == 17 and s3 == 16 and \
             b16 == 119610148 and total == gc["bound"]["total"] == 52
-        cond = json.dumps(gc["conditions"])
+        same_strata = [(x["stratum"], x["classes"], x["stage12_max"]) for x in gc["strata"]] == \
+            [(x["stratum"], x["classes"], x["stage12_max"]) for x in gc32["strata"]]
+        disch = gc["discharged_conditions"]
         ok = not bad and all(v == "PASS" for v in st.values()) and d12 == "LOCAL_CERTIFIED" and tcb == TCB and \
-            gc["label"] == LABEL and comp_ok and all(x in cond for x in ("PO-13d", "PO-15b", "PO-9"))
+            gc["label"] == LABEL and comp_ok and same_strata and sorted(gc["external_citation"]) == ["PO-9"] and \
+            sorted(disch) == ["PO-13d", "PO-15b", "SwitchShift"] and all(v.startswith("PROVED") for v in disch.values())
         done(step, ok, manifest_mismatches=bad, recorded_status_pass=f"{sum(v == 'PASS' for v in st.values())}/{len(st)}",
              d12=d12, tcb=tcb, label=gc["label"], bound=f"max({s12}+{s3 - 1}, {s12 - 1}+{s3}) + 20 = {total}",
-             conditions=[c for c in ("PO-13d", "PO-15b", "PO-9") if c in cond])
+             cited=sorted(gc["external_citation"]), discharged=sorted(disch))
     if step == "paper":
         logs = {}
         for name, args in (("numbers", ["scripts/e033_check_paper_numbers.py", "paper/obtm52_paper.tex",

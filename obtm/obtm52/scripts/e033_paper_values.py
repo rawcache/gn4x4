@@ -1,5 +1,5 @@
 """E033 value registry: every number printed in paper/obtm52_paper.tex comes from here, and each entry names the
-verified JSON (results/E012..E032) and the field it is read from.  Nothing in this file is a hand-typed result: the
+verified JSON (results/E012..E034) and the field it is read from.  Nothing in this file is a hand-typed result: the
 only literals are JSON paths, layer indices, formatting rules and the cited 3x3x3 diameter 20 (Rokicki et al. 2013,
 a cited theorem, not a computed value).
 
@@ -104,7 +104,7 @@ for _k in SHARED:
 add("bt50.total", V18.VALUES["bound.total"][0], f_raw)          # the companion BT <= 50 bound, from E012-E017
 
 # ------------------------------------------------------------------ the global certificate and the headline bound
-GC = "E032/obtm52_global_certificate.json"
+GC = "E034/obtm52_global_certificate.json"      # E034: GLOBAL_CERTIFIED (E032's conditional one is kept as a record)
 S32 = "E032/indep_obtm_stage3_exact.json"
 S19 = "E019/obtm_stage3_exact.json"
 
@@ -137,9 +137,9 @@ for _i, _n in enumerate(("0..10", "11", "12")):
     add(f"gc.stratum{_i}.classes", (lambda n: lambda: [s for s in J(GC)["strata"] if s["stratum"] == n][0]["classes"])(_n))
 add("gc.strata_sum", lambda: sum(s["classes"] for s in J(GC)["strata"]))
 
-# ------------------------------------------------------------------ TCB (E032-D)
-TC = "E032/obtm52_proof_tcb_audit.json"
-TCB_IDS = [f"O{i}" for i in range(15)] + ["R"]
+# ------------------------------------------------------------------ TCB (E034; supersedes E032-D)
+TC = "E034/obtm52_proof_tcb_audit.json"
+TCB_IDS = [f"O{i}" for i in range(16)] + ["R"]
 
 
 def tcb_tag(cid):
@@ -152,7 +152,115 @@ for _cid in TCB_IDS:
 add("tcb.n", lambda: len(J(TC)["components"]), f_raw)
 for _t in ("PROVED", "INDEPENDENTLY_REPRODUCED", "LOCAL_CERTIFIED", "AUDITED", "REPORTED_CONDITION",
            "ARGUED_CONDITION", "CITED_EXTERNAL"):
-    add(f"tcb.count.{_t}", (lambda t: lambda: J(TC)["tag_counts"][t])(_t), f_raw)
+    add(f"tcb.count.{_t}", (lambda t: lambda: J(TC)["tag_counts"].get(t, 0))(_t), f_raw)
+add("tcb.conditions", lambda: len(J(TC)["literature_conditions"]), f_raw)
+add("tcb.cited", lambda: len(J(TC)["cited_external"]), f_raw)
+
+# ------------------------------------------------------------------ E034: transport (T1), Lemma D, Lemma SS
+TT = "E034/obtm_transport_check.json"
+TI = "E034/e3_r_d4h_invariance.json"
+
+
+def full(s):
+    """'n/n' -> n; any partial count is an error (every E034 finite hypothesis must hold on its whole set)."""
+    a, b = (int(x) for x in str(s).split("/"))
+    assert a == b, s
+    return b
+
+
+_A = lambda: J(TT)["a_alphabet_and_squares"]  # noqa: E731
+_B = lambda: J(TT)["b_targets_frames_parity"]  # noqa: E731
+_F = lambda: {k: v for k, v in J(TT)["c_family_covariance"].items() if isinstance(v, dict)}  # noqa: E731
+_D = lambda: J(TT)["d_H3_and_flip_merge"]  # noqa: E731
+_T = lambda: J(TT)["T_physical_realisation"]  # noqa: E731
+_I = lambda: J(TI)["summary"]  # noqa: E731
+add("t1.status", lambda: J(TT)["status"] if all(J(TT)["checks_pass"].values()) else "FAIL", f_raw)
+add("t1.oh", lambda: full(_A()["conj_bijection_on_36_obtm"]), f_raw)
+add("t1.oh_proper", lambda: _A()["conj_bijection_proper_improper"][0], f_raw)
+add("t1.oh_improper", lambda: _A()["conj_bijection_proper_improper"][1], f_raw)
+add("t1.power_blocks", lambda: len(_A()["conj_power_block_map"]), f_raw)
+add("t1.power_block_size", lambda: (lambda v: v[0] if len(set(v)) == 1 else None)(
+    list(_A()["conj_power_block_map"].values())), f_raw)
+add("t1.rot_closed", lambda: full(_A()["rotations_closed_under_conjugation"]), f_raw)
+add("t1.squares", lambda: full(_A()["r54_squares_kprime_eq_k_unique"]))
+add("t1.sq_bij", lambda: full(_A()["r54_squares_bijective_per_k"]), f_raw)
+add("t1.sq_parity", lambda: full(_A()["r54_squares_parity_equal"]))
+add("t1.sq_extra", lambda: _A()["r54_square_solutions_with_kprime_ne_k"] if
+    _A()["r54_square_kprime_ne_k_are_exactly_wide_x48"] else None, f_raw)
+add("t1.sq_wide", lambda: len(_A()["r54_square_kprime_ne_k_moves"]), f_raw)
+add("t1.sq_conj", lambda: full(_A()["cube3d_conjugate_equals_sigma_inverse"]))
+add("t1.o36_cover", lambda: full(_A()["obtm36_cover_36_up_to_rotation"]), f_raw)
+add("t1.o36_closed", lambda: full(_A()["obtm36_closed_up_to_rotation_under"]), f_raw)
+add("t1.targets", lambda: full(_B()["targets_regenerated_equal_G4OBTM1"]), f_raw)
+add("t1.wk_even", lambda: full(_B()["sym_wing_actions_even"]), f_raw)
+add("t1.rho_even", lambda: full(_B()["target_frames_rho_even"]), f_raw)
+add("t1.lm_parity", lambda: full(_B()["lm_parity_equals_r54_parity"]), f_raw)
+add("t1.target_images", lambda: full(_B()["target_images_are_targets"]), f_raw)
+add("t1.frames", lambda: full(_B()["frame_change_Phi_in_D4h_wing_actions"]), f_raw)
+add("t1.frames_proper", lambda: full(_B()["frame_change_properness_matches_k"]), f_raw)
+add("t1.frame_maps", lambda: _B()["frame_change_distinct_maps"] if _B()["frame_change_maps_equal_D4h_set"] else None,
+    f_raw)
+add("t1.families", lambda: len(_F()), f_raw)
+add("t1.fam_pairs", lambda: (lambda v: v[0] if len(set(v)) == 1 else None)(
+    [full(f["covariant"]) for f in _F().values()]), f_raw)
+add("t1.fam_proper", lambda: (lambda v: v[0] if len(set(v)) == 1 else None)([f["proper"] for f in _F().values()]),
+    f_raw)
+add("t1.fam_diff", lambda: sum(f["symmetric_difference_masks"] + f["failing_pairs"] for f in _F().values()), f_raw)
+add("t1.fam_comp", lambda: J(TT)["c_family_covariance"]["distinct_(Phi,c,c')_computations"], f_raw)
+add("t1.fam_d7_masks", lambda: sum(_F()["Good36_d7"]["sizes"].values()))
+add("t1.h3", lambda: _D()["H3_OBTM_moves"], f_raw)
+add("t1.h3_closed", lambda: full(_D()["H3_OBTM_closed_under_D4h"]) if _D()["H3_OBTM_closed_symmetries_equal_D4h"]
+    else None, f_raw)
+add("t1.flip_d4h", lambda: full(_D()["flip_merge_square_in_H3_D4h_rotations"]), f_raw)
+add("t1.flip_all", lambda: full(_D()["flip_merge_square_in_H3_all_rotations"]), f_raw)
+add("t1.gk", lambda: full(_T()["g_k_unique_per_symmetry"]) if _T()["g_k_bijective"] else None, f_raw)
+add("t1.gk_proper", lambda: full(_T()["g_k_properness_matches_r54_flag"]), f_raw)
+add("t1.rot_even", lambda: full(_T()["rotation_wing_actions_even"]), f_raw)
+add("t1.refl_even", lambda: _T()["all_O_h_wing_parities"]["improper_even"], f_raw)
+add("t1.rr4", lambda: full(_T()["relative_rank_complement_invariant"]["c_in_a_patterns"]), f_raw)
+add("t1.rr8", lambda: full(_T()["relative_rank_complement_invariant"]["b_in_complement_patterns"]))
+add("t1.reg_coord", lambda: full(_T()["regression_coord_T_k_equals_S_k"]))
+add("t1.reg_word", lambda: full(_T()["regression_word_transport_identity"]))
+add("t1.sigtab_opened", lambda: J(TT)["sigtab_opened"] or J(TI)["sigtab_opened"], f_raw)
+_K = lambda: J(TT)["K_colour_complement_preimages"]  # noqa: E731
+add("t1.k_status", lambda: "PASS" if J(TT)["checks_pass"]["K"] is True else "FAIL", f_raw)
+add("t1.k_rot", lambda: full(_K()["K_in_D4h_and_rotations"]) if _K()["K_size"] == 4 else None, f_raw)
+add("t1.k_even", lambda: full(_K()["K_wing_actions_even"]), f_raw)
+add("t1.k_fix_a", lambda: full(_K()["K_fixes_A"]), f_raw)
+add("t1.k_trans", lambda: full(_K()["K_simply_transitive_on_4_choices"].split()[0])
+    if _K()["K_transversal_of_kernel"] and not _K()["K_is_subgroup"] else None, f_raw)
+add("t1.k_sub4", lambda: _K()["order4_subgroups_of_D4h_rotations"], f_raw)
+add("t1.k_sub4_st", lambda: _K()["order4_subgroups_simply_transitive"], f_raw)
+add("t1.rr4_fib", lambda: int(_K()["relative_rank_fibres_are_complement_pairs"]["c_in_a"].split()[0])
+    if _K()["relative_rank_fibres_are_complement_pairs"]["c_in_a"].endswith("True") else None, f_raw)
+add("t1.rr8_fib", lambda: int(_K()["relative_rank_fibres_are_complement_pairs"]["b_in_complement"].split()[0])
+    if _K()["relative_rank_fibres_are_complement_pairs"]["b_in_complement"].endswith("True") else None)
+add("t1.k_reg", lambda: full(_K()["regression_sX_colour_sets"]) if full(_K()["regression_word_identity_X_W_s"]) ==
+    full(_K()["regression_sX_colour_sets"]) else None)
+_S = lambda: J(TT)["SS_switchshift_regression"]  # noqa: E731
+add("ss.cases", lambda: _S()["cases"] if _S()["key_equal"] == _S()["cases"] ==
+    _S()["alpha_beta_parity_identity_and_bijective"] else None)
+add("ss.flipped", lambda: _S()["cases_with_flipped_wings"], f_raw)
+add("ss.relabel", lambda: _S()["relabelling_ok"] if _S()["relabelling_ok"] == _S()["relabelling_cases"] else None)
+add("d4h.n", lambda: _I()["D4h_elements"], f_raw)
+add("d4h.refl", lambda: _I()["reflections"], f_raw)
+add("d4h.low_low", lambda: _I()["LOW_to_LOW"], f_raw)
+add("d4h.low_high", lambda: _I()["LOW_to_HIGH"], f_raw)
+add("d4h.wing", lambda: full(_I()["wing_structure_preserved"]), f_raw)
+add("d4h.axis", lambda: full(_I()["centre_axis_consistent"]), f_raw)
+add("d4h.colourings", lambda: (lambda v: v[0] if len(set(v)) == 1 else None)(
+    [s["centre_colourings_checked"] for s in J(TI)["symmetries"] if s["in_D4h"]]))
+add("d4h.checks", lambda: _I()["centre_key_checks"])
+add("d4h.viol", lambda: _I()["C3_membership_violations"], f_raw)
+add("d4h.solved", lambda: full(_I()["solved_key_fixed"]), f_raw)
+add("d4h.e3", lambda: full(_I()["E3_invariant"]), f_raw)
+add("d4h.r", lambda: full(_I()["R_invariant"]), f_raw)
+add("d4h.outside", lambda: _I()["outside_D4h_wing_and_centre_structure"]["LOW_mixed"] if
+    _I()["outside_D4h_wing_and_centre_structure"]["LOW_mixed"] ==
+    _I()["outside_D4h_wing_and_centre_structure"]["count"] else None, f_raw)
+add("d4h.reg", lambda: (lambda v: v[0] if len(set(v)) == 1 else None)(
+    [int(s["regression_E3_states"].split("/")[0]) for s in J(TI)["symmetries"] if s["in_D4h"]]), f_raw)
+add("d4h.c3", lambda: J(TI)["C3_size"])
 add("tcb.forbidden", lambda: J(TC)["forbidden_tags_present"], f_raw)
 add("tcb.status", lambda: J(TC)["status"], f_raw)
 
@@ -188,6 +296,10 @@ add("pc.lip", lambda: J(PC)["lipschitz_violations"], f_raw)
 add("pc.depth0", lambda: J(PC)["depth0_ids"], f_list)
 add("pc.depth1", lambda: J(PC)["depth1_ids"], f_list)
 add("pc.spot", lambda: J(PC)["spot_check"], f_raw)
+add("pc.d0_up", lambda: J("E024/po13c_nib_check.json")["depth0_without_depth1_neighbour"]
+    if J(PC)["identical_to_E024_sigtab_run"]["depth0_without_depth1_neighbour"] else None, f_raw)
+add("pc.d1_down", lambda: J("E024/po13c_nib_check.json")["depth1_without_depth0_neighbour"]
+    if J(PC)["identical_to_E024_sigtab_run"]["depth1_without_depth0_neighbour"] else None, f_raw)
 add("pc.targets", lambda: J(PC)["targets_depth0"], f_raw)
 add("pc.lm", lambda: J(PC)["LM_equal_r54_move_edges"], f_raw)
 add("pc.identical", lambda: sum(J(PC)["identical_to_E024_sigtab_run"].values()), f_raw)

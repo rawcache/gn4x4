@@ -1,0 +1,2 @@
+# E020 Good_0^obtm27(56): canonical TPR wing masks (hex), 1 masks
+000fff

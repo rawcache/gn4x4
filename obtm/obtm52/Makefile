@@ -1,4 +1,4 @@
-# Builds every program used by the conditional proof of D4^OBTM <= 52.  Plain C++20: the standard library, pthreads
+# Builds every program used by the proof of D4^OBTM <= 52.  Plain C++20: the standard library, pthreads
 # and (for the stage-3 searches) the macOS headers <mach/mach.h> and <sys/mount.h>.  Tested with Apple clang on arm64.
 # Override CXX / OPT / ARCH if needed, e.g.  make CXX=clang++ ARCH="-march=native".
 # Program paths and the generated *.inc prefixes keep the paths of the research repository, because sources include

@@ -6,7 +6,10 @@ Runs `tectonic -X compile --keep-logs` for paper/obtm52_paper.tex and paper/expl
 temporary directory, copies each PDF next to its source (the PDFs are git-ignored, like the BT paper's; they ship in
 the release bundle), and records: TeX errors ('!' lines), undefined citations / references, '??' in the log, BibTeX
 warnings, overfull / underfull box counts, page count and SHA-256.  PASS iff both compile with no error, no
-undefined citation or reference, no BibTeX warning and no overfull box."""
+undefined citation or reference, no BibTeX warning and no overfull box.  Vertical overruns are read from the TeX log
+itself, not only from Tectonic's warning stream: every 'Overfull \\hbox' and 'Overfull \\vbox' line of the log is
+counted (overfull_hboxes, overfull_vboxes), and so is every 'Float too large for page' warning (floats_too_large), the
+form in which a table taller than the text block is reported; any of them fails the build."""
 import hashlib
 import json
 import os
@@ -52,6 +55,9 @@ def build(rel, tmp):
            "question_marks_in_log": log.count("??"),
            "bibtex_warnings": len(re.findall(r"^Warning--", blg, re.M)),
            "overfull_boxes": sum("Overfull" in w for w in warn),
+           "overfull_hboxes": len(re.findall(r"^Overfull \\hbox", log, re.M)),
+           "overfull_vboxes": len(re.findall(r"^Overfull \\vbox", log, re.M)),
+           "floats_too_large": len(re.findall(r"Float too large for page", log)),
            "underfull_boxes": sum("Underfull" in w for w in warn),
            "other_warnings": [w for w in warn if "full \\hbox" not in w and "full \\vbox" not in w][:20]}
     if p.returncode == 0 and os.path.exists(pdf):
@@ -62,7 +68,9 @@ def build(rel, tmp):
                    home_path_in_pdf=os.path.dirname(os.path.dirname(ROOT)).encode() in open(dst, "rb").read())
     rec["status"] = "PASS" if (p.returncode == 0 and rec["tex_errors"] == rec["undefined_citations"] ==
                                 rec["undefined_references"] == rec["question_marks_in_log"] == rec["bibtex_warnings"] ==
-                                rec["overfull_boxes"] == 0 and not rec.get("home_path_in_pdf", True)) else "FAIL"
+                                rec["overfull_boxes"] == rec["overfull_hboxes"] == rec["overfull_vboxes"] ==
+                                rec["floats_too_large"] == 0 and bool(log)
+                                and not rec.get("home_path_in_pdf", True)) else "FAIL"
     return rec
 
 
@@ -75,7 +83,8 @@ def main(out):
     json.dump(res, open(out, "w"), indent=1)
     print(json.dumps({"engine": ver, "status": res["status"], "documents": [
         {k: d.get(k) for k in ("source", "pages", "bytes", "tex_errors", "undefined_citations", "undefined_references",
-                               "overfull_boxes", "underfull_boxes", "status")} for d in docs]}))
+                               "overfull_boxes", "overfull_hboxes", "overfull_vboxes", "floats_too_large",
+                               "underfull_boxes", "status")} for d in docs]}))
     return 0 if res["status"] == "PASS" else 1
 
 
