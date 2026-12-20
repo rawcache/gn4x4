@@ -1,0 +1,13 @@
+{
+ "artifacts_E024_final_bytes": 56879769,
+ "results_E024_bytes": 102162,
+ "build_e024_bytes": 1425488,
+ "artifacts_E024_peak_bytes": 1360820145,
+ "peak_measured_by": "guard new_data_bytes (artifacts/E024 + results/E024 + build/e024, sampled by e024_guard during jobs); an upper bound for artifacts/E024 alone",
+ "peak_job": "a3_replay",
+ "limits": {
+  "peak_bytes": 2147483648,
+  "final_bytes": 644245094
+ },
+ "deleted_intermediates": "results/E024/deleted_intermediates.sha256 (17 files)"
+}

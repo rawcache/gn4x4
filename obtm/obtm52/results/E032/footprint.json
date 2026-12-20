@@ -1,0 +1,8 @@
+{
+ "experiment": "E032",
+ "artifacts_dir": "artifacts/E032",
+ "files": 1129,
+ "bytes": 381705965,
+ "gib": 0.3555,
+ "deleted": "see results/E032/deleted_intermediates.sha256 (indep / dev B16 dumps 2 x 956,881,184 bytes, s3tab 3.0 GB, 154.26 GiB BFS bitsets)"
+}

@@ -1,0 +1,17 @@
+# E026 deleted intermediates (sha256 before deletion); s3tab = scripts/e026_s3_build.sh 4 keep output (hashes also in results/E026/s3_tables_rebuild_keep.json), r11.bin = build/e026/d11_comb comb pass-1 residuals (E26_R11), auditfam = scripts/e025_d12_audit.py families of the E026-A2 audited rows (peeled by build/e022/indep_peel)
+c488968978081e607d2c7a827ee5a2a1acfa5d79e3ed6bbd65eae15baf957957  artifacts/E026/a2/auditfam/3202311415/good_masks_code0.txt
+c5f2825138a3ad04a14807ff1740f390d616e0143ead9fca4919678b3844b15a  artifacts/E026/a2/auditfam/4681656479/good_masks_code0.txt
+ec54490f9e4ab7f5f2517d40f496146a555f716a57225f29ae85dff9a7cbe839  artifacts/E026/a2/auditfam/4935786883/good_masks_code0.txt
+cffe2ef127f3cf145d87096394ad21e1c6ee6f068a798cc2b2e1bdd52878123f  artifacts/E026/a2/auditfam/4984246302/good_masks_code0.txt
+98a37eeafa692c4af03223a5a4e78b5d7ef45578e5851874979d857d784d2402  artifacts/E026/a2/auditfam/5037616407/good_masks_code0.txt
+8aab19da8508300af4d09787c7e4586b842554d3e4fc5969559a004d4af4a4b4  artifacts/E026/a2/auditfam/5339518219/good_masks_code0.txt
+052e8ce54da03f94e23085433a14129b079c7066c4fce9586832b46ff60a983d  artifacts/E026/a2/auditfam/5368380842/good_masks_code0.txt
+b2804db3a1288d4b39d0321d2cd615258e72b40203ba01f5032c045b8f1df5ab  artifacts/E026/a2/auditfam/6617363392/good_masks_code0.txt
+0f96edfc7a3a4e32ff737b52b45fc5e1bda4bbfc2c27f5ae35b27aa91dfab41d  artifacts/E026/c2/r11.bin
+45c308dee297db68b2028bd2e8d67ce5911714f1e8ffd748676f6f34275ee866  artifacts/E026/tmp/s3tab/cls.u32
+72a05ba7280fe184b5f2919ae855f41ab0e0af74ba532672113a1f9074298f51  artifacts/E026/tmp/s3tab/csym.u8
+628b23d0d350f243d182f4ec95d9ec46a9ec5850b7ecf5c220e2aa7a2c44c0ca  artifacts/E026/tmp/s3tab/edist.u8
+d350be04a5a7629bceffb057fb2255ef00ef09f633a55a879f58bbdef27eddf0  artifacts/E026/tmp/s3tab/meta.txt
+f2823d6d79d48e199060a220689b9bd43a6f30a12f6d199b00c2d4206e77738b  artifacts/E026/tmp/s3tab/rep.u32
+dd138eda17375ff193c17613730d8ce049c0bb5c75d48248f41cc046b4c1384f  artifacts/E026/tmp/s3tab/stab.u16
+8e6e914913abfc758344d2b4d227e69dfca01e828beab6310ed6e246e4b4c569  artifacts/E026/tmp/s3tab/trans.u32.sha

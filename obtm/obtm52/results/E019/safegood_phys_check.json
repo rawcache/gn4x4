@@ -1,0 +1,15 @@
+{
+ "unsafe_checked": 200,
+ "unsafe_confirmed": 200,
+ "safe_checked": 100,
+ "safe_samples": 19537,
+ "safe_sample_failures": 0,
+ "k_mismatch": 0,
+ "phys_masks": 50,
+ "phys_cubes": 646,
+ "phys_key_mismatch": 0,
+ "phys_escape": 50,
+ "phys_no_escape": 0,
+ "seconds": 66.9,
+ "status": "PASS"
+}

@@ -1,0 +1,8 @@
+{
+ "artifacts_E022_bytes": 489521152,
+ "measured_with": "du -sk artifacts/E022 (KiB x 1024), after the final cleanup",
+ "persistent_limit_bytes": 1610612736,
+ "temporary_limit_bytes": 3758096384,
+ "temporary_peak_note": "artifacts/E022 peaked at about 3.53 GiB (above the 3.5 GiB temporary limit by about 30 MiB) during the second stage-3 table rebuild (s3_rebuild2, E022-D); reduced by deleting hashed intermediates",
+ "deleted_intermediates": "results/E022/deleted_intermediates.sha256"
+}

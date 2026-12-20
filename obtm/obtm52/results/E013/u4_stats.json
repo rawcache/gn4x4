@@ -1,0 +1,1 @@
+{"u4":{"classes":30808,"bytes":5207044928,"coverage":{"min":188318,"p10":188318,"median":333456,"p90":694559,"max":1341010},"residual":{"min":11068,"p10":657519,"median":1018622,"p90":1163760,"max":1163760},"signatures":{"min":2,"p10":2,"median":6,"p90":18,"max":256},"words":{"min":2,"p10":2,"median":6,"p90":36,"max":624},"classes_residual_lt_1024":0}}

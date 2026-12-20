@@ -1,0 +1,38 @@
+{
+ "program": "src/e017/indep_s3_bt_bfs.cpp",
+ "status": "FAIL",
+ "config": {"tables": "artifacts/E017/s3coord", "workdir": "artifacts/E017/tmp_indep_smoke", "threads": 4, "max_depth": 7, "disk_from": 2, "pull_from": 99, "window": 7, "prefetch": true},
+ "audit": {
+  "check_center3_tables_consistent": true,
+  "check_class_map_sample": true,
+  "check_classes_14999140": true,
+  "check_disk_init_unvisited_count": true,
+  "check_identity_is_class0_full_stab": true,
+  "check_orbit_sum_equals_even_perms": true,
+  "check_psi_formulas_group_consistent": true,
+  "check_psi_vectors_physical": true,
+  "check_rank_bijection_exhaustive": true,
+  "check_rank_random_even_roundtrip": true,
+  "check_stab_hist_expected": true,
+  "check_unrank_even_parity_sampled": true,
+  "classes": 14999140,
+  "debug_no_closure": true,
+  "disk_bitset_bytes": 331612160,
+  "disk_peak_bytes": 994836480,
+  "disk_rows_per_shard": 5632,
+  "disk_shards": 16,
+  "fail_reason": "layer 2 count mismatch",
+  "psi_vectors_checked": 90000,
+  "rank_roundtrip_checked": 239500800,
+  "stab_hist": {"1": 14939278, "2": 58290, "4": 1450, "8": 110, "16": 12},
+  "window_classes": 87223
+ },
+ "layers": [
+  {"depth": 0, "cells": 1, "raw": 1, "byun_cells": 1, "byun_raw": 1, "match": true, "descent_checked": 1, "descent_failures": 0, "wall_s": 0.0, "method": "ram-seed", "closure_added": -1},
+  {"depth": 1, "cells": 2, "raw": 3, "byun_cells": 2, "byun_raw": 3, "match": true, "descent_checked": 2, "descent_failures": 0, "wall_s": 0.0, "method": "ram-push", "closure_pushes": 371},
+  {"depth": 2, "cells": 19, "raw": 47, "byun_cells": 21, "byun_raw": 49, "match": false, "descent_checked": 0, "descent_failures": 0, "wall_s": 2.0, "method": "disk-push", "closure_added": 0}
+ ],
+ "totals": {"cells": 22, "raw": 51, "expected_cells": 440974716000, "expected_raw": 7041323520000, "complete": false},
+ "peak_rss_bytes": 2953330688,
+ "wall_s": 15.8009
+}

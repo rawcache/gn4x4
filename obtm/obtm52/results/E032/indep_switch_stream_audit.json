@@ -1,0 +1,207 @@
+{
+ "experiment": "E032-C independent verification of the switch_stream families",
+ "tool": "build/e032/indep_switch_verify (src/e032/indep_switch_verify.cpp): no code shared with src/e023/switch_stream.cpp, src/e022/switch_safegood.cpp or src/e020/fast_safegood.cpp; B16 from the independent E017-coordinate BFS; exact sorted sets; neighbours by E017 moves; SwitchShift in the beta form with the alpha form asserted equal",
+ "b16_input": "artifacts/E032/dev_b16_e017.u64 = E019 cells mapped into E017 coordinates by b16_xmap, byte-identical to the independent BFS dump (results/E032/indep_obtm_stage3_exact.json dev_b16_dump)",
+ "runs": {
+  "SS5_complete": {
+   "masks": 31278,
+   "verdicts": {
+    "SAFE": 8414,
+    "SWITCH_SAFE": 1672,
+    "UNSAFE_UNDISCHARGED": 21192
+   },
+   "survivors_examined": 10065843,
+   "f1_entries_scanned": 37595958366,
+   "failure_set_entries": 95576488,
+   "b16_raw_states_enumerated": 1909413996,
+   "flip_gens": [
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "errors": {
+    "record": 0,
+    "word_map": 0,
+    "shift_invalid": 0,
+    "alpha_beta_parity": 0
+   },
+   "reference": {
+    "file": "artifacts/E026/a1/stream5_keff2.tsv,artifacts/E026/a1/stream5_keff1.tsv",
+    "compared": 31278,
+    "verdict_mismatches": 0,
+    "survivor_count_mismatches_safe_switch": 0,
+    "masks_without_reference": 0,
+    "examples": []
+   },
+   "witness_replay": {
+    "file": "artifacts/E026/a1/stream5_keff2.w.tsv,artifacts/E026/a1/stream5_keff1.w.tsv",
+    "switch_checked": 80509,
+    "switch_reproduced": 80509,
+    "undischarged_checked": 21192,
+    "undischarged_reproduced": 21192,
+    "failures": []
+   },
+   "scan_wall_s": 2925.31,
+   "wall_s": 3070,
+   "status": "PASS"
+  },
+  "SS6_sample": {
+   "masks": 350,
+   "verdicts": {
+    "SAFE": 60,
+    "SWITCH_SAFE": 220,
+    "UNSAFE_UNDISCHARGED": 70
+   },
+   "survivors_examined": 405408924,
+   "f1_entries_scanned": 1133812169,
+   "failure_set_entries": 111325520,
+   "b16_raw_states_enumerated": 1909413996,
+   "flip_gens": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    19
+   ],
+   "errors": {
+    "record": 0,
+    "word_map": 0,
+    "shift_invalid": 0,
+    "alpha_beta_parity": 0
+   },
+   "reference": {
+    "file": "artifacts/E027/b/out/b2s_c0_00.tsv,artifacts/E027/b/out/b2s_c0_01.tsv,artifacts/E027/b/out/b2s_c0_02.tsv,artifacts/E027/b/out/b2s_c0_03.tsv,artifacts/E027/b/out/b2s_c0_04.tsv,artifacts/E027/b/out/b2s_c18_00.tsv,artifacts/E027/b/out/b2s_c18_01.tsv,artifacts/E027/b/out/b2s_c18_02.tsv,artifacts/E027/b/out/b2s_c18_03.tsv,artifacts/E027/b/out/b2s_c18_04.tsv,artifacts/E027/b/out/b2s_c18_05.tsv,artifacts/E027/b/out/b2s_c18_06.tsv,artifacts/E027/b/out/b2s_c18_07.tsv,artifacts/E027/b/out/b2s_c18_08.tsv,artifacts/E027/b/out/b2s_c46_00.tsv,artifacts/E027/b/out/b2s_c46_01.tsv,artifacts/E027/b/out/b2s_c46_02.tsv,artifacts/E027/b/out/b2s_c46_03.tsv,artifacts/E027/b/out/b2s_c46_04.tsv,artifacts/E027/b/out/b2s_c46_05.tsv,artifacts/E027/b/out/b2s_c46_06.tsv,artifacts/E027/b/out/b2s_c46_07.tsv,artifacts/E027/b/out/b2s_c46_08.tsv,artifacts/E027/b/out/b2s_c46_09.tsv,artifacts/E027/b/out/b2s_c46_10.tsv,artifacts/E027/b/out/b2s_c46_11.tsv,artifacts/E027/b/out/b2s_c46_12.tsv,artifacts/E027/b/out/b2s_c46_13.tsv,artifacts/E027/b/out/b2s_c46_14.tsv,artifacts/E027/b/out/b2s_c46_15.tsv,artifacts/E027/b/out/b2t_c28_00.tsv,artifacts/E027/b/out/b2t_c28_01.tsv,artifacts/E027/b/out/b2t_c28_02.tsv,artifacts/E027/b/out/b2t_c28_03.tsv,artifacts/E027/b/out/b2t_c28_04.tsv,artifacts/E027/b/out/b2t_c28_05.tsv,artifacts/E027/b/out/b2t_c28_06.tsv,artifacts/E027/b/out/b2t_c28_07.tsv,artifacts/E027/b/out/b2t_c28_08.tsv,artifacts/E027/b/out/b2t_c28_09.tsv,artifacts/E027/b/out/b2t_c28_10.tsv,artifacts/E027/b/out/b2t_c28_11.tsv,artifacts/E027/b/out/b2t_c28_12.tsv,artifacts/E027/b/out/b2t_c28_13.tsv,artifacts/E027/b/out/b2t_c28_14.tsv,artifacts/E027/b/out/b2t_c28_15.tsv,artifacts/E023/c/e022_layer6_verdicts.tsv,artifacts/E023/c/cap6_b0.tsv,artifacts/E023/c/cap6_b1.tsv,artifacts/E023/c/cap6_b2.tsv,artifacts/E023/c/cap6_b3.tsv",
+    "compared": 350,
+    "verdict_mismatches": 0,
+    "survivor_count_mismatches_safe_switch": 0,
+    "masks_without_reference": 0,
+    "capped_reference_lines_skipped": 80,
+    "examples": []
+   },
+   "witness_replay": {
+    "file": "artifacts/E027/b/out/b2s_c0_00.w.tsv,artifacts/E027/b/out/b2s_c0_01.w.tsv,artifacts/E027/b/out/b2s_c0_02.w.tsv,artifacts/E027/b/out/b2s_c0_03.w.tsv,artifacts/E027/b/out/b2s_c0_04.w.tsv,artifacts/E027/b/out/b2s_c18_00.w.tsv,artifacts/E027/b/out/b2s_c18_01.w.tsv,artifacts/E027/b/out/b2s_c18_02.w.tsv,artifacts/E027/b/out/b2s_c18_03.w.tsv,artifacts/E027/b/out/b2s_c18_04.w.tsv,artifacts/E027/b/out/b2s_c18_05.w.tsv,artifacts/E027/b/out/b2s_c18_06.w.tsv,artifacts/E027/b/out/b2s_c18_07.w.tsv,artifacts/E027/b/out/b2s_c18_08.w.tsv,artifacts/E027/b/out/b2s_c46_00.w.tsv,artifacts/E027/b/out/b2s_c46_01.w.tsv,artifacts/E027/b/out/b2s_c46_02.w.tsv,artifacts/E027/b/out/b2s_c46_03.w.tsv,artifacts/E027/b/out/b2s_c46_04.w.tsv,artifacts/E027/b/out/b2s_c46_05.w.tsv,artifacts/E027/b/out/b2s_c46_06.w.tsv,artifacts/E027/b/out/b2s_c46_07.w.tsv,artifacts/E027/b/out/b2s_c46_08.w.tsv,artifacts/E027/b/out/b2s_c46_09.w.tsv,artifacts/E027/b/out/b2s_c46_10.w.tsv,artifacts/E027/b/out/b2s_c46_11.w.tsv,artifacts/E027/b/out/b2s_c46_12.w.tsv,artifacts/E027/b/out/b2s_c46_13.w.tsv,artifacts/E027/b/out/b2s_c46_14.w.tsv,artifacts/E027/b/out/b2s_c46_15.w.tsv,artifacts/E027/b/out/b2t_c28_00.w.tsv,artifacts/E027/b/out/b2t_c28_01.w.tsv,artifacts/E027/b/out/b2t_c28_02.w.tsv,artifacts/E027/b/out/b2t_c28_03.w.tsv,artifacts/E027/b/out/b2t_c28_04.w.tsv,artifacts/E027/b/out/b2t_c28_05.w.tsv,artifacts/E027/b/out/b2t_c28_06.w.tsv,artifacts/E027/b/out/b2t_c28_07.w.tsv,artifacts/E027/b/out/b2t_c28_08.w.tsv,artifacts/E027/b/out/b2t_c28_09.w.tsv,artifacts/E027/b/out/b2t_c28_10.w.tsv,artifacts/E027/b/out/b2t_c28_11.w.tsv,artifacts/E027/b/out/b2t_c28_12.w.tsv,artifacts/E027/b/out/b2t_c28_13.w.tsv,artifacts/E027/b/out/b2t_c28_14.w.tsv,artifacts/E027/b/out/b2t_c28_15.w.tsv,artifacts/E023/c/cap6_b0.w.tsv,artifacts/E023/c/cap6_b1.w.tsv,artifacts/E023/c/cap6_b2.w.tsv,artifacts/E023/c/cap6_b3.w.tsv",
+    "switch_checked": 920,
+    "switch_reproduced": 920,
+    "undischarged_checked": 70,
+    "undischarged_reproduced": 70,
+    "failures": []
+   },
+   "scan_wall_s": 200.641,
+   "wall_s": 414.84,
+   "status": "PASS"
+  },
+  "SwitchSafe7_c0_sample": {
+   "masks": 200,
+   "verdicts": {
+    "SAFE": 50,
+    "SWITCH_SAFE": 150,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "survivors_examined": 309148,
+   "f1_entries_scanned": 958595608,
+   "failure_set_entries": 111325520,
+   "b16_raw_states_enumerated": 1909413996,
+   "flip_gens": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    19
+   ],
+   "errors": {
+    "record": 0,
+    "word_map": 0,
+    "shift_invalid": 0,
+    "alpha_beta_parity": 0
+   },
+   "reference": {
+    "file": "artifacts/E022/switchsafe7/d7_switch_c0/verdicts.tsv,artifacts/E023/stream/cap7_c0_b0.tsv,artifacts/E023/stream/cap7_c0_b1.tsv,artifacts/E023/stream/cap7_c0_b2.tsv,artifacts/E023/stream/cap7_c0_b3.tsv",
+    "compared": 200,
+    "verdict_mismatches": 0,
+    "survivor_count_mismatches_safe_switch": 0,
+    "masks_without_reference": 0,
+    "capped_reference_lines_skipped": 100,
+    "examples": []
+   },
+   "witness_replay": {
+    "file": "artifacts/E022/switchsafe7/d7_switch_c0/witness.tsv,artifacts/E023/stream/cap7_c0_b0.w.tsv,artifacts/E023/stream/cap7_c0_b1.w.tsv,artifacts/E023/stream/cap7_c0_b2.w.tsv,artifacts/E023/stream/cap7_c0_b3.w.tsv",
+    "switch_checked": 4146,
+    "switch_reproduced": 4146,
+    "undischarged_checked": 0,
+    "undischarged_reproduced": 0,
+    "failures": []
+   },
+   "scan_wall_s": 81.7607,
+   "wall_s": 288.034,
+   "status": "PASS"
+  }
+ },
+ "build_note": "SS5_complete ran on the build before the last source change, which only skips UNSAFE_CAP reference lines (and accepts >= masks compared lines); the SS5 references contain 0 UNSAFE_CAP lines, so the change is inert there; SS6 / SwitchSafe_7 samples ran on the final source",
+ "ss5_family_check": {
+  "0": {
+   "family": 2616,
+   "good_le4": 1194,
+   "indep_safe_or_switch": 1422,
+   "rebuilt": 2616,
+   "equal": true,
+   "only_in_family": 0,
+   "only_rebuilt": 0
+  },
+  "18": {
+   "family": 2234,
+   "good_le4": 716,
+   "indep_safe_or_switch": 1518,
+   "rebuilt": 2234,
+   "equal": true,
+   "only_in_family": 0,
+   "only_rebuilt": 0
+  },
+  "28": {
+   "family": 2456,
+   "good_le4": 912,
+   "indep_safe_or_switch": 1544,
+   "rebuilt": 2456,
+   "equal": true,
+   "only_in_family": 0,
+   "only_rebuilt": 0
+  },
+  "46": {
+   "family": 3454,
+   "good_le4": 914,
+   "indep_safe_or_switch": 2540,
+   "rebuilt": 3454,
+   "equal": true,
+   "only_in_family": 0,
+   "only_rebuilt": 0
+  },
+  "54": {
+   "family": 2456,
+   "good_le4": 912,
+   "indep_safe_or_switch": 1544,
+   "rebuilt": 2456,
+   "equal": true,
+   "only_in_family": 0,
+   "only_rebuilt": 0
+  },
+  "56": {
+   "family": 2234,
+   "good_le4": 716,
+   "indep_safe_or_switch": 1518,
+   "rebuilt": 2234,
+   "equal": true,
+   "only_in_family": 0,
+   "only_rebuilt": 0
+  }
+ },
+ "coverage": {
+  "SS5_complete": "COMPLETE: every one of the 31,278 layer-5 masks (k_eff >= 1) of artifacts/E026/a1/scan5.txt; verdicts equal to switch_stream (E026) on all, survivor counts equal on all SAFE / SWITCH_SAFE masks, every recorded witness replayed; family files rebuilt exactly",
+  "SS6_sample": "SAMPLED (seed 20261229): E022 layer-6 SAFE / SWITCH_SAFE, E023 CAP_6 streams and E027 k_eff = 1 streams (artifacts/E032/sw/sample_s6.txt)",
+  "SwitchSafe7_c0_sample": "SAMPLED (seed 20261229): E022 layer-7 code-0 SAFE / SWITCH_SAFE and E023 CAP_7 streams (artifacts/E032/sw/sample_s7.txt)"
+ },
+ "not_covered": "the remaining SS6_complete (E023 k_eff >= 2: 172,459 rows; E027 k_eff = 1: 58,536 masks) and SwitchSafe_7 / SwitchSafe_6 verdicts of the depth-1 closures are not re-verified in full (projected > 3e5 CPU-s with this verifier); their evidence remains switch_stream / switch_safegood + E032 samples + earlier physical replays",
+ "status": "PASS"
+}

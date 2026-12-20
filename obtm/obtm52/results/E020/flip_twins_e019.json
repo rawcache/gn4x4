@@ -1,0 +1,86 @@
+{
+ "masks": 6000,
+ "errors": 0,
+ "reproduced_e019_words": 6000,
+ "words": 41166,
+ "flip_twin_words": 20847,
+ "flip_twin_fraction": 0.5064,
+ "masks_with_twins": 6000,
+ "mean_k": 6.861,
+ "mean_k_eff": 3.384,
+ "safe_by_k_eff": {
+  "1": {
+   "masks": 1556,
+   "safe": 0
+  },
+  "2": {
+   "masks": 1750,
+   "safe": 8
+  },
+  "3": {
+   "masks": 453,
+   "safe": 323
+  },
+  "4": {
+   "masks": 665,
+   "safe": 622
+  },
+  "5": {
+   "masks": 240,
+   "safe": 240
+  },
+  "6": {
+   "masks": 283,
+   "safe": 283
+  },
+  "7": {
+   "masks": 179,
+   "safe": 179
+  },
+  "8": {
+   "masks": 786,
+   "safe": 786
+  },
+  "9": {
+   "masks": 88,
+   "safe": 88
+  }
+ },
+ "safe_by_k": {
+  "2": {
+   "masks": 1556,
+   "safe": 0
+  },
+  "4": {
+   "masks": 1741,
+   "safe": 0
+  },
+  "6": {
+   "masks": 449,
+   "safe": 319
+  },
+  "8": {
+   "masks": 631,
+   "safe": 588
+  },
+  "10": {
+   "masks": 232,
+   "safe": 232
+  },
+  "12": {
+   "masks": 235,
+   "safe": 235
+  },
+  "14": {
+   "masks": 144,
+   "safe": 144
+  },
+  "16": {
+   "masks": 1012,
+   "safe": 1011
+  }
+ },
+ "definition": "word j is a flip twin of an earlier chosen word i if (action, dbit) of h_j equals that of h_i . g_S for a nonempty subset S of the flips of i; k_eff = number of twin classes",
+ "seconds": 9.0,
+ "status": "PASS"
+}

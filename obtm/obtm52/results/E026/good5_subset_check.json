@@ -1,0 +1,262 @@
+{
+ "tool": "scripts/e026_a0_subset.py",
+ "stage": "E026-A0",
+ "codes": {
+  "0": {
+   "good_le4": 1194,
+   "good_le5": 6576,
+   "layer5": 5382,
+   "good_le6": 43086,
+   "ss6_full": 32334,
+   "ss6_e022": 22422,
+   "good_le5_minus_ss6_full": 0,
+   "good_le5_minus_ss6_full_masks": [],
+   "subset_raw": true,
+   "subset_canonical": true,
+   "good_le5_subset_ss6_e022": true,
+   "ss6_full_subset_good_le6": true,
+   "ss6_full_minus_good_le5_all_layer6": true,
+   "files_canonical": true
+  },
+  "18": {
+   "good_le4": 716,
+   "good_le5": 5126,
+   "layer5": 4410,
+   "good_le6": 43792,
+   "ss6_full": 31128,
+   "ss6_e022": 22056,
+   "good_le5_minus_ss6_full": 0,
+   "good_le5_minus_ss6_full_masks": [],
+   "subset_raw": true,
+   "subset_canonical": true,
+   "good_le5_subset_ss6_e022": true,
+   "ss6_full_subset_good_le6": true,
+   "ss6_full_minus_good_le5_all_layer6": true,
+   "files_canonical": true
+  },
+  "28": {
+   "good_le4": 912,
+   "good_le5": 5600,
+   "layer5": 4688,
+   "good_le6": 40514,
+   "ss6_full": 29154,
+   "ss6_e022": 19838,
+   "good_le5_minus_ss6_full": 0,
+   "good_le5_minus_ss6_full_masks": [],
+   "subset_raw": true,
+   "subset_canonical": true,
+   "good_le5_subset_ss6_e022": true,
+   "ss6_full_subset_good_le6": true,
+   "ss6_full_minus_good_le5_all_layer6": true,
+   "files_canonical": true
+  },
+  "46": {
+   "good_le4": 914,
+   "good_le5": 8614,
+   "layer5": 7700,
+   "good_le6": 79546,
+   "ss6_full": 56122,
+   "ss6_e022": 47762,
+   "good_le5_minus_ss6_full": 0,
+   "good_le5_minus_ss6_full_masks": [],
+   "subset_raw": true,
+   "subset_canonical": true,
+   "good_le5_subset_ss6_e022": true,
+   "ss6_full_subset_good_le6": true,
+   "ss6_full_minus_good_le5_all_layer6": true,
+   "files_canonical": true
+  },
+  "54": {
+   "good_le4": 912,
+   "good_le5": 5600,
+   "layer5": 4688,
+   "good_le6": 40514,
+   "ss6_full": 29154,
+   "ss6_e022": 19838,
+   "good_le5_minus_ss6_full": 0,
+   "good_le5_minus_ss6_full_masks": [],
+   "subset_raw": true,
+   "subset_canonical": true,
+   "good_le5_subset_ss6_e022": true,
+   "ss6_full_subset_good_le6": true,
+   "ss6_full_minus_good_le5_all_layer6": true,
+   "files_canonical": true
+  },
+  "56": {
+   "good_le4": 716,
+   "good_le5": 5126,
+   "layer5": 4410,
+   "good_le6": 43792,
+   "ss6_full": 31128,
+   "ss6_e022": 22056,
+   "good_le5_minus_ss6_full": 0,
+   "good_le5_minus_ss6_full_masks": [],
+   "subset_raw": true,
+   "subset_canonical": true,
+   "good_le5_subset_ss6_e022": true,
+   "ss6_full_subset_good_le6": true,
+   "ss6_full_minus_good_le5_all_layer6": true,
+   "files_canonical": true
+  }
+ },
+ "files": {
+  "good4_c0": {
+   "path": "artifacts/E020/good36/d4/good_masks_code0.txt",
+   "sha256": "44f2574d261526137a33f3b641c29de3f2c39d71f9429a27a70c2178d386e236",
+   "lines": 1194
+  },
+  "good5_c0": {
+   "path": "artifacts/E020/good36/d5/good_masks_code0.txt",
+   "sha256": "625973ab2a1088164841316095440473b61de1a49e3aa67b80c49886be701166",
+   "lines": 6576
+  },
+  "good6_c0": {
+   "path": "artifacts/E020/good36/d6/good_masks_code0.txt",
+   "sha256": "fb33dfbc3f24ccdfa370d36e8635f8fc39430af74e0bc5603da20a9319cff69b",
+   "lines": 43086
+  },
+  "ss6_full_c0": {
+   "path": "artifacts/E023/switchsafe6full/d6/good_masks_code0.txt",
+   "sha256": "a6268aea899e15b957b8c92dbc8f7e4a371255c9c4dc52bb7d32789a5f9218f9",
+   "lines": 32334
+  },
+  "ss6_e022_c0": {
+   "path": "artifacts/E022/switchsafe6/d6/good_masks_code0.txt",
+   "sha256": "34f966b7f9fddb732e1933ab9bb5dd43cf2c8e3f73a8fb5b84abe2d67c4854e8",
+   "lines": 22422
+  },
+  "good4_c18": {
+   "path": "artifacts/E020/good36/d4/good_masks_code18.txt",
+   "sha256": "cc62aea637fb86433d3c5855643c610e5b104d5237c8d883a65871e81b7a704e",
+   "lines": 716
+  },
+  "good5_c18": {
+   "path": "artifacts/E020/good36/d5/good_masks_code18.txt",
+   "sha256": "ec72251f345f8fa607185fa8964c5418fbe2b874af6e22cd809265e829608a81",
+   "lines": 5126
+  },
+  "good6_c18": {
+   "path": "artifacts/E020/good36/d6/good_masks_code18.txt",
+   "sha256": "4158a8e1d273317961d95fb796dc6b3008d5fb9ccb7f3b44206d3bd68fcc64b6",
+   "lines": 43792
+  },
+  "ss6_full_c18": {
+   "path": "artifacts/E023/switchsafe6full/d6/good_masks_code18.txt",
+   "sha256": "b052d8a17c54757d92e4293377a0cde1002ca212813376afabe6a36560648d05",
+   "lines": 31128
+  },
+  "ss6_e022_c18": {
+   "path": "artifacts/E022/switchsafe6/d6/good_masks_code18.txt",
+   "sha256": "8dd6b7544c8a8b6e00264e3947052179a57e3fa479028b9f35c9ac70aebf9f3c",
+   "lines": 22056
+  },
+  "good4_c28": {
+   "path": "artifacts/E020/good36/d4/good_masks_code28.txt",
+   "sha256": "fe4196f2718a1204326c8b9640ec47a5b78043a24d34cba35736ecfb1576d910",
+   "lines": 912
+  },
+  "good5_c28": {
+   "path": "artifacts/E020/good36/d5/good_masks_code28.txt",
+   "sha256": "829d1167366666c57ea765873280a471eac6714d60d38891f2ec795f59e967a0",
+   "lines": 5600
+  },
+  "good6_c28": {
+   "path": "artifacts/E020/good36/d6/good_masks_code28.txt",
+   "sha256": "ae19732e2648a8be0a354f284581e638260d40e206822026c81a295841960e09",
+   "lines": 40514
+  },
+  "ss6_full_c28": {
+   "path": "artifacts/E023/switchsafe6full/d6/good_masks_code28.txt",
+   "sha256": "7e2e33a7d7119e7af67e2444ac9e447f22d14c78c6dca96aedd33490a7487d95",
+   "lines": 29154
+  },
+  "ss6_e022_c28": {
+   "path": "artifacts/E022/switchsafe6/d6/good_masks_code28.txt",
+   "sha256": "6842c16a1658f77a3df7cbbdc47fe97807f5f0c9a08065518a5d422b44d88378",
+   "lines": 19838
+  },
+  "good4_c46": {
+   "path": "artifacts/E020/good36/d4/good_masks_code46.txt",
+   "sha256": "70ffe1a735b31382bb2c269eb890e50968ba878280d82b09250dc77766908509",
+   "lines": 914
+  },
+  "good5_c46": {
+   "path": "artifacts/E020/good36/d5/good_masks_code46.txt",
+   "sha256": "8b84999df1de75880cbc509f37799d2a44e4f9c5e5d6f30516313cc981fea6e1",
+   "lines": 8614
+  },
+  "good6_c46": {
+   "path": "artifacts/E020/good36/d6/good_masks_code46.txt",
+   "sha256": "0befb13852ae9b730820e21790fe0dad1f28ed1a0c11af7c2a5a8c177e15f6a7",
+   "lines": 79546
+  },
+  "ss6_full_c46": {
+   "path": "artifacts/E023/switchsafe6full/d6/good_masks_code46.txt",
+   "sha256": "7ec0bde699cbecb298cd268df6f050d77fe5d6a1187639cb7d6dd9829dcd4d75",
+   "lines": 56122
+  },
+  "ss6_e022_c46": {
+   "path": "artifacts/E022/switchsafe6/d6/good_masks_code46.txt",
+   "sha256": "617ef6c514819a5c1f1b8eac8e52b13576f9117a7413af74bdb44b5de7cf523e",
+   "lines": 47762
+  },
+  "good4_c54": {
+   "path": "artifacts/E020/good36/d4/good_masks_code54.txt",
+   "sha256": "a80bf44dd8218e9206db48fffd9424f1df0145fb6bc8483ae3f697ddef558714",
+   "lines": 912
+  },
+  "good5_c54": {
+   "path": "artifacts/E020/good36/d5/good_masks_code54.txt",
+   "sha256": "9f348f404ea9c814bfd0a2f0d9b792bde7e0af3b5bb93920b2fb26af9271b2f1",
+   "lines": 5600
+  },
+  "good6_c54": {
+   "path": "artifacts/E020/good36/d6/good_masks_code54.txt",
+   "sha256": "26f65e3b6ce0992153fa878e65adf9774a8590d1ff506db2901904421235e540",
+   "lines": 40514
+  },
+  "ss6_full_c54": {
+   "path": "artifacts/E023/switchsafe6full/d6/good_masks_code54.txt",
+   "sha256": "11df782bc5f3ee52dc17e2c908c467e5f94a0e5785078686b25e29be33abbf24",
+   "lines": 29154
+  },
+  "ss6_e022_c54": {
+   "path": "artifacts/E022/switchsafe6/d6/good_masks_code54.txt",
+   "sha256": "a836e4a0c811e6715ff1421b01dd17fbb3e11787a8a1ec135c51ce0df71601af",
+   "lines": 19838
+  },
+  "good4_c56": {
+   "path": "artifacts/E020/good36/d4/good_masks_code56.txt",
+   "sha256": "bb60c8c308fcca80d22e89769d040f24527a188a6064eb337f7c0794c376330c",
+   "lines": 716
+  },
+  "good5_c56": {
+   "path": "artifacts/E020/good36/d5/good_masks_code56.txt",
+   "sha256": "fc57317bb30ac8186fd97aaa74b4745e267b110b117d5856b352ba312859c6d8",
+   "lines": 5126
+  },
+  "good6_c56": {
+   "path": "artifacts/E020/good36/d6/good_masks_code56.txt",
+   "sha256": "bf79f47153029cbb158b11b11dabb6f1f2db835f0fba7236bf00be284578209b",
+   "lines": 43792
+  },
+  "ss6_full_c56": {
+   "path": "artifacts/E023/switchsafe6full/d6/good_masks_code56.txt",
+   "sha256": "3304b39986d43c196a7953b9726318142491f309dbd5591e4b086069876fd6ea",
+   "lines": 31128
+  },
+  "ss6_e022_c56": {
+   "path": "artifacts/E022/switchsafe6/d6/good_masks_code56.txt",
+   "sha256": "5b5bd3de3b3d83d6ddb86c4c6602a721ac8532fa19cebb6920f5020d76369230",
+   "lines": 22056
+  }
+ },
+ "mirror_pairs_equal_sizes": {
+  "18=56": true,
+  "28=54": true
+ },
+ "layer5_total": 31278,
+ "all_subset": true,
+ "meaning": "Good_<=5(c) is a subset of SwitchSafe_6_full(c) for every code (exact set check).  This is AUTOMATIC under the L = 2 budget (Good_<=5 words need <= 16 stage-1+2 moves) and is NOT a B16-escape statement for 5-move tails; SwitchSafe_5 (E026-A1) is required for depth 12.",
+ "evidence": "LOCAL (exact set comparison of recorded family files)"
+}

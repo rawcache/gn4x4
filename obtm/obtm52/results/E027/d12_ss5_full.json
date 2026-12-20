@@ -1,0 +1,295 @@
+{
+ "experiment": "E027-A1 depth-12 full layer x SwitchSafe_5 (12 + 5 = 17; Good_<=4 any E_3 end, layer 5 SAFE / SWITCH_SAFE escapes B16)",
+ "oracle": "build/e025/d12_good5_oracle with root artifacts/E026/ss5 (g = 5), 120 s in-process upc::peel, node cap 50,000,000",
+ "chunks": [
+  {
+   "file": "artifacts/E027/a/chunk0.json",
+   "rows_range": [
+    0,
+    4368
+   ],
+   "rows_run": 4368,
+   "rows_read": 4368,
+   "status": "DONE",
+   "wall_s": 1090.16,
+   "n12": 17470,
+   "g": 5,
+   "t_peel_s": 120,
+   "node_cap": 50000000,
+   "rows_seed": 20261217,
+   "selftests": {
+    "LM_equal_move_edges": "36/36",
+    "sym_centre_equal_r54": "48/48",
+    "sym_wing_even": "48/48",
+    "nib_hist": "13/13"
+   }
+  },
+  {
+   "file": "artifacts/E027/a/chunk1.json",
+   "rows_range": [
+    4368,
+    8736
+   ],
+   "rows_run": 4368,
+   "rows_read": 4368,
+   "status": "DONE",
+   "wall_s": 1097.02,
+   "n12": 17470,
+   "g": 5,
+   "t_peel_s": 120,
+   "node_cap": 50000000,
+   "rows_seed": 20261217,
+   "selftests": {
+    "LM_equal_move_edges": "36/36",
+    "sym_centre_equal_r54": "48/48",
+    "sym_wing_even": "48/48",
+    "nib_hist": "13/13"
+   }
+  },
+  {
+   "file": "artifacts/E027/a/chunk2.json",
+   "rows_range": [
+    8736,
+    13104
+   ],
+   "rows_run": 4368,
+   "rows_read": 4368,
+   "status": "DONE",
+   "wall_s": 1044.82,
+   "n12": 17470,
+   "g": 5,
+   "t_peel_s": 120,
+   "node_cap": 50000000,
+   "rows_seed": 20261217,
+   "selftests": {
+    "LM_equal_move_edges": "36/36",
+    "sym_centre_equal_r54": "48/48",
+    "sym_wing_even": "48/48",
+    "nib_hist": "13/13"
+   }
+  },
+  {
+   "file": "artifacts/E027/a/chunk3.json",
+   "rows_range": [
+    13104,
+    17470
+   ],
+   "rows_run": 4366,
+   "rows_read": 4366,
+   "status": "DONE",
+   "wall_s": 867.725,
+   "n12": 17470,
+   "g": 5,
+   "t_peel_s": 120,
+   "node_cap": 50000000,
+   "rows_seed": 20261217,
+   "selftests": {
+    "LM_equal_move_edges": "36/36",
+    "sym_centre_equal_r54": "48/48",
+    "sym_wing_even": "48/48",
+    "nib_hist": "13/13"
+   }
+  }
+ ],
+ "coverage": {
+  "rows": 17470,
+  "unique": 17470,
+  "duplicates": 0,
+  "nib_depth12": 17470,
+  "missing": 0,
+  "extra": 0,
+  "id_set_equal_nib_layer": true,
+  "nib_histogram": [
+   4,
+   9,
+   41,
+   406,
+   4421,
+   54523,
+   712560,
+   9349475,
+   118573717,
+   1242871835,
+   4670577531,
+   860329718,
+   17470
+  ],
+  "nib_scan": "numpy, independent of the C++ loader"
+ },
+ "counts": {
+  "PEEL": 17365,
+  "PIG": 105
+ },
+ "PIG": 105,
+ "PEEL": 17365,
+ "CORE_NONEMPTY": 0,
+ "TIMEOUT": 0,
+ "rounds_max": 2,
+ "core_max": 1010,
+ "core_max_of_peel_rows": 488,
+ "R": {
+  "min": 4,
+  "p25": 23284,
+  "median": 46106,
+  "p75": 81190,
+  "p95": 157340,
+  "max": 434345
+ },
+ "family_size": {
+  "min": 917733,
+  "p25": 1270888,
+  "median": 1305976,
+  "p75": 1328794,
+  "p95": 1345791,
+  "max": 1352074
+ },
+ "ms_per_row": {
+  "min": 81.3408420259,
+  "p25": 657.769,
+  "median": 998.2515000000001,
+  "p75": 1561.8246,
+  "p95": 2843.6049000000003,
+  "max": 12055.411699999999
+ },
+ "ms_total": 21626118.3,
+ "hardest20": [
+  {
+   "id": 5102220808,
+   "R": 434345,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 3378438466,
+   "R": 431548,
+   "v": "PEEL",
+   "rounds": 2
+  },
+  {
+   "id": 4464244646,
+   "R": 393413,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5331817163,
+   "R": 393310,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5339091130,
+   "R": 383865,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 6446783461,
+   "R": 383468,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5339541584,
+   "R": 370091,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5339541598,
+   "R": 365005,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 3733971060,
+   "R": 335420,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5340957901,
+   "R": 331052,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5102405608,
+   "R": 330144,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5038184824,
+   "R": 329727,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5038184838,
+   "R": 328761,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 3377052562,
+   "R": 328209,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 4364904302,
+   "R": 324386,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 4462442864,
+   "R": 323039,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 5343660613,
+   "R": 322058,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 3375516318,
+   "R": 317323,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 3375634382,
+   "R": 316174,
+   "v": "PEEL",
+   "rounds": 1
+  },
+  {
+   "id": 3288314094,
+   "R": 315942,
+   "v": "PEEL",
+   "rounds": 1
+  }
+ ],
+ "rows_file": {
+  "path": "artifacts/E027/d12_full_rows.jsonl.gz",
+  "sha256": "ae524c847ce3bc8f3e7406d912f653526f0d5b1264383d0f070e6573a5661cd9",
+  "bytes": 993810,
+  "lines": 17470,
+  "order": "sorted by id",
+  "format": "canonical JSON (sorted keys), gzip mtime 0"
+ },
+ "ledger_cpu_s": {
+  "a1_chunk0": 5847.61,
+  "a1_chunk1": 6158.27,
+  "a1_chunk2": 5923.26,
+  "a1_chunk3": 5073.69
+ },
+ "coverage_status": "PASS",
+ "all_PIG_or_PEEL": true,
+ "status": "PASS",
+ "evidence": "LOCAL: every one of the 17,470 depth-12 classes run in-process (C++ upc::peel); full independent re-verification and removal of the sigtab dependency remain before LOCAL_CERTIFIED; no global claim"
+}

@@ -1,0 +1,1180 @@
+{
+ "L": 4,
+ "classes": 50,
+ "counts": {
+  "UNSAT_PC": 3,
+  "CORE_NONEMPTY": 47
+ },
+ "closed": 3,
+ "closed_rate": 0.06,
+ "closed_wilson95": [
+  0.020615,
+  0.162171
+ ],
+ "family_size": {
+  "min": 46078,
+  "median": 73794,
+  "max": 450700
+ },
+ "peel_cpu_s": {
+  "median": 33.9,
+  "max": 272.7,
+  "total": 2293.1
+ },
+ "all_closed": false,
+ "rows": [
+  {
+   "class_id": "d4_z370",
+   "header": "# d4_z370 id 27029 parity 1 prefixes 96 signatures 64",
+   "signatures_L": 64,
+   "landing_codes": [
+    0
+   ],
+   "family_size": 255238,
+   "residual_size": 1096840,
+   "family_sha256": "9ae6a6f59f893a24f72e131b05629b7a1196fd523c470c3800fc5760c0171c71",
+   "verdict": "UNSAT_PC",
+   "final_core": 793,
+   "rounds": 7,
+   "initial_residual": 1096840,
+   "wall_s": 292.8,
+   "removed_per_round": [
+    22299,
+    38041,
+    59428,
+    90832,
+    191741,
+    419055,
+    274651
+   ],
+   "cpu_s": 272.7
+  },
+  {
+   "class_id": "d4_z488",
+   "header": "# d4_z488 id 29563 parity 1 prefixes 64 signatures 48",
+   "signatures_L": 48,
+   "landing_codes": [
+    46
+   ],
+   "family_size": 450700,
+   "residual_size": 901378,
+   "family_sha256": "e8851e7bc6a2fde4bc117c1b9307c6812ad71672969a6e55bab8aad761377b22",
+   "verdict": "UNSAT_PC",
+   "final_core": 22,
+   "rounds": 3,
+   "initial_residual": 901378,
+   "wall_s": 89.1,
+   "removed_per_round": [
+    202241,
+    537233,
+    161882
+   ],
+   "cpu_s": 82.5
+  },
+  {
+   "class_id": "d4_z519",
+   "header": "# d4_z519 id 30528 parity 0 prefixes 8 signatures 6",
+   "signatures_L": 6,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "e090c7815888d07d3493e14450d6f9a51737107cd6f566d5f0d4e6fdcb7435a7",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 34.8,
+   "removed_per_round": [],
+   "cpu_s": 32.8
+  },
+  {
+   "class_id": "d4_z541",
+   "header": "# d4_z541 id 640229 parity 1 prefixes 16 signatures 10",
+   "signatures_L": 10,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 46900,
+   "residual_size": 1305178,
+   "family_sha256": "668a07356878ec7fa5e98586f660bda2da518e1c8f42c2642df863014f6c6e60",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1305178,
+   "rounds": 0,
+   "initial_residual": 1305178,
+   "wall_s": 35.0,
+   "removed_per_round": [],
+   "cpu_s": 33.0
+  },
+  {
+   "class_id": "d4_z605",
+   "header": "# d4_z605 id 2479607 parity 1 prefixes 16 signatures 10",
+   "signatures_L": 10,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 46900,
+   "residual_size": 1305178,
+   "family_sha256": "fa7cdaf2202f94c6fb0085f5825315e3231b8cd6e6c620768dddf7fd01075727",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1305178,
+   "rounds": 0,
+   "initial_residual": 1305178,
+   "wall_s": 35.0,
+   "removed_per_round": [],
+   "cpu_s": 32.9
+  },
+  {
+   "class_id": "d4_z641",
+   "header": "# d4_z641 id 9270086 parity 0 prefixes 8 signatures 6",
+   "signatures_L": 6,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "d1d4c50cd3e93f1b1af45dd7366f120e0f808cfba36a363206d7bf8beef7d07e",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 34.8,
+   "removed_per_round": [],
+   "cpu_s": 33.0
+  },
+  {
+   "class_id": "d4_z730",
+   "header": "# d4_z730 id 49716341 parity 1 prefixes 16 signatures 16",
+   "signatures_L": 16,
+   "landing_codes": [
+    28,
+    54
+   ],
+   "family_size": 46078,
+   "residual_size": 1306000,
+   "family_sha256": "e25de735fd05195fadef12cea92562380e072f1810d52d5b8a18b9a59c9c01de",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1306000,
+   "rounds": 0,
+   "initial_residual": 1306000,
+   "wall_s": 35.5,
+   "removed_per_round": [],
+   "cpu_s": 33.3
+  },
+  {
+   "class_id": "d4_z761",
+   "header": "# d4_z761 id 53211809 parity 1 prefixes 32 signatures 32",
+   "signatures_L": 32,
+   "landing_codes": [
+    28,
+    54
+   ],
+   "family_size": 73934,
+   "residual_size": 1278144,
+   "family_sha256": "830127e636caa0eaf5ffaba9a3e2bce0d7862899dfe4d223710e93c0f9fcb0b9",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278122,
+   "rounds": 1,
+   "initial_residual": 1278144,
+   "wall_s": 37.4,
+   "removed_per_round": [
+    22
+   ],
+   "cpu_s": 35.3
+  },
+  {
+   "class_id": "d4_z894",
+   "header": "# d4_z894 id 146598938 parity 0 prefixes 16 signatures 6",
+   "signatures_L": 6,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 73794,
+   "residual_size": 1278284,
+   "family_sha256": "f3ed7fd961b3b52ebf7c6345c4999923ba2b8070eec7feb3473e8b119eeb5b34",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278284,
+   "rounds": 0,
+   "initial_residual": 1278284,
+   "wall_s": 36.2,
+   "removed_per_round": [],
+   "cpu_s": 34.1
+  },
+  {
+   "class_id": "d4_z924",
+   "header": "# d4_z924 id 176107860 parity 0 prefixes 16 signatures 12",
+   "signatures_L": 12,
+   "landing_codes": [
+    18,
+    56
+   ],
+   "family_size": 48940,
+   "residual_size": 1303138,
+   "family_sha256": "9cd874f23a9a477e0cf32a4a6fa96095ba90b925d8a37da3ead6c198577a693c",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303138,
+   "rounds": 0,
+   "initial_residual": 1303138,
+   "wall_s": 37.0,
+   "removed_per_round": [],
+   "cpu_s": 33.6
+  },
+  {
+   "class_id": "d4_z985",
+   "header": "# d4_z985 id 246163403 parity 1 prefixes 16 signatures 16",
+   "signatures_L": 16,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 68628,
+   "residual_size": 1283450,
+   "family_sha256": "49d99f88adb9eef270483298441d659f9617023f0d8fd2de735fe32d02b131e7",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1283450,
+   "rounds": 0,
+   "initial_residual": 1283450,
+   "wall_s": 37.4,
+   "removed_per_round": [],
+   "cpu_s": 33.8
+  },
+  {
+   "class_id": "d4_z1096",
+   "header": "# d4_z1096 id 286256100 parity 0 prefixes 32 signatures 24",
+   "signatures_L": 24,
+   "landing_codes": [
+    28,
+    54
+   ],
+   "family_size": 73934,
+   "residual_size": 1278144,
+   "family_sha256": "74a03de3c2e519444e2d3bb6b0708ffb4b7022e93923cc5a9dfda466f27f56ec",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278122,
+   "rounds": 1,
+   "initial_residual": 1278144,
+   "wall_s": 39.9,
+   "removed_per_round": [
+    22
+   ],
+   "cpu_s": 36.0
+  },
+  {
+   "class_id": "d4_z1185",
+   "header": "# d4_z1185 id 318922377 parity 1 prefixes 16 signatures 16",
+   "signatures_L": 16,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 68628,
+   "residual_size": 1283450,
+   "family_sha256": "26c04d67e7682503bbcd9cbec56834ff9bc91f465cb921b1d74c3532a949093b",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1283450,
+   "rounds": 0,
+   "initial_residual": 1283450,
+   "wall_s": 37.7,
+   "removed_per_round": [],
+   "cpu_s": 33.9
+  },
+  {
+   "class_id": "d4_z1218",
+   "header": "# d4_z1218 id 323203461 parity 1 prefixes 32 signatures 16",
+   "signatures_L": 16,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "d57310fe4615193fd5ba172e3aa5b1112e6c7fcdd7ffd073df19b72c9577d582",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 36.7,
+   "removed_per_round": [],
+   "cpu_s": 33.0
+  },
+  {
+   "class_id": "d4_z1244",
+   "header": "# d4_z1244 id 326743814 parity 0 prefixes 16 signatures 5",
+   "signatures_L": 5,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 73794,
+   "residual_size": 1278284,
+   "family_sha256": "8576b2080d8b22f09667d2a273f78c226c2689d31fb3ae741bbb504e63153a35",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278284,
+   "rounds": 0,
+   "initial_residual": 1278284,
+   "wall_s": 37.5,
+   "removed_per_round": [],
+   "cpu_s": 34.0
+  },
+  {
+   "class_id": "d4_z1535",
+   "header": "# d4_z1535 id 349873668 parity 0 prefixes 8 signatures 8",
+   "signatures_L": 8,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 46900,
+   "residual_size": 1305178,
+   "family_sha256": "208a56abf45169cac7358f30163074ef51b5dcbbcf4e1c25dc7818e54e18070e",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1305178,
+   "rounds": 0,
+   "initial_residual": 1305178,
+   "wall_s": 37.0,
+   "removed_per_round": [],
+   "cpu_s": 33.1
+  },
+  {
+   "class_id": "d4_z1571",
+   "header": "# d4_z1571 id 349976104 parity 0 prefixes 32 signatures 24",
+   "signatures_L": 24,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 80360,
+   "residual_size": 1271718,
+   "family_sha256": "6056188189a49f3b0c665e54e7065207bf34bf5dffdafc9ba82ee797768937ac",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1271694,
+   "rounds": 2,
+   "initial_residual": 1271718,
+   "wall_s": 40.8,
+   "removed_per_round": [
+    20,
+    4
+   ],
+   "cpu_s": 37.2
+  },
+  {
+   "class_id": "d4_z1820",
+   "header": "# d4_z1820 id 361872644 parity 0 prefixes 32 signatures 12",
+   "signatures_L": 12,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 46900,
+   "residual_size": 1305178,
+   "family_sha256": "d33e48017d625a4cb0cbf67b77c69675ee0fcfcc6a5cfcca3e3357909fb2fccd",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1305178,
+   "rounds": 0,
+   "initial_residual": 1305178,
+   "wall_s": 36.5,
+   "removed_per_round": [],
+   "cpu_s": 33.1
+  },
+  {
+   "class_id": "d4_z1891",
+   "header": "# d4_z1891 id 362205198 parity 0 prefixes 24 signatures 12",
+   "signatures_L": 12,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 84741,
+   "residual_size": 1267337,
+   "family_sha256": "2af32df682dc653a6fa06000bc0443fde0dc3c5e63900b480e68ba35638601b3",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1267246,
+   "rounds": 3,
+   "initial_residual": 1267337,
+   "wall_s": 46.4,
+   "removed_per_round": [
+    66,
+    22,
+    3
+   ],
+   "cpu_s": 42.5
+  },
+  {
+   "class_id": "d4_z1933",
+   "header": "# d4_z1933 id 362226027 parity 1 prefixes 64 signatures 64",
+   "signatures_L": 64,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 274902,
+   "residual_size": 1077176,
+   "family_sha256": "d8693947c48c7c0632261a9e88bff7e2ad17b7abc80200d5d69cbe253af35b2a",
+   "verdict": "UNSAT_PC",
+   "final_core": 6,
+   "rounds": 7,
+   "initial_residual": 1077176,
+   "wall_s": 251.1,
+   "removed_per_round": [
+    21105,
+    31772,
+    58880,
+    127503,
+    313111,
+    468576,
+    56223
+   ],
+   "cpu_s": 235.6
+  },
+  {
+   "class_id": "d4_z1944",
+   "header": "# d4_z1944 id 362317254 parity 0 prefixes 16 signatures 12",
+   "signatures_L": 12,
+   "landing_codes": [
+    0
+   ],
+   "family_size": 90626,
+   "residual_size": 1261452,
+   "family_sha256": "4c88b12f93b98bc91afa45529ec5658d686da6fee64d8192a989c18948490d11",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1260987,
+   "rounds": 5,
+   "initial_residual": 1261452,
+   "wall_s": 69.9,
+   "removed_per_round": [
+    232,
+    171,
+    38,
+    22,
+    2
+   ],
+   "cpu_s": 63.9
+  },
+  {
+   "class_id": "d4_z2036",
+   "header": "# d4_z2036 id 362388056 parity 0 prefixes 24 signatures 12",
+   "signatures_L": 12,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 85818,
+   "residual_size": 1266260,
+   "family_sha256": "d37280ad458e47d9a3896fb32f48d64816c41eb057a6a455ff844aee66a055cd",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1266133,
+   "rounds": 5,
+   "initial_residual": 1266260,
+   "wall_s": 50.0,
+   "removed_per_round": [
+    69,
+    36,
+    12,
+    9,
+    1
+   ],
+   "cpu_s": 46.2
+  },
+  {
+   "class_id": "d4_z2095",
+   "header": "# d4_z2095 id 362397060 parity 0 prefixes 32 signatures 12",
+   "signatures_L": 12,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 46900,
+   "residual_size": 1305178,
+   "family_sha256": "ed774319c9c56d2bb4028dce7eb63c9907bb3ecaf2a5108b60f3e27bada4923b",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1305178,
+   "rounds": 0,
+   "initial_residual": 1305178,
+   "wall_s": 36.8,
+   "removed_per_round": [],
+   "cpu_s": 33.4
+  },
+  {
+   "class_id": "d4_z2116",
+   "header": "# d4_z2116 id 362398028 parity 0 prefixes 16 signatures 8",
+   "signatures_L": 8,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 46900,
+   "residual_size": 1305178,
+   "family_sha256": "6d258a03c79dfeae6aa8a99e435bf787d4e99c8ef5db49bfa744bd52bf446abd",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1305178,
+   "rounds": 0,
+   "initial_residual": 1305178,
+   "wall_s": 36.2,
+   "removed_per_round": [],
+   "cpu_s": 33.2
+  },
+  {
+   "class_id": "d4_z2193",
+   "header": "# d4_z2193 id 362399362 parity 0 prefixes 16 signatures 16",
+   "signatures_L": 16,
+   "landing_codes": [
+    46
+   ],
+   "family_size": 90178,
+   "residual_size": 1261900,
+   "family_sha256": "93f6b17b9b3375c6f20d765558daffef5cd94728b7cc6c0a17d2af01bd96aa59",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1261868,
+   "rounds": 1,
+   "initial_residual": 1261900,
+   "wall_s": 40.5,
+   "removed_per_round": [
+    32
+   ],
+   "cpu_s": 37.4
+  },
+  {
+   "class_id": "d4_z2312",
+   "header": "# d4_z2312 id 801697431 parity 1 prefixes 16 signatures 7",
+   "signatures_L": 7,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "4b57aadfacbfa6247d4cbf878d04349b5a0d071f5f9ab0e635968ffc0c28ea65",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 35.9,
+   "removed_per_round": [],
+   "cpu_s": 33.1
+  },
+  {
+   "class_id": "d4_z2322",
+   "header": "# d4_z2322 id 802147979 parity 1 prefixes 32 signatures 16",
+   "signatures_L": 16,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 68628,
+   "residual_size": 1283450,
+   "family_sha256": "17d1bae6d186c9f92f3ae27f4a0c0fa3d51290b9a0efc84cab32fa5c8c30823b",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1283450,
+   "rounds": 0,
+   "initial_residual": 1283450,
+   "wall_s": 36.7,
+   "removed_per_round": [],
+   "cpu_s": 33.9
+  },
+  {
+   "class_id": "d4_z2560",
+   "header": "# d4_z2560 id 1771134631 parity 1 prefixes 16 signatures 11",
+   "signatures_L": 11,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "36815c8254a2153bc72f7382d7439bbd39ded70851596a62f8b3635cf54cae3c",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 36.2,
+   "removed_per_round": [],
+   "cpu_s": 33.2
+  },
+  {
+   "class_id": "d4_z2695",
+   "header": "# d4_z2695 id 2048061781 parity 1 prefixes 16 signatures 9",
+   "signatures_L": 9,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 73794,
+   "residual_size": 1278284,
+   "family_sha256": "9df702cde7c4b56e81d0680295d17e706785f4dd0b57a2ff46b913aa0e66473c",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278284,
+   "rounds": 0,
+   "initial_residual": 1278284,
+   "wall_s": 37.7,
+   "removed_per_round": [],
+   "cpu_s": 34.5
+  },
+  {
+   "class_id": "d4_z2699",
+   "header": "# d4_z2699 id 2048061815 parity 1 prefixes 16 signatures 9",
+   "signatures_L": 9,
+   "landing_codes": [
+    28,
+    54
+   ],
+   "family_size": 46078,
+   "residual_size": 1306000,
+   "family_sha256": "4a5dfd80c912802183bb88d7e0b0a33ab9dfe0c422492dc52cb64c1fc92250b9",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1306000,
+   "rounds": 0,
+   "initial_residual": 1306000,
+   "wall_s": 36.3,
+   "removed_per_round": [],
+   "cpu_s": 33.3
+  },
+  {
+   "class_id": "d4_z2919",
+   "header": "# d4_z2919 id 2619673803 parity 1 prefixes 16 signatures 7",
+   "signatures_L": 7,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "ae8f5e6be0154326db1b3f884a57939f76554cf15039dbeef73832fca5c91d97",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 35.6,
+   "removed_per_round": [],
+   "cpu_s": 33.1
+  },
+  {
+   "class_id": "d4_z2977",
+   "header": "# d4_z2977 id 2729946598 parity 0 prefixes 8 signatures 5",
+   "signatures_L": 5,
+   "landing_codes": [
+    18,
+    56
+   ],
+   "family_size": 48940,
+   "residual_size": 1303138,
+   "family_sha256": "bce0865c4601caf4917263973285c40b0f59a3efbfa862319a03674e8f653f66",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303138,
+   "rounds": 0,
+   "initial_residual": 1303138,
+   "wall_s": 35.9,
+   "removed_per_round": [],
+   "cpu_s": 33.4
+  },
+  {
+   "class_id": "d4_z3195",
+   "header": "# d4_z3195 id 4830821684 parity 0 prefixes 64 signatures 24",
+   "signatures_L": 24,
+   "landing_codes": [
+    0,
+    18,
+    28,
+    46,
+    54,
+    56
+   ],
+   "family_size": 107494,
+   "residual_size": 1244584,
+   "family_sha256": "7a7a379d5cb0e705cc9b3377684b464c233903fb707d08552aa7365aae69da7d",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1244452,
+   "rounds": 3,
+   "initial_residual": 1244584,
+   "wall_s": 48.3,
+   "removed_per_round": [
+    88,
+    28,
+    16
+   ],
+   "cpu_s": 45.1
+  },
+  {
+   "class_id": "d4_z3372",
+   "header": "# d4_z3372 id 5835138360 parity 0 prefixes 32 signatures 11",
+   "signatures_L": 11,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 73794,
+   "residual_size": 1278284,
+   "family_sha256": "f4b64ee69145556158eb693a8ae4c5297f381dcc729d919db8c74f60dfde9198",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278284,
+   "rounds": 0,
+   "initial_residual": 1278284,
+   "wall_s": 36.5,
+   "removed_per_round": [],
+   "cpu_s": 34.0
+  },
+  {
+   "class_id": "d4_z3455",
+   "header": "# d4_z3455 id 5970856301 parity 1 prefixes 16 signatures 9",
+   "signatures_L": 9,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 73794,
+   "residual_size": 1278284,
+   "family_sha256": "2416b3f398848798605678ff2f1abde7a2b28a3a6b6b53ed3f4cc9ed0b241411",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278284,
+   "rounds": 0,
+   "initial_residual": 1278284,
+   "wall_s": 36.3,
+   "removed_per_round": [],
+   "cpu_s": 33.9
+  },
+  {
+   "class_id": "d4_z3567",
+   "header": "# d4_z3567 id 5982618086 parity 0 prefixes 16 signatures 10",
+   "signatures_L": 10,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 73794,
+   "residual_size": 1278284,
+   "family_sha256": "3eb6bedd03c8dc0f3d778fa219d5fc4b32fd27eb0004ba59dd3aeb9cea86df37",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278284,
+   "rounds": 0,
+   "initial_residual": 1278284,
+   "wall_s": 37.0,
+   "removed_per_round": [],
+   "cpu_s": 34.2
+  },
+  {
+   "class_id": "d4_z3638",
+   "header": "# d4_z3638 id 6065331133 parity 1 prefixes 32 signatures 8",
+   "signatures_L": 8,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 73794,
+   "residual_size": 1278284,
+   "family_sha256": "f82682f49db0ec44345506290321d59f84346b9669c0d10bd20abd4968c8c476",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1278284,
+   "rounds": 0,
+   "initial_residual": 1278284,
+   "wall_s": 37.2,
+   "removed_per_round": [],
+   "cpu_s": 34.3
+  },
+  {
+   "class_id": "d4_z3673",
+   "header": "# d4_z3673 id 6120565548 parity 0 prefixes 24 signatures 10",
+   "signatures_L": 10,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 134744,
+   "residual_size": 1217334,
+   "family_sha256": "6876125e552242b88940e6de55a2e166f43debcd15a5fb54fc5f9ff8e41163d1",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1217189,
+   "rounds": 5,
+   "initial_residual": 1217334,
+   "wall_s": 50.1,
+   "removed_per_round": [
+    98,
+    33,
+    12,
+    1,
+    1
+   ],
+   "cpu_s": 46.5
+  },
+  {
+   "class_id": "d4_z3782",
+   "header": "# d4_z3782 id 6166509112 parity 0 prefixes 64 signatures 22",
+   "signatures_L": 22,
+   "landing_codes": [
+    0,
+    18,
+    28,
+    46,
+    54,
+    56
+   ],
+   "family_size": 107494,
+   "residual_size": 1244584,
+   "family_sha256": "68b199226b3260ecf21a64bbca232e0a58a627dc960620a669e538f455068d6d",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1244452,
+   "rounds": 3,
+   "initial_residual": 1244584,
+   "wall_s": 48.2,
+   "removed_per_round": [
+    88,
+    28,
+    16
+   ],
+   "cpu_s": 44.4
+  },
+  {
+   "class_id": "d4_z3944",
+   "header": "# d4_z3944 id 6351559362 parity 0 prefixes 24 signatures 10",
+   "signatures_L": 10,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 87883,
+   "residual_size": 1264195,
+   "family_sha256": "7f6d9583c7684b71f3a711898b1fbb29aa585a361c3fac8f8dae811208a2c914",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1264127,
+   "rounds": 3,
+   "initial_residual": 1264195,
+   "wall_s": 45.5,
+   "removed_per_round": [
+    58,
+    9,
+    1
+   ],
+   "cpu_s": 41.7
+  },
+  {
+   "class_id": "d4_z3950",
+   "header": "# d4_z3950 id 6352009812 parity 0 prefixes 24 signatures 10",
+   "signatures_L": 10,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 85944,
+   "residual_size": 1266134,
+   "family_sha256": "402530839ff017b5616d0296fa9c2526488094eaffb46a27647b3350762bc237",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1266026,
+   "rounds": 3,
+   "initial_residual": 1266134,
+   "wall_s": 48.2,
+   "removed_per_round": [
+    102,
+    5,
+    1
+   ],
+   "cpu_s": 44.0
+  },
+  {
+   "class_id": "d4_z3974",
+   "header": "# d4_z3974 id 6359216978 parity 0 prefixes 24 signatures 10",
+   "signatures_L": 10,
+   "landing_codes": [
+    18,
+    46,
+    56
+   ],
+   "family_size": 134607,
+   "residual_size": 1217471,
+   "family_sha256": "d8ecf3a78216bd45531ce8190c6cec21b2e350245102ed28251449513d42e2ba",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1217322,
+   "rounds": 4,
+   "initial_residual": 1217471,
+   "wall_s": 50.6,
+   "removed_per_round": [
+    106,
+    36,
+    6,
+    1
+   ],
+   "cpu_s": 46.5
+  },
+  {
+   "class_id": "d4_z4044",
+   "header": "# d4_z4044 id 6461604336 parity 0 prefixes 64 signatures 14",
+   "signatures_L": 14,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 78638,
+   "residual_size": 1273440,
+   "family_sha256": "68f21bee346c0943f97b405e2a18a1526079097a8627f1d06cc6f02dd524cec5",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1273420,
+   "rounds": 1,
+   "initial_residual": 1273440,
+   "wall_s": 40.8,
+   "removed_per_round": [
+    20
+   ],
+   "cpu_s": 37.2
+  },
+  {
+   "class_id": "d4_z4202",
+   "header": "# d4_z4202 id 6527340486 parity 0 prefixes 16 signatures 8",
+   "signatures_L": 8,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "407f87a819d4f0dd8c30757195c5dad9689eec9c00a78cfca90126eaa4f4058c",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 37.1,
+   "removed_per_round": [],
+   "cpu_s": 33.6
+  },
+  {
+   "class_id": "d4_z4297",
+   "header": "# d4_z4297 id 6535201057 parity 1 prefixes 16 signatures 10",
+   "signatures_L": 10,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 46900,
+   "residual_size": 1305178,
+   "family_sha256": "ed511e6db11107cc2e13c95304d384db9d20f15fa49378e45d7e535cfb50d993",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1305178,
+   "rounds": 0,
+   "initial_residual": 1305178,
+   "wall_s": 35.1,
+   "removed_per_round": [],
+   "cpu_s": 33.2
+  },
+  {
+   "class_id": "d4_z4310",
+   "header": "# d4_z4310 id 6535203837 parity 1 prefixes 32 signatures 6",
+   "signatures_L": 6,
+   "landing_codes": [
+    0
+   ],
+   "family_size": 49642,
+   "residual_size": 1302436,
+   "family_sha256": "da63140c61b3101f2c8f5d61ccaa55c4e08aa0159da97a35d0dad32248880e5b",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1302436,
+   "rounds": 0,
+   "initial_residual": 1302436,
+   "wall_s": 33.6,
+   "removed_per_round": [],
+   "cpu_s": 32.4
+  },
+  {
+   "class_id": "d4_z4331",
+   "header": "# d4_z4331 id 6535219187 parity 1 prefixes 64 signatures 28",
+   "signatures_L": 28,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 80360,
+   "residual_size": 1271718,
+   "family_sha256": "31f32fb73924532de2054e450aa942309733fbbb1e18bebcd4b1d992f90d07e7",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1271694,
+   "rounds": 2,
+   "initial_residual": 1271718,
+   "wall_s": 37.3,
+   "removed_per_round": [
+    20,
+    4
+   ],
+   "cpu_s": 36.3
+  },
+  {
+   "class_id": "d4_z4366",
+   "header": "# d4_z4366 id 6535265271 parity 1 prefixes 16 signatures 6",
+   "signatures_L": 6,
+   "landing_codes": [
+    18,
+    28,
+    54,
+    56
+   ],
+   "family_size": 46900,
+   "residual_size": 1305178,
+   "family_sha256": "41fac33631c0f3de9073e06f78308ae7012aa7452a7aba37f958931bf13ecb6c",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1305178,
+   "rounds": 0,
+   "initial_residual": 1305178,
+   "wall_s": 32.5,
+   "removed_per_round": [],
+   "cpu_s": 31.7
+  },
+  {
+   "class_id": "d4_z4395",
+   "header": "# d4_z4395 id 6816772742 parity 0 prefixes 16 signatures 11",
+   "signatures_L": 11,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "1183a80d136f4ed1e86bf62354ef63d4a4ee61969339a0da22e3093f9fff7654",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 30.8,
+   "removed_per_round": [],
+   "cpu_s": 30.0
+  },
+  {
+   "class_id": "d4_z4396",
+   "header": "# d4_z4396 id 6816772752 parity 0 prefixes 16 signatures 11",
+   "signatures_L": 11,
+   "landing_codes": [
+    0,
+    28,
+    54
+   ],
+   "family_size": 48544,
+   "residual_size": 1303534,
+   "family_sha256": "1287d7b8a4e67495e4e1ce778fe87f144577315ed64bd1ce8730dd0b8a1882f8",
+   "verdict": "CORE_NONEMPTY",
+   "final_core": 1303534,
+   "rounds": 0,
+   "initial_residual": 1303534,
+   "wall_s": 30.9,
+   "removed_per_round": [],
+   "cpu_s": 30.1
+  }
+ ],
+ "sample": {
+  "seed": 20261215,
+  "n": 50
+ },
+ "family_size_distribution": {
+  "min": 46078,
+  "q1": 48544,
+  "median": 73794,
+  "q3": 84741,
+  "max": 450700,
+  "n": 50,
+  "ge_200k": 3,
+  "verdicts_by_family_size": {
+   "0-100000": {
+    "classes": 43,
+    "verdicts": {
+     "CORE_NONEMPTY": 43
+    }
+   },
+   "100000-200000": {
+    "classes": 4,
+    "verdicts": {
+     "CORE_NONEMPTY": 4
+    }
+   },
+   "200000-300000": {
+    "classes": 2,
+    "verdicts": {
+     "UNSAT_PC": 2
+    }
+   },
+   "300000-10000000": {
+    "classes": 1,
+    "verdicts": {
+     "UNSAT_PC": 1
+    }
+   }
+  }
+ },
+ "signatures_L": {
+  "min": 5,
+  "q1": 8,
+  "median": 11,
+  "q3": 16,
+  "max": 64,
+  "n": 50
+ },
+ "final_core_of_open_classes": {
+  "min": 1217189,
+  "q1": 1271694,
+  "median": 1283450,
+  "q3": 1303534,
+  "max": 1306000,
+  "n": 47
+ },
+ "peel_order": "all 50 classes peeled (the directive's >= 200k priority rule was not needed: the budget allowed all)",
+ "builder": {
+  "tool": "build/e025/dl_sigs (pruned DFS over nib-descending moves = the 36^L brute force for a depth-L class; C++ union of canon(phi(SwitchSafe_6_full(c))), only legality-bit-0 signatures)",
+  "dl_sigs_json": "artifacts/E025/anc/dl_sigs_L4.json",
+  "dl_sigs_sha256": "bf67ce64a02ba3e36a9be6e28f70e6592bd9b840d98b7b5c77b9ed0169ee4b8a",
+  "validation_L3": {
+   "file": "artifacts/E025/anc/check_d3_compare.json",
+   "status": "PASS",
+   "classes": 50,
+   "signature_sets_equal": 50,
+   "families_equal": 50,
+   "against": "E024 artifacts/E024/anc (36^3 brute-force signatures, Python family build), the 50 E024 depth-3 sample classes"
+  }
+ },
+ "evidence": "SAMPLED (50 of 4421 depth-4 classes, seed 20261215); per-class verdicts LOCAL (peel_cert prove, 1 thread, single implementation; families built by dl_sigs, validated at L = 3); TIMEOUT = UNKNOWN; no global claim"
+}

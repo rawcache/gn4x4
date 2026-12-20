@@ -1,0 +1,1008 @@
+{
+ "experiment": "E027-A2 audit of the full depth-12 SS5 layer: 20 hardest (largest |R|) + 30 uniform random rows",
+ "seed": 20261217,
+ "rows": 50,
+ "verdicts": {
+  "PEEL": 50
+ },
+ "rerun": {
+  "tool": "d11_fast d12audit (src/e027/d11_fast.cpp; engine src/e026/d11_comb.cpp verbatim)",
+  "equal": 50,
+  "rows": 50,
+  "selftests": {
+   "selftest_SS5": {
+    "bruteforce_classes": 20,
+    "signature_set_mismatches": 0,
+    "U5_bit_mismatches": 0,
+    "transport_cases": 20,
+    "transport_mismatches": 0
+   },
+   "path_selftest_d12_7move_SS5": {
+    "d0": 12,
+    "sides": [
+     -1
+    ],
+    "rows": 10,
+    "cases": 30,
+    "signatures": 455,
+    "legality_bit_nonzero": 0,
+    "bitset_mismatches": 0,
+    "covered_bits_checked": 196515
+   }
+  }
+ },
+ "python_family_rebuild": {
+  "status": "PASS",
+  "rows": 50,
+  "R_equal": 50
+ },
+ "indep_peel": {
+  "peel_rows": 50,
+  "checked": 50,
+  "agree": 50,
+  "ids_equal_peel_rows": true,
+  "rows": [
+   {
+    "id": 2659930727,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 6718,
+    "R": 6718,
+    "agree": true
+   },
+   {
+    "id": 2852144259,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 15334,
+    "R": 15334,
+    "agree": true
+   },
+   {
+    "id": 2965343161,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 100640,
+    "R": 100640,
+    "agree": true
+   },
+   {
+    "id": 2982105497,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 87223,
+    "R": 87223,
+    "agree": true
+   },
+   {
+    "id": 3071572262,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 51830,
+    "R": 51830,
+    "agree": true
+   },
+   {
+    "id": 3200978026,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 65329,
+    "R": 65329,
+    "agree": true
+   },
+   {
+    "id": 3202541368,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 62751,
+    "R": 62751,
+    "agree": true
+   },
+   {
+    "id": 3212243810,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 27090,
+    "R": 27090,
+    "agree": true
+   },
+   {
+    "id": 3288314094,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 315942,
+    "R": 315942,
+    "agree": true
+   },
+   {
+    "id": 3375516318,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 317323,
+    "R": 317323,
+    "agree": true
+   },
+   {
+    "id": 3375634382,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 316174,
+    "R": 316174,
+    "agree": true
+   },
+   {
+    "id": 3377052562,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 328209,
+    "R": 328209,
+    "agree": true
+   },
+   {
+    "id": 3378438466,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 431548,
+    "R": 431548,
+    "agree": true
+   },
+   {
+    "id": 3385331461,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 65173,
+    "R": 65173,
+    "agree": true
+   },
+   {
+    "id": 3419437740,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 20693,
+    "R": 20693,
+    "agree": true
+   },
+   {
+    "id": 3474973968,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 28710,
+    "R": 28710,
+    "agree": true
+   },
+   {
+    "id": 3733971060,
+    "verdict": "UNSAT_PC",
+    "core": 3,
+    "initial_residual": 335420,
+    "R": 335420,
+    "agree": true
+   },
+   {
+    "id": 4229748924,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 29772,
+    "R": 29772,
+    "agree": true
+   },
+   {
+    "id": 4364904302,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 324386,
+    "R": 324386,
+    "agree": true
+   },
+   {
+    "id": 4364914544,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 35919,
+    "R": 35919,
+    "agree": true
+   },
+   {
+    "id": 4365434067,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 142777,
+    "R": 142777,
+    "agree": true
+   },
+   {
+    "id": 4375107722,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 189641,
+    "R": 189641,
+    "agree": true
+   },
+   {
+    "id": 4452830041,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 42537,
+    "R": 42537,
+    "agree": true
+   },
+   {
+    "id": 4462442864,
+    "verdict": "UNSAT_PC",
+    "core": 1,
+    "initial_residual": 323039,
+    "R": 323039,
+    "agree": true
+   },
+   {
+    "id": 4464244646,
+    "verdict": "UNSAT_PC",
+    "core": 38,
+    "initial_residual": 393413,
+    "R": 393413,
+    "agree": true
+   },
+   {
+    "id": 4465200966,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 23466,
+    "R": 23466,
+    "agree": true
+   },
+   {
+    "id": 478792310,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 14918,
+    "R": 14918,
+    "agree": true
+   },
+   {
+    "id": 4953658431,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 21238,
+    "R": 21238,
+    "agree": true
+   },
+   {
+    "id": 4981244095,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 152894,
+    "R": 152894,
+    "agree": true
+   },
+   {
+    "id": 4984633686,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 26299,
+    "R": 26299,
+    "agree": true
+   },
+   {
+    "id": 5029527148,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 63219,
+    "R": 63219,
+    "agree": true
+   },
+   {
+    "id": 5037589493,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 90144,
+    "R": 90144,
+    "agree": true
+   },
+   {
+    "id": 5038184824,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 329727,
+    "R": 329727,
+    "agree": true
+   },
+   {
+    "id": 5038184838,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 328761,
+    "R": 328761,
+    "agree": true
+   },
+   {
+    "id": 5040467371,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 86314,
+    "R": 86314,
+    "agree": true
+   },
+   {
+    "id": 5042014753,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 41074,
+    "R": 41074,
+    "agree": true
+   },
+   {
+    "id": 5042334286,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 12848,
+    "R": 12848,
+    "agree": true
+   },
+   {
+    "id": 5102220808,
+    "verdict": "UNSAT_PC",
+    "core": 488,
+    "initial_residual": 434345,
+    "R": 434345,
+    "agree": true
+   },
+   {
+    "id": 5102405608,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 330144,
+    "R": 330144,
+    "agree": true
+   },
+   {
+    "id": 5331817163,
+    "verdict": "UNSAT_PC",
+    "core": 108,
+    "initial_residual": 393310,
+    "R": 393310,
+    "agree": true
+   },
+   {
+    "id": 5339091130,
+    "verdict": "UNSAT_PC",
+    "core": 94,
+    "initial_residual": 383865,
+    "R": 383865,
+    "agree": true
+   },
+   {
+    "id": 5339541584,
+    "verdict": "UNSAT_PC",
+    "core": 9,
+    "initial_residual": 370091,
+    "R": 370091,
+    "agree": true
+   },
+   {
+    "id": 5339541598,
+    "verdict": "UNSAT_PC",
+    "core": 4,
+    "initial_residual": 365005,
+    "R": 365005,
+    "agree": true
+   },
+   {
+    "id": 5340375994,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 87928,
+    "R": 87928,
+    "agree": true
+   },
+   {
+    "id": 5340957901,
+    "verdict": "UNSAT_PC",
+    "core": 3,
+    "initial_residual": 331052,
+    "R": 331052,
+    "agree": true
+   },
+   {
+    "id": 5343660613,
+    "verdict": "UNSAT_PC",
+    "core": 2,
+    "initial_residual": 322058,
+    "R": 322058,
+    "agree": true
+   },
+   {
+    "id": 5858710404,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 66370,
+    "R": 66370,
+    "agree": true
+   },
+   {
+    "id": 6427671263,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 16874,
+    "R": 16874,
+    "agree": true
+   },
+   {
+    "id": 6434055884,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 55394,
+    "R": 55394,
+    "agree": true
+   },
+   {
+    "id": 6446783461,
+    "verdict": "UNSAT_PC",
+    "core": 66,
+    "initial_residual": 383468,
+    "R": 383468,
+    "agree": true
+   }
+  ]
+ },
+ "physical": {
+  "cubes_total": 20,
+  "cubes_passed": 20,
+  "cubes_with_sw5_route": 19,
+  "legal_cuts_compared": 20480,
+  "coverage_mismatches": 0,
+  "covered_legal_cuts": {
+   "min": 13,
+   "median": 25,
+   "max": 88
+  },
+  "cuts_checked": 80,
+  "cuts_passed": 80,
+  "routes": {
+   "SW5": 19,
+   "G4": 21,
+   "SAFE5": 40
+  },
+  "max_s12_len": 17,
+  "max_s123_len": 32,
+  "mutations": {
+   "frame": {
+    "checked": 1,
+    "rejected": 1
+   },
+   "prefix": {
+    "checked": 1,
+    "rejected": 1,
+    "replaced_step": 3
+   },
+   "short": {
+    "checked": 1,
+    "rejected": 1
+   },
+   "sym": {
+    "checked": 1,
+    "rejected": 1,
+    "k_wrong": 23,
+    "why": "transport_coord"
+   },
+   "trunc": {
+    "checked": 1,
+    "rejected": 1,
+    "why": "no_escape",
+    "layer": 5
+   }
+  },
+  "mutations_total": 5,
+  "mutations_rejected": 5,
+  "errors": {},
+  "status": "PASS"
+ },
+ "rows_detail": [
+  {
+   "id": 3200978026,
+   "kind": "random",
+   "R": 65329,
+   "v": "PEEL",
+   "rerun_R": 65329,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4981244095,
+   "kind": "random",
+   "R": 152894,
+   "v": "PEEL",
+   "rerun_R": 152894,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5042334286,
+   "kind": "random",
+   "R": 12848,
+   "v": "PEEL",
+   "rerun_R": 12848,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 2982105497,
+   "kind": "random",
+   "R": 87223,
+   "v": "PEEL",
+   "rerun_R": 87223,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4465200966,
+   "kind": "random",
+   "R": 23466,
+   "v": "PEEL",
+   "rerun_R": 23466,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5037589493,
+   "kind": "random",
+   "R": 90144,
+   "v": "PEEL",
+   "rerun_R": 90144,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3385331461,
+   "kind": "random",
+   "R": 65173,
+   "v": "PEEL",
+   "rerun_R": 65173,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 2852144259,
+   "kind": "random",
+   "R": 15334,
+   "v": "PEEL",
+   "rerun_R": 15334,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4953658431,
+   "kind": "random",
+   "R": 21238,
+   "v": "PEEL",
+   "rerun_R": 21238,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 2965343161,
+   "kind": "random",
+   "R": 100640,
+   "v": "PEEL",
+   "rerun_R": 100640,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3071572262,
+   "kind": "random",
+   "R": 51830,
+   "v": "PEEL",
+   "rerun_R": 51830,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5029527148,
+   "kind": "random",
+   "R": 63219,
+   "v": "PEEL",
+   "rerun_R": 63219,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5858710404,
+   "kind": "random",
+   "R": 66370,
+   "v": "PEEL",
+   "rerun_R": 66370,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5040467371,
+   "kind": "random",
+   "R": 86314,
+   "v": "PEEL",
+   "rerun_R": 86314,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 6434055884,
+   "kind": "random",
+   "R": 55394,
+   "v": "PEEL",
+   "rerun_R": 55394,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4452830041,
+   "kind": "random",
+   "R": 42537,
+   "v": "PEEL",
+   "rerun_R": 42537,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 6427671263,
+   "kind": "random",
+   "R": 16874,
+   "v": "PEEL",
+   "rerun_R": 16874,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4229748924,
+   "kind": "random",
+   "R": 29772,
+   "v": "PEEL",
+   "rerun_R": 29772,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3212243810,
+   "kind": "random",
+   "R": 27090,
+   "v": "PEEL",
+   "rerun_R": 27090,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5042014753,
+   "kind": "random",
+   "R": 41074,
+   "v": "PEEL",
+   "rerun_R": 41074,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5340375994,
+   "kind": "random",
+   "R": 87928,
+   "v": "PEEL",
+   "rerun_R": 87928,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 478792310,
+   "kind": "random",
+   "R": 14918,
+   "v": "PEEL",
+   "rerun_R": 14918,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4375107722,
+   "kind": "random",
+   "R": 189641,
+   "v": "PEEL",
+   "rerun_R": 189641,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4365434067,
+   "kind": "random",
+   "R": 142777,
+   "v": "PEEL",
+   "rerun_R": 142777,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3474973968,
+   "kind": "random",
+   "R": 28710,
+   "v": "PEEL",
+   "rerun_R": 28710,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3419437740,
+   "kind": "random",
+   "R": 20693,
+   "v": "PEEL",
+   "rerun_R": 20693,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4984633686,
+   "kind": "random",
+   "R": 26299,
+   "v": "PEEL",
+   "rerun_R": 26299,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3202541368,
+   "kind": "random",
+   "R": 62751,
+   "v": "PEEL",
+   "rerun_R": 62751,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4364914544,
+   "kind": "random",
+   "R": 35919,
+   "v": "PEEL",
+   "rerun_R": 35919,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 2659930727,
+   "kind": "random",
+   "R": 6718,
+   "v": "PEEL",
+   "rerun_R": 6718,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5102220808,
+   "kind": "hardest",
+   "R": 434345,
+   "v": "PEEL",
+   "rerun_R": 434345,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3378438466,
+   "kind": "hardest",
+   "R": 431548,
+   "v": "PEEL",
+   "rerun_R": 431548,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4464244646,
+   "kind": "hardest",
+   "R": 393413,
+   "v": "PEEL",
+   "rerun_R": 393413,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5331817163,
+   "kind": "hardest",
+   "R": 393310,
+   "v": "PEEL",
+   "rerun_R": 393310,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5339091130,
+   "kind": "hardest",
+   "R": 383865,
+   "v": "PEEL",
+   "rerun_R": 383865,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 6446783461,
+   "kind": "hardest",
+   "R": 383468,
+   "v": "PEEL",
+   "rerun_R": 383468,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5339541584,
+   "kind": "hardest",
+   "R": 370091,
+   "v": "PEEL",
+   "rerun_R": 370091,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5339541598,
+   "kind": "hardest",
+   "R": 365005,
+   "v": "PEEL",
+   "rerun_R": 365005,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3733971060,
+   "kind": "hardest",
+   "R": 335420,
+   "v": "PEEL",
+   "rerun_R": 335420,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5340957901,
+   "kind": "hardest",
+   "R": 331052,
+   "v": "PEEL",
+   "rerun_R": 331052,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5102405608,
+   "kind": "hardest",
+   "R": 330144,
+   "v": "PEEL",
+   "rerun_R": 330144,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5038184824,
+   "kind": "hardest",
+   "R": 329727,
+   "v": "PEEL",
+   "rerun_R": 329727,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5038184838,
+   "kind": "hardest",
+   "R": 328761,
+   "v": "PEEL",
+   "rerun_R": 328761,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3377052562,
+   "kind": "hardest",
+   "R": 328209,
+   "v": "PEEL",
+   "rerun_R": 328209,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4364904302,
+   "kind": "hardest",
+   "R": 324386,
+   "v": "PEEL",
+   "rerun_R": 324386,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 4462442864,
+   "kind": "hardest",
+   "R": 323039,
+   "v": "PEEL",
+   "rerun_R": 323039,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 5343660613,
+   "kind": "hardest",
+   "R": 322058,
+   "v": "PEEL",
+   "rerun_R": 322058,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3375516318,
+   "kind": "hardest",
+   "R": 317323,
+   "v": "PEEL",
+   "rerun_R": 317323,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3375634382,
+   "kind": "hardest",
+   "R": 316174,
+   "v": "PEEL",
+   "rerun_R": 316174,
+   "rerun_v": "PEEL",
+   "equal": true
+  },
+  {
+   "id": 3288314094,
+   "kind": "hardest",
+   "R": 315942,
+   "v": "PEEL",
+   "rerun_R": 315942,
+   "rerun_v": "PEEL",
+   "equal": true
+  }
+ ],
+ "ledger_cpu_s": {
+  "a2_rerun": 2051.72,
+  "a2_phys": 28.46,
+  "a2_py_audit": 1081.79,
+  "a2_indep_3200978026": 6.35,
+  "a2_indep_4981244095": 15.99,
+  "a2_indep_5042334286": 1.35,
+  "a2_indep_2982105497": 8.52,
+  "a2_indep_4465200966": 2.3,
+  "a2_indep_5037589493": 8.94,
+  "a2_indep_3385331461": 6.59,
+  "a2_indep_2852144259": 1.54,
+  "a2_indep_4953658431": 2.13,
+  "a2_indep_2965343161": 9.88,
+  "a2_indep_3071572262": 4.28,
+  "a2_indep_5029527148": 6.06,
+  "a2_indep_5858710404": 6.32,
+  "a2_indep_5040467371": 8.31,
+  "a2_indep_6434055884": 5.12,
+  "a2_indep_4452830041": 4.09,
+  "a2_indep_6427671263": 1.73,
+  "a2_indep_4229748924": 2.86,
+  "a2_indep_3212243810": 2.64,
+  "a2_indep_5042014753": 3.94,
+  "a2_indep_5340375994": 8.57,
+  "a2_indep_478792310": 1.61,
+  "a2_indep_4375107722": 20.93,
+  "a2_indep_4365434067": 14.62,
+  "a2_indep_3474973968": 2.68,
+  "a2_indep_3419437740": 2.0,
+  "a2_indep_4984633686": 2.53,
+  "a2_indep_3202541368": 6.19,
+  "a2_indep_4364914544": 3.51,
+  "a2_indep_2659930727": 0.9,
+  "a2_indep_5102220808": 70.41,
+  "a2_indep_3378438466": 70.76,
+  "a2_indep_4464244646": 60.56,
+  "a2_indep_5331817163": 58.62,
+  "a2_indep_5339091130": 56.52,
+  "a2_indep_6446783461": 56.62,
+  "a2_indep_5339541584": 53.55,
+  "a2_indep_5339541598": 52.91,
+  "a2_indep_3733971060": 46.17,
+  "a2_indep_5340957901": 43.71,
+  "a2_indep_5102405608": 44.26,
+  "a2_indep_5038184824": 46.0,
+  "a2_indep_5038184838": 44.61,
+  "a2_indep_3377052562": 43.97,
+  "a2_indep_4364904302": 42.19,
+  "a2_indep_4462442864": 44.16,
+  "a2_indep_5343660613": 43.98,
+  "a2_indep_3375516318": 39.64,
+  "a2_indep_3375634382": 39.61,
+  "a2_indep_3288314094": 38.99
+ },
+ "status": "PASS",
+ "evidence": "LOCAL: 17,470/17,470 rows run in-process (d12_ss5_full.json) + this 50-row audit (C++ rerun from an ID list, plain-Python family rebuild, independent peeler, physical replay); full independent verification of all rows and removal of the sigtab dependency remain before LOCAL_CERTIFIED; no global claim"
+}

@@ -1,0 +1,353 @@
+{
+ "definition": "SwitchSafe_6_complete(c) = SwitchSafe_6_full(c) (E023) u {k_eff = 1 layer-6 masks: SAFE or SWITCH_SAFE}",
+ "path_taken": "mirror",
+ "partial_codes": [],
+ "verdict_files": 49,
+ "duplicate_verdicts": 0,
+ "codes": {
+  "0": {
+   "keff1_masks": 10704,
+   "verdicts": {
+    "SWITCH_SAFE": 5728,
+    "UNSAFE_UNDISCHARGED": 4976
+   },
+   "missing": 0,
+   "extra": 0,
+   "new_masks": 5728,
+   "new_noncanonical": 0,
+   "new_not_layer6": 0,
+   "new_overlap_ss6_full": 0,
+   "ss6_full": 32334,
+   "ss6_complete_before_closure": 38062,
+   "dropped_by_symmetry_closure": [],
+   "ss6_complete": 38062,
+   "good_le6": 43086,
+   "layer6": 36510,
+   "layer6_in_complete": 31486,
+   "layer6_undischarged_keff1": 4976,
+   "layer6_not_in_complete": 5024,
+   "unstreamed_unknown": 0,
+   "complete": true,
+   "source": [
+    "b2s_c0_00.tsv",
+    "b2s_c0_01.tsv",
+    "b2s_c0_02.tsv",
+    "..."
+   ],
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code0.txt",
+   "sha256": "11591e843ccfd4f4a22ce872b8e56d3de67def1c83cd6dec4be39131d12ddb22"
+  },
+  "18": {
+   "keff1_masks": 12656,
+   "verdicts": {
+    "SWITCH_SAFE": 8792,
+    "UNSAFE_UNDISCHARGED": 3864
+   },
+   "missing": 0,
+   "extra": 0,
+   "new_masks": 8792,
+   "new_noncanonical": 0,
+   "new_not_layer6": 0,
+   "new_overlap_ss6_full": 0,
+   "ss6_full": 31128,
+   "ss6_complete_before_closure": 39920,
+   "dropped_by_symmetry_closure": [],
+   "ss6_complete": 39920,
+   "good_le6": 43792,
+   "layer6": 38666,
+   "layer6_in_complete": 34794,
+   "layer6_undischarged_keff1": 3864,
+   "layer6_not_in_complete": 3872,
+   "unstreamed_unknown": 0,
+   "complete": true,
+   "source": [
+    "b2s_c18_00.tsv",
+    "b2s_c18_01.tsv",
+    "b2s_c18_02.tsv",
+    "..."
+   ],
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code18.txt",
+   "sha256": "ed3ce06cf33ccaf2fc6c9e8627e8f7c4c5268d7be6f6a151a398a05331f5e058"
+  },
+  "28": {
+   "keff1_masks": 11352,
+   "verdicts": {
+    "SWITCH_SAFE": 5476,
+    "UNSAFE_UNDISCHARGED": 5876
+   },
+   "missing": 0,
+   "extra": 0,
+   "new_masks": 5476,
+   "new_noncanonical": 0,
+   "new_not_layer6": 0,
+   "new_overlap_ss6_full": 0,
+   "ss6_full": 29154,
+   "ss6_complete_before_closure": 34630,
+   "dropped_by_symmetry_closure": [
+    "02e7d9",
+    "0b8e67",
+    "2c8f17",
+    "423fd4"
+   ],
+   "ss6_complete": 34626,
+   "good_le6": 40514,
+   "layer6": 34914,
+   "layer6_in_complete": 29026,
+   "layer6_undischarged_keff1": 5876,
+   "layer6_not_in_complete": 5888,
+   "unstreamed_unknown": 0,
+   "complete": true,
+   "source": [
+    "b2t_c28_00.tsv",
+    "b2t_c28_01.tsv",
+    "b2t_c28_02.tsv",
+    "..."
+   ],
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code28.txt",
+   "sha256": "63554bbfb93091ef285ed57f1a3bfa865d92d50863748f122c85455d2a4bf4dc"
+  },
+  "46": {
+   "keff1_masks": 23424,
+   "verdicts": {
+    "SWITCH_SAFE": 23408,
+    "UNSAFE_UNDISCHARGED": 16
+   },
+   "missing": 0,
+   "extra": 0,
+   "new_masks": 23408,
+   "new_noncanonical": 0,
+   "new_not_layer6": 0,
+   "new_overlap_ss6_full": 0,
+   "ss6_full": 56122,
+   "ss6_complete_before_closure": 79530,
+   "dropped_by_symmetry_closure": [],
+   "ss6_complete": 79530,
+   "good_le6": 79546,
+   "layer6": 70932,
+   "layer6_in_complete": 70916,
+   "layer6_undischarged_keff1": 16,
+   "layer6_not_in_complete": 16,
+   "unstreamed_unknown": 0,
+   "complete": true,
+   "source": [
+    "b2s_c46_00.tsv",
+    "b2s_c46_01.tsv",
+    "b2s_c46_02.tsv",
+    "..."
+   ],
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code46.txt",
+   "sha256": "c704d09c8727bbb692e47b9ed54879a3340fc19218e7bcc880f1c0a5f1a0a258"
+  },
+  "54": {
+   "keff1_masks": 11352,
+   "verdicts": {
+    "SWITCH_SAFE": 5476,
+    "UNSAFE_UNDISCHARGED": 5876
+   },
+   "missing": 0,
+   "extra": 0,
+   "new_masks": 5476,
+   "new_noncanonical": 0,
+   "new_not_layer6": 0,
+   "new_overlap_ss6_full": 0,
+   "ss6_full": 29154,
+   "ss6_complete_before_closure": 34630,
+   "dropped_by_symmetry_closure": [
+    "1efc12",
+    "3814fe",
+    "3dbe04",
+    "4bf348"
+   ],
+   "ss6_complete": 34626,
+   "good_le6": 40514,
+   "layer6": 34914,
+   "layer6_in_complete": 29026,
+   "layer6_undischarged_keff1": 5876,
+   "layer6_not_in_complete": 5888,
+   "unstreamed_unknown": 0,
+   "complete": true,
+   "source": [
+    "derived_code54.tsv"
+   ],
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code54.txt",
+   "sha256": "09d484e36ac7ec3a386ec09d5d31b3416ac4e54ebdf82038a17a854802dd2295"
+  },
+  "56": {
+   "keff1_masks": 12656,
+   "verdicts": {
+    "SWITCH_SAFE": 8792,
+    "UNSAFE_UNDISCHARGED": 3864
+   },
+   "missing": 0,
+   "extra": 0,
+   "new_masks": 8792,
+   "new_noncanonical": 0,
+   "new_not_layer6": 0,
+   "new_overlap_ss6_full": 0,
+   "ss6_full": 31128,
+   "ss6_complete_before_closure": 39920,
+   "dropped_by_symmetry_closure": [],
+   "ss6_complete": 39920,
+   "good_le6": 43792,
+   "layer6": 38666,
+   "layer6_in_complete": 34794,
+   "layer6_undischarged_keff1": 3864,
+   "layer6_not_in_complete": 3872,
+   "unstreamed_unknown": 0,
+   "complete": true,
+   "source": [
+    "derived_code56.tsv"
+   ],
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code56.txt",
+   "sha256": "4cf02a6a7a31d5f770b72ec0d03ad7c8e34c53fdd9ec169424079a59be3cbb6f"
+  }
+ },
+ "symmetry_closure": {
+  "relations": 192,
+  "relations_per_pair": {
+   "0->0": 32,
+   "18->18": 16,
+   "28->28": 16,
+   "46->46": 32,
+   "54->54": 16,
+   "56->56": 16,
+   "18->56": 16,
+   "28->54": 16,
+   "54->28": 16,
+   "56->18": 16
+  },
+  "rounds": 2,
+  "violated_relations": {
+   "28->28": 8,
+   "28->54": 8,
+   "54->28": 8,
+   "54->54": 8
+  },
+  "removed": {
+   "0": 0,
+   "18": 0,
+   "28": 4,
+   "46": 0,
+   "54": 4,
+   "56": 0
+  }
+ },
+ "mirror_map": {
+  "chosen": {
+   "k": 2,
+   "proper": 1,
+   "dir": "p"
+  },
+  "candidates": 16,
+  "families_checked": [
+   "Good_le0",
+   "Good_le1",
+   "Good_le2",
+   "Good_le3",
+   "Good_le4",
+   "Good_le5",
+   "Good_le6",
+   "SS5",
+   "SS6_full",
+   "keff1_layer6"
+  ],
+  "streamed_verdict_rows": {
+   "18": 26010,
+   "56": 26010,
+   "28": 23562,
+   "54": 23562
+  },
+  "status": "PASS"
+ },
+ "mirror_direct_check": {
+  "checked": 200,
+  "equal": 200,
+  "by_code": {
+   "54": {
+    "checked": 100,
+    "equal": 100,
+    "verdicts": {
+     "SWITCH_SAFE": 50,
+     "UNSAFE_UNDISCHARGED": 50
+    }
+   },
+   "56": {
+    "checked": 100,
+    "equal": 100,
+    "verdicts": {
+     "SWITCH_SAFE": 69,
+     "UNSAFE_UNDISCHARGED": 31
+    }
+   }
+  },
+  "status": "PASS"
+ },
+ "mirror_equal_final_sets": {
+  "18->56": true,
+  "28->54": true
+ },
+ "ledger_cpu_s": {
+  "s3_build": 301.62,
+  "b_masks": 0.16,
+  "b1_calib": 320.66,
+  "b1_calib_t4": 161.58,
+  "b2_mirror_find": 7.93,
+  "b2_batch_c0_00": 13671.2,
+  "b2_b2s_c0_00": 3460.24,
+  "b2_b2s_c0_01": 3244.5,
+  "b2_b2s_c0_02": 2922.19,
+  "b2_b2s_c0_03": 3406.75,
+  "b2_b2s_c0_04": 596.21,
+  "b2_b2s_c46_00": 1487.97,
+  "b2_b2s_c46_01": 1593.62,
+  "b2_b2s_c46_02": 1565.33,
+  "b2_b2s_c46_03": 1619.82,
+  "b2_b2s_c46_04": 1605.66,
+  "b2_b2s_c46_05": 1643.35,
+  "b2_b2s_c46_06": 1677.02,
+  "b2_b2s_c46_07": 1698.5,
+  "b2_b2s_c46_08": 1638.73,
+  "b2_b2s_c46_09": 1575.97,
+  "b2_b2s_c46_10": 1539.57,
+  "b2_b2s_c46_11": 1526.21,
+  "b2_b2s_c46_12_lost": 1804.0,
+  "b2_b2s_c46_12": 1541.42,
+  "b2_b2s_c46_13": 1509.41,
+  "b2_b2s_c46_14": 1625.3,
+  "b2_b2s_c46_15": 1041.38,
+  "b2_b2s_c18_00": 3037.86,
+  "b2_b2s_c18_01": 2974.55,
+  "b2_b2s_c18_02": 2911.62,
+  "b2_b2s_c18_03": 2813.48,
+  "b2_b2s_c18_04": 3263.15,
+  "b2_b2s_c18_05": 3261.92,
+  "b2_b2s_c18_06": 2715.47,
+  "b2_b2s_c18_07": 2861.21,
+  "b2_b2s_c18_08": 1374.0,
+  "b3_phys": 24.41,
+  "b2_b2t_c28_00": 1446.85,
+  "b2_b2t_c28_01": 1575.31,
+  "b2_b2t_c28_02": 1552.07,
+  "b2_b2t_c28_03": 1409.66,
+  "b2_b2t_c28_04": 1283.86,
+  "b2_b2t_c28_05": 1304.19,
+  "b2_b2t_c28_06": 1111.15,
+  "b2_b2t_c28_07": 1326.12,
+  "b2_b2t_c28_08": 1368.89,
+  "b2_b2t_c28_09": 1266.0,
+  "b2_b2t_c28_10": 1044.79,
+  "b2_b2t_c28_11": 1217.83,
+  "b2_b2t_c28_12": 1374.34,
+  "b2_b2t_c28_13": 1459.55,
+  "b2_b2t_c28_14": 1579.58,
+  "b2_b2t_c28_15": 296.83,
+  "b2_mirror_derive": 0.01,
+  "b2_mirror_derive2": 0.12,
+  "b2_mirror_check200": 388.24,
+  "b2_mirror_cmp": 0.04,
+  "b2_ss6_complete": 0.39
+ },
+ "ledger_cpu_total_s": 101029.8,
+ "status": "PASS",
+ "evidence": "LOCAL (C++ build/e023/switch_stream, uncapped, per-mask verdicts; mirror-derived codes validated on all families and streamed verdicts plus 200 direct masks; physical replay in switchsafe6_complete_phys.json); no global claim"
+}

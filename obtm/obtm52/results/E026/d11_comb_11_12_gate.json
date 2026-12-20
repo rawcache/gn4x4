@@ -1,0 +1,272 @@
+{
+ "experiment": "E026-C2 depth-11 combined family F_comb = U_11(x; SwitchSafe_6_full) u U_12(x; SS5)",
+ "tool": "build/e026/d11_comb comb, two processes (E26_PASS = 1: SS6_full table, R11; E26_PASS = 2: SS5 table, 12-move hits, peel)",
+ "rows_seed": 20261212,
+ "rows": 1000,
+ "rows_identical_to_e023": true,
+ "t_peel_s": 60,
+ "node_cap": 5000000,
+ "budget": "11 + SwitchSafe_6_full (<= 6) and 12 + SS5 (<= 5): stage 1+2 <= 17, stage 3 <= 15 by B16 escape (<= 16 for Good_<=5 / Good_<=4 parts)",
+ "twelve_move_paths": "every 7-step path 11 -> 5 with exactly one sideways step (s = 0..6), then a 5-move signature word of the depth-5 class",
+ "tables": {
+  "SS6full": {
+   "root": "artifacts/E023/switchsafe6full/d6",
+   "move_squares_g6": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+   "target_covariance_g6": "864/864",
+   "U5_g6": {
+    "classes": 54523,
+    "bytes": 9215259368,
+    "build_wall_s": 7.58538,
+    "good_sizes": [
+     32334,
+     31128,
+     29154,
+     56122,
+     29154,
+     31128
+    ],
+    "coverage": {
+     "min": 46078,
+     "p10": 46900,
+     "median": 73794,
+     "p90": 165798,
+     "max": 1312232
+    },
+    "residual_median": 1278284,
+    "classes_residual_lt_1024": 0
+   }
+  },
+  "SS5": {
+   "root": "artifacts/E026/ss5/d5",
+   "move_squares_g5": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+   "target_covariance_g5": "864/864",
+   "U5_g5": {
+    "classes": 54523,
+    "bytes": 9215259368,
+    "build_wall_s": 0.881413,
+    "good_sizes": [
+     2616,
+     2234,
+     2456,
+     3454,
+     2456,
+     2234
+    ],
+    "coverage": {
+     "min": 3402,
+     "p10": 3686,
+     "median": 4774,
+     "p90": 13295,
+     "max": 354506
+    },
+    "residual_median": 1347304,
+    "classes_residual_lt_1024": 0
+   }
+  }
+ },
+ "selftests": {
+  "selftest_SS5": {
+   "bruteforce_classes": 20,
+   "signature_set_mismatches": 0,
+   "U5_bit_mismatches": 0,
+   "transport_cases": 20,
+   "transport_mismatches": 0
+  },
+  "path_selftest_12move_SS5": {
+   "sides": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "rows": 20,
+   "cases": 420,
+   "signatures": 7226,
+   "legality_bit_nonzero": 0,
+   "bitset_mismatches": 0,
+   "covered_bits_checked": 2798491
+  },
+  "path_selftest_11move_SS5": {
+   "sides": [
+    -1
+   ],
+   "rows": 10,
+   "cases": 30,
+   "signatures": 465,
+   "legality_bit_nonzero": 0,
+   "bitset_mismatches": 0,
+   "covered_bits_checked": 173859
+  },
+  "selftest_SS6full": {
+   "bruteforce_classes": 20,
+   "signature_set_mismatches": 0,
+   "U5_bit_mismatches": 0,
+   "transport_cases": 20,
+   "transport_mismatches": 0
+  },
+  "path_selftest_11move_SS6full": {
+   "sides": [
+    -1
+   ],
+   "rows": 10,
+   "cases": 50,
+   "signatures": 811,
+   "legality_bit_nonzero": 0,
+   "bitset_mismatches": 0,
+   "covered_bits_checked": 4049721
+  }
+ },
+ "transport_legality": "checked: 12-move path ends recomputed from the raw endpoint (no symmetry): every legality bit 0, row-frame bitsets equal to the transported table bitsets (C++ path self-tests); physical 10-cube check in Python",
+ "pass1_regression_vs_e023": {
+  "rows_equal_where_e023_R_ge_1024": 845,
+  "rows_le_where_e023_R_lt_1024": 155,
+  "violations": 0
+ },
+ "verdicts": {
+  "PIG": 961,
+  "PEEL": 39
+ },
+ "pig_11only": {
+  "count": 155,
+  "rate": 0.155,
+  "wilson95": [
+   0.133894,
+   0.178747
+  ]
+ },
+ "pig": {
+  "count": 961,
+  "rate": 0.961,
+  "wilson95": [
+   0.947131,
+   0.971341
+  ]
+ },
+ "e023_pig": {
+  "count": 155,
+  "rate": 0.155,
+  "wilson95": [
+   0.133894,
+   0.178747
+  ]
+ },
+ "pig_or_peel": {
+  "count": 1000,
+  "rate": 1.0,
+  "wilson95": [
+   0.996173,
+   1.0
+  ]
+ },
+ "transitions_vs_e023": {
+  "PEEL->PIG": 806,
+  "PIG->PIG": 155,
+  "TIMEOUT->PEEL": 3,
+  "PEEL->PEEL": 36
+ },
+ "non_pig_or_peel_rows": [],
+ "residual_R11": {
+  "n": 1000,
+  "min": 0,
+  "p25": 2569,
+  "median": 15472,
+  "p75": 59713,
+  "p95": 243866,
+  "max": 922323,
+  "mean": 53715.2
+ },
+ "residual_after_ii": {
+  "n": 1000,
+  "min": 0,
+  "p25": 364,
+  "median": 1640,
+  "p75": 5236,
+  "p95": 17850,
+  "max": 87212,
+  "mean": 4536.3
+ },
+ "residual_after_iii": {
+  "n": 1000,
+  "min": 0,
+  "p25": 1,
+  "median": 25,
+  "p75": 175,
+  "p95": 1750,
+  "max": 59241,
+  "mean": 470.2
+ },
+ "residual_comb": {
+  "n": 1000,
+  "min": 0,
+  "p25": 0,
+  "median": 4,
+  "p75": 46,
+  "p95": 804,
+  "max": 54320,
+  "mean": 275.4
+ },
+ "hits12_per_row": {
+  "n": 1000,
+  "min": 1075,
+  "p25": 3962,
+  "median": 5341,
+  "p75": 7107,
+  "p95": 11967,
+  "max": 41615,
+  "mean": 6041.2
+ },
+ "cost": {
+  "union_pig_ms_per_row": {
+   "n": 1000,
+   "min": 117.7,
+   "p25": 195.2,
+   "median": 225.4,
+   "p75": 256.4,
+   "p95": 316.6,
+   "max": 480.1,
+   "mean": 228.9
+  },
+  "peel_ms_per_row": {
+   "n": 1000,
+   "min": 0.0,
+   "p25": 0,
+   "median": 0.0,
+   "p75": 0,
+   "p95": 0,
+   "max": 774.9,
+   "mean": 3.3
+  },
+  "mean_union_pig_cpu_s_per_row": 0.2289,
+  "mean_peel_cpu_s_per_row": 0.0033,
+  "extrapolation_860M": {
+   "classes": 860329718,
+   "cores": 10,
+   "union_pig_cpu_s": 196925432,
+   "union_pig_wall_days_10_cores": 227.9,
+   "with_peel_cpu_s": 199735425,
+   "with_peel_wall_days_10_cores": 231.2,
+   "note": "per-row thread time (ms) of the sampled rows, tables loaded once; ignores symmetry quotients and any ordering of hits; TIMEOUT rows are counted at their 60 s cap"
+  },
+  "guarded_cpu_s": {
+   "pass1": 647.4,
+   "pass2": 750.5,
+   "killed_attempts": 1280.2
+  }
+ },
+ "phys_check": {
+  "file": "results/E026/d11_comb_phys_check.json",
+  "status": "PASS",
+  "cubes": 10,
+  "cubes_passed": 10,
+  "legal_cuts_compared": 10240,
+  "coverage_mismatches": 0,
+  "cuts_checked": 40,
+  "cuts_passed": 40,
+  "mutations": "5/5 rejected"
+ },
+ "evidence": "SAMPLED BENCHMARK (the 1,000 E022/E023 depth-11 rows); per-row verdicts exact for the sampled rows (single C++ implementation; 10 rows physically re-checked in Python); TIMEOUT rows are UNKNOWN",
+ "not_claimed": "No certificate for the depth-11 layer and no global bound: OBTM <= 52 stays unclaimed."
+}

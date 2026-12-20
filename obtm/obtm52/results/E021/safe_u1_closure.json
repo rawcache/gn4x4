@@ -1,0 +1,638 @@
+{
+ "experiment": "E021-B SafeU_1 closure at OBTM phase-1 depth 1 (budget 9-move prefix + 8-move stage 2)",
+ "method": "S = U^(7,S6) (U^(7) plus inherited 2+SafeGood_6); candidates U^(8) \\ U^(7,S6) scanned with build/e020/fast_safegood in descending signature multiplicity (batches of 20,000; caps SCAP=WCAP=4, K=16); family = S u SAFE; build/e014/bt7_pc peeling (UNSAT_PC iff core < 1,024, valid for both legality bits); indep_pc2_fast --stop-first on every UNSAT_PC family, both bits, node limit 3e10 (UNKNOWN at the limit, never UNSAT)",
+ "classes": [
+  {
+   "tag": "d1_z0",
+   "dense_id": 12,
+   "stabilizer": 1,
+   "U7": 165452,
+   "U7S6": 332688,
+   "U8": 683943,
+   "core_U7": 1159724,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 0,
+   "verdict_U7S6": "UNSAT_PC",
+   "residual_U7S6": 1019390,
+   "scanned": 0,
+   "safe": 0,
+   "SafeU1": 332688,
+   "core": 0,
+   "bt7_verdict": "UNSAT_PC",
+   "closure": "CLOSED_BY_INHERITANCE",
+   "indep": {
+    "bit0": {
+     "status": "UNKNOWN",
+     "nodes": 30000000001,
+     "residual": 1019390,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z0_U7S6_p0.out"
+    },
+    "bit0_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 30000000001,
+      "residual": 1019390,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z0_U7S6_p0.out"
+     }
+    ],
+    "bit1": {
+     "status": "UNKNOWN",
+     "nodes": 30000000001,
+     "residual": 1019390,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z0_U7S6_p1.out"
+    },
+    "bit1_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 30000000001,
+      "residual": 1019390,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z0_U7S6_p1.out"
+     }
+    ]
+   },
+   "label": "LOCAL_CERTIFIED (bt7_pc only; indep_pc2_fast UNKNOWN at its node limit)",
+   "cpu_s": 838.3
+  },
+  {
+   "tag": "d1_z1",
+   "dense_id": 16,
+   "stabilizer": 4,
+   "U7": 256386,
+   "U7S6": 500436,
+   "U8": 903916,
+   "core_U7": 1024,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 0,
+   "verdict_U7S6": "UNSAT_PC",
+   "residual_U7S6": 851642,
+   "scanned": 0,
+   "safe": 0,
+   "SafeU1": 500436,
+   "core": 0,
+   "bt7_verdict": "UNSAT_PC",
+   "closure": "CLOSED_BY_INHERITANCE",
+   "indep": {
+    "bit0": {
+     "status": "UNSAT",
+     "nodes": 122312549663,
+     "residual": 851642,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z1_U7S6_p0_big.out"
+    },
+    "bit0_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 30000000001,
+      "residual": 851642,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z1_U7S6_p0.out"
+     },
+     {
+      "status": "UNSAT",
+      "nodes": 122312549663,
+      "residual": 851642,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z1_U7S6_p0_big.out"
+     }
+    ],
+    "bit1": {
+     "status": "UNSAT",
+     "nodes": 122312549663,
+     "residual": 851642,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z1_U7S6_p1_big.out"
+    },
+    "bit1_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 30000000001,
+      "residual": 851642,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z1_U7S6_p1.out"
+     },
+     {
+      "status": "UNSAT",
+      "nodes": 122312549663,
+      "residual": 851642,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z1_U7S6_p1_big.out"
+     }
+    ]
+   },
+   "label": "LOCAL_CERTIFIED + INDEPENDENTLY VERIFIED (indep_pc2_fast UNSAT, both bits)",
+   "cpu_s": 575.4
+  },
+  {
+   "tag": "d1_z2",
+   "dense_id": 27295,
+   "stabilizer": 4,
+   "U7": 65834,
+   "U7S6": 155856,
+   "U8": 289584,
+   "core_U7": 1286156,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 1193454,
+   "verdict_U7S6": "CORE_NONEMPTY",
+   "residual_U7S6": 1196222,
+   "scanned": 133728,
+   "safe": 34114,
+   "unsafe": 99614,
+   "SafeU1": 189970,
+   "retention": 0.656,
+   "core": 1112620,
+   "bt7_verdict": "CORE_NONEMPTY",
+   "driver_verdict": "EXHAUSTED",
+   "candidates": 133728,
+   "batches_scanned": 7,
+   "optimistic": [],
+   "closure": "NOT_CLOSED",
+   "depth2_parents": {
+    "parents": 4,
+    "moves": 6,
+    "by_class": {
+     "d2_z1": 1,
+     "d2_z4": 1,
+     "d2_z13": 2,
+     "d2_z33": 2
+    }
+   },
+   "cpu_s": 7536.5
+  },
+  {
+   "tag": "d1_z3",
+   "dense_id": 27307,
+   "stabilizer": 2,
+   "U7": 66648,
+   "U7S6": 153475,
+   "U8": 379933,
+   "core_U7": 1285414,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 1184323,
+   "verdict_U7S6": "CORE_NONEMPTY",
+   "residual_U7S6": 1198603,
+   "scanned": 160000,
+   "safe": 60060,
+   "unsafe": 99940,
+   "SafeU1": 213535,
+   "retention": 0.562,
+   "core": 789,
+   "bt7_verdict": "UNSAT_PC",
+   "driver_verdict": "UNSAT_PC",
+   "candidates": 226458,
+   "batches_scanned": 8,
+   "optimistic": [
+    {
+     "batch": 1,
+     "family": 367519,
+     "unsafe_so_far": 12414,
+     "core": 175,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 3,
+     "family": 341641,
+     "unsafe_so_far": 38292,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 5,
+     "family": 311838,
+     "unsafe_so_far": 68095,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 7,
+     "family": 279993,
+     "unsafe_so_far": 99940,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    }
+   ],
+   "closure": "CLOSED_BY_SCAN",
+   "indep": {
+    "bit0": {
+     "status": "UNKNOWN",
+     "nodes": 10000000001,
+     "residual": 1138543,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z3_SafeU1_p0.out"
+    },
+    "bit0_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 10000000001,
+      "residual": 1138543,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z3_SafeU1_p0.out"
+     }
+    ],
+    "bit1": {
+     "status": "UNKNOWN",
+     "nodes": 10000000001,
+     "residual": 1138543,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z3_SafeU1_p1.out"
+    },
+    "bit1_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 10000000001,
+      "residual": 1138543,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z3_SafeU1_p1.out"
+     }
+    ]
+   },
+   "label": "LOCAL_CERTIFIED (bt7_pc only; indep_pc2_fast UNKNOWN at its node limit)",
+   "cpu_s": 14664.5
+  },
+  {
+   "tag": "d1_z4",
+   "dense_id": 27311,
+   "stabilizer": 4,
+   "U7": 126210,
+   "U7S6": 284334,
+   "U8": 601300,
+   "core_U7": 1225752,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 0,
+   "verdict_U7S6": "UNSAT_PC",
+   "residual_U7S6": 1067744,
+   "scanned": 0,
+   "safe": 0,
+   "SafeU1": 284334,
+   "core": 0,
+   "bt7_verdict": "UNSAT_PC",
+   "closure": "CLOSED_BY_INHERITANCE",
+   "indep": {
+    "bit0": {
+     "status": "UNKNOWN",
+     "nodes": 30000000001,
+     "residual": 1067744,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z4_U7S6_p0.out"
+    },
+    "bit0_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 30000000001,
+      "residual": 1067744,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z4_U7S6_p0.out"
+     }
+    ],
+    "bit1": {
+     "status": "UNKNOWN",
+     "nodes": 30000000001,
+     "residual": 1067744,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z4_U7S6_p1.out"
+    },
+    "bit1_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 30000000001,
+      "residual": 1067744,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z4_U7S6_p1.out"
+     }
+    ]
+   },
+   "label": "LOCAL_CERTIFIED (bt7_pc only; indep_pc2_fast UNKNOWN at its node limit)",
+   "cpu_s": 284.3
+  },
+  {
+   "tag": "d1_z5",
+   "dense_id": 362340839,
+   "stabilizer": 4,
+   "U7": 69916,
+   "U7S6": 159742,
+   "U8": 406120,
+   "core_U7": 1282138,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 1177092,
+   "verdict_U7S6": "CORE_NONEMPTY",
+   "residual_U7S6": 1192336,
+   "scanned": 160000,
+   "safe": 64072,
+   "unsafe": 95928,
+   "SafeU1": 223814,
+   "retention": 0.5511,
+   "core": 0,
+   "bt7_verdict": "UNSAT_PC",
+   "driver_verdict": "UNSAT_PC",
+   "candidates": 246378,
+   "batches_scanned": 8,
+   "optimistic": [
+    {
+     "batch": 1,
+     "family": 395637,
+     "unsafe_so_far": 10483,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 3,
+     "family": 371503,
+     "unsafe_so_far": 34617,
+     "core": 14,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 5,
+     "family": 341123,
+     "unsafe_so_far": 64997,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 7,
+     "family": 310192,
+     "unsafe_so_far": 95928,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    }
+   ],
+   "closure": "CLOSED_BY_SCAN",
+   "indep": {
+    "bit0": {
+     "status": "UNKNOWN",
+     "nodes": 10000000001,
+     "residual": 1128264,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z5_SafeU1_p0.out"
+    },
+    "bit0_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 10000000001,
+      "residual": 1128264,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z5_SafeU1_p0.out"
+     }
+    ],
+    "bit1": {
+     "status": "UNKNOWN",
+     "nodes": 10000000001,
+     "residual": 1128264,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z5_SafeU1_p1.out"
+    },
+    "bit1_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 10000000001,
+      "residual": 1128264,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z5_SafeU1_p1.out"
+     }
+    ]
+   },
+   "label": "LOCAL_CERTIFIED (bt7_pc only; indep_pc2_fast UNKNOWN at its node limit)",
+   "cpu_s": 7169.5
+  },
+  {
+   "tag": "d1_z6",
+   "dense_id": 362340847,
+   "stabilizer": 2,
+   "U7": 65852,
+   "U7S6": 150497,
+   "U8": 325199,
+   "core_U7": 1286202,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 1196837,
+   "verdict_U7S6": "CORE_NONEMPTY",
+   "residual_U7S6": 1201581,
+   "scanned": 174702,
+   "safe": 48029,
+   "unsafe": 126673,
+   "SafeU1": 198526,
+   "retention": 0.6105,
+   "core": 924403,
+   "bt7_verdict": "CORE_NONEMPTY",
+   "driver_verdict": "EXHAUSTED",
+   "candidates": 174702,
+   "batches_scanned": 9,
+   "optimistic": [
+    {
+     "batch": 1,
+     "family": 311430,
+     "unsafe_so_far": 13769,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 3,
+     "family": 282551,
+     "unsafe_so_far": 42648,
+     "core": 115,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 5,
+     "family": 247356,
+     "unsafe_so_far": 77843,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 7,
+     "family": 211905,
+     "unsafe_so_far": 113294,
+     "core": 107,
+     "verdict": "UNSAT_PC"
+    }
+   ],
+   "closure": "NOT_CLOSED",
+   "depth2_parents": {
+    "parents": 6,
+    "moves": 9,
+    "by_class": {
+     "d2_z15": 1,
+     "d2_z16": 1,
+     "d2_z23": 2,
+     "d2_z25": 1,
+     "d2_z39": 2,
+     "d2_z40": 2
+    }
+   },
+   "cpu_s": 10690.0
+  },
+  {
+   "tag": "d1_z7",
+   "dense_id": 362340857,
+   "stabilizer": 2,
+   "U7": 103930,
+   "U7S6": 233104,
+   "U8": 532522,
+   "core_U7": 1248036,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 0,
+   "verdict_U7S6": "UNSAT_PC",
+   "residual_U7S6": 1118974,
+   "scanned": 0,
+   "safe": 0,
+   "SafeU1": 233104,
+   "core": 0,
+   "bt7_verdict": "UNSAT_PC",
+   "closure": "CLOSED_BY_INHERITANCE",
+   "indep": {
+    "bit0": {
+     "status": "UNKNOWN",
+     "nodes": 30000000001,
+     "residual": 1118974,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z7_U7S6_p0.out"
+    },
+    "bit0_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 30000000001,
+      "residual": 1118974,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z7_U7S6_p0.out"
+     }
+    ],
+    "bit1": {
+     "status": "UNKNOWN",
+     "nodes": 30000000001,
+     "residual": 1118974,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z7_U7S6_p1.out"
+    },
+    "bit1_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 30000000001,
+      "residual": 1118974,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z7_U7S6_p1.out"
+     }
+    ]
+   },
+   "label": "LOCAL_CERTIFIED (bt7_pc only; indep_pc2_fast UNKNOWN at its node limit)",
+   "cpu_s": 545.5
+  },
+  {
+   "tag": "d1_z8",
+   "dense_id": 362340861,
+   "stabilizer": 4,
+   "U7": 64742,
+   "U7S6": 140811,
+   "U8": 356345,
+   "core_U7": 1287312,
+   "verdict_U7": "CORE_NONEMPTY",
+   "core_U7S6": 1203507,
+   "verdict_U7S6": "CORE_NONEMPTY",
+   "residual_U7S6": 1211267,
+   "scanned": 160000,
+   "safe": 62669,
+   "unsafe": 97331,
+   "SafeU1": 203480,
+   "retention": 0.571,
+   "core": 0,
+   "bt7_verdict": "UNSAT_PC",
+   "driver_verdict": "UNSAT_PC",
+   "candidates": 215534,
+   "batches_scanned": 8,
+   "optimistic": [
+    {
+     "batch": 1,
+     "family": 344350,
+     "unsafe_so_far": 11995,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 3,
+     "family": 318925,
+     "unsafe_so_far": 37420,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 5,
+     "family": 290036,
+     "unsafe_so_far": 66309,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    },
+    {
+     "batch": 7,
+     "family": 259014,
+     "unsafe_so_far": 97331,
+     "core": 0,
+     "verdict": "UNSAT_PC"
+    }
+   ],
+   "closure": "CLOSED_BY_SCAN",
+   "indep": {
+    "bit0": {
+     "status": "UNKNOWN",
+     "nodes": 10000000001,
+     "residual": 1148598,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z8_SafeU1_p0.out"
+    },
+    "bit0_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 10000000001,
+      "residual": 1148598,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z8_SafeU1_p0.out"
+     }
+    ],
+    "bit1": {
+     "status": "UNKNOWN",
+     "nodes": 10000000001,
+     "residual": 1148598,
+     "uncovered_pairings_counted": 0,
+     "file": "artifacts/E021/indep/d1_z8_SafeU1_p1.out"
+    },
+    "bit1_runs": [
+     {
+      "status": "UNKNOWN",
+      "nodes": 10000000001,
+      "residual": 1148598,
+      "uncovered_pairings_counted": 0,
+      "file": "artifacts/E021/indep/d1_z8_SafeU1_p1.out"
+     }
+    ]
+   },
+   "label": "LOCAL_CERTIFIED (bt7_pc only; indep_pc2_fast UNKNOWN at its node limit)",
+   "cpu_s": 8462.2
+  }
+ ],
+ "summary": {
+  "classes": 9,
+  "closed": 7,
+  "not_closed": 2,
+  "closed_tags": [
+   "d1_z0",
+   "d1_z1",
+   "d1_z3",
+   "d1_z4",
+   "d1_z5",
+   "d1_z7",
+   "d1_z8"
+  ],
+  "independent_confirmation": [
+   "d1_z0:UNKNOWN",
+   "d1_z1:UNSAT",
+   "d1_z3:UNKNOWN",
+   "d1_z4:UNKNOWN",
+   "d1_z5:UNKNOWN",
+   "d1_z7:UNKNOWN",
+   "d1_z8:UNKNOWN"
+  ]
+ },
+ "evidence_label": "closed classes: LOCAL_CERTIFIED (bt7_pc core peeling; family words audited physically: 80 depth-10 cube replays on geom and cube3d); independent indep_pc2_fast confirmation UNKNOWN (node limits) for at least one closed class.  SafeU_1 is NOT closed at depth 1 (2 of 9 classes open), so no depth-10 statement follows.",
+ "not_claimed": "OBTM <= 52 globally; depth 11 remains open regardless"
+}

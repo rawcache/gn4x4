@@ -1,0 +1,3 @@
+from	to	cpu_s	reason
+E015-B	E015-A	2000	peel calibration rerun: v1 read the calling thread's CPU clock, which misses upc::peel's worker thread (per-row costs undercounted; verdicts valid); rerun buckets <650k, 650k-750k, 750k-850k with row-wall cost
+E015-C	E015-B	800	OBTM bench rerun with seeded-shuffle row order + full gather pass (the id-ordered run's deadline subsample was not uniform) plus the indep_pc2_fast audit

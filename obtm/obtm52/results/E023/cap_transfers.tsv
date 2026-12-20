@@ -1,0 +1,2 @@
+from	to	cpu_s	reason
+E023-B	E023-A	9000	A: bt7_pc gives no progress output and the Opt_7(0) peel was killed at its 700 CPU-s job cap (UNKNOWN); one full layer-7 peel costs ~1,800-2,500 CPU-s (E022 code-18 peel 1,822), so 3 oracle peels (+ Good_<=7 fallbacks) cannot fit the directive estimate of 3,000; deviation from the directive Stage A figure, disclosed in the report

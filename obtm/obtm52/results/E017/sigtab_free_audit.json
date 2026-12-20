@@ -1,0 +1,422 @@
+{
+ "r54_kTargetRanks": [
+  0,
+  9,
+  14,
+  23,
+  27,
+  28
+ ],
+ "sigtab_file": "artifacts/byun/main/P1_53_OBTM_verification/sigtab.bin",
+ "sigtab_targets": 18,
+ "targets": [
+  {
+   "t": 0,
+   "raw": 0,
+   "sigtab_raw": 0,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    4,
+    5,
+    6,
+    7,
+    16,
+    17,
+    18,
+    19
+   ],
+   "code": 0,
+   "sigtab_code": 0,
+   "sigtab_rho_equals_wing_action_of": [
+    7,
+    16
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 4
+  },
+  {
+   "t": 1,
+   "raw": 18,
+   "sigtab_raw": 18,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    4,
+    7,
+    16,
+    19
+   ],
+   "code": 54,
+   "sigtab_code": 54,
+   "sigtab_rho_equals_wing_action_of": [
+    7,
+    16
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 4
+  },
+  {
+   "t": 2,
+   "raw": 28,
+   "sigtab_raw": 28,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    4,
+    7,
+    16,
+    19
+   ],
+   "code": 56,
+   "sigtab_code": 56,
+   "sigtab_rho_equals_wing_action_of": [
+    7,
+    16
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 4
+  },
+  {
+   "t": 3,
+   "raw": 46,
+   "sigtab_raw": 46,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    4,
+    5,
+    6,
+    7,
+    16,
+    17,
+    18,
+    19
+   ],
+   "code": 46,
+   "sigtab_code": 46,
+   "sigtab_rho_equals_wing_action_of": [
+    7,
+    16
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 4
+  },
+  {
+   "t": 4,
+   "raw": 54,
+   "sigtab_raw": 54,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    4,
+    7,
+    16,
+    19
+   ],
+   "code": 18,
+   "sigtab_code": 18,
+   "sigtab_rho_equals_wing_action_of": [
+    7,
+    16
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 4
+  },
+  {
+   "t": 5,
+   "raw": 56,
+   "sigtab_raw": 56,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    4,
+    7,
+    16,
+    19
+   ],
+   "code": 28,
+   "sigtab_code": 28,
+   "sigtab_rho_equals_wing_action_of": [
+    7,
+    16
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 4
+  },
+  {
+   "t": 6,
+   "raw": 5796841050,
+   "sigtab_raw": 5796841050,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "code": 0,
+   "sigtab_code": 0,
+   "sigtab_rho_equals_wing_action_of": [
+    10,
+    14
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 8
+  },
+  {
+   "t": 7,
+   "raw": 5796841068,
+   "sigtab_raw": 5796841068,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    9,
+    10,
+    13,
+    14
+   ],
+   "code": 18,
+   "sigtab_code": 18,
+   "sigtab_rho_equals_wing_action_of": [
+    10,
+    14
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 9
+  },
+  {
+   "t": 8,
+   "raw": 5796841078,
+   "sigtab_raw": 5796841078,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    9,
+    10,
+    13,
+    14
+   ],
+   "code": 28,
+   "sigtab_code": 28,
+   "sigtab_rho_equals_wing_action_of": [
+    10,
+    14
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 9
+  },
+  {
+   "t": 9,
+   "raw": 5796841096,
+   "sigtab_raw": 5796841096,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "code": 46,
+   "sigtab_code": 46,
+   "sigtab_rho_equals_wing_action_of": [
+    10,
+    14
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 8
+  },
+  {
+   "t": 10,
+   "raw": 5796841104,
+   "sigtab_raw": 5796841104,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    9,
+    10,
+    13,
+    14
+   ],
+   "code": 54,
+   "sigtab_code": 54,
+   "sigtab_rho_equals_wing_action_of": [
+    10,
+    14
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 9
+  },
+  {
+   "t": 11,
+   "raw": 5796841106,
+   "sigtab_raw": 5796841106,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    9,
+    10,
+    13,
+    14
+   ],
+   "code": 56,
+   "sigtab_code": 56,
+   "sigtab_rho_equals_wing_action_of": [
+    10,
+    14
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 9
+  },
+  {
+   "t": 12,
+   "raw": 331292461500,
+   "sigtab_raw": 331292461500,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23
+   ],
+   "code": 0,
+   "sigtab_code": 0,
+   "sigtab_rho_equals_wing_action_of": [
+    23
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 0
+  },
+  {
+   "t": 13,
+   "raw": 331292461518,
+   "sigtab_raw": 331292461518,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    0,
+    3,
+    20,
+    23
+   ],
+   "code": 18,
+   "sigtab_code": 18,
+   "sigtab_rho_equals_wing_action_of": [
+    23
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 0
+  },
+  {
+   "t": 14,
+   "raw": 331292461528,
+   "sigtab_raw": 331292461528,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    0,
+    3,
+    20,
+    23
+   ],
+   "code": 28,
+   "sigtab_code": 28,
+   "sigtab_rho_equals_wing_action_of": [
+    23
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 0
+  },
+  {
+   "t": 15,
+   "raw": 331292461546,
+   "sigtab_raw": 331292461546,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    0,
+    1,
+    2,
+    3,
+    20,
+    21,
+    22,
+    23
+   ],
+   "code": 46,
+   "sigtab_code": 46,
+   "sigtab_rho_equals_wing_action_of": [
+    23
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 0
+  },
+  {
+   "t": 16,
+   "raw": 331292461554,
+   "sigtab_raw": 331292461554,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    0,
+    3,
+    20,
+    23
+   ],
+   "code": 54,
+   "sigtab_code": 54,
+   "sigtab_rho_equals_wing_action_of": [
+    23
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 0
+  },
+  {
+   "t": 17,
+   "raw": 331292461556,
+   "sigtab_raw": 331292461556,
+   "candidates_axis_frame": 8,
+   "candidates_with_code": [
+    0,
+    3,
+    20,
+    23
+   ],
+   "code": 56,
+   "sigtab_code": 56,
+   "sigtab_rho_equals_wing_action_of": [
+    23
+   ],
+   "rho_wing_even": true,
+   "chosen_rotation_cube3d": 0
+  }
+ ],
+ "raw_ids_equal_sigtab": 18,
+ "codes_reproduced": 18,
+ "sigtab_rho_is_wing_action_of_a_cube3d_frame_rotation": 18,
+ "frame_rotation_candidates_per_target": [
+  4,
+  8
+ ],
+ "all_candidate_rho_even": true,
+ "rotation_wing_actions_even": 24,
+ "chosen_rho_equals_sigtab_rho": 0,
+ "improper_conj_bt81": 1944,
+ "good6_image_equal_to_sigtab_rho_image_over_all_code_matching_frames": "96/96",
+ "E3Rot_reflection_test": {
+  "cubes": 1000,
+  "d4h_reflections": 8,
+  "d4h_reflection_pass": 8000,
+  "other_reflection_pass": 272,
+  "other_reflection_tested": 16000,
+  "note": "E3.Rot is a colour-named predicate, invariant under conjugation exactly by the 8 R/L-fixing reflections (as E013 found for E3); for the other reflections the proof conjugates the stage-3 word and uses the next test"
+ },
+ "target_R_conjugation_test": {
+  "states": 1000,
+  "symmetries": 48,
+  "tested": 48000,
+  "in_R_up_to_rotation": 48000,
+  "legal_collapse": 48000
+ },
+ "c3_orbit_size": 29400,
+ "seconds": 66.6,
+ "status": "PASS"
+}

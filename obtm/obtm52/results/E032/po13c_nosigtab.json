@@ -1,0 +1,243 @@
+{
+ "experiment": "E032-A1 PO-13c re-verified on G4OBTM1 (no sigtab.bin)",
+ "tool": "build/e032/po13c_nosigtab (src/e032/po13c_nosigtab.cpp: E024 checks 1-4 unchanged + target check 5; refuses sigtab input paths; requires the G4OBTM1 magic)",
+ "inputs": {
+  "nib": "artifacts/E015/obtm_r54_depth.nib",
+  "nib_sha256": "28a9b10c0f5c29543b44cb75a9d6cbf7d7d36d8e68e206588d283d656b1b7002",
+  "nib_sha256_expected": "28a9b10c0f5c29543b44cb75a9d6cbf7d7d36d8e68e206588d283d656b1b7002",
+  "target_table": "artifacts/E028/obtm_clean_targets.bin",
+  "target_table_sha256": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e",
+  "target_table_sha256_expected": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e",
+  "symtab": "results/E013/sym_tables.txt",
+  "symtab_sha256": "0c0b3c6335ce27b4571d32d12f3f90ebad63f86f8186f88190aca1eaf03d6ab6"
+ },
+ "status_tool": "PASS",
+ "depth_counts": [
+  4,
+  9,
+  41,
+  406,
+  4421,
+  54523,
+  712560,
+  9349475,
+  118573717,
+  1242871835,
+  4670577531,
+  860329718,
+  17470
+ ],
+ "depth_counts_equal_published": true,
+ "depth0_ids": [
+  0,
+  8,
+  14,
+  18
+ ],
+ "depth1_ids": [
+  12,
+  16,
+  27295,
+  27307,
+  27311,
+  362340839,
+  362340847,
+  362340857,
+  362340861
+ ],
+ "d1_ids_matched": true,
+ "missing_descent_by_depth": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 0
+ },
+ "missing_descent_total": 0,
+ "classes_depth1_to_10": 6042144518,
+ "marked_from_classes": 1371566991,
+ "lipschitz_violations": 0,
+ "spot_check": "900/900",
+ "targets_depth0": "18/18",
+ "target_classes": [
+  0,
+  8,
+  14,
+  18
+ ],
+ "target_classes_equal_depth0_layer": true,
+ "LM_equal_r54_move_edges": "36/36",
+ "sym_centre_equal_r54": "48/48",
+ "identical_to_E024_sigtab_run": {
+  "depth_counts": true,
+  "depth0_ids": true,
+  "depth1_ids": true,
+  "missing_descent_by_depth": true,
+  "marked_from_classes": true,
+  "lipschitz_violations": true,
+  "classes_depth1_to_dmax": true,
+  "depth0": true,
+  "d1_missing": true,
+  "d1_extra": true,
+  "depth0_without_depth1_neighbour": true,
+  "depth1_without_depth0_neighbour": true
+ },
+ "family_checks": {
+  "E021_depth_words_rebuild": {
+   "tool": "build/e021/p2_depth_words on G4OBTM1 (cand 1:2,1:3,1:5,1:6,1:8)",
+   "fam_files": 900,
+   "fam_tree_sha256_orig": "b52882380166b20dbedade98604aba3803c4fbcce8ef78204e512b70ccc18fb2",
+   "fam_tree_sha256_clean": "b52882380166b20dbedade98604aba3803c4fbcce8ef78204e512b70ccc18fb2",
+   "fam_byte_identical": true,
+   "family_sizes_and_residuals_equal": true,
+   "selftests": {
+    "stabilizer_invariance": {
+     "checks": 90,
+     "failures": 0
+    },
+    "selftest_transport": {
+     "cases": 40,
+     "families_compared": 80,
+     "mismatches": 0
+    },
+    "obtm_nib_histogram_equal_published": "13/13",
+    "status": "PASS"
+   }
+  },
+  "E021_candidate_tables": {
+   "classes": 5,
+   "status": "PASS",
+   "M_word_pairs_equal": true,
+   "file": "results/E032/sigtab_free_cand_equivalence.json"
+  },
+  "E024_d3_sigs_and_ancestor_families": {
+   "tool": "build/e024/d3_sigs on G4OBTM1 + scripts/e024_ancestor.py build",
+   "d3_sigs_status": "PASS",
+   "depth2": {
+    "classes": 41,
+    "family_sha256_equal": 41,
+    "family_size_equal": 41,
+    "signature_count_equal": 14
+   },
+   "depth3": {
+    "classes": 50,
+    "family_sha256_equal": 50,
+    "family_size_equal": 50,
+    "signature_count_equal": 29
+   },
+   "d3_gate_rows_family_sha256_equal": "50/50"
+  },
+  "E022_d10_avoid_check": {
+   "experiment": "E032-A1 d10_avoid_check re-run on G4OBTM1",
+   "raw": "artifacts/E032/logs/d10_avoid_clean_raw.json",
+   "raw_sha256": "a363b67062bb31264dbe7250967139055425cc50f09040fefb46df3bae138222",
+   "target_table": "artifacts/E028/obtm_clean_targets.bin",
+   "target_table_sha256": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e",
+   "reference": "results/E022/d10_7class_reach.json",
+   "fields_compared": [
+    "depth",
+    "layer",
+    "unreachable",
+    "one_move_detour",
+    "needs_2plus_detour",
+    "candidates"
+   ],
+   "layers": [
+    {
+     "depth": 1,
+     "equal_to_E022": true,
+     "unreachable": 2,
+     "one_move_detour": 0,
+     "sample": "0/0"
+    },
+    {
+     "depth": 2,
+     "equal_to_E022": true,
+     "unreachable": 10,
+     "one_move_detour": 1,
+     "sample": "100/100"
+    },
+    {
+     "depth": 3,
+     "equal_to_E022": true,
+     "unreachable": 105,
+     "one_move_detour": 21,
+     "sample": "100/100"
+    },
+    {
+     "depth": 4,
+     "equal_to_E022": true,
+     "unreachable": 1110,
+     "one_move_detour": 246,
+     "sample": "100/100"
+    },
+    {
+     "depth": 5,
+     "equal_to_E022": true,
+     "unreachable": 13529,
+     "one_move_detour": 3100,
+     "sample": "100/100"
+    },
+    {
+     "depth": 6,
+     "equal_to_E022": true,
+     "unreachable": 175815,
+     "one_move_detour": 44528,
+     "sample": "100/100"
+    },
+    {
+     "depth": 7,
+     "equal_to_E022": true,
+     "unreachable": 2295543,
+     "one_move_detour": 720400,
+     "sample": "100/100"
+    },
+    {
+     "depth": 8,
+     "equal_to_E022": true,
+     "unreachable": 28499405,
+     "one_move_detour": 14111299,
+     "sample": "100/100"
+    },
+    {
+     "depth": 9,
+     "equal_to_E022": true,
+     "unreachable": 266427815,
+     "one_move_detour": 241931998,
+     "sample": "100/100"
+    },
+    {
+     "depth": 10,
+     "equal_to_E022": true,
+     "unreachable": 409092525,
+     "one_move_detour": 409082885,
+     "sample": "100/100"
+    }
+   ],
+   "closed_depth1": [
+    12,
+    16,
+    27307,
+    27311,
+    362340839,
+    362340857,
+    362340861
+   ],
+   "open_depth1": [
+    27295,
+    362340847
+   ],
+   "note": "diagnostic (geodesic reachability), not load-bearing for PO-13c",
+   "status": "PASS"
+  }
+ },
+ "consequence": "Every family input of the PO-13c chain that was built with sigtab is reproduced byte for byte from G4OBTM1 (U7 / U8 / U7S6 of all 9 depth-1 and 41 depth-2 classes; the depth-2 / depth-3 ancestor families), and the candidate tables carry the same physical (M, prefix word) pairs, so the E021 / E022 / E023 / E024 peels, SAFE scans and certificates computed from them apply unchanged.",
+ "checks_passed": "11/11",
+ "status": "PASS",
+ "evidence": "LOCAL_CERTIFIED (exhaustive over the nib, G4OBTM1 only); conditions of PO-13c unchanged (PO-13d, PO-15b, PO-9)"
+}

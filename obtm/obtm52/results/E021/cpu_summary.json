@@ -1,0 +1,29 @@
+{
+ "session_cpu_s": 91107.4,
+ "session_cap": 129600.0,
+ "stages": {
+  "E021-A": {
+   "cpu_s": 656.1,
+   "cap": 7200.0
+  },
+  "E021-B": {
+   "cpu_s": 82492.1,
+   "cap": 97000.0
+  },
+  "E021-C": {
+   "cpu_s": 6829.6,
+   "cap": 18200.0
+  },
+  "E021-D": {
+   "cpu_s": 1129.4,
+   "cap": 7200.0
+  },
+  "TEST": {
+   "cpu_s": 0.1,
+   "cap": 0
+  }
+ },
+ "killed_job_upper_bound_rows": [
+  "bt7_d1_z3_004_killed_upper_bound"
+ ]
+}

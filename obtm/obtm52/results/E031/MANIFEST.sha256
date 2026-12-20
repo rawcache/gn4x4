@@ -1,0 +1,31 @@
+# E031 results (sha256). Git-ignored artifacts kept under artifacts/E031 are listed with an artifacts/ prefix.
+# cpu_ledger.tsv is not listed: the guard appends rows after every step (including this one); it is git-tracked.
+# Per-chunk certificates under artifacts/E031/d11/chunk_* are not listed individually; the ledger (listed) records each chunk's
+# record hashes and verification, and results/E031/d11_census.json records the census over all of them.
+# artifacts/E031/c/test2* and artifacts/E031/c/t are pre-production tool tests and are not listed.
+7e00ee8ceb61a3f0c801dce80fec45a030af2fc34c104662c945821420188775  cap_transfers.tsv
+315a4e0c9ca55c698b2a01d7c333810db7551992f9a078948b688d3a387aa8ae  d11_audit_hash_vs_cuts.json
+8022cea895b868c019d819cc9f7c7364d29866f9f4cbe372ebdde19000a286f0  d11_census.json
+8ba169e314f77de6b98b5bbfea8ee29a36bd31d3974374da066f43cc92bca27e  d11_full_certified.json
+36bc31633b4f5709c01fb7c083b7d9e6249c7da1648e387723635d585016610f  d11_phys_replay.json
+469e18df924c344200092951d0a9b280e344d061921a86db1f56df3583210e93  d11_residual_phys.json
+33116e7cc21869bc674de8973e8e631fe5872e9dbbf4d904e996357c544a30bf  footprint.json
+6a28e5a4abb6db3b711a343e9dc9f1aa19c53b9a4c1fba7af2f8e05ea2024d69  zobrist_speedup_bench.json
+46bcc55c51e3da59028467400e5bcc6863d017f54b659b67d2a2b3621260ee14  artifacts/E031/d11/ledger.jsonl
+86d0235ba0c1ab26de6b68ccc50f7a225af92cce34dd3745b39a4c6f7c915019  artifacts/E031/d11/batches.log
+fbf91b89926b952bfc73a8123d71444d8ecef50a5754165bf2d0de713f516142  artifacts/E031/c/aud.cert
+a32c81ecaeee35d1a8aa775eaef088f7a933a3ab65f6a328569210f9891ab9a0  artifacts/E031/c/aud_cuts.json
+3b8ae331975de02aa6158d5bf823f0d94990e1e3fd6dd0a490f582cfcd0ae464  artifacts/E031/c/aud_cuts.json.rows.jsonl
+a32c81ecaeee35d1a8aa775eaef088f7a933a3ab65f6a328569210f9891ab9a0  artifacts/E031/c/aud_cuts.stdout
+4fb1cc80688d913cd8e9e5a022302f49f999e62bb7832d26b431bfdc493207d1  artifacts/E031/c/aud_hash.json
+affe2c3f86cb1755d62a0204e699e70a68796c1ad5c70a51b30e2594ee1c3462  artifacts/E031/c/aud_hash.json.rows.jsonl
+4fb1cc80688d913cd8e9e5a022302f49f999e62bb7832d26b431bfdc493207d1  artifacts/E031/c/aud_hash.stdout
+cfcf90fb5e24f09ad43bf3aecd6e85d2725e81385651130203e090e15a1d9797  artifacts/E031/c/aud_meta.json
+f56a00b3b1cee02e59c91c51b2cc485e12e1868c2a2ebc79997d0c8cc43ce4be  artifacts/E031/c/pick.cert
+29b444f01623f5eb92ca7fc833f9685a5c4e390d371373f25e91ec2fc6665a72  artifacts/E031/c/pick.phis.jsonl
+39a04ca95aa28a2aba347038319e025909aa17c3ffcb0b58ac2558147481a0ea  artifacts/E031/c/pick_hash.json
+8a193b1a65ad2c8d7fbc21f459468272f4660efe7b9b284a5a6b9795daa11483  artifacts/E031/c/pick_hash.json.rows.jsonl
+39a04ca95aa28a2aba347038319e025909aa17c3ffcb0b58ac2558147481a0ea  artifacts/E031/c/pick_hash.stdout
+6b323304dbe06ef79dabf2ae517a3df0daffccfde953419a0d33c279ecec7083  artifacts/E031/c/rsamp.cert
+46fcd02e6dbb2aad66c997e96b4773c0a48871b79fe80527bca0e1948f824197  artifacts/E031/c/rsamp.words.jsonl
+b102c335e22929f1754fe351ba6ddfe5e1857dc5e0cb817df54e7e6f48c554b5  artifacts/E031/c/rsamp_meta.json

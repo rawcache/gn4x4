@@ -1,0 +1,54 @@
+{
+ "experiment": "E027-B3 plain-Python physical replay of the new layer-6 k_eff = 1 switch_stream results (geom + cube3d)",
+ "tool": "scripts/e026_phys_check.py (unchanged; E023 replay model with the E026 d0 skip), b = 6",
+ "inputs": {
+  "words": "artifacts/E023/c/good6_words.txt",
+  "scan": "artifacts/E023/c/scan6.txt",
+  "tabdir": "artifacts/E027/tmp/s3tab (stage-3 tables rebuilt, hashes equal E023-E026)",
+  "verdict_files": 31,
+  "codes_sampled": [
+   0,
+   18,
+   46
+  ],
+  "note": "sampled from the batches finished when B3 ran (codes 0, 46, 18 complete; code 28 streamed later)"
+ },
+ "seed": 20261217,
+ "switch": {
+  "checked": 50,
+  "pass": 50
+ },
+ "undischarged": {
+  "checked": 50,
+  "pass": 50,
+  "cuts_in_good_checked": 0,
+  "cuts_in_good_per_survivor": {
+   "min": 0,
+   "max": 0,
+   "n": 50
+  },
+  "d0_cuts_skipped": 0
+ },
+ "mutations": {
+  "checked": 10,
+  "rejected": 10,
+  "by_kind": {
+   "nokpar": 2,
+   "noalpha": 2,
+   "hinv": 2,
+   "noshift": 2,
+   "nonormal": 2
+  }
+ },
+ "errors": {},
+ "replay_counts": {
+  "words_replayed": 100,
+  "flip_candidates": 100,
+  "shift_prediction_mismatch": 0,
+  "cube3d_not_e3": 0,
+  "no_rotation": 0
+ },
+ "note_undischarged": "every one of the 50 UNDISCHARGED survivors has NO legal cut M2 != M1 in Good_<=6(c) (cuts_in_good_checked = 0): the replay confirms that M1's base words all end in B16 with every flip and that no other legal Good cut exists; the inner rescue-escape loop had nothing to test",
+ "status": "PASS",
+ "seconds": 24.2
+}

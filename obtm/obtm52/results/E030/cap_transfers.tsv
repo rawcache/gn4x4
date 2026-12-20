@@ -1,0 +1,2 @@
+from	to	cpu_s	reason
+E030-B	E030-A	3000	A3 reruns with the final producer/verifier (exact automorphism skip, faster rank) and the Python closure replay; B had used 2,062 of 12,000

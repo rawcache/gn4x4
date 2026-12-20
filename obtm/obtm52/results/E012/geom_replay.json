@@ -1,0 +1,78 @@
+{
+ "p2_move_tables": {
+  "cw": {
+   "centre_bijections": 1,
+   "wing_bijections": 1,
+   "centre_moves_used": 28,
+   "move2_bt_equal": "38/38",
+   "failing": []
+  }
+ },
+ "p2_move_tables_status": "PASS",
+ "phase1_words": {
+  "replayed": 500,
+  "verified": 500,
+  "depth": 10
+ },
+ "phase1_mutations": {
+  "mutated": 10,
+  "rejected": 10,
+  "detail": [
+   {
+    "id": 3147003696,
+    "position": 4,
+    "rejected": true
+   },
+   {
+    "id": 5000244732,
+    "position": 2,
+    "rejected": true
+   },
+   {
+    "id": 3536064269,
+    "position": 7,
+    "rejected": true
+   },
+   {
+    "id": 4448876900,
+    "position": 9,
+    "rejected": true
+   },
+   {
+    "id": 3782674483,
+    "position": 0,
+    "rejected": true
+   },
+   {
+    "id": 5272593760,
+    "position": 5,
+    "rejected": true
+   },
+   {
+    "id": 4388058740,
+    "position": 3,
+    "rejected": true
+   },
+   {
+    "id": 5188042142,
+    "position": 7,
+    "rejected": true
+   },
+   {
+    "id": 5107772125,
+    "position": 4,
+    "rejected": true
+   },
+   {
+    "id": 5000244732,
+    "position": 8,
+    "rejected": true
+   }
+  ]
+ },
+ "phase2_words": {
+  "replayed": 50,
+  "verified": 50
+ },
+ "status": "PASS"
+}

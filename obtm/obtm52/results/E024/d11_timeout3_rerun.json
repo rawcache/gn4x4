@@ -1,0 +1,114 @@
+{
+ "status": "DONE",
+ "rows_requested": [
+  "439999202/0",
+  "3474533174/0",
+  "4051186165/1"
+ ],
+ "tool": "d11_rows_rerun (copy of d11_uncapped_bench) = build/e024/d11_rows_rerun (src/e024/d11_rows_rerun.cpp; env E24_ROWS filters the E023 seeded sample, E24_SKIP_CONTROL=1)",
+ "target": "SwitchSafe_6_full (artifacts/E023/switchsafe6full)",
+ "rows_seed": 20261212,
+ "t_peel_s": 600,
+ "node_cap": 50000000,
+ "counts": {
+  "PIG": 0,
+  "PEEL": 3,
+  "TIMEOUT": 0,
+  "CORE_NONEMPTY": 0,
+  "ENUM_CAP": 0
+ },
+ "rows": [
+  {
+   "row": "439999202/0",
+   "verdict": "PEEL",
+   "R": 798368,
+   "final_core": 0,
+   "rounds": 3,
+   "removed_per_round": [
+    217500,
+    504779,
+    76089
+   ],
+   "hits": 8,
+   "hits_used": 8,
+   "path_nodes": 234,
+   "peel_ms": 91206.2
+  },
+  {
+   "row": "3474533174/0",
+   "verdict": "PEEL",
+   "R": 819685,
+   "final_core": 2,
+   "rounds": 3,
+   "removed_per_round": [
+    175299,
+    500051,
+    144333
+   ],
+   "hits": 15,
+   "hits_used": 13,
+   "path_nodes": 435,
+   "peel_ms": 101331
+  },
+  {
+   "row": "4051186165/1",
+   "verdict": "PEEL",
+   "R": 922323,
+   "final_core": 0,
+   "rounds": 4,
+   "removed_per_round": [
+    70185,
+    246463,
+    500492,
+    105183
+   ],
+   "hits": 6,
+   "hits_used": 6,
+   "path_nodes": 141,
+   "peel_ms": 147611
+  }
+ ],
+ "selftest": {
+  "bruteforce_classes": 20,
+  "signature_set_mismatches": 0,
+  "U5_bit_mismatches": 0,
+  "transport_cases": 20,
+  "transport_mismatches": 0
+ },
+ "U5_g6": {
+  "classes": 54523,
+  "bytes": 9215259368,
+  "build_wall_s": 46.7576,
+  "good_sizes": [
+   32334,
+   31128,
+   29154,
+   56122,
+   29154,
+   31128
+  ],
+  "coverage": {
+   "min": 46078,
+   "p10": 46900,
+   "median": 73794,
+   "p90": 165798,
+   "max": 1312232
+  },
+  "residual_median": 1278284,
+  "classes_residual_lt_1024": 0
+ },
+ "e023_sample_after_rerun": {
+  "n": 1000,
+  "PIG": 155,
+  "PEEL": 845,
+  "TIMEOUT": 0,
+  "pig_or_peel": 1000,
+  "note": "E023 d11_switch6_full_gate TARGET counts (PIG 155, PEEL 842, TIMEOUT 3 at t_peel 60 s / 5 M nodes) with the 3 timeouts replaced by this rerun"
+ },
+ "evidence": "SAMPLED (1,000 seeded depth-11 rows of 860,329,718 classes); LOCAL per row; not a proof for the depth-11 layer",
+ "ledger": {
+  "cpu_s": 946.55,
+  "wall_s": 656.52,
+  "maxrss_bytes": 10448994304
+ }
+}

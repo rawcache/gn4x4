@@ -1,0 +1,2275 @@
+{
+ "root_cause": "BENIGN_WORD_CHOICE_ASYMMETRY",
+ "gate": "PROCEED_B_C",
+ "explanation": "switch_stream discharges a survivor only through the BASE word of a rescue cut M2 (E020 rule: max flips, then min |F(end code)|, then list index). That choice is not covariant under the code-28 stabilizer: for every pair, s(base(M2)) is a listed minimal word of s(M2) that escapes B16 on X_fail, but base(s(M2)) is a different word that ends in B16 under every E3 rotation. So M_fail is reported UNDISCHARGED although X_fail has an escaping route (the transported rescue). The asymmetry only ever loses SWITCH_SAFE verdicts; it never creates one (every SWITCH_SAFE survivor is discharged by a word that is physically replayed). Dropping the non-uniform orbits, as E027 did, is conservative.",
+ "aggregate": {
+  "entries": 32,
+  "pairs": 16,
+  "frames_F0": 32,
+  "x_safe_scan_survivor": 32,
+  "x_safe_discharged_by_switch_rule": 32,
+  "x_fail_discharged_by_switch_rule": 0,
+  "s_stored_m_safe_equals_stored_m_fail": 8,
+  "s_base_m2_equals_base_s_m2": 0,
+  "base_of_s_m2_in_b16_every_rotation": 32,
+  "transported_rescue_escapes_b16": 32,
+  "x_fail_has_escaping_route": 32,
+  "x_safe_has_escaping_route": 32
+ },
+ "b16_invariance": {
+  "status": "PASS",
+  "n_states": 200,
+  "seed": 20261218,
+  "e3_preserving": 16,
+  "proper": 8,
+  "improper": 8,
+  "b16_violations": 0,
+  "right_rotation": {
+   "pairs": 600,
+   "b16_equal": 600,
+   "b16_differs": 0,
+   "note": "y . r for whole-cube rotations r != id with y . r in E3 (same physical cube re-held); B16 is a stage-3 distance-16 cell set in a fixed frame, so it need not be invariant"
+  }
+ },
+ "switch_stream_covariance": {
+  "masks": 480,
+  "fresh_equals_e027": 480,
+  "orbits": 40,
+  "orbits_uniform": 40,
+  "by_code": {
+   "0": {
+    "orbits": 10,
+    "uniform": 10,
+    "verdicts": {
+     "SWITCH_SAFE": 4,
+     "UNSAFE_UNDISCHARGED": 6
+    }
+   },
+   "18": {
+    "orbits": 10,
+    "uniform": 10,
+    "verdicts": {
+     "SWITCH_SAFE": 9,
+     "UNSAFE_UNDISCHARGED": 1
+    }
+   },
+   "28": {
+    "orbits": 10,
+    "uniform": 10,
+    "verdicts": {
+     "SWITCH_SAFE": 5,
+     "UNSAFE_UNDISCHARGED": 5
+    }
+   },
+   "46": {
+    "orbits": 10,
+    "uniform": 10,
+    "verdicts": {
+     "SWITCH_SAFE": 10
+    }
+   }
+  },
+  "nonuniform": [],
+  "status": "PASS"
+ },
+ "entries": [
+  {
+   "m_safe": "02e7d9",
+   "m_fail": "08bd76",
+   "relation": [
+    1,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 1,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "1347d9",
+     "d": 6,
+     "base_word": [
+      0,
+      17,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": true,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "1347d9",
+     "s_m2": "4c1d76",
+     "image_of_base": [
+      0,
+      14,
+      19,
+      10,
+      16,
+      6
+     ],
+     "base_of_image": [
+      0,
+      14,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "02e7d9",
+   "m_fail": "08bd76",
+   "relation": [
+    1,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 1,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "1347d9",
+     "d": 6,
+     "base_word": [
+      0,
+      17,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": true,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "1347d9",
+     "s_m2": "4c1d76",
+     "image_of_base": [
+      0,
+      14,
+      19,
+      10,
+      16,
+      6
+     ],
+     "base_of_image": [
+      0,
+      14,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "02e7d9",
+   "m_fail": "0e2b9d",
+   "relation": [
+    4,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 4,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "1347d9",
+     "d": 6,
+     "base_word": [
+      0,
+      17,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "1347d9",
+     "s_m2": "243b9d",
+     "image_of_base": null,
+     "base_of_image": [
+      3,
+      14,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "02e7d9",
+   "m_fail": "0e2b9d",
+   "relation": [
+    4,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 4,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "1347d9",
+     "d": 6,
+     "base_word": [
+      0,
+      17,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "1347d9",
+     "s_m2": "243b9d",
+     "image_of_base": null,
+     "base_of_image": [
+      3,
+      14,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "02e7d9",
+   "m_fail": "18cf71",
+   "relation": [
+    8,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 8,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "1347d9",
+     "d": 6,
+     "base_word": [
+      0,
+      17,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "1347d9",
+     "s_m2": "18c76b",
+     "image_of_base": [
+      2,
+      15,
+      19,
+      10,
+      13,
+      8
+     ],
+     "base_of_image": [
+      2,
+      15,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "02e7d9",
+   "m_fail": "18cf71",
+   "relation": [
+    8,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 8,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "1347d9",
+     "d": 6,
+     "base_word": [
+      0,
+      17,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "1347d9",
+     "s_m2": "18c76b",
+     "image_of_base": [
+      2,
+      15,
+      19,
+      10,
+      13,
+      8
+     ],
+     "base_of_image": [
+      2,
+      15,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "02e7d9",
+   "m_fail": "7cd0b2",
+   "relation": [
+    13,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 13,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "1347d9",
+     "d": 6,
+     "base_word": [
+      0,
+      17,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "1347d9",
+     "s_m2": "7cd116",
+     "image_of_base": null,
+     "base_of_image": [
+      5,
+      15,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "02e7d9",
+   "m_fail": "7cd0b2",
+   "relation": [
+    13,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 13,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "1347d9",
+     "d": 6,
+     "base_word": [
+      0,
+      17,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "1347d9",
+     "s_m2": "7cd116",
+     "image_of_base": null,
+     "base_of_image": [
+      5,
+      15,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "0b8e67",
+   "m_fail": "0e2b9d",
+   "relation": [
+    1,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 1,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "7e3198",
+     "d": 6,
+     "base_word": [
+      3,
+      17,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": true,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "7e3198",
+     "s_m2": "243b9d",
+     "image_of_base": [
+      3,
+      14,
+      19,
+      10,
+      13,
+      6
+     ],
+     "base_of_image": [
+      3,
+      14,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "0b8e67",
+   "m_fail": "0e2b9d",
+   "relation": [
+    1,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 1,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "7e3198",
+     "d": 6,
+     "base_word": [
+      3,
+      17,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": true,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "7e3198",
+     "s_m2": "243b9d",
+     "image_of_base": [
+      3,
+      14,
+      19,
+      10,
+      13,
+      6
+     ],
+     "base_of_image": [
+      3,
+      14,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "0b8e67",
+   "m_fail": "08bd76",
+   "relation": [
+    4,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 4,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "7e3198",
+     "d": 6,
+     "base_word": [
+      3,
+      17,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "7e3198",
+     "s_m2": "4c1d76",
+     "image_of_base": null,
+     "base_of_image": [
+      0,
+      14,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "0b8e67",
+   "m_fail": "08bd76",
+   "relation": [
+    4,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 4,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "7e3198",
+     "d": 6,
+     "base_word": [
+      3,
+      17,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "7e3198",
+     "s_m2": "4c1d76",
+     "image_of_base": null,
+     "base_of_image": [
+      0,
+      14,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "0b8e67",
+   "m_fail": "7cd0b2",
+   "relation": [
+    8,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 8,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "7e3198",
+     "d": 6,
+     "base_word": [
+      3,
+      17,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "7e3198",
+     "s_m2": "7cd116",
+     "image_of_base": [
+      5,
+      15,
+      19,
+      10,
+      16,
+      8
+     ],
+     "base_of_image": [
+      5,
+      15,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "0b8e67",
+   "m_fail": "7cd0b2",
+   "relation": [
+    8,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 8,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "7e3198",
+     "d": 6,
+     "base_word": [
+      3,
+      17,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "7e3198",
+     "s_m2": "7cd116",
+     "image_of_base": [
+      5,
+      15,
+      19,
+      10,
+      16,
+      8
+     ],
+     "base_of_image": [
+      5,
+      15,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "0b8e67",
+   "m_fail": "18cf71",
+   "relation": [
+    13,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 13,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "7e3198",
+     "d": 6,
+     "base_word": [
+      3,
+      17,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "7e3198",
+     "s_m2": "18c76b",
+     "image_of_base": null,
+     "base_of_image": [
+      2,
+      15,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "0b8e67",
+   "m_fail": "18cf71",
+   "relation": [
+    13,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 13,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "7e3198",
+     "d": 6,
+     "base_word": [
+      3,
+      17,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "7e3198",
+     "s_m2": "18c76b",
+     "image_of_base": null,
+     "base_of_image": [
+      2,
+      15,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "2c8f17",
+   "m_fail": "7cd0b2",
+   "relation": [
+    1,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 1,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "2c8bb6",
+     "d": 6,
+     "base_word": [
+      5,
+      12,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": true,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "2c8bb6",
+     "s_m2": "7cd116",
+     "image_of_base": [
+      5,
+      15,
+      19,
+      10,
+      16,
+      6
+     ],
+     "base_of_image": [
+      5,
+      15,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "2c8f17",
+   "m_fail": "7cd0b2",
+   "relation": [
+    1,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 1,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "2c8bb6",
+     "d": 6,
+     "base_word": [
+      5,
+      12,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": true,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "2c8bb6",
+     "s_m2": "7cd116",
+     "image_of_base": [
+      5,
+      15,
+      19,
+      10,
+      16,
+      6
+     ],
+     "base_of_image": [
+      5,
+      15,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "2c8f17",
+   "m_fail": "18cf71",
+   "relation": [
+    4,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 4,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "2c8bb6",
+     "d": 6,
+     "base_word": [
+      5,
+      12,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "2c8bb6",
+     "s_m2": "18c76b",
+     "image_of_base": null,
+     "base_of_image": [
+      2,
+      15,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "2c8f17",
+   "m_fail": "18cf71",
+   "relation": [
+    4,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 4,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "2c8bb6",
+     "d": 6,
+     "base_word": [
+      5,
+      12,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "2c8bb6",
+     "s_m2": "18c76b",
+     "image_of_base": null,
+     "base_of_image": [
+      2,
+      15,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "2c8f17",
+   "m_fail": "0e2b9d",
+   "relation": [
+    8,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 8,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "2c8bb6",
+     "d": 6,
+     "base_word": [
+      5,
+      12,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "2c8bb6",
+     "s_m2": "243b9d",
+     "image_of_base": [
+      3,
+      14,
+      19,
+      10,
+      13,
+      8
+     ],
+     "base_of_image": [
+      3,
+      14,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "2c8f17",
+   "m_fail": "0e2b9d",
+   "relation": [
+    8,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 8,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "2c8bb6",
+     "d": 6,
+     "base_word": [
+      5,
+      12,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "2c8bb6",
+     "s_m2": "243b9d",
+     "image_of_base": [
+      3,
+      14,
+      19,
+      10,
+      13,
+      8
+     ],
+     "base_of_image": [
+      3,
+      14,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "2c8f17",
+   "m_fail": "08bd76",
+   "relation": [
+    13,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 13,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "2c8bb6",
+     "d": 6,
+     "base_word": [
+      5,
+      12,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "2c8bb6",
+     "s_m2": "4c1d76",
+     "image_of_base": null,
+     "base_of_image": [
+      0,
+      14,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "2c8f17",
+   "m_fail": "08bd76",
+   "relation": [
+    13,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 13,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "2c8bb6",
+     "d": 6,
+     "base_word": [
+      5,
+      12,
+      19,
+      7,
+      13,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "2c8bb6",
+     "s_m2": "4c1d76",
+     "image_of_base": null,
+     "base_of_image": [
+      0,
+      14,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "423fd4",
+   "m_fail": "18cf71",
+   "relation": [
+    1,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 1,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "423d9e",
+     "d": 6,
+     "base_word": [
+      2,
+      12,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": true,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "423d9e",
+     "s_m2": "18c76b",
+     "image_of_base": [
+      2,
+      15,
+      19,
+      10,
+      13,
+      6
+     ],
+     "base_of_image": [
+      2,
+      15,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "423fd4",
+   "m_fail": "18cf71",
+   "relation": [
+    1,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 1,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "423d9e",
+     "d": 6,
+     "base_word": [
+      2,
+      12,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": true,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "423d9e",
+     "s_m2": "18c76b",
+     "image_of_base": [
+      2,
+      15,
+      19,
+      10,
+      13,
+      6
+     ],
+     "base_of_image": [
+      2,
+      15,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "423fd4",
+   "m_fail": "7cd0b2",
+   "relation": [
+    4,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 4,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "423d9e",
+     "d": 6,
+     "base_word": [
+      2,
+      12,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "423d9e",
+     "s_m2": "7cd116",
+     "image_of_base": null,
+     "base_of_image": [
+      5,
+      15,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "423fd4",
+   "m_fail": "7cd0b2",
+   "relation": [
+    4,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 4,
+    "H": "I",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "423d9e",
+     "d": 6,
+     "base_word": [
+      2,
+      12,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "423d9e",
+     "s_m2": "7cd116",
+     "image_of_base": null,
+     "base_of_image": [
+      5,
+      15,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "423fd4",
+   "m_fail": "08bd76",
+   "relation": [
+    8,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 8,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "423d9e",
+     "d": 6,
+     "base_word": [
+      2,
+      12,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "423d9e",
+     "s_m2": "4c1d76",
+     "image_of_base": [
+      0,
+      14,
+      19,
+      10,
+      16,
+      8
+     ],
+     "base_of_image": [
+      0,
+      14,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "423fd4",
+   "m_fail": "08bd76",
+   "relation": [
+    8,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 8,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "423d9e",
+     "d": 6,
+     "base_word": [
+      2,
+      12,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": true,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "423d9e",
+     "s_m2": "4c1d76",
+     "image_of_base": [
+      0,
+      14,
+      19,
+      10,
+      16,
+      8
+     ],
+     "base_of_image": [
+      0,
+      14,
+      19,
+      7,
+      13,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "423fd4",
+   "m_fail": "0e2b9d",
+   "relation": [
+    13,
+    "p"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 13,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "423d9e",
+     "d": 6,
+     "base_word": [
+      2,
+      12,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "423d9e",
+     "s_m2": "243b9d",
+     "image_of_base": null,
+     "base_of_image": [
+      3,
+      14,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  },
+  {
+   "m_safe": "423fd4",
+   "m_fail": "0e2b9d",
+   "relation": [
+    13,
+    "pinv"
+   ],
+   "physical_symmetry": {
+    "calibrated_k": 13,
+    "H": "MIR",
+    "inverse": false
+   },
+   "frames": [
+    "F0",
+    "F0"
+   ],
+   "x_safe_stored_word_fails": true,
+   "x_fail_stored_word_fails": true,
+   "x_safe_in_b16_scan_survivor": true,
+   "x_safe_discharged_by": [
+    {
+     "m2": "423d9e",
+     "d": 6,
+     "base_word": [
+      2,
+      12,
+      19,
+      7,
+      16,
+      9
+     ]
+    }
+   ],
+   "x_fail_discharged_by": [],
+   "s_stored_m_safe_equals_stored_m_fail": false,
+   "stored_word_sets_correspond": false,
+   "s_base_m2_equals_base_s_m2": [
+    false
+   ],
+   "s_m2_in_good": [
+    true
+   ],
+   "rescue_image": [
+    {
+     "m2": "423d9e",
+     "s_m2": "243b9d",
+     "image_of_base": null,
+     "base_of_image": [
+      3,
+      14,
+      19,
+      7,
+      16,
+      6
+     ]
+    }
+   ],
+   "base_of_s_m2_on_x_fail_in_b16_all_rotations": [
+    true
+   ],
+   "transported_routes": 4,
+   "transported_physical_escaping": 4,
+   "route_search_x_safe_escaping": 4,
+   "route_search_x_fail_escaping": 4
+  }
+ ],
+ "stage_a_cpu_s": 1150.2,
+ "sources": {
+  "pairs": "artifacts/E028/a_pairs.json",
+  "b16": "artifacts/E028/a_b16.json",
+  "cov": "artifacts/E028/a_cov_chk.json"
+ }
+}

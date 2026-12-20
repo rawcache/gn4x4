@@ -1,0 +1,1 @@
+{"tool":"p2bfs_bt pc","maskdir":"artifacts/E012/good_bt/d6","codes":"46","family_size":201532,"parity":0,"residual":1150546,"threads":10,"node_limit_per_thread":1000000000000,"wall_s":29.6375,"result":{"status":"SAT","solutions":1,"capped":false,"nodes":4129849060,"starts":358733,"witness":[6,11,4,8,2,10,0,9,3,7,5,1,18,19,16,17,14,15,12,13,23,22,21,20]}}

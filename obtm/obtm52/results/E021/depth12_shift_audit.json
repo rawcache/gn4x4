@@ -1,0 +1,445 @@
+{
+ "experiment": "E021-A shift audit and O_h transport covariance on physical cubes (geom.py)",
+ "evidence_label": "LOCAL_CERTIFIED (sampled audit, exact comparisons)",
+ "depth1": {
+  "classes": [
+   "d1_z3"
+  ],
+  "masks": 100,
+  "pairs": 500,
+  "multi_target_pairs": 439,
+  "shift_mismatch": 0,
+  "flip_checks": 506,
+  "flip_mismatch": 0,
+  "domain_exits": 0,
+  "start_mismatch": 0,
+  "prefix_mismatch": 0,
+  "errors": 0,
+  "status": "PASS"
+ },
+ "depth2": {
+  "classes": [
+   "d2_z0",
+   "d2_z10",
+   "d2_z20",
+   "d2_z30",
+   "d2_z40"
+  ],
+  "masks": 100,
+  "pairs": 500,
+  "multi_target_pairs": 426,
+  "shift_mismatch": 0,
+  "flip_checks": 502,
+  "flip_mismatch": 0,
+  "domain_exits": 0,
+  "start_mismatch": 0,
+  "prefix_mismatch": 0,
+  "errors": 0,
+  "status": "PASS"
+ },
+ "transport": {
+  "trials": 100,
+  "proper": 62,
+  "improper": 38,
+  "state_ok": 100,
+  "mask_ok": 100,
+  "words_checked": 400,
+  "words_e3": 400,
+  "conj_state_ok": 31,
+  "conj_mask_ok": 31,
+  "anchor_errors": 0,
+  "calibration": {
+   "cubes": [
+    {
+     "tag": "d1_z2",
+     "mask": 1903293
+    },
+    {
+     "tag": "d1_z3",
+     "mask": 3600948
+    },
+    {
+     "tag": "d1_z5",
+     "mask": 1104814
+    },
+    {
+     "tag": "d1_z6",
+     "mask": 5609059
+    },
+    {
+     "tag": "d1_z8",
+     "mask": 3480041
+    },
+    {
+     "tag": "d2_z3",
+     "mask": 1136879
+    }
+   ],
+   "rule": [
+    {
+     "k": 0,
+     "H": "I",
+     "rot": 0,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 1,
+     "H": "I",
+     "rot": 1,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 2,
+     "H": "I",
+     "rot": 2,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 3,
+     "H": "I",
+     "rot": 3,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 4,
+     "H": "I",
+     "rot": 4,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 5,
+     "H": "I",
+     "rot": 5,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 6,
+     "H": "I",
+     "rot": 6,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 7,
+     "H": "I",
+     "rot": 7,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 8,
+     "H": "MIR",
+     "rot": 0,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 9,
+     "H": "MIR",
+     "rot": 1,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 10,
+     "H": "MIR",
+     "rot": 2,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 11,
+     "H": "MIR",
+     "rot": 3,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 12,
+     "H": "MIR",
+     "rot": 4,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 13,
+     "H": "MIR",
+     "rot": 5,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 14,
+     "H": "MIR",
+     "rot": 6,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 15,
+     "H": "MIR",
+     "rot": 7,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 16,
+     "H": "I",
+     "rot": 8,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 17,
+     "H": "I",
+     "rot": 9,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 18,
+     "H": "I",
+     "rot": 10,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 19,
+     "H": "I",
+     "rot": 11,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 20,
+     "H": "I",
+     "rot": 12,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 21,
+     "H": "I",
+     "rot": 13,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 22,
+     "H": "I",
+     "rot": 14,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 23,
+     "H": "I",
+     "rot": 15,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 24,
+     "H": "MIR",
+     "rot": 9,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 25,
+     "H": "MIR",
+     "rot": 8,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 26,
+     "H": "MIR",
+     "rot": 15,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 27,
+     "H": "MIR",
+     "rot": 14,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 28,
+     "H": "MIR",
+     "rot": 13,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 29,
+     "H": "MIR",
+     "rot": 12,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 30,
+     "H": "MIR",
+     "rot": 11,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 31,
+     "H": "MIR",
+     "rot": 10,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 32,
+     "H": "I",
+     "rot": 16,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 33,
+     "H": "I",
+     "rot": 17,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 34,
+     "H": "I",
+     "rot": 18,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 35,
+     "H": "I",
+     "rot": 19,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 36,
+     "H": "I",
+     "rot": 20,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 37,
+     "H": "I",
+     "rot": 21,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 38,
+     "H": "I",
+     "rot": 22,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 39,
+     "H": "I",
+     "rot": 23,
+     "prop": 1,
+     "matches": 1
+    },
+    {
+     "k": 40,
+     "H": "MIR",
+     "rot": 21,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 41,
+     "H": "MIR",
+     "rot": 20,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 42,
+     "H": "MIR",
+     "rot": 19,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 43,
+     "H": "MIR",
+     "rot": 18,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 44,
+     "H": "MIR",
+     "rot": 17,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 45,
+     "H": "MIR",
+     "rot": 16,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 46,
+     "H": "MIR",
+     "rot": 23,
+     "prop": 0,
+     "matches": 1
+    },
+    {
+     "k": 47,
+     "H": "MIR",
+     "rot": 22,
+     "prop": 0,
+     "matches": 1
+    }
+   ]
+  },
+  "calibration_H_matches_properness": true,
+  "distinct_symmetries": 42,
+  "seconds": 393.1,
+  "status": "PASS"
+ },
+ "transport_first_attempt": {
+  "model": "plain conjugation G^-1 X G for every k (wrong physical model)",
+  "trials": 100,
+  "state_ok": 34,
+  "mask_ok": 34,
+  "words_checked": 400,
+  "words_e3": 339,
+  "diagnosis": "S_k acts on centre positions with fixed colour roles; conjugation realises it only for the 16 symmetries fixing the R/L axis.  Physical realization: (H^-1 X H) R, H in {I, mirror} matching properness, R a proper reorientation (cost 0)."
+ },
+ "files": [
+  "artifacts/E021/audit/d1_z3.json",
+  "artifacts/E021/audit/d2_z0.json",
+  "artifacts/E021/audit/d2_z10.json",
+  "artifacts/E021/audit/d2_z20.json",
+  "artifacts/E021/audit/d2_z30.json",
+  "artifacts/E021/audit/d2_z40.json",
+  "artifacts/E021/audit/transport.json",
+  "artifacts/E021/audit/transport2.json",
+  "artifacts/E021/audit/transport_smoke.json",
+  "artifacts/E021/audit/transport_smoke2.json",
+  "artifacts/E021/audit/transport_smoke3.json"
+ ],
+ "status": "PASS"
+}

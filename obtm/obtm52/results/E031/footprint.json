@@ -1,0 +1,16 @@
+{
+ "artifacts_E031_final_bytes": 536289754,
+ "artifacts_E031_files": 10429,
+ "artifacts_E031_by_dir": {
+  "a": 9839142,
+  "c": 162776804,
+  "d11": 363621774,
+  "logs": 52034
+ },
+ "artifacts_E031_GiB": 0.4995,
+ "target_bytes": 1073741824,
+ "under_target": true,
+ "results_E031_bytes": 66329,
+ "build_e031_bytes": 1131416,
+ "note": "apparent file sizes (os.lstat st_size); measured after Stage C"
+}

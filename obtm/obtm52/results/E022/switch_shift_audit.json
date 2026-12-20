@@ -1,0 +1,257 @@
+{
+ "tool": "e022_switch_audit",
+ "cases": 2000,
+ "cubes_drawn": 2000,
+ "totals": {
+  "ok": 2000,
+  "key_mismatch": 0,
+  "y1_not_e3": 0,
+  "y2_not_e3": 0,
+  "psi2_odd": 0,
+  "flip_checks": 2057,
+  "flip_mismatch": 0,
+  "alpha_mismatch": 0,
+  "mut_nocorner": 996,
+  "mut_nobeta": 945,
+  "mut_norot": 2000,
+  "word_geom_cube3d_mismatch": 0,
+  "no_base_word": 0,
+  "not_applicable": 0,
+  "move_not_block": 0
+ },
+ "agree": 2000,
+ "flips_checked": 2057,
+ "mutations_detected": {
+  "nocorner": 996,
+  "nobeta": 945,
+  "norot": 2000
+ },
+ "directive_alpha_form_mismatches": 0,
+ "covariance": {
+  "cases": 100,
+  "attempts": 100,
+  "symmetries_used": 42,
+  "improper_used": 49,
+  "totals": {
+   "ok": 100,
+   "key_mismatch": 0,
+   "y1_not_e3": 0,
+   "y2_not_e3": 0,
+   "psi2_odd": 0,
+   "flip_checks": 0,
+   "flip_mismatch": 0,
+   "alpha_mismatch": 0,
+   "mut_nocorner": 42,
+   "mut_nobeta": 46,
+   "mut_norot": 100,
+   "word_geom_cube3d_mismatch": 0,
+   "no_base_word": 0,
+   "not_applicable": 0,
+   "move_not_block": 0
+  },
+  "agree": 100
+ },
+ "m1_layer7": 1840,
+ "covered_cuts": {
+  "min": 86,
+  "median": 194,
+  "max": 571
+ },
+ "legal_cuts": [
+  1024
+ ],
+ "examples": [
+  {
+   "code": 0,
+   "m1": 7180598,
+   "m2": 3290333,
+   "w1": [
+    3,
+    6,
+    25,
+    11,
+    12,
+    3,
+    9
+   ],
+   "w2": [
+    9,
+    18,
+    12,
+    2,
+    14,
+    18
+   ],
+   "k1": [
+    [
+     4,
+     3,
+     6,
+     8,
+     5,
+     10,
+     1,
+     7,
+     9,
+     11,
+     2,
+     0
+    ],
+    101,
+    147,
+    165,
+    1
+   ],
+   "k2": [
+    [
+     2,
+     11,
+     7,
+     1,
+     4,
+     9,
+     0,
+     6,
+     10,
+     5,
+     3,
+     8
+    ],
+    101,
+    43,
+    195,
+    0
+   ],
+   "nflips": 1
+  },
+  {
+   "code": 18,
+   "m1": 2611618,
+   "m2": 7148444,
+   "w1": [
+    6,
+    5,
+    16,
+    22,
+    5,
+    9
+   ],
+   "w2": [
+    25,
+    5,
+    11,
+    12,
+    16,
+    25,
+    9
+   ],
+   "k1": [
+    [
+     10,
+     9,
+     4,
+     7,
+     8,
+     0,
+     6,
+     2,
+     5,
+     3,
+     11,
+     1
+    ],
+    225,
+    197,
+    170,
+    0
+   ],
+   "k2": [
+    [
+     10,
+     9,
+     5,
+     1,
+     6,
+     2,
+     3,
+     8,
+     0,
+     4,
+     7,
+     11
+    ],
+    43,
+    23,
+    102,
+    0
+   ],
+   "nflips": 1
+  },
+  {
+   "code": 28,
+   "m1": 1405432,
+   "m2": 5297755,
+   "w1": [
+    8,
+    9,
+    3,
+    25,
+    22,
+    12,
+    6
+   ],
+   "w2": [
+    25,
+    11,
+    5,
+    14,
+    6,
+    25,
+    6
+   ],
+   "k1": [
+    [
+     2,
+     6,
+     7,
+     8,
+     9,
+     11,
+     1,
+     10,
+     5,
+     4,
+     0,
+     3
+    ],
+    57,
+    147,
+    240,
+    1
+   ],
+   "k2": [
+    [
+     9,
+     8,
+     10,
+     1,
+     7,
+     4,
+     5,
+     6,
+     0,
+     11,
+     3,
+     2
+    ],
+    147,
+    147,
+    15,
+    0
+   ],
+   "nflips": 1
+  }
+ ],
+ "seconds": 9.5,
+ "status": "PASS"
+}

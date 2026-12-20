@@ -1,0 +1,58 @@
+{
+ "families": {
+  "d1_z0": {
+   "path": "artifacts/E021/dw/fam/d1_z0_U7S6/good_masks_code0.txt",
+   "expected_sha256": "6a888c945955656b633fe7bbb7d19b2a58984255feae05d8f70feb030f41104b",
+   "source": "results/E021/MANIFEST.sha256 (closed by inheritance, U7S6)",
+   "bt7_ref": "artifacts/E021/bt/core_d1_z0_U7S6.json"
+  },
+  "d1_z1": {
+   "path": "artifacts/E021/dw/fam/d1_z1_U7S6/good_masks_code0.txt",
+   "expected_sha256": "487bd7a11ad3b198909c3f8324e864d7fb118e63888b012610e34cb400c2535b",
+   "source": "results/E021/MANIFEST.sha256 (closed by inheritance, U7S6)",
+   "bt7_ref": "artifacts/E021/bt/core_d1_z1_U7S6.json"
+  },
+  "d1_z4": {
+   "path": "artifacts/E021/dw/fam/d1_z4_U7S6/good_masks_code0.txt",
+   "expected_sha256": "6e1afad3b4ceb286055787efac8e82ee9becfea1e13ddfa49b28ed39693c2761",
+   "source": "results/E021/MANIFEST.sha256 (closed by inheritance, U7S6)",
+   "bt7_ref": "artifacts/E021/bt/core_d1_z4_U7S6.json"
+  },
+  "d1_z7": {
+   "path": "artifacts/E021/dw/fam/d1_z7_U7S6/good_masks_code0.txt",
+   "expected_sha256": "a97831f2e1b13fb100f2d05b6873abeb74e6dc8bd8fe279bec1f6041187b4fcc",
+   "source": "results/E021/MANIFEST.sha256 (closed by inheritance, U7S6)",
+   "bt7_ref": "artifacts/E021/bt/core_d1_z7_U7S6.json"
+  },
+  "d1_z3": {
+   "path": "artifacts/E021/safe_u1/d1_z3/good_masks_code0.txt",
+   "expected_sha256": "e2006b2e54d489161b1746de6208d0d9ef2ef8837d1f384ba6d09e58cf3ad56d",
+   "source": "results/E021/MANIFEST.sha256 (closed by scan, SafeU1)",
+   "bt7_ref": "artifacts/E021/b/d1_z3_007_bt7.json"
+  },
+  "d1_z5": {
+   "path": "artifacts/E021/safe_u1/d1_z5/good_masks_code0.txt",
+   "expected_sha256": "de25d6f65f606377b21648d133a89f3ad1c0a94e3bd623c2e69bca7e13ca1851",
+   "source": "results/E021/MANIFEST.sha256 (closed by scan, SafeU1)",
+   "bt7_ref": "artifacts/E021/b/d1_z5_007_bt7.json"
+  },
+  "d1_z8": {
+   "path": "artifacts/E021/safe_u1/d1_z8/good_masks_code0.txt",
+   "expected_sha256": "974cbf9cc0dbf03ca25d2b4f4e6498793d9f302624a0baa41effb999205d7b23",
+   "source": "results/E021/MANIFEST.sha256 (closed by scan, SafeU1)",
+   "bt7_ref": "artifacts/E021/b/d1_z8_007_bt7.json"
+  },
+  "d1_z2": {
+   "path": "artifacts/E023/pivot/fam_stream/d1_z2_Asw/good_masks_code0.txt",
+   "expected_sha256": "c94bf6440377b048f806bb040e9c87f29623323b6438ca74372f9368a30f12b9",
+   "source": "artifacts/E023/pivot/build_d1_z2_stream.json (A_sw with streamed CAP7 overrides)",
+   "bt7_ref": "artifacts/E023/pivot/bt7_d1_z2_Asw_stream.json"
+  },
+  "d1_z6": {
+   "path": "artifacts/E023/pivot/fam/d1_z6_Asw/good_masks_code0.txt",
+   "expected_sha256": "cf6f4982701bb62b04f54c5d118499345a335cc4ed6dba6e644f222da6a2c3b5",
+   "source": "artifacts/E023/pivot/build_d1_z6.json (A_sw; rebuilt deterministically during the E023 indep run)",
+   "bt7_ref": "artifacts/E023/pivot/bt7_d1_z6_Asw.json"
+  }
+ }
+}

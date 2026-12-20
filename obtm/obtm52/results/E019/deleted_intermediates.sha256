@@ -1,0 +1,14 @@
+# E019 intermediates deleted after E019-B (artifacts/E019/tmp). Bitsets: one bit per cell (55,196,835,200 B each);
+# U.bin = cells unvisited after layer 16 (empty: all-zero), FA.bin = frontier 15, FB.bin = frontier 16.
+# s3_tables (kept until E019-C ends, then deleted) are byte-identical to results/E016/deleted_intermediates.sha256.
+31a245ae131266330f68fb4a86b5bef15e086917e9ae8744e31a32c877991756  tmp/FA.bin
+8de8dc60eb538c47685cba56dc25f5cf699857dbc7d43bdead6585d472b292cd  tmp/FB.bin
+7f14a0d7763d40266a49377695c09b27ef3de411118bb9728b1138b565ab1607  tmp/U.bin
+# s3_tables = build_s3_tables output (Edge3 classes, stabilisers, transitions, class edist). Deterministic: a rerun must reproduce these.
+45c308dee297db68b2028bd2e8d67ce5911714f1e8ffd748676f6f34275ee866  tmp/s3_tables/cls.u32
+72a05ba7280fe184b5f2919ae855f41ab0e0af74ba532672113a1f9074298f51  tmp/s3_tables/csym.u8
+628b23d0d350f243d182f4ec95d9ec46a9ec5850b7ecf5c220e2aa7a2c44c0ca  tmp/s3_tables/edist.u8
+d350be04a5a7629bceffb057fb2255ef00ef09f633a55a879f58bbdef27eddf0  tmp/s3_tables/meta.txt
+f2823d6d79d48e199060a220689b9bd43a6f30a12f6d199b00c2d4206e77738b  tmp/s3_tables/rep.u32
+dd138eda17375ff193c17613730d8ce049c0bb5c75d48248f41cc046b4c1384f  tmp/s3_tables/stab.u16
+0deae98c040dbdce38c59f4eecb01e775873cfd5623d59e834e8186f20a122df  tmp/s3_tables/trans.u32

@@ -1,0 +1,757 @@
+{
+ "experiment": "E030-A3 secondary code-18/56 dual anchor (src/e030/d11_dual_v2.cpp) on the 102 E029 FALLBACK_NO_C46 rows",
+ "rows": 102,
+ "ids": "results/E029/d11_fallback_profile_ids.txt",
+ "counts_t1": {
+  "CLOSED_18_MIXED": 2,
+  "CLOSED_C18_ONLY": 98,
+  "FALLBACK_RESIDUAL": 2
+ },
+ "counts_t10": {
+  "CLOSED_18_MIXED": 2,
+  "CLOSED_C18_ONLY": 98,
+  "FALLBACK_RESIDUAL": 2
+ },
+ "counts_self": {
+  "CLOSED_18_MIXED": 2,
+  "CLOSED_C18_ONLY": 98,
+  "FALLBACK_RESIDUAL": 2
+ },
+ "statuses_equal_t1_t10_self": true,
+ "residual_ids": [
+  3120857790,
+  3284183728
+ ],
+ "open_rows": 0,
+ "ms_per_row_1thread": {
+  "n": 102,
+  "mean": 95.9035,
+  "min": 0.325667,
+  "p10": 79.4923,
+  "p25": 81.0777,
+  "median": 83.2775,
+  "p75": 90.6855,
+  "p90": 146.339,
+  "p95": 169.078,
+  "p99": 242.761,
+  "max": 251.463
+ },
+ "ms_per_row_10threads": {
+  "n": 102,
+  "mean": 149.316,
+  "min": 0.305417,
+  "p10": 116.213,
+  "p25": 123.502,
+  "median": 130.684,
+  "p75": 140.798,
+  "p90": 210.187,
+  "p95": 282.258,
+  "p99": 406.772,
+  "max": 411.827
+ },
+ "wall_rows_s_10threads": 1.65614,
+ "ms_by_status_1thread": {
+  "CLOSED_18_MIXED": {
+   "n": 2,
+   "mean": 86.7298,
+   "median": 90.3135,
+   "p95": 90.3135,
+   "max": 90.3135,
+   "min": 83.1462
+  },
+  "CLOSED_C18_ONLY": {
+   "n": 98,
+   "mean": 98.0401,
+   "median": 83.3425,
+   "p95": 223.595,
+   "max": 251.463,
+   "min": 77.2564
+  },
+  "FALLBACK_RESIDUAL": {
+   "n": 2,
+   "mean": 0.3855,
+   "median": 0.44525,
+   "p95": 0.44525,
+   "max": 0.44525,
+   "min": 0.325667
+  }
+ },
+ "secondary_dfs_closed_rows": {
+  "nodes2": {
+   "n": 100,
+   "mean": 121.63,
+   "median": 58,
+   "p95": 523,
+   "max": 958,
+   "min": 6
+  },
+  "leaves2": {
+   "n": 100,
+   "mean": 52.63,
+   "median": 21,
+   "p95": 233,
+   "max": 494,
+   "min": 1
+  },
+  "phis2": {
+   "n": 100,
+   "mean": 88.66,
+   "median": 79,
+   "p95": 206,
+   "max": 284,
+   "min": 18
+  },
+  "cand0": {
+   "n": 100,
+   "mean": 995192.0,
+   "median": 995192,
+   "p95": 995192,
+   "max": 995192,
+   "min": 995192
+  },
+  "after_dfs": {
+   "n": 100,
+   "mean": 2.8,
+   "median": 0,
+   "p95": 0,
+   "max": 278,
+   "min": 0
+  },
+  "killers": {
+   "n": 100,
+   "mean": 2.72,
+   "median": 2,
+   "p95": 4,
+   "max": 6,
+   "min": 1
+  },
+  "cert_words": {
+   "n": 100,
+   "mean": 3.72,
+   "median": 3,
+   "p95": 5,
+   "max": 7,
+   "min": 2
+  },
+  "bloom_neg": 99457460,
+  "bloom_pos": 22217698
+ },
+ "vs_e029_fallback_primal": {
+  "e029_ms_primal_mean": 272.9572,
+  "e030_ms_secondary_mean_1thread": 95.9035,
+  "e029_verdicts_same_rows": {
+   "PIG": 66,
+   "PEEL": 36
+  }
+ },
+ "selftest": {
+  "cand": 200003000,
+  "relabel_bad": 0,
+  "b0": 99519200,
+  "b0_realisable": 99519200,
+  "b1": 100483800,
+  "b1_realisable": 0,
+  "b_anchor_bad": 0,
+  "kill_pairs": 6000000,
+  "kill_bit_bad": 0,
+  "hash_mismatch": 0,
+  "leaf_cmp": 0,
+  "leaf_mismatch": 0,
+  "bitflip_mutations_rows_detected": [
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "bitflip_mutations_rejected": "5/5",
+  "status": "PASS"
+ },
+ "mirror": {
+  "symmetry": 2,
+  "proper": true,
+  "even": true,
+  "sigma": [
+   18,
+   20,
+   12,
+   23,
+   14,
+   21,
+   16,
+   22,
+   17,
+   13,
+   15,
+   19,
+   6,
+   8,
+   0,
+   11,
+   2,
+   9,
+   4,
+   10,
+   5,
+   1,
+   3,
+   7
+  ]
+ },
+ "verify": {
+  "hash": {
+   "certificates": 100,
+   "by_status": [
+    0,
+    0,
+    0,
+    98,
+    2,
+    0
+   ],
+   "counts": {
+    "VERIFIED": 100
+   },
+   "ms_per_cert": {
+    "n": 100,
+    "mean": 265.941,
+    "median": 267.297,
+    "p90": 291.636,
+    "p99": 315.281,
+    "max": 315.281
+   },
+   "wall_rows_s": 2.72963,
+   "threads": 10,
+   "words_by_len_code": {
+    "11:0": 2,
+    "11:18": 370,
+    "11:28": 0,
+    "11:46": 0,
+    "11:54": 0,
+    "11:56": 0,
+    "12:0": 0,
+    "12:18": 0,
+    "12:28": 0,
+    "12:46": 0,
+    "12:54": 0,
+    "12:56": 0
+   },
+   "status": "PASS"
+  },
+  "cuts": {
+   "certificates": 100,
+   "by_status": [
+    0,
+    0,
+    0,
+    98,
+    2,
+    0
+   ],
+   "counts": {
+    "VERIFIED": 100
+   },
+   "ms_per_cert": {
+    "n": 100,
+    "mean": 573.637,
+    "median": 511.699,
+    "p90": 825.531,
+    "p99": 1313.91,
+    "max": 1313.91
+   },
+   "wall_rows_s": 6.09078,
+   "threads": 10,
+   "words_by_len_code": {
+    "11:0": 2,
+    "11:18": 370,
+    "11:28": 0,
+    "11:46": 0,
+    "11:54": 0,
+    "11:56": 0,
+    "12:0": 0,
+    "12:18": 0,
+    "12:28": 0,
+    "12:46": 0,
+    "12:54": 0,
+    "12:56": 0
+   },
+   "status": "PASS"
+  },
+  "verdict_mismatches_hash_vs_cuts": 0,
+  "mutations": {
+   "hash": {
+    "trials": 10,
+    "unmutated_verified": 10,
+    "mutations": {
+     "drop_last_word": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_SURVIVORS": 10
+      }
+     },
+     "corrupt_move": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     },
+     "flip_parity_bit": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_LEGALITY_BIT": 10
+      }
+     },
+     "anchor_from_other_row": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     },
+     "wrong_class_id": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     }
+    },
+    "mutations_rejected": "5/5",
+    "status": "PASS"
+   },
+   "cuts": {
+    "trials": 10,
+    "unmutated_verified": 10,
+    "mutations": {
+     "drop_last_word": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_SURVIVORS": 10
+      }
+     },
+     "corrupt_move": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     },
+     "flip_parity_bit": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_LEGALITY_BIT": 10
+      }
+     },
+     "anchor_from_other_row": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     },
+     "wrong_class_id": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     }
+    },
+    "mutations_rejected": "5/5",
+    "status": "PASS"
+   }
+  }
+ },
+ "forced_code56": {
+  "note": "test run with --secondary-codes 56: only code-56 entries anchor and kill in the secondary family, so every anchor and family kill goes through sigma (hash mode) while the cuts-mode verifier tests the raw code-56 phi against SS6_complete(56) directly",
+  "counts": {
+   "CLOSED_18_MIXED": 2,
+   "CLOSED_C18_ONLY": 98,
+   "FALLBACK_RESIDUAL": 2
+  },
+  "selftest": {
+   "cand": 200003000,
+   "relabel_bad": 0,
+   "b0": 99519200,
+   "b0_realisable": 99519200,
+   "b1": 100483800,
+   "b1_realisable": 0,
+   "b_anchor_bad": 0,
+   "kill_pairs": 6000000,
+   "kill_bit_bad": 0,
+   "hash_mismatch": 0,
+   "leaf_cmp": 0,
+   "leaf_mismatch": 0,
+   "bitflip_mutations_rows_detected": [
+    100,
+    100,
+    100,
+    100,
+    100
+   ],
+   "bitflip_mutations_rejected": "5/5",
+   "status": "PASS"
+  },
+  "verify": {
+   "hash": {
+    "certificates": 100,
+    "by_status": [
+     0,
+     0,
+     0,
+     98,
+     2,
+     0
+    ],
+    "counts": {
+     "VERIFIED": 100
+    },
+    "ms_per_cert": {
+     "n": 100,
+     "mean": 184.639,
+     "median": 184.639,
+     "p90": 189.328,
+     "p99": 199.144,
+     "max": 199.144
+    },
+    "wall_rows_s": 4.63082,
+    "threads": 4,
+    "words_by_len_code": {
+     "11:0": 2,
+     "11:18": 0,
+     "11:28": 0,
+     "11:46": 0,
+     "11:54": 0,
+     "11:56": 371,
+     "12:0": 0,
+     "12:18": 0,
+     "12:28": 0,
+     "12:46": 0,
+     "12:54": 0,
+     "12:56": 0
+    },
+    "status": "PASS"
+   },
+   "cuts": {
+    "certificates": 100,
+    "by_status": [
+     0,
+     0,
+     0,
+     98,
+     2,
+     0
+    ],
+    "counts": {
+     "VERIFIED": 100
+    },
+    "ms_per_cert": {
+     "n": 100,
+     "mean": 406.568,
+     "median": 359.003,
+     "p90": 559.527,
+     "p99": 883.914,
+     "max": 883.914
+    },
+    "wall_rows_s": 10.321,
+    "threads": 4,
+    "words_by_len_code": {
+     "11:0": 2,
+     "11:18": 0,
+     "11:28": 0,
+     "11:46": 0,
+     "11:54": 0,
+     "11:56": 371,
+     "12:0": 0,
+     "12:18": 0,
+     "12:28": 0,
+     "12:46": 0,
+     "12:54": 0,
+     "12:56": 0
+    },
+    "status": "PASS"
+   }
+  },
+  "mutations": {
+   "hash": {
+    "trials": 10,
+    "unmutated_verified": 10,
+    "mutations": {
+     "drop_last_word": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_SURVIVORS": 10
+      }
+     },
+     "corrupt_move": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     },
+     "flip_parity_bit": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_LEGALITY_BIT": 10
+      }
+     },
+     "anchor_from_other_row": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     },
+     "wrong_class_id": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     }
+    },
+    "mutations_rejected": "5/5",
+    "status": "PASS"
+   },
+   "cuts": {
+    "trials": 10,
+    "unmutated_verified": 10,
+    "mutations": {
+     "drop_last_word": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_SURVIVORS": 10
+      }
+     },
+     "corrupt_move": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     },
+     "flip_parity_bit": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_LEGALITY_BIT": 10
+      }
+     },
+     "anchor_from_other_row": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     },
+     "wrong_class_id": {
+      "rejected": 10,
+      "of": 10,
+      "verdicts": {
+       "REJECT_NOT_TARGET": 10
+      }
+     }
+    },
+    "mutations_rejected": "5/5",
+    "status": "PASS"
+   }
+  }
+ },
+ "python_phys_replay": {
+  "file": "artifacts/E030/a3/phys_replay.json",
+  "totals": {
+   "rows": 10,
+   "closed": 10,
+   "words": 34,
+   "cuts_checked": 544,
+   "anchor_codes": {
+    "18": 5,
+    "56": 5
+   }
+  },
+  "sigma_checked": true,
+  "mutations": {
+   "corrupt_move": true,
+   "phi_double_swap": true,
+   "drop_last_word": true,
+   "flip_parity_bit": true,
+   "wrong_class": true
+  },
+  "mutations_rejected": "5/5",
+  "rows": [
+   {
+    "id": 4980954432,
+    "status": 4,
+    "anchor_code": 18,
+    "words": 3,
+    "candidates": 995192,
+    "killed_per_word": [
+     994312,
+     880
+    ],
+    "closed": true
+   },
+   {
+    "id": 1405098858,
+    "status": 4,
+    "anchor_code": 56,
+    "words": 3,
+    "candidates": 995192,
+    "killed_per_word": [
+     994639,
+     553
+    ],
+    "closed": true
+   },
+   {
+    "id": 885145970,
+    "status": 4,
+    "anchor_code": 18,
+    "words": 4,
+    "candidates": 995192,
+    "killed_per_word": [
+     994434,
+     738,
+     20
+    ],
+    "closed": true
+   },
+   {
+    "id": 4749336400,
+    "status": 4,
+    "anchor_code": 18,
+    "words": 4,
+    "candidates": 995192,
+    "killed_per_word": [
+     994312,
+     878,
+     2
+    ],
+    "closed": true
+   },
+   {
+    "id": 3203570418,
+    "status": 5,
+    "anchor_code": 18,
+    "words": 4,
+    "candidates": 995192,
+    "killed_per_word": [
+     990817,
+     4373,
+     2
+    ],
+    "closed": true
+   },
+   {
+    "id": 6317868646,
+    "status": 5,
+    "anchor_code": 18,
+    "words": 3,
+    "candidates": 995192,
+    "killed_per_word": [
+     994914,
+     278
+    ],
+    "closed": true
+   },
+   {
+    "id": 3289375671,
+    "status": 4,
+    "anchor_code": 56,
+    "words": 3,
+    "candidates": 995192,
+    "killed_per_word": [
+     994567,
+     625
+    ],
+    "closed": true
+   },
+   {
+    "id": 3737667616,
+    "status": 4,
+    "anchor_code": 56,
+    "words": 3,
+    "candidates": 995192,
+    "killed_per_word": [
+     995186,
+     6
+    ],
+    "closed": true
+   },
+   {
+    "id": 4874119142,
+    "status": 4,
+    "anchor_code": 56,
+    "words": 4,
+    "candidates": 995192,
+    "killed_per_word": [
+     991454,
+     3725,
+     13
+    ],
+    "closed": true
+   },
+   {
+    "id": 2978272794,
+    "status": 4,
+    "anchor_code": 56,
+    "words": 3,
+    "candidates": 995192,
+    "killed_per_word": [
+     994217,
+     975
+    ],
+    "closed": true
+   }
+  ],
+  "status": "PASS"
+ },
+ "physical_bit_law": {
+  "code18_anchors": {
+   "file": "artifacts/E030/a1/bitphys.json",
+   "rows": 20,
+   "bit0_realisable": "60/60",
+   "bit1_realisable": "0/60",
+   "mutations_rejected": "5/5",
+   "status": "PASS"
+  },
+  "code56_anchors_forced": {
+   "file": "artifacts/E030/a1/bitphys56.json",
+   "rows": 20,
+   "bit0_realisable": "60/60",
+   "bit1_realisable": "0/60",
+   "mutations_rejected": "5/5",
+   "status": "PASS"
+  }
+ },
+ "ledger_cpu_s": {
+  "a3_self102": 327.04,
+  "a3_vmut_hash": 22.94,
+  "a3_vmut_cuts": 28.35,
+  "a3_f56self": 250.69,
+  "a3_f56ver_hash": 64.61,
+  "a3_f56mut_hash": 22.99,
+  "a3_vmut2_hash": 22.92,
+  "a3_f56ver_cuts": 81.95,
+  "a3_f56mut_cuts": 27.56,
+  "a3_vmut2_cuts": 27.52,
+  "a3_t1": 146.94,
+  "a3_t10": 211.48,
+  "a3_v_hash": 65.35,
+  "a3_v_cuts": 83.16,
+  "a3_t1opt": 40.34,
+  "a3_pyreplay": 296.71
+ },
+ "ledger_cpu_total_s": 1720.55,
+ "status": "PASS",
+ "evidence": "LOCAL sample (the 102 E029 fallback rows); independent verifier in both modes; no global claim"
+}

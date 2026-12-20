@@ -1,0 +1,1685 @@
+{
+ "tool": "scripts/e031_d11_phys_replay.py (geom + cube3d via scripts/e028_dual_phys.py helpers; closure in plain Python)",
+ "rows": [
+  {
+   "kind": "base",
+   "id": 4375094933,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.84
+  },
+  {
+   "kind": "base",
+   "id": 4756764554,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.89
+  },
+  {
+   "kind": "base",
+   "id": 1420570552,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     590,
+     2
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.09
+  },
+  {
+   "kind": "base",
+   "id": 3141855189,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 6,
+   "physical_fails": {},
+   "cuts_checked": 48,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     181,
+     4,
+     9,
+     12
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.14
+  },
+  {
+   "kind": "base",
+   "id": 6854423584,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     591,
+     1
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.09
+  },
+  {
+   "kind": "base",
+   "id": 4757849822,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     587,
+     5
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.1
+  },
+  {
+   "kind": "base",
+   "id": 2595024047,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.84
+  },
+  {
+   "kind": "base",
+   "id": 4607200179,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     206
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.73
+  },
+  {
+   "kind": "base",
+   "id": 3230376620,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.8
+  },
+  {
+   "kind": "base",
+   "id": 3201280662,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.86
+  },
+  {
+   "kind": "base",
+   "id": 3138455346,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.79
+  },
+  {
+   "kind": "base",
+   "id": 2942728500,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.82
+  },
+  {
+   "kind": "base",
+   "id": 2975079773,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.8
+  },
+  {
+   "kind": "base",
+   "id": 4066394616,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.84
+  },
+  {
+   "kind": "base",
+   "id": 5847434987,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     206
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.66
+  },
+  {
+   "kind": "base",
+   "id": 949692244,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     206
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.66
+  },
+  {
+   "kind": "base",
+   "id": 5638877849,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     206
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.65
+  },
+  {
+   "kind": "base",
+   "id": 2771560528,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.81
+  },
+  {
+   "kind": "base",
+   "id": 2876801298,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.81
+  },
+  {
+   "kind": "base",
+   "id": 3653980120,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.86
+  },
+  {
+   "kind": "base",
+   "id": 3538551561,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.04
+  },
+  {
+   "kind": "base",
+   "id": 1708215882,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 5791994295,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 6882163671,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 6439498085,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     206
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.04
+  },
+  {
+   "kind": "base",
+   "id": 5730510914,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 1822707860,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.04
+  },
+  {
+   "kind": "base",
+   "id": 3920292899,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 3413494011,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 6074812680,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 3218592291,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     590,
+     2
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.04
+  },
+  {
+   "kind": "base",
+   "id": 5063355553,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 308897339,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     206
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.05
+  },
+  {
+   "kind": "base",
+   "id": 3781013313,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 1.8
+  },
+  {
+   "kind": "base",
+   "id": 6219964463,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     206
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.04
+  },
+  {
+   "kind": "base",
+   "id": 1905472860,
+   "status": 2,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     386,
+     206
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.66
+  },
+  {
+   "kind": "base",
+   "id": 5336470279,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 5120897400,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     587,
+     5
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.04
+  },
+  {
+   "kind": "base",
+   "id": 1354638003,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.04
+  },
+  {
+   "kind": "base",
+   "id": 5420258761,
+   "status": 1,
+   "anchor_code": 46,
+   "words": 2,
+   "physical_fails": {},
+   "cuts_checked": 16,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 592,
+    "survivors": 0,
+    "killed_per_word": [
+     592
+    ]
+   },
+   "ok": true,
+   "cpu_s": 0.03
+  },
+  {
+   "kind": "base",
+   "id": 6647995452,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994742,
+     450
+    ]
+   },
+   "ok": true,
+   "cpu_s": 43.8
+  },
+  {
+   "kind": "base",
+   "id": 4613185309,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31338,
+     23,
+     5
+    ]
+   },
+   "ok": true,
+   "cpu_s": 43.07
+  },
+  {
+   "kind": "base",
+   "id": 4805253180,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     995187,
+     5
+    ]
+   },
+   "ok": true,
+   "cpu_s": 3122.02
+  },
+  {
+   "kind": "base",
+   "id": 3293078288,
+   "status": 6,
+   "anchor_code": 18,
+   "words": 13,
+   "physical_fails": {},
+   "cuts_checked": 104,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     897686,
+     65834,
+     19736,
+     8853,
+     2040,
+     605,
+     296,
+     67,
+     48,
+     21,
+     4,
+     2
+    ]
+   },
+   "ok": true,
+   "cpu_s": 3931.06
+  },
+  {
+   "kind": "base",
+   "id": 5877478963,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 4,
+   "physical_fails": {},
+   "cuts_checked": 32,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     946164,
+     49027,
+     1
+    ]
+   },
+   "ok": true,
+   "cpu_s": 197.94
+  },
+  {
+   "kind": "base",
+   "id": 3053761767,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31362,
+     2,
+     2
+    ]
+   },
+   "ok": true,
+   "cpu_s": 43.14
+  },
+  {
+   "kind": "base",
+   "id": 5042019641,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 4,
+   "physical_fails": {},
+   "cuts_checked": 32,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31365,
+     1
+    ]
+   },
+   "ok": true,
+   "cpu_s": 140.74
+  },
+  {
+   "kind": "base",
+   "id": 5159477027,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31366
+    ]
+   },
+   "ok": true,
+   "cpu_s": 141.41
+  },
+  {
+   "kind": "base",
+   "id": 3915619668,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 4,
+   "physical_fails": {},
+   "cuts_checked": 32,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31364,
+     2
+    ]
+   },
+   "ok": true,
+   "cpu_s": 123.37
+  },
+  {
+   "kind": "base",
+   "id": 5055821547,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994053,
+     1023,
+     88,
+     28
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.94
+  },
+  {
+   "kind": "base",
+   "id": 5788492103,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31364,
+     1,
+     1
+    ]
+   },
+   "ok": true,
+   "cpu_s": 22.04
+  },
+  {
+   "kind": "base",
+   "id": 4587101550,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31366
+    ]
+   },
+   "ok": true,
+   "cpu_s": 119.33
+  },
+  {
+   "kind": "base",
+   "id": 3203790580,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 6,
+   "physical_fails": {},
+   "cuts_checked": 48,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31340,
+     11,
+     14,
+     1
+    ]
+   },
+   "ok": true,
+   "cpu_s": 22.26
+  },
+  {
+   "kind": "base",
+   "id": 3401149970,
+   "status": 6,
+   "anchor_code": 18,
+   "words": 6,
+   "physical_fails": {},
+   "cuts_checked": 48,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31261,
+     75,
+     28,
+     2
+    ]
+   },
+   "ok": true,
+   "cpu_s": 22.1
+  },
+  {
+   "kind": "base",
+   "id": 1651887801,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     946164,
+     49000,
+     23,
+     5
+    ]
+   },
+   "ok": true,
+   "cpu_s": 22.88
+  },
+  {
+   "kind": "base",
+   "id": 4410962033,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     995146,
+     46
+    ]
+   },
+   "ok": true,
+   "cpu_s": 3146.99
+  },
+  {
+   "kind": "base",
+   "id": 3024332860,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     995180,
+     12
+    ]
+   },
+   "ok": true,
+   "cpu_s": 3150.12
+  },
+  {
+   "kind": "base",
+   "id": 5348398603,
+   "status": 6,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     897686,
+     97496,
+     9,
+     1
+    ]
+   },
+   "ok": true,
+   "cpu_s": 3723.64
+  },
+  {
+   "kind": "base",
+   "id": 4808458092,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     993365,
+     1202,
+     224,
+     401
+    ]
+   },
+   "ok": true,
+   "cpu_s": 32.9
+  },
+  {
+   "kind": "base",
+   "id": 4463798128,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     995184,
+     8
+    ]
+   },
+   "ok": true,
+   "cpu_s": 3158.06
+  },
+  {
+   "kind": "base",
+   "id": 5608888295,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31366
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.93
+  },
+  {
+   "kind": "base",
+   "id": 4983869030,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     897686,
+     97506
+    ]
+   },
+   "ok": true,
+   "cpu_s": 3699.67
+  },
+  {
+   "kind": "base",
+   "id": 840757871,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994050,
+     898,
+     85,
+     159
+    ]
+   },
+   "ok": true,
+   "cpu_s": 28.09
+  },
+  {
+   "kind": "base",
+   "id": 5882660169,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994166,
+     990,
+     22,
+     14
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.48
+  },
+  {
+   "kind": "base",
+   "id": 3350413710,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994044,
+     1148
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.72
+  },
+  {
+   "kind": "base",
+   "id": 397176744,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     946164,
+     48716,
+     37,
+     275
+    ]
+   },
+   "ok": true,
+   "cpu_s": 22.81
+  },
+  {
+   "kind": "base",
+   "id": 1713758556,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     949944,
+     21931,
+     3745,
+     19572
+    ]
+   },
+   "ok": true,
+   "cpu_s": 23.65
+  },
+  {
+   "kind": "base",
+   "id": 5877728135,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994749,
+     365,
+     59,
+     19
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.72
+  },
+  {
+   "kind": "base",
+   "id": 5232363987,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     995190,
+     2
+    ]
+   },
+   "ok": true,
+   "cpu_s": 22.45
+  },
+  {
+   "kind": "base",
+   "id": 5494821499,
+   "status": 5,
+   "anchor_code": 18,
+   "words": 4,
+   "physical_fails": {},
+   "cuts_checked": 32,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     897686,
+     97505,
+     1
+    ]
+   },
+   "ok": true,
+   "cpu_s": 3660.75
+  },
+  {
+   "kind": "base",
+   "id": 3409922403,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994892,
+     300
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.54
+  },
+  {
+   "kind": "base",
+   "id": 1763191520,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994480,
+     712
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.56
+  },
+  {
+   "kind": "base",
+   "id": 6429741759,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31325,
+     36,
+     5
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.94
+  },
+  {
+   "kind": "base",
+   "id": 3272821833,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     963826,
+     31244,
+     71,
+     51
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.79
+  },
+  {
+   "kind": "base",
+   "id": 6632742604,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     995180,
+     12
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.89
+  },
+  {
+   "kind": "base",
+   "id": 761653885,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     993962,
+     1230
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.8
+  },
+  {
+   "kind": "base",
+   "id": 428960591,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994437,
+     755
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.8
+  },
+  {
+   "kind": "base",
+   "id": 4394244769,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994906,
+     286
+    ]
+   },
+   "ok": true,
+   "cpu_s": 21.74
+  },
+  {
+   "kind": "base",
+   "id": 3206467514,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 5,
+   "physical_fails": {},
+   "cuts_checked": 40,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     946800,
+     48352,
+     37,
+     3
+    ]
+   },
+   "ok": true,
+   "cpu_s": 22.52
+  },
+  {
+   "kind": "base",
+   "id": 3302036068,
+   "status": 4,
+   "anchor_code": 18,
+   "words": 3,
+   "physical_fails": {},
+   "cuts_checked": 24,
+   "closure": {
+    "v": "CLOSED",
+    "candidates": 995192,
+    "survivors": 0,
+    "killed_per_word": [
+     994835,
+     357
+    ]
+   },
+   "ok": true,
+   "cpu_s": 20.62
+  }
+ ],
+ "sigma_checked": true,
+ "cut_sample": 8,
+ "seed": 20261228,
+ "totals": {
+  "rows": 80,
+  "closed": 80,
+  "words": 267,
+  "cuts_checked": 2136,
+  "anchor_codes": {
+   "46": 40,
+   "18": 40,
+   "56": 0
+  }
+ },
+ "mutations": {
+  "corrupt_move": {
+   "rejected": true,
+   "physical_fails": {
+    "not_target": 1
+   },
+   "closure": "SKIPPED_PHYSICAL_FAIL"
+  },
+  "phi_double_swap": {
+   "rejected": true,
+   "physical_fails": {
+    "cut_action": 1
+   },
+   "closure": "SKIPPED_PHYSICAL_FAIL"
+  },
+  "drop_last_word": {
+   "rejected": true,
+   "physical_fails": {},
+   "closure": "REJECT_SURVIVORS"
+  },
+  "flip_parity_bit": {
+   "rejected": true,
+   "physical_fails": {
+    "legality_bit": 2
+   },
+   "closure": "SKIPPED_PHYSICAL_FAIL"
+  },
+  "wrong_class": {
+   "rejected": true,
+   "physical_fails": {
+    "legality_bit": 2
+   },
+   "closure": "SKIPPED_PHYSICAL_FAIL"
+  }
+ },
+ "mutations_rejected": "5/5",
+ "cpu_s_workers": 29018.5,
+ "wall_s": 4057.6,
+ "status": "PASS"
+}

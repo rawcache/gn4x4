@@ -1,0 +1,132 @@
+{
+ "tool": "scripts/e025_d3_z41_control.py",
+ "stage": "E025-C2",
+ "tag": "d3_z41",
+ "pairing": [
+  [
+   0,
+   19
+  ],
+  [
+   1,
+   16
+  ],
+  [
+   2,
+   17
+  ],
+  [
+   3,
+   18
+  ],
+  [
+   4,
+   15
+  ],
+  [
+   5,
+   12
+  ],
+  [
+   6,
+   13
+  ],
+  [
+   7,
+   14
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   20,
+   21
+  ],
+  [
+   22,
+   23
+  ]
+ ],
+ "signatures_L3": 32,
+ "signature_file_header": "# d3_z41 id 26991 parity 1 prefixes 48 signatures 32",
+ "family_sizes": {
+  "SS6_family": 313114,
+  "Good6_control": 404146
+ },
+ "independent_python_rebuild": {
+  "SS6_family_equal": true,
+  "Good6_control_equal": true
+ },
+ "pairing_cuts_canonical": 2048,
+ "parity_class_sizes": {
+  "0": 1024,
+  "1": 1024
+ },
+ "intersections": {
+  "0": {
+   "in_SS6_family": 0,
+   "in_Good6_control": 78
+  },
+  "1": {
+   "in_SS6_family": 224,
+   "in_Good6_control": 340
+  }
+ },
+ "files": {
+  "signatures": {
+   "path": "artifacts/E024/anc/sigs_d3/sigs_d3_z41.txt",
+   "sha256": "a9fc083cf9f4eaccb648448b08384d55be2862098a0d4fe0351634c737f30ce1"
+  },
+  "SS6_family": {
+   "path": "artifacts/E024/anc/d3/d3_z41/good_masks_code0.txt",
+   "sha256": "0ea5da35d58701b083eb730fb9fe82273ab9df8907607406b2a3384ecfb0945e"
+  },
+  "Good6_control": {
+   "path": "artifacts/E025/c2/ctrl/fam/d3_z41/good_masks_code0.txt",
+   "sha256": "b67a2e1370aecbce5959ff45e0042801f9644fffb67f10e51e61510151aa6d5e"
+  }
+ },
+ "core_parity": 0,
+ "core_size": 1024,
+ "core_in_SS6_family": 0,
+ "core_cuts_covered_by_Good6_control": 78,
+ "core_cuts_uncovered_by_Good6_control": 946,
+ "pullbacks_of_covered_core_cuts": {
+  "total": 960,
+  "by_layer": {
+   "6": 960
+  },
+  "min_layer_per_cut": {
+   "6": 78
+  },
+  "inconsistent": 0
+ },
+ "other_class_in_SS6_family": 224,
+ "status": "PASS",
+ "conclusion": "THINNESS: the Good_<=6 control family contains 78 of the 1024 core cuts (every pull-back is a layer-6 mask outside SwitchSafe_6_full), so every cube with this pairing has a covered legal cut under Good_<=6.  The d3_z41 obstruction comes from SwitchSafe_6_full being a strict subset of Good_<=6, not from Good_<=6 itself.  Good_<=6 is an ORACLE (no B16-escape guarantee), not a certificate.",
+ "control_family_peel": {
+  "file": "artifacts/E025/c2/ctrl_peel.json",
+  "verdict": "UNSAT_PC",
+  "peel": {
+   "initial_residual": 947932,
+   "core": 429,
+   "rounds": 3,
+   "mask_checks": 2004414,
+   "early_stop_lt_1024": true,
+   "timed_out": false,
+   "removed_per_round": [
+    160583,
+    516520,
+    270400
+   ],
+   "wall_s": 65.927
+  },
+  "note": "peel_cert prove on the Good_<=6 control family (oracle family; a closure here is NOT a certificate)"
+ },
+ "evidence": "LOCAL (exact set computations for one class; C++ family = Python rebuild); Good_<=6 control is an ORACLE family, no global claim"
+}

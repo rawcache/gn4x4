@@ -1,0 +1,178 @@
+{
+ "experiment": "E029-C1 independent exact enumeration of B(SS6_complete(46), s), s = 0, 1",
+ "tool": "build/e029/b46_indep_enum (src/e029/b46_indep_enum.cpp: self-contained; base-cut search, no E007 / E027 / E028 code)",
+ "method": "every pairing has two base cuts (lo ends; lo ends with the pair of slot 23 flipped); bases avoiding F are completed by perfect matchings under the 2-flip constraint (forward checking on 144-edge compatibility bitsets); at a full matching bit s = crossing parity ^ base type and all 2,048 even-flip cuts are checked; one pass gives both bits",
+ "bases": 742900,
+ "bases_pi0": 208012,
+ "bases_pi1": 534888,
+ "selftest": {
+  "planted": [
+   {
+    "s": 0,
+    "k": 0,
+    "planted": 0,
+    "found_s": 0,
+    "found_other_bit": 0,
+    "exact": true,
+    "nodes": 0
+   },
+   {
+    "s": 0,
+    "k": 1,
+    "planted": 1,
+    "found_s": 1,
+    "found_other_bit": 0,
+    "exact": true,
+    "nodes": 1165
+   },
+   {
+    "s": 0,
+    "k": 2,
+    "planted": 2,
+    "found_s": 2,
+    "found_other_bit": 0,
+    "exact": true,
+    "nodes": 2503
+   },
+   {
+    "s": 0,
+    "k": 3,
+    "planted": 3,
+    "found_s": 3,
+    "found_other_bit": 0,
+    "exact": true,
+    "nodes": 4864
+   },
+   {
+    "s": 1,
+    "k": 0,
+    "planted": 0,
+    "found_s": 0,
+    "found_other_bit": 0,
+    "exact": true,
+    "nodes": 0
+   },
+   {
+    "s": 1,
+    "k": 1,
+    "planted": 1,
+    "found_s": 1,
+    "found_other_bit": 0,
+    "exact": true,
+    "nodes": 1814
+   },
+   {
+    "s": 1,
+    "k": 2,
+    "planted": 2,
+    "found_s": 2,
+    "found_other_bit": 0,
+    "exact": true,
+    "nodes": 3679
+   },
+   {
+    "s": 1,
+    "k": 3,
+    "planted": 3,
+    "found_s": 3,
+    "found_other_bit": 0,
+    "exact": true,
+    "nodes": 4947
+   }
+  ],
+  "planted_exact": "8/8",
+  "bt_good7_code0": {
+   "family": "artifacts/E014/good_bt/d7/good_masks_code0.txt",
+   "masks": 562706,
+   "pairings": [
+    0,
+    0
+   ],
+   "nodes": 36612129,
+   "wall_s": 3.37158,
+   "ok": true
+  },
+  "status": "PASS"
+ },
+ "pilot": {
+  "n": 2000,
+  "seed": 20261219,
+  "threads": 4,
+  "cpu_per_base_mean_s": 0.00249493,
+  "projected_full_cpu_s": 1853.0,
+  "ci95": [
+   1342.0,
+   2365.0
+  ],
+  "estimate_B": [
+   0,
+   742.9
+  ],
+  "pairings_in_sample": [
+   0,
+   2
+  ]
+ },
+ "gate": {
+  "rule": "run both parities iff the pilot projects <= 11,000 CPU-s for both (one pass gives both bits)",
+  "projected_cpu_s": 1853.0,
+  "ci95": [
+   1342.0,
+   2365.0
+  ],
+  "both": true
+ },
+ "full": {
+  "search_nodes": 74492489632,
+  "bases_searched": 742900,
+  "bases_open": 698826,
+  "pairings": [
+   592,
+   487
+  ],
+  "cpp_recheck_failures": 0,
+  "distinct": true,
+  "wall_s": 515.8,
+  "thread_cpu_s": 2041.4,
+  "threads": 4
+ },
+ "parities": {
+  "p0": {
+   "pairings": 592,
+   "e028_pairings": 592,
+   "equal_sets": true,
+   "sorted_unique": true,
+   "file": "artifacts/E029/c1/b46_p0.u64",
+   "sha256": "18178b43452a0439fea55890437ef328dc8b937683f7af28f446b13d19d0edb6",
+   "e028_file": "artifacts/E028/b46_p0.u64",
+   "e028_sha256": "18178b43452a0439fea55890437ef328dc8b937683f7af28f446b13d19d0edb6",
+   "python_recheck": {
+    "checked": 592,
+    "passed": 592
+   }
+  },
+  "p1": {
+   "pairings": 487,
+   "e028_pairings": 487,
+   "equal_sets": true,
+   "sorted_unique": true,
+   "file": "artifacts/E029/c1/b46_p1.u64",
+   "sha256": "4077740cd86c223c7b51a1a25a998b853fb84f7cf2ac12a7661dc2fe1993dace",
+   "e028_file": "artifacts/E028/b46_p1.u64",
+   "e028_sha256": "4077740cd86c223c7b51a1a25a998b853fb84f7cf2ac12a7661dc2fe1993dace",
+   "python_recheck": {
+    "checked": 487,
+    "passed": 487
+   }
+  }
+ },
+ "e028_search_nodes_per_parity": 81743584518,
+ "ledger_cpu_s": {
+  "c1_selftest": 15.79,
+  "c1_pilot": 5.2,
+  "c1_full": 2070.2
+ },
+ "ledger_cpu_total_s": 2091.19,
+ "status": "PASS",
+ "evidence": "LOCAL EXACT (independent second enumeration equals E028's exact B(46) set for both bits); no global claim"
+}

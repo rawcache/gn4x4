@@ -1,0 +1,26 @@
+{
+ "masks": 500,
+ "by_e022_verdict": {
+  "SAFE": 200,
+  "SWITCH_SAFE": 250,
+  "UNSAFE_CAP": 50
+ },
+ "disagreements": [],
+ "cap_masks_new_verdicts": {
+  "SWITCH_SAFE": 50
+ },
+ "cap_masks_survivors": {
+  "n": 50,
+  "min": 354,
+  "median": 1464,
+  "max": 22885
+ },
+ "stream_errors": {
+  "domain_exit": 0,
+  "end_code_mismatch": 0,
+  "odd_pi2": 0,
+  "base_record_mismatch": 0
+ },
+ "stream_status": "DONE",
+ "status": "PASS"
+}

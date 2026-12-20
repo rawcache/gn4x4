@@ -1,0 +1,866 @@
+{
+ "tool": "scripts/e029_bit_phys.py (geom + cube3d via scripts/e028_dual_phys.py helpers)",
+ "physdir": "artifacts/E028/b3/phys",
+ "seed": 20261219,
+ "per_bit": 3,
+ "rows": 20,
+ "totals": {
+  "cubes": 20,
+  "x11_ok": 20,
+  "x11_L1_ok": 20,
+  "x11_L2_ok": 20,
+  "cand_built_0": 60,
+  "cand_realised_0": 60,
+  "cand_built_1": 60,
+  "cand_realised_1": 0,
+  "rows_passed": 20
+ },
+ "law_ok_rows": 20,
+ "mutations": {
+  "b_anchor_flipped": {
+   "rows_failing": 20,
+   "rejected": true
+  },
+  "par_x0_flipped": {
+   "rows_failing": 20,
+   "rejected": true
+  },
+  "anchor_parity_flipped": {
+   "rows_failing": 20,
+   "rejected": true
+  },
+  "candidate_bit_flipped": {
+   "rows_failing": 20,
+   "rejected": true
+  },
+  "x11_bit_flipped": {
+   "rows_failing": 20,
+   "rejected": true
+  }
+ },
+ "mutations_rejected": "5/5",
+ "per_row": [
+  {
+   "id": 34534571,
+   "par": 1,
+   "parity_anchor": 1,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 1,
+   "cands": [
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 62022080,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 62600817,
+   "par": 1,
+   "parity_anchor": 1,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 1,
+   "cands": [
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 81419179,
+   "par": 1,
+   "parity_anchor": 1,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 1,
+   "cands": [
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 88148848,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 92217118,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 107980043,
+   "par": 1,
+   "parity_anchor": 1,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 1,
+   "cands": [
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 136645000,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 138929639,
+   "par": 1,
+   "parity_anchor": 1,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 1,
+   "cands": [
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 139851606,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 140877418,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 168691400,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 171253480,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 204443390,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 216755809,
+   "par": 1,
+   "parity_anchor": 1,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 1,
+   "cands": [
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 246159404,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 265778634,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 269015640,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 269943428,
+   "par": 0,
+   "parity_anchor": 0,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 0,
+   "cands": [
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 1,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": 283421821,
+   "par": 1,
+   "parity_anchor": 1,
+   "b_anchor": 0,
+   "fails": [],
+   "x11_bit": 1,
+   "cands": [
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 1,
+     "s1": 0,
+     "realised": true
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    },
+    {
+     "s": 0,
+     "s1": 1,
+     "realised": false
+    }
+   ],
+   "pass": true
+  }
+ ],
+ "cpu_s": 4.97,
+ "status": "PASS"
+}

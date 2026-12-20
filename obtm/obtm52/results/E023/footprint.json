@@ -1,0 +1,10 @@
+{
+ "artifacts_E023_bytes": 507625199,
+ "results_E023_bytes": 42903,
+ "build_e023_bytes": 146256,
+ "limit_bytes": 2147483648,
+ "deleted": {
+  "artifacts/E023/tmp/s3tab": "regenerable with scripts/e023_s3_build.sh <threads> keep; hashes in results/E023/deleted_intermediates.sha256 and s3_tables_rebuild_keep.json"
+ },
+ "peak_note": "artifacts/E023 peaked at about 1.8 GiB (guard data limit 2 GiB over artifacts/E023+results/E023+build/e023, never exceeded)"
+}

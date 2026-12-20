@@ -1,0 +1,739 @@
+{
+ "experiment": "E029-C2 depth-12 witnessed peel certificates (producer d12_peel_cert, independent checker d12_cert_verify)",
+ "producer": "build/e029/d12_peel_cert: E028 clean-room residual (r54 + nib + G4OBTM1 table only + SS5) + E014 upc::survives Jacobi rounds; per round the shorter of (removed, alive after) as a sorted delta-varint mask list",
+ "checker": "build/e029/d12_cert_verify: r54 + G4OBTM1 + raw SS5 + nib only; own BFS, own residual, own double-exchange test; every removal re-derived against the round-start residual; accepted iff final alive < 1,024",
+ "runs": [
+  {
+   "run": "pilot",
+   "rows": 100,
+   "certified": 100,
+   "producer_counts": {
+    "PEEL": 100
+   },
+   "cert_bytes": 7012,
+   "producer_ms": {
+    "n": 100,
+    "mean": 2700.773,
+    "median": 1490.19,
+    "p90": 6648.53,
+    "max": 10983.5
+   },
+   "verifier_ms": {
+    "n": 100,
+    "mean": 4431.558,
+    "median": 1381.075,
+    "p90": 13999.2,
+    "max": 25148.7
+   }
+  },
+  {
+   "run": "shard0",
+   "rows": 2257,
+   "certified": 2257,
+   "producer_counts": {
+    "PEEL": 2152,
+    "PIG": 105
+   },
+   "cert_bytes": 53231,
+   "producer_ms": {
+    "n": 2257,
+    "mean": 750.046,
+    "median": 735.445,
+    "p90": 853.618,
+    "max": 2673.75
+   },
+   "verifier_ms": {
+    "n": 2257,
+    "mean": 724.219,
+    "median": 707.862,
+    "p90": 829.644,
+    "max": 2781.64
+   }
+  },
+  {
+   "run": "shard1",
+   "rows": 1080,
+   "certified": 1080,
+   "producer_counts": {
+    "PEEL": 1080
+   },
+   "cert_bytes": 25928,
+   "producer_ms": {
+    "n": 1080,
+    "mean": 741.777,
+    "median": 738.488,
+    "p90": 820.445,
+    "max": 976.199
+   },
+   "verifier_ms": {
+    "n": 1080,
+    "mean": 706.412,
+    "median": 703.541,
+    "p90": 780.042,
+    "max": 926.317
+   }
+  },
+  {
+   "run": "shard2",
+   "rows": 1175,
+   "certified": 1175,
+   "producer_counts": {
+    "PEEL": 1175
+   },
+   "cert_bytes": 28208,
+   "producer_ms": {
+    "n": 1175,
+    "mean": 760.878,
+    "median": 756.445,
+    "p90": 837.211,
+    "max": 1019.38
+   },
+   "verifier_ms": {
+    "n": 1175,
+    "mean": 733.817,
+    "median": 728.941,
+    "p90": 806.227,
+    "max": 966.213
+   }
+  },
+  {
+   "run": "shard3",
+   "rows": 1121,
+   "certified": 1121,
+   "producer_counts": {
+    "PEEL": 1121
+   },
+   "cert_bytes": 26912,
+   "producer_ms": {
+    "n": 1121,
+    "mean": 785.617,
+    "median": 783.961,
+    "p90": 855.604,
+    "max": 969.16
+   },
+   "verifier_ms": {
+    "n": 1121,
+    "mean": 762.115,
+    "median": 760.401,
+    "p90": 830.911,
+    "max": 928.505
+   }
+  },
+  {
+   "run": "shard4",
+   "rows": 1065,
+   "certified": 1065,
+   "producer_counts": {
+    "PEEL": 1065
+   },
+   "cert_bytes": 25568,
+   "producer_ms": {
+    "n": 1065,
+    "mean": 822.949,
+    "median": 820.463,
+    "p90": 890.516,
+    "max": 1035.06
+   },
+   "verifier_ms": {
+    "n": 1065,
+    "mean": 802.37,
+    "median": 799.334,
+    "p90": 866.29,
+    "max": 987.085
+   }
+  },
+  {
+   "run": "shard5",
+   "rows": 1006,
+   "certified": 1006,
+   "producer_counts": {
+    "PEEL": 1006
+   },
+   "cert_bytes": 24152,
+   "producer_ms": {
+    "n": 1006,
+    "mean": 857.591,
+    "median": 852.939,
+    "p90": 925.773,
+    "max": 1040.55
+   },
+   "verifier_ms": {
+    "n": 1006,
+    "mean": 850.706,
+    "median": 846.625,
+    "p90": 917.303,
+    "max": 1031.88
+   }
+  },
+  {
+   "run": "shard6",
+   "rows": 952,
+   "certified": 952,
+   "producer_counts": {
+    "PEEL": 952
+   },
+   "cert_bytes": 22856,
+   "producer_ms": {
+    "n": 952,
+    "mean": 896.414,
+    "median": 895.255,
+    "p90": 960.73,
+    "max": 1064.82
+   },
+   "verifier_ms": {
+    "n": 952,
+    "mean": 907.745,
+    "median": 906.851,
+    "p90": 968.952,
+    "max": 1085.21
+   }
+  },
+  {
+   "run": "shard7",
+   "rows": 900,
+   "certified": 900,
+   "producer_counts": {
+    "PEEL": 900
+   },
+   "cert_bytes": 21608,
+   "producer_ms": {
+    "n": 900,
+    "mean": 931.679,
+    "median": 927.759,
+    "p90": 993.971,
+    "max": 1088.94
+   },
+   "verifier_ms": {
+    "n": 900,
+    "mean": 970.241,
+    "median": 966.165,
+    "p90": 1033.38,
+    "max": 1148.95
+   }
+  },
+  {
+   "run": "shard8",
+   "rows": 848,
+   "certified": 848,
+   "producer_counts": {
+    "PEEL": 848
+   },
+   "cert_bytes": 20360,
+   "producer_ms": {
+    "n": 848,
+    "mean": 981.006,
+    "median": 978.935,
+    "p90": 1042.33,
+    "max": 1155.85
+   },
+   "verifier_ms": {
+    "n": 848,
+    "mean": 1047.964,
+    "median": 1044.975,
+    "p90": 1111.29,
+    "max": 1258.26
+   }
+  },
+  {
+   "run": "shard9",
+   "rows": 799,
+   "certified": 799,
+   "producer_counts": {
+    "PEEL": 799
+   },
+   "cert_bytes": 19184,
+   "producer_ms": {
+    "n": 799,
+    "mean": 1027.234,
+    "median": 1025.28,
+    "p90": 1085.82,
+    "max": 1206.51
+   },
+   "verifier_ms": {
+    "n": 799,
+    "mean": 1129.708,
+    "median": 1130.27,
+    "p90": 1194.83,
+    "max": 1301.35
+   }
+  },
+  {
+   "run": "shard10",
+   "rows": 752,
+   "certified": 752,
+   "producer_counts": {
+    "PEEL": 752
+   },
+   "cert_bytes": 18056,
+   "producer_ms": {
+    "n": 752,
+    "mean": 1078.122,
+    "median": 1077.615,
+    "p90": 1137.25,
+    "max": 1224.72
+   },
+   "verifier_ms": {
+    "n": 752,
+    "mean": 1228.076,
+    "median": 1227.425,
+    "p90": 1295.49,
+    "max": 1413.92
+   }
+  },
+  {
+   "run": "shard11",
+   "rows": 707,
+   "certified": 707,
+   "producer_counts": {
+    "PEEL": 707
+   },
+   "cert_bytes": 16976,
+   "producer_ms": {
+    "n": 707,
+    "mean": 1134.238,
+    "median": 1131.98,
+    "p90": 1191.36,
+    "max": 1269.05
+   },
+   "verifier_ms": {
+    "n": 707,
+    "mean": 1331.832,
+    "median": 1328.31,
+    "p90": 1407.04,
+    "max": 1489.76
+   }
+  },
+  {
+   "run": "shard12",
+   "rows": 660,
+   "certified": 660,
+   "producer_counts": {
+    "PEEL": 660
+   },
+   "cert_bytes": 15848,
+   "producer_ms": {
+    "n": 660,
+    "mean": 1195.909,
+    "median": 1193.595,
+    "p90": 1254.8,
+    "max": 1359.99
+   },
+   "verifier_ms": {
+    "n": 660,
+    "mean": 1462.222,
+    "median": 1459.535,
+    "p90": 1539.34,
+    "max": 1667.55
+   }
+  },
+  {
+   "run": "shard13",
+   "rows": 615,
+   "certified": 615,
+   "producer_counts": {
+    "PEEL": 615
+   },
+   "cert_bytes": 14768,
+   "producer_ms": {
+    "n": 615,
+    "mean": 1257.756,
+    "median": 1255.12,
+    "p90": 1313.55,
+    "max": 1430.37
+   },
+   "verifier_ms": {
+    "n": 615,
+    "mean": 1601.17,
+    "median": 1598.68,
+    "p90": 1689.67,
+    "max": 1840.19
+   }
+  },
+  {
+   "run": "shard14",
+   "rows": 570,
+   "certified": 570,
+   "producer_counts": {
+    "PEEL": 570
+   },
+   "cert_bytes": 13688,
+   "producer_ms": {
+    "n": 570,
+    "mean": 1336.249,
+    "median": 1337.285,
+    "p90": 1387.47,
+    "max": 1458.85
+   },
+   "verifier_ms": {
+    "n": 570,
+    "mean": 1777.943,
+    "median": 1776.3,
+    "p90": 1861.05,
+    "max": 1993.44
+   }
+  },
+  {
+   "run": "shard15",
+   "rows": 526,
+   "certified": 526,
+   "producer_counts": {
+    "PEEL": 526
+   },
+   "cert_bytes": 12632,
+   "producer_ms": {
+    "n": 526,
+    "mean": 1424.847,
+    "median": 1422.87,
+    "p90": 1481.97,
+    "max": 1568.09
+   },
+   "verifier_ms": {
+    "n": 526,
+    "mean": 1990.072,
+    "median": 1987.775,
+    "p90": 2091.36,
+    "max": 2235.23
+   }
+  },
+  {
+   "run": "shard16",
+   "rows": 486,
+   "certified": 486,
+   "producer_counts": {
+    "PEEL": 486
+   },
+   "cert_bytes": 11672,
+   "producer_ms": {
+    "n": 486,
+    "mean": 1516.524,
+    "median": 1516.645,
+    "p90": 1572.15,
+    "max": 1643.08
+   },
+   "verifier_ms": {
+    "n": 486,
+    "mean": 2220.969,
+    "median": 2222.225,
+    "p90": 2331.61,
+    "max": 2466.94
+   }
+  },
+  {
+   "run": "shard17",
+   "rows": 446,
+   "certified": 446,
+   "producer_counts": {
+    "PEEL": 446
+   },
+   "cert_bytes": 10712,
+   "producer_ms": {
+    "n": 446,
+    "mean": 1622.463,
+    "median": 1622.33,
+    "p90": 1682.13,
+    "max": 1778.73
+   },
+   "verifier_ms": {
+    "n": 446,
+    "mean": 2506.474,
+    "median": 2491.575,
+    "p90": 2658.32,
+    "max": 2791.55
+   }
+  },
+  {
+   "run": "shard18",
+   "rows": 401,
+   "certified": 401,
+   "producer_counts": {
+    "PEEL": 401
+   },
+   "cert_bytes": 9632,
+   "producer_ms": {
+    "n": 401,
+    "mean": 1766.193,
+    "median": 1765.16,
+    "p90": 1824.62,
+    "max": 1914.7
+   },
+   "verifier_ms": {
+    "n": 401,
+    "mean": 2909.157,
+    "median": 2902.07,
+    "p90": 3092.69,
+    "max": 3246.57
+   }
+  },
+  {
+   "run": "shard19",
+   "rows": 359,
+   "certified": 359,
+   "producer_counts": {
+    "PEEL": 359
+   },
+   "cert_bytes": 8624,
+   "producer_ms": {
+    "n": 359,
+    "mean": 1931.486,
+    "median": 1928.75,
+    "p90": 1999.95,
+    "max": 2080.06
+   },
+   "verifier_ms": {
+    "n": 359,
+    "mean": 3388.968,
+    "median": 3365.38,
+    "p90": 3632.26,
+    "max": 3852.54
+   }
+  },
+  {
+   "run": "shard20",
+   "rows": 312,
+   "certified": 312,
+   "producer_counts": {
+    "PEEL": 312
+   },
+   "cert_bytes": 7496,
+   "producer_ms": {
+    "n": 312,
+    "mean": 2169.477,
+    "median": 2171.8,
+    "p90": 2264.82,
+    "max": 2378.5
+   },
+   "verifier_ms": {
+    "n": 312,
+    "mean": 4126.578,
+    "median": 4114.215,
+    "p90": 4514.9,
+    "max": 4822.82
+   }
+  },
+  {
+   "run": "shard21",
+   "rows": 252,
+   "certified": 252,
+   "producer_counts": {
+    "PEEL": 252
+   },
+   "cert_bytes": 6056,
+   "producer_ms": {
+    "n": 252,
+    "mean": 2619.501,
+    "median": 2593.79,
+    "p90": 2870.08,
+    "max": 3016.42
+   },
+   "verifier_ms": {
+    "n": 252,
+    "mean": 5571.155,
+    "median": 5477.14,
+    "p90": 6544.72,
+    "max": 7009.44
+   }
+  },
+  {
+   "run": "shard22",
+   "rows": 81,
+   "certified": 81,
+   "producer_counts": {
+    "PEEL": 81
+   },
+   "cert_bytes": 1963,
+   "producer_ms": {
+    "n": 81,
+    "mean": 3424.981,
+    "median": 3397.91,
+    "p90": 3772.47,
+    "max": 4074.73
+   },
+   "verifier_ms": {
+    "n": 81,
+    "mean": 8104.884,
+    "median": 8066.85,
+    "p90": 9208.35,
+    "max": 10185.2
+   }
+  }
+ ],
+ "rows_produced": 17470,
+ "rows_certified": 17470,
+ "rows_rejected": 0,
+ "rejected_ids": [],
+ "agreement_with_e027": {
+  "verdict": "17470/17470",
+  "R": "17470/17470"
+ },
+ "pilot_hard": {
+  "ids": 20,
+  "producer_ms": {
+   "n": 20,
+   "mean": 7412.068,
+   "median": 6669.04,
+   "p90": 8774.29,
+   "max": 10983.5
+  },
+  "verifier_ms": {
+   "n": 20,
+   "mean": 16166.625,
+   "median": 14052.4,
+   "p90": 19995.2,
+   "max": 25148.7
+  }
+ },
+ "uniform_rows": {
+  "n": 17450,
+  "producer_ms": {
+   "n": 17450,
+   "mean": 1068.055,
+   "median": 927.159,
+   "p90": 1600.86,
+   "max": 4074.73
+  },
+  "verifier_ms": {
+   "n": 17450,
+   "mean": 1333.893,
+   "median": 950.77,
+   "p90": 2418.78,
+   "max": 10185.2
+  }
+ },
+ "cert_bytes_per_row": {
+  "n": 17470,
+  "mean": 24.21,
+  "median": 24.0,
+  "p90": 24,
+  "max": 2890
+ },
+ "rounds_hist": {
+  "0": 105,
+  "1": 17364,
+  "2": 1
+ },
+ "mutations": {
+  "corrupted_witness": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_SURVIVOR_NOT_ALIVE": 4
+   }
+  },
+  "omitted_residual_mask": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_R_MISMATCH": 4
+   }
+  },
+  "flipped_ss5_bit": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_R_MISMATCH": 4
+   }
+  },
+  "wrong_class_id": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_R_MISMATCH": 4
+   }
+  },
+  "core_eq_1024": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_CORE_GE_1024": 4
+   }
+  }
+ },
+ "mutations_rejected": "5/5",
+ "mutation_status": "PASS",
+ "census": {
+  "depth12_classes": 17470,
+  "certificate_rows": 17470,
+  "missing": 0,
+  "extra": 0,
+  "duplicates": 0
+ },
+ "projection_all_17470_cpu_s": 41962.0,
+ "notes": [
+  "c2_s00_prod (4,271 rows) was killed at its 1,767 CPU-s guard cap by an underestimating first cost model; its 2,257 complete certificate records were salvaged as s00a",
+  "python re-check: two earlier runs (c2_pycheck, c2_pycheck2) FAILED on invalid mutations (dropping all code-18 records, or one record, left F unchanged: records come in groups with equal cover sets); the third mutation (drop every record covering one chosen mask) is valid and was rejected; the 5 rows certified in all three runs"
+ ],
+ "python_recheck": {
+  "file": "results/E029/d12_pycheck.json",
+  "rows": 5,
+  "certified": 5,
+  "R_equal_cert_and_e027": 5,
+  "masks_retested": 21355,
+  "mutations_rejected": "3/3",
+  "status": "PASS"
+ },
+ "ledger_cpu_s": {
+  "c2_smoke_prod": 15.73,
+  "c2_smoke_ver": 21.72,
+  "c2_smoke_ver2": 16.44,
+  "c2_pilot_prod": 282.81,
+  "c2_pilot_ver": 457.28,
+  "c2_pilot_mut": 150.74,
+  "c2_s00_prod": 1793.39,
+  "c2_s00a_ver": 1666.78,
+  "c2_s01_prod": 821.55,
+  "c2_s01_ver": 782.54,
+  "c2_s02_prod": 915.86,
+  "c2_s02_ver": 883.3,
+  "c2_s03_prod": 901.89,
+  "c2_s03_ver": 875.21,
+  "c2_s04_prod": 898.03,
+  "c2_s04_ver": 875.91,
+  "c2_s05_prod": 884.34,
+  "c2_s05_ver": 876.83,
+  "c2_s06_prod": 874.41,
+  "c2_s06_ver": 885.64,
+  "c2_s07_prod": 859.42,
+  "c2_s07_ver": 894.62,
+  "c2_s08_prod": 852.74,
+  "c2_s08_ver": 910.12,
+  "c2_s09_prod": 841.27,
+  "c2_s09_ver": 924.06,
+  "c2_s10_prod": 831.16,
+  "c2_s10_ver": 945.43,
+  "c2_s11_prod": 822.37,
+  "c2_s11_ver": 963.85,
+  "c2_s12_prod": 809.27,
+  "c2_s12_ver": 987.65,
+  "c2_s13_prod": 793.22,
+  "c2_s13_ver": 1007.3,
+  "c2_s14_prod": 781.09,
+  "c2_s14_ver": 1036.53,
+  "c2_s15_prod": 768.81,
+  "c2_s15_ver": 1070.46,
+  "c2_s16_prod": 756.36,
+  "c2_s16_ver": 1103.24,
+  "c2_s17_prod": 742.73,
+  "c2_s17_ver": 1142.75,
+  "c2_s18_prod": 727.27,
+  "c2_s18_ver": 1191.8,
+  "c2_s19_prod": 711.98,
+  "c2_s19_ver": 1242.22,
+  "c2_s20_prod": 695.45,
+  "c2_s20_ver": 1314.01,
+  "c2_s21_prod": 679.02,
+  "c2_s21_ver": 1431.7,
+  "c2_s22_prod": 290.18,
+  "c2_s22_ver": 674.07,
+  "c2_census": 24.16,
+  "c2_census2": 24.71,
+  "c2_collect": 0.24,
+  "c2_dumpsigs": 11.81,
+  "c2_pycheck": 66.47,
+  "c2_pycheck2": 80.02,
+  "c2_pycheck3": 78.98,
+  "c2_collect2": 0.24
+ },
+ "ledger_cpu_total_s": 43969.18,
+ "status": "LOCAL_CERTIFIED",
+ "evidence": "LOCAL_CERTIFIED: all 17,470 depth-12 classes certified by the independent checker"
+}

@@ -1,0 +1,123 @@
+{
+ "tool": "scripts/e030_d12_raw_phys.py (geom + cube3d via scripts/e028_dual_phys.py helpers; SS5 / G4D12C1 via scripts/e029_d12_pycheck.py)",
+ "words": "artifacts/E030/c3/words.json.words.jsonl",
+ "cut_sample": 16,
+ "seed": 20261220,
+ "rows": [
+  {
+   "id": 3378438466,
+   "sigs": 5167,
+   "fails": {},
+   "cuts_checked": 82672,
+   "sigs_passed": 5167,
+   "kind": "base",
+   "R": 431548,
+   "R_cert": 431548,
+   "pass": true,
+   "cpu_s": 53.41,
+   "cert_verdict": "PEEL",
+   "cert_rounds": 2
+  },
+  {
+   "id": 5102220808,
+   "sigs": 4217,
+   "fails": {},
+   "cuts_checked": 67472,
+   "sigs_passed": 4217,
+   "kind": "base",
+   "R": 434345,
+   "R_cert": 434345,
+   "pass": true,
+   "cpu_s": 43.33,
+   "cert_verdict": "PEEL",
+   "cert_rounds": 1
+  },
+  {
+   "id": 5368374611,
+   "sigs": 67548,
+   "fails": {},
+   "cuts_checked": 1080768,
+   "sigs_passed": 67548,
+   "kind": "base",
+   "R": 10,
+   "R_cert": 10,
+   "pass": true,
+   "cpu_s": 457.35,
+   "cert_verdict": "PIG",
+   "cert_rounds": 0
+  },
+  {
+   "id": 3202282711,
+   "sigs": 9509,
+   "fails": {},
+   "cuts_checked": 152144,
+   "sigs_passed": 9509,
+   "kind": "base",
+   "R": 158324,
+   "R_cert": 158324,
+   "pass": true,
+   "cpu_s": 91.85,
+   "cert_verdict": "PEEL",
+   "cert_rounds": 1
+  },
+  {
+   "id": 3202438162,
+   "sigs": 8190,
+   "fails": {},
+   "cuts_checked": 131040,
+   "sigs_passed": 8190,
+   "kind": "base",
+   "R": 218620,
+   "R_cert": 218620,
+   "pass": true,
+   "cpu_s": 81.3,
+   "cert_verdict": "PEEL",
+   "cert_rounds": 1
+  }
+ ],
+ "totals": {
+  "rows": 5,
+  "rows_passed": 5,
+  "sigs": 94631,
+  "sigs_passed": 94631,
+  "cuts_checked": 1514096,
+  "R_equal_certificate": 5
+ },
+ "mutations": {
+  "corrupt_move": {
+   "rejected": true,
+   "fails": {
+    "not_target": 1
+   }
+  },
+  "phi_double_swap": {
+   "rejected": true,
+   "fails": {
+    "cut_action": 1
+   }
+  },
+  "wrong_code": {
+   "rejected": true,
+   "fails": {
+    "not_target": 1
+   }
+  },
+  "wrong_class": {
+   "rejected": true,
+   "fails": {
+    "not_target": 3
+   }
+  },
+  "dropped_signatures": {
+   "mask": 6590831,
+   "dropped": 15,
+   "R": 432582,
+   "R_cert": 431548,
+   "rejected": true
+  }
+ },
+ "mutations_rejected": "5/5",
+ "cpu_s_workers": 727.2,
+ "wall_s": 468.3,
+ "status": "PASS"
+}

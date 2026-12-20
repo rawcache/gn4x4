@@ -1,0 +1,437 @@
+{
+ "experiment": "E022-C OBTM depth-11 11+6 uncapped gate (Control = Good_6, Target = SwitchSafe_6)",
+ "tool": "build/e022/d11_uncapped_bench (exact all-shortest-path descent 11 -> 5, no K cap, hits deduplicated on (y5 slot, psi), early exit at |R| < 1,024; decide() = unsat_pc peel with t_peel_s; E015 U5 self-tests per table)",
+ "bench": {
+  "tool": "d11_uncapped_bench",
+  "engine": "src/e015/obtm52_u5_bench.cpp before main() (included verbatim)",
+  "obtm_moves": 36,
+  "LM_equal_move_edges": "36/36",
+  "sym_centre_equal_r54": "48/48",
+  "sym_wing_even": "48/48",
+  "obtm_nib_histogram_equal_published": "13/13",
+  "rows_seed": 20261212,
+  "n11": 1000,
+  "t_peel_s": 60,
+  "node_cap": 5000000,
+  "CONTROL_Good6": {
+   "root": "artifacts/E020/good36",
+   "move_squares_g6": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+   "target_covariance_g6": "864/864",
+   "U5_g6": {
+    "classes": 54523,
+    "bytes": 9215259368,
+    "build_wall_s": 10.6067,
+    "good_sizes": [
+     43086,
+     43792,
+     40514,
+     79546,
+     40514,
+     43792
+    ],
+    "coverage": {
+     "min": 64742,
+     "p10": 65852,
+     "median": 103930,
+     "p90": 225985,
+     "max": 1337716
+    },
+    "residual_median": 1248148,
+    "classes_residual_lt_1024": 0
+   },
+   "selftest": {
+    "bruteforce_classes": 20,
+    "signature_set_mismatches": 0,
+    "U5_bit_mismatches": 0,
+    "transport_cases": 20,
+    "transport_mismatches": 0
+   },
+   "rows": 1000,
+   "ENUM_CAP": 0,
+   "PIG": 354,
+   "PEEL": 646,
+   "TIMEOUT": 0,
+   "CORE_NONEMPTY": 0,
+   "pigeonhole_rate": 0.354,
+   "pig_or_peel_rate": 1,
+   "hits_per_row": {
+    "n": 1000,
+    "mean": 133.945,
+    "min": 6,
+    "p10": 51,
+    "p25": 75,
+    "median": 114,
+    "p75": 165,
+    "p90": 231,
+    "p99": 495,
+    "max": 1118
+   },
+   "hits_used_per_row": {
+    "n": 1000,
+    "mean": 81.115,
+    "min": 6,
+    "p10": 40,
+    "p25": 60,
+    "median": 81,
+    "p75": 101,
+    "p90": 122,
+    "p99": 153,
+    "max": 175
+   },
+   "residual_R": {
+    "n": 1000,
+    "mean": 26484.9,
+    "min": 870,
+    "p10": 991,
+    "p25": 1013,
+    "median": 3576,
+    "p75": 20515,
+    "p90": 69716,
+    "p99": 345654,
+    "max": 798556
+   },
+   "max_level_nodes": {
+    "n": 1000,
+    "mean": 823.541,
+    "min": 42,
+    "p10": 356,
+    "p25": 507,
+    "median": 735,
+    "p75": 1050,
+    "p90": 1353,
+    "p99": 2155,
+    "max": 3466
+   },
+   "enum_ms": {
+    "n": 1000,
+    "mean": 5.72991,
+    "min": 0.632708,
+    "p10": 2.4145,
+    "p25": 3.46775,
+    "median": 5.11454,
+    "p75": 7.16275,
+    "p90": 10.265,
+    "p99": 14.8767,
+    "max": 19.5714
+   },
+   "filter_ms": {
+    "n": 1000,
+    "mean": 30.4867,
+    "min": 5.54829,
+    "p10": 19.8514,
+    "p25": 23.8743,
+    "median": 29.4921,
+    "p75": 36.3187,
+    "p90": 41.9914,
+    "p99": 57.9581,
+    "max": 71.6835
+   },
+   "peel_ms_nonpig": {
+    "n": 646,
+    "mean": 887.78,
+    "min": 10.9934,
+    "p10": 34.817,
+    "p25": 66.6388,
+    "median": 192.609,
+    "p75": 603.397,
+    "p90": 1891.52,
+    "p99": 7448.15,
+    "max": 57359.8
+   },
+   "ms_per_row": {
+    "n": 1000,
+    "mean": 609.723,
+    "min": 13.4644,
+    "p10": 28.3063,
+    "p25": 38.118,
+    "median": 96.7805,
+    "p75": 365.311,
+    "p90": 1187.21,
+    "p99": 7185.83,
+    "max": 57376.8
+   },
+   "audit_dumps": 0,
+   "wall_s": 82.1455
+  },
+  "TARGET_SwitchSafe6": {
+   "root": "artifacts/E022/switchsafe6",
+   "move_squares_g6": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+   "target_covariance_g6": "864/864",
+   "U5_g6": {
+    "classes": 54523,
+    "bytes": 9215259368,
+    "build_wall_s": 5.1703,
+    "good_sizes": [
+     22422,
+     22056,
+     19838,
+     47762,
+     19838,
+     22056
+    ],
+    "coverage": {
+     "min": 30890,
+     "p10": 32328,
+     "median": 59558,
+     "p90": 137727,
+     "max": 1291966
+    },
+    "residual_median": 1292520,
+    "classes_residual_lt_1024": 0
+   },
+   "selftest": {
+    "bruteforce_classes": 20,
+    "signature_set_mismatches": 0,
+    "U5_bit_mismatches": 0,
+    "transport_cases": 20,
+    "transport_mismatches": 0
+   },
+   "rows": 1000,
+   "ENUM_CAP": 0,
+   "PIG": 71,
+   "PEEL": 924,
+   "TIMEOUT": 5,
+   "CORE_NONEMPTY": 0,
+   "pigeonhole_rate": 0.071,
+   "pig_or_peel_rate": 0.995,
+   "hits_per_row": {
+    "n": 1000,
+    "mean": 133.945,
+    "min": 6,
+    "p10": 51,
+    "p25": 75,
+    "median": 114,
+    "p75": 165,
+    "p90": 231,
+    "p99": 495,
+    "max": 1118
+   },
+   "hits_used_per_row": {
+    "n": 1000,
+    "mean": 104.553,
+    "min": 6,
+    "p10": 43,
+    "p25": 65,
+    "median": 93,
+    "p75": 137,
+    "p90": 175,
+    "p99": 276,
+    "max": 329
+   },
+   "residual_R": {
+    "n": 1000,
+    "mean": 96812.8,
+    "min": 879,
+    "p10": 2251,
+    "p25": 11362,
+    "median": 44115,
+    "p75": 128591,
+    "p90": 264409,
+    "p99": 634550,
+    "max": 1037810.0
+   },
+   "max_level_nodes": {
+    "n": 1000,
+    "mean": 823.541,
+    "min": 42,
+    "p10": 356,
+    "p25": 507,
+    "median": 735,
+    "p75": 1050,
+    "p90": 1353,
+    "p99": 2155,
+    "max": 3466
+   },
+   "enum_ms": {
+    "n": 1000,
+    "mean": 5.77533,
+    "min": 0.523667,
+    "p10": 2.49192,
+    "p25": 3.42417,
+    "median": 5.14204,
+    "p75": 7.4835,
+    "p90": 10.0277,
+    "p99": 15.2311,
+    "max": 20.761
+   },
+   "filter_ms": {
+    "n": 1000,
+    "mean": 47.5647,
+    "min": 12.4277,
+    "p10": 30.051,
+    "p25": 37.8932,
+    "median": 47.3675,
+    "p75": 56.6156,
+    "p90": 64.8134,
+    "p99": 84.7263,
+    "max": 107.197
+   },
+   "peel_ms_nonpig": {
+    "n": 929,
+    "mean": 2473.98,
+    "min": 15.8,
+    "p10": 92.5977,
+    "p25": 233.986,
+    "median": 802.646,
+    "p75": 2230.51,
+    "p90": 4902.52,
+    "p99": 40038.3,
+    "max": 60016.4
+   },
+   "ms_per_row": {
+    "n": 1000,
+    "mean": 2351.67,
+    "min": 17.9293,
+    "p10": 86.0313,
+    "p25": 217.589,
+    "median": 724.213,
+    "p75": 2100.29,
+    "p90": 4792.27,
+    "p99": 40079.8,
+    "max": 60040
+   },
+   "audit_dumps": 10,
+   "wall_s": 255.57
+  },
+  "depth11_layer": 860329718,
+  "wall_s": 483.858,
+  "status": "DONE"
+ },
+ "rates": {
+  "CONTROL_Good6": {
+   "pigeonhole_rate": 0.354,
+   "pigeonhole_wilson95": [
+    0.324971,
+    0.384146
+   ],
+   "pig_or_peel_rate": 1,
+   "pig_or_peel_wilson95": [
+    0.996173,
+    1.0
+   ]
+  },
+  "TARGET_SwitchSafe6": {
+   "pigeonhole_rate": 0.071,
+   "pigeonhole_wilson95": [
+    0.05667,
+    0.088614
+   ],
+   "pig_or_peel_rate": 0.995,
+   "pig_or_peel_wilson95": [
+    0.988349,
+    0.997862
+   ]
+  }
+ },
+ "rows_jsonl_sha256": {
+  "artifacts/E022/d11/full/bench.json.control.rows.jsonl": "53deff9afc849733f8189e703299d32e972ea4d7c3d1a281a3a765d41c9d8cd1",
+  "artifacts/E022/d11/full/bench.json.target.rows.jsonl": "8c8c7314d0074f0c9b42555197c21e28c51434be0ed6c671f837a85f55ffd0e1"
+ },
+ "indep_pc2_fast_vs_bt7_pc": {
+  "rows": [
+   {
+    "id": 81419179,
+    "R": 192889,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 3420.7,
+    "indep_pc2_fast_wall_s": 0.63,
+    "indep_status": "UNSAT",
+    "indep_nodes": 631057
+   },
+   {
+    "id": 168691400,
+    "R": 155035,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 2702.44,
+    "indep_pc2_fast_wall_s": 0.65,
+    "indep_status": "UNSAT",
+    "indep_nodes": 416622
+   },
+   {
+    "id": 204443390,
+    "R": 42365,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 673.47,
+    "indep_pc2_fast_wall_s": 0.7,
+    "indep_status": "UNSAT",
+    "indep_nodes": 44785
+   },
+   {
+    "id": 140877418,
+    "R": 10571,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 180.921,
+    "indep_pc2_fast_wall_s": 0.68,
+    "indep_status": "UNSAT",
+    "indep_nodes": 10571
+   },
+   {
+    "id": 92217118,
+    "R": 11605,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 177.883,
+    "indep_pc2_fast_wall_s": 0.71,
+    "indep_status": "UNSAT",
+    "indep_nodes": 11610
+   },
+   {
+    "id": 171253480,
+    "R": 12727,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 185.062,
+    "indep_pc2_fast_wall_s": 0.71,
+    "indep_status": "UNSAT",
+    "indep_nodes": 12732
+   },
+   {
+    "id": 34534571,
+    "R": 9635,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 167.139,
+    "indep_pc2_fast_wall_s": 0.73,
+    "indep_status": "UNSAT",
+    "indep_nodes": 9654
+   },
+   {
+    "id": 107980043,
+    "R": 12896,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 253.767,
+    "indep_pc2_fast_wall_s": 0.73,
+    "indep_status": "UNSAT",
+    "indep_nodes": 12905
+   },
+   {
+    "id": 139851606,
+    "R": 9758,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 145.439,
+    "indep_pc2_fast_wall_s": 0.75,
+    "indep_status": "UNSAT",
+    "indep_nodes": 9788
+   },
+   {
+    "id": 62022080,
+    "R": 1617,
+    "bench_verdict": "PEEL",
+    "bt7_pc_peel_ms": 26.9383,
+    "indep_pc2_fast_wall_s": 0.8,
+    "indep_status": "UNSAT",
+    "indep_nodes": 1617
+   }
+  ],
+  "all_unsat": true,
+  "note": "TARGET non-PIG rows (first 10 in sampled order) dumped as G4SIGS01; indep_pc2_fast check --stop-first, node limit 3e9 (UNKNOWN at the limit, never UNSAT); its residual equals the bench R"
+ },
+ "byun_figure_check": {
+  "directive_figure": "~99.997%",
+  "found_in_sources": false,
+  "sources_searched": "third_party/4x4x4-obtm-54-research (all text files; no '99.99' anywhere)",
+  "sourced_figure": "research/setcover/ALL_L12_V3R2_EXACT_REPORT.md: 17,470 L12 rows, 17,469 full-union (pigeonhole) rows, 1 residual row (row 14,408, orbit weight 48, residual 1 < 1,024) = 99.9943% of rows and of raw weight (835,056 / 835,104)",
+  "comparability": "Byun's rows are the depth-12 (L12) boundary of the enhanced phase-1 coordinate with his own path sampling (412..5,000 random shortest paths per row) and stage split; this gate samples depth 11 with an exact 6-step descent onto U5^(6) tables of Good_6. The pigeonhole rates are not the same quantity.",
+  "control_reproduces_99_997_pigeonhole": false,
+  "control_pig_or_peel_consistent_with_ge_99_99": true
+ },
+ "evidence_label": "SAMPLED BENCHMARK (1,000 uniform depth-11 classes, seed 20261212); per-row verdicts are exact for the sampled rows; TIMEOUT rows are UNKNOWN",
+ "not_claimed": "No certificate for the depth-11 layer (860,329,718 classes) and no global bound: OBTM <= 52 stays unclaimed."
+}

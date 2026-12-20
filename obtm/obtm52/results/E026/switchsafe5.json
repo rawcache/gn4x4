@@ -1,0 +1,214 @@
+{
+ "tool": "scripts/e026_ss5_build.py",
+ "stage": "E026-A1",
+ "definition": "SwitchSafe_5(c) = Good_<=4(c) u SAFE_5(c) u SWITCH_SAFE_5(c); rescue M2 in Good_<=5(c) (depth >= 1), base word escapes B16",
+ "prep": {
+  "file": "artifacts/E026/a1/prep5.json",
+  "masks": 36642,
+  "ok": 36636,
+  "skipped_d0": 6,
+  "errors": {},
+  "scan_layer": 5,
+  "K": 16
+ },
+ "codes": {
+  "0": {
+   "good_le4": 1194,
+   "layer5": 5382,
+   "layer5_keff1": 2064,
+   "layer5_keff_ge2": 3318,
+   "verdicts_keff_ge2": {
+    "UNSAFE_UNDISCHARGED": 1896,
+    "SAFE": 1238,
+    "SWITCH_SAFE": 184
+   },
+   "verdicts_keff1": {
+    "UNSAFE_UNDISCHARGED": 2064
+   },
+   "safe5": 1238,
+   "switch_safe5": 184,
+   "family": 2616,
+   "good_le5": 6576,
+   "missing": 0,
+   "extra": 0,
+   "undischarged_survivors_max": 30330,
+   "switch_safe_survivors_max": 68,
+   "file": "artifacts/E026/ss5/d5/good_masks_code0.txt",
+   "sha256": "3c161597739a75873a27259650132c0acb1b39b50f568e52199647915d2707f3"
+  },
+  "18": {
+   "good_le4": 716,
+   "layer5": 4410,
+   "layer5_keff1": 1356,
+   "layer5_keff_ge2": 3054,
+   "verdicts_keff_ge2": {
+    "UNSAFE_UNDISCHARGED": 1536,
+    "SAFE": 1374,
+    "SWITCH_SAFE": 144
+   },
+   "verdicts_keff1": {
+    "UNSAFE_UNDISCHARGED": 1356
+   },
+   "safe5": 1374,
+   "switch_safe5": 144,
+   "family": 2234,
+   "good_le5": 5126,
+   "missing": 0,
+   "extra": 0,
+   "undischarged_survivors_max": 11829,
+   "switch_safe_survivors_max": 142,
+   "file": "artifacts/E026/ss5/d5/good_masks_code18.txt",
+   "sha256": "79ee69ebb0b0bef4d60ae359e575f3280d881398bc65f2a22322b82e4cc58500"
+  },
+  "28": {
+   "good_le4": 912,
+   "layer5": 4688,
+   "layer5_keff1": 1528,
+   "layer5_keff_ge2": 3160,
+   "verdicts_keff_ge2": {
+    "SAFE": 1360,
+    "SWITCH_SAFE": 184,
+    "UNSAFE_UNDISCHARGED": 1616
+   },
+   "verdicts_keff1": {
+    "UNSAFE_UNDISCHARGED": 1528
+   },
+   "safe5": 1360,
+   "switch_safe5": 184,
+   "family": 2456,
+   "good_le5": 5600,
+   "missing": 0,
+   "extra": 0,
+   "undischarged_survivors_max": 29119,
+   "switch_safe_survivors_max": 84,
+   "file": "artifacts/E026/ss5/d5/good_masks_code28.txt",
+   "sha256": "dcef2855fe0c1bf9270f6a8c9218c4d93b0f53ae8d207ef28d9135517a6bfc30"
+  },
+  "46": {
+   "good_le4": 914,
+   "layer5": 7700,
+   "layer5_keff1": 2976,
+   "layer5_keff_ge2": 4724,
+   "verdicts_keff_ge2": {
+    "UNSAFE_UNDISCHARGED": 2184,
+    "SWITCH_SAFE": 832,
+    "SAFE": 1708
+   },
+   "verdicts_keff1": {
+    "UNSAFE_UNDISCHARGED": 2976
+   },
+   "safe5": 1708,
+   "switch_safe5": 832,
+   "family": 3454,
+   "good_le5": 8614,
+   "missing": 0,
+   "extra": 0,
+   "undischarged_survivors_max": 28543,
+   "switch_safe_survivors_max": 1006,
+   "file": "artifacts/E026/ss5/d5/good_masks_code46.txt",
+   "sha256": "dcc49844b42f332d01b5e936bda6348d5476730306d242e7c18c9d8765e6f6c7"
+  },
+  "54": {
+   "good_le4": 912,
+   "layer5": 4688,
+   "layer5_keff1": 1528,
+   "layer5_keff_ge2": 3160,
+   "verdicts_keff_ge2": {
+    "UNSAFE_UNDISCHARGED": 1616,
+    "SWITCH_SAFE": 184,
+    "SAFE": 1360
+   },
+   "verdicts_keff1": {
+    "UNSAFE_UNDISCHARGED": 1528
+   },
+   "safe5": 1360,
+   "switch_safe5": 184,
+   "family": 2456,
+   "good_le5": 5600,
+   "missing": 0,
+   "extra": 0,
+   "undischarged_survivors_max": 29202,
+   "switch_safe_survivors_max": 84,
+   "file": "artifacts/E026/ss5/d5/good_masks_code54.txt",
+   "sha256": "122b70f50f6328cbbde48dd96b27ef1f37e6d7e88074f52ff214968f3adffcf4"
+  },
+  "56": {
+   "good_le4": 716,
+   "layer5": 4410,
+   "layer5_keff1": 1356,
+   "layer5_keff_ge2": 3054,
+   "verdicts_keff_ge2": {
+    "SAFE": 1374,
+    "UNSAFE_UNDISCHARGED": 1536,
+    "SWITCH_SAFE": 144
+   },
+   "verdicts_keff1": {
+    "UNSAFE_UNDISCHARGED": 1356
+   },
+   "safe5": 1374,
+   "switch_safe5": 144,
+   "family": 2234,
+   "good_le5": 5126,
+   "missing": 0,
+   "extra": 0,
+   "undischarged_survivors_max": 11742,
+   "switch_safe_survivors_max": 142,
+   "file": "artifacts/E026/ss5/d5/good_masks_code56.txt",
+   "sha256": "e38788a1be69688983516afdf4ba6e2046d71db8fb25c8542f3d70b59b6d1581"
+  }
+ },
+ "mirror_checks": {
+  "18=56": true,
+  "28=54": true
+ },
+ "totals": {
+  "layer5": 31278,
+  "verdicts": {
+   "UNSAFE_UNDISCHARGED": 21192,
+   "SAFE": 8414,
+   "SWITCH_SAFE": 1672
+  },
+  "keff1": 10808,
+  "keff_ge2": 20470,
+  "family": 15450
+ },
+ "streams": {
+  "keff_ge2": {
+   "file": "artifacts/E026/a1/stream5_keff2.json",
+   "masks": 20470,
+   "cap": 65536,
+   "verdicts": {
+    "SAFE": 8414,
+    "SWITCH_SAFE": 1672,
+    "UNSAFE_UNDISCHARGED": 10384,
+    "UNSAFE_CAP": 0
+   },
+   "survivors_examined": 616834
+  },
+  "keff1": {
+   "file": "artifacts/E026/a1/stream5_keff1.json",
+   "masks": 10808,
+   "cap": 65536,
+   "verdicts": {
+    "SAFE": 0,
+    "SWITCH_SAFE": 0,
+    "UNSAFE_UNDISCHARGED": 10808,
+    "UNSAFE_CAP": 0
+   },
+   "survivors_examined": 2188644
+  },
+  "keff1_pilot": {
+   "file": "artifacts/E026/a1/keff1_pilot20.json",
+   "masks": 20,
+   "verdicts": {
+    "SAFE": 0,
+    "SWITCH_SAFE": 0,
+    "UNSAFE_UNDISCHARGED": 20,
+    "UNSAFE_CAP": 0
+   },
+   "rule": "pilot of 20 uniform keff = 1 masks (seed 20261215, 1 thread); projected cost for all keff = 1 masks << 4,000 CPU-s, so all were streamed"
+  }
+ },
+ "status": "PASS",
+ "evidence": "LOCAL (switch_stream verdicts, single C++ implementation; SWITCH witnesses / UNDISCHARGED survivors / mutations replayed in Python: results/E026/switchsafe5_phys.json)"
+}

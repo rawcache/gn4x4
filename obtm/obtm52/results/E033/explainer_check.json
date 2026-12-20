@@ -1,0 +1,20 @@
+{
+ "unsourced_numbers": 0,
+ "examples": [],
+ "claims": {
+  "conditions named": true,
+  "label named": true,
+  "not unconditional": true,
+  "SAMPLED disclosed": true,
+  "no junction lemma": true,
+  "tex up to date": true,
+  "author and affiliation": true,
+  "release DOIs, repository and licences": true,
+  "no owner TODO left": true
+ },
+ "lint_errors": [],
+ "words_md": 2310,
+ "figures": 3,
+ "compiled": false,
+ "status": "PASS"
+}

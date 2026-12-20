@@ -1,0 +1,22 @@
+{
+ "experiment": "E015 decision gates for Session 13 (directive section 3)",
+ "BT49": {
+  "decision": "NO-GO",
+  "best_set": "S_R900k",
+  "best_projected_total_cpu_h": 63866.086817163894,
+  "threshold_cpu_h": 150
+ },
+ "OBTM52": {
+  "decision": "NO-GO",
+  "projected_cpu_h_total": 40520400.0,
+  "lower_bound_gather_only_cpu_h": 60430.8,
+  "threshold_cpu_h": 1500
+ },
+ "L2BT_reproduction": {
+  "decision": "GO",
+  "free_GiB": 320.6,
+  "write_GBps": 3.97,
+  "read_GBps": 2.83,
+  "rule": "both gates above NO-GO and >= 200 GiB free at >= 2 GB/s sequential"
+ }
+}

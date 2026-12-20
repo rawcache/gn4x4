@@ -1,0 +1,68 @@
+{
+ "orig_dir": "artifacts/E021/dw",
+ "clean_dir": "artifacts/E032/dw_clean",
+ "classes": {
+  "d1_z2": {
+   "orig_records": 4113248,
+   "clean_records": 4113248,
+   "orig_signatures": 1840,
+   "clean_signatures": 1840,
+   "prefix_words": 3732,
+   "prefix_words_equal": true,
+   "M_word_pairs": 5373152,
+   "M_word_pairs_equal": true,
+   "header_orig": "# d1_z2 id 27295 parity 1 prefixes 3732 signatures 1840",
+   "header_clean": "# d1_z2 id 27295 parity 1 prefixes 3732 signatures 1840"
+  },
+  "d1_z3": {
+   "orig_records": 4083426,
+   "clean_records": 4083426,
+   "orig_signatures": 1344,
+   "clean_signatures": 1344,
+   "prefix_words": 2628,
+   "prefix_words_equal": true,
+   "M_word_pairs": 4680274,
+   "M_word_pairs_equal": true,
+   "header_orig": "# d1_z3 id 27307 parity 1 prefixes 2628 signatures 1344",
+   "header_clean": "# d1_z3 id 27307 parity 1 prefixes 2628 signatures 1344"
+  },
+  "d1_z5": {
+   "orig_records": 4411644,
+   "clean_records": 4076484,
+   "orig_signatures": 1328,
+   "clean_signatures": 1258,
+   "prefix_words": 3012,
+   "prefix_words_equal": true,
+   "M_word_pairs": 5742844,
+   "M_word_pairs_equal": true,
+   "header_orig": "# d1_z5 id 362340839 parity 1 prefixes 3012 signatures 1328",
+   "header_clean": "# d1_z5 id 362340839 parity 1 prefixes 3012 signatures 1258"
+  },
+  "d1_z6": {
+   "orig_records": 3881188,
+   "clean_records": 2945226,
+   "orig_signatures": 1600,
+   "clean_signatures": 1215,
+   "prefix_words": 3388,
+   "prefix_words_equal": true,
+   "M_word_pairs": 4958868,
+   "M_word_pairs_equal": true,
+   "header_orig": "# d1_z6 id 362340847 parity 1 prefixes 3388 signatures 1600",
+   "header_clean": "# d1_z6 id 362340847 parity 1 prefixes 3388 signatures 1215"
+  },
+  "d1_z8": {
+   "orig_records": 3746936,
+   "clean_records": 3509560,
+   "orig_signatures": 1360,
+   "clean_signatures": 1282,
+   "prefix_words": 3044,
+   "prefix_words_equal": true,
+   "M_word_pairs": 4797320,
+   "M_word_pairs_equal": true,
+   "header_orig": "# d1_z8 id 362340861 parity 1 prefixes 3044 signatures 1360",
+   "header_clean": "# d1_z8 id 362340861 parity 1 prefixes 3044 signatures 1282"
+  }
+ },
+ "classes_checked": 5,
+ "status": "PASS"
+}

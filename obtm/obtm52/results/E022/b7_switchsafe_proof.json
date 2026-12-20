@@ -1,0 +1,940 @@
+{
+ "experiment": "E022-B",
+ "question": "B_7^{switch-safe}(c) = empty?  (no pairing all of whose 1,024 legal cuts avoid SwitchSafe_7(c))",
+ "method": "SwitchSafe_7(c) = Good_<=6(c) u SAFE u SWITCH_SAFE over layer-7 masks with k_eff >= 2 (build/e022/switch_safegood, survivor cap 256, above the cap UNSAFE_CAP), scanned in checkpointed batches (k_eff >= 3 first, then k_eff = 2) with a bt7_pc peel after each batch, stopping at UNSAT_PC. Masks not (yet) scanned are left out of the family; peeling is monotone (a larger family gives a smaller core), so UNSAT_PC on a partial family holds for the complete SwitchSafe_7(c). UNSAT_PC iff both build/e014/bt7_pc and build/e022/indep_peel give core < 1,024 (both legality bits).",
+ "switch_batches": {
+  "batches": [
+   {
+    "batch": "c0_A_00",
+    "masks": 50000,
+    "verdicts": {
+     "SAFE": 48195,
+     "SWITCH_SAFE": 1762,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 43
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c0_A_01",
+    "masks": 39632,
+    "verdicts": {
+     "SAFE": 38277,
+     "SWITCH_SAFE": 1350,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 5
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c0_B_00",
+    "masks": 34856,
+    "verdicts": {
+     "SAFE": 48,
+     "SWITCH_SAFE": 6448,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 28360
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c18_A_00",
+    "masks": 50000,
+    "verdicts": {
+     "SAFE": 47862,
+     "SWITCH_SAFE": 2133,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 5
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c18_A_01",
+    "masks": 50000,
+    "verdicts": {
+     "SAFE": 47912,
+     "SWITCH_SAFE": 2081,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 7
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c18_A_02",
+    "masks": 19701,
+    "verdicts": {
+     "SAFE": 18875,
+     "SWITCH_SAFE": 826,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 0
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c18_B_00",
+    "masks": 50000,
+    "verdicts": {
+     "SAFE": 174,
+     "SWITCH_SAFE": 23033,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 26793
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c18_B_01",
+    "masks": 12488,
+    "verdicts": {
+     "SAFE": 58,
+     "SWITCH_SAFE": 6175,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 6255
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c46_A_00",
+    "masks": 50000,
+    "verdicts": {
+     "SAFE": 48918,
+     "SWITCH_SAFE": 1082,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 0
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c46_A_01",
+    "masks": 50000,
+    "verdicts": {
+     "SAFE": 48915,
+     "SWITCH_SAFE": 1085,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 0
+    },
+    "status": "DONE"
+   },
+   {
+    "batch": "c46_A_02",
+    "masks": 50000,
+    "verdicts": {
+     "SAFE": 48896,
+     "SWITCH_SAFE": 1104,
+     "UNSAFE_UNDISCHARGED": 0,
+     "UNSAFE_CAP": 0
+    },
+    "status": "DONE"
+   }
+  ],
+  "verdicts": {
+   "SAFE": 348130,
+   "SWITCH_SAFE": 47079,
+   "UNSAFE_UNDISCHARGED": 0,
+   "UNSAFE_CAP": 61468
+  },
+  "errors": {
+   "domain_exit": 0,
+   "end_code_mismatch": 0,
+   "odd_pi2": 0,
+   "base_record_mismatch": 0
+  },
+  "survivors_examined": 4047608,
+  "survivors_discharged": 4047608
+ },
+ "per_code": [
+  {
+   "code": 0,
+   "batches_planned": 3,
+   "batches_scanned": [
+    "c0_A_00",
+    "c0_A_01",
+    "c0_B_00"
+   ],
+   "complete_table": true,
+   "family_file": "artifacts/E022/switchsafe7/d7_switch_c0/good_masks_code0.txt",
+   "family_sha256": "94744d99452bce006677117475232948d72b7c24c2c00ffd95d46090a664bd6d",
+   "family_size": 139166,
+   "good_le6": 43086,
+   "layer7_verdicts": {
+    "SAFE": 86520,
+    "SWITCH_SAFE": 9560,
+    "UNSAFE_CAP": 28408
+   },
+   "bt7_pc": {
+    "initial_residual": 1212912,
+    "core": 1211216,
+    "rounds": 8,
+    "mask_checks": 3029850,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     1216,
+     176,
+     88,
+     104,
+     32,
+     48,
+     32,
+     0
+    ],
+    "wall_s": 11.6429
+   },
+   "indep_peel": {
+    "initial_residual": 1212912,
+    "core": 1211216,
+    "rounds": 8,
+    "mask_checks": 3029850,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     1216,
+     176,
+     88,
+     104,
+     32,
+     48,
+     32,
+     0
+    ],
+    "wall_s": 23.9673
+   },
+   "cores_equal": true,
+   "verdict": "CORE_NONEMPTY"
+  },
+  {
+   "code": 18,
+   "batches_planned": 5,
+   "batches_scanned": [
+    "c18_A_00",
+    "c18_A_01",
+    "c18_A_02",
+    "c18_B_00",
+    "c18_B_01"
+   ],
+   "complete_table": true,
+   "family_file": "artifacts/E022/switchsafe7/d7_switch_c18/good_masks_code18.txt",
+   "family_sha256": "cd97f2b64b2fe396d770a3dd48129578831955725d7d6a4274ff6abee556c295",
+   "family_size": 192921,
+   "good_le6": 43792,
+   "layer7_verdicts": {
+    "SAFE": 114881,
+    "SWITCH_SAFE": 34248,
+    "UNSAFE_CAP": 33060
+   },
+   "bt7_pc": {
+    "initial_residual": 1159157,
+    "core": 941199,
+    "rounds": 62,
+    "mask_checks": 46301466,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     4880,
+     4588,
+     4680,
+     3732,
+     5016,
+     5384,
+     5912,
+     5668,
+     5352,
+     4696,
+     4704,
+     2776,
+     908,
+     556,
+     684,
+     1088,
+     1860,
+     3428,
+     6992,
+     10856,
+     4992,
+     1068,
+     676,
+     824,
+     956,
+     1012,
+     1424,
+     1544,
+     716,
+     448,
+     560,
+     608,
+     1160,
+     2540,
+     2028,
+     2440,
+     2488,
+     3944,
+     5828,
+     6392,
+     3192,
+     1472,
+     2636,
+     5504,
+     11460,
+     17292,
+     12646,
+     23416,
+     13960,
+     120,
+     16,
+     24,
+     48,
+     64,
+     96,
+     116,
+     152,
+     224,
+     72,
+     16,
+     24,
+     0
+    ],
+    "wall_s": 190.725
+   },
+   "indep_peel": null,
+   "cores_equal": null,
+   "verdict": "CORE_NONEMPTY (bt7_pc only)"
+  },
+  {
+   "code": 28,
+   "batches_planned": 5,
+   "batches_scanned": [],
+   "complete_table": false,
+   "verdict": "NOT_RUN"
+  },
+  {
+   "code": 46,
+   "batches_planned": 6,
+   "batches_scanned": [
+    "c46_A_00",
+    "c46_A_01",
+    "c46_A_02"
+   ],
+   "complete_table": false,
+   "family_file": "artifacts/E022/switchsafe7/d7_switch_c46/good_masks_code46.txt",
+   "family_sha256": "477f56c89b4930a033bab3c2ee2913e2f1d9a84294479192096088ff94fff297",
+   "family_size": 229546,
+   "good_le6": 79546,
+   "layer7_verdicts": {
+    "SAFE": 146729,
+    "SWITCH_SAFE": 3271
+   },
+   "bt7_pc": {
+    "initial_residual": 1122532,
+    "core": 0,
+    "rounds": 9,
+    "mask_checks": 7095016,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     15372,
+     27537,
+     35679,
+     46709,
+     87297,
+     199352,
+     478677,
+     230565,
+     1344
+    ],
+    "wall_s": 40.9483
+   },
+   "indep_peel": {
+    "initial_residual": 1122532,
+    "core": 0,
+    "rounds": 9,
+    "mask_checks": 7095016,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     15372,
+     27537,
+     35679,
+     46709,
+     87297,
+     199352,
+     478677,
+     230565,
+     1344
+    ],
+    "wall_s": 89.5458
+   },
+   "cores_equal": true,
+   "verdict": "UNSAT_PC"
+  },
+  {
+   "code": 54,
+   "batches_planned": 5,
+   "batches_scanned": [],
+   "complete_table": false,
+   "verdict": "NOT_RUN"
+  },
+  {
+   "code": 56,
+   "batches_planned": 5,
+   "batches_scanned": [],
+   "complete_table": false,
+   "verdict": "NOT_RUN"
+  }
+ ],
+ "codes_unsat_pc": [
+  46
+ ],
+ "codes_core_nonempty": [
+  0,
+  18
+ ],
+ "codes_not_run": [
+  28,
+  54,
+  56
+ ],
+ "e021_closed_families": [
+  {
+   "tag": "d1_z0",
+   "family_file": "artifacts/E021/dw/fam/d1_z0_U7S6/good_masks_code0.txt",
+   "family_sha256": "6a888c945955656b633fe7bbb7d19b2a58984255feae05d8f70feb030f41104b",
+   "family_size": 332688,
+   "bt7_pc": {
+    "initial_residual": 1019390,
+    "core": 0,
+    "rounds": 5,
+    "mask_checks": 3113057,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     66530,
+     139460,
+     472887,
+     338507,
+     2006
+    ],
+    "wall_s": 21.9844
+   },
+   "indep_peel": {
+    "initial_residual": 1019390,
+    "core": 0,
+    "rounds": 5,
+    "mask_checks": 3113057,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     66530,
+     139460,
+     472887,
+     338507,
+     2006
+    ],
+    "wall_s": 50.1322
+   },
+   "cores_equal": true,
+   "verdict": "UNSAT_PC",
+   "e021_recorded": {
+    "closure": "CLOSED_BY_INHERITANCE",
+    "core": 0,
+    "bt7_verdict": "UNSAT_PC"
+   }
+  },
+  {
+   "tag": "d1_z1",
+   "family_file": "artifacts/E021/dw/fam/d1_z1_U7S6/good_masks_code0.txt",
+   "family_sha256": "487bd7a11ad3b198909c3f8324e864d7fb118e63888b012610e34cb400c2535b",
+   "family_size": 500436,
+   "bt7_pc": {
+    "initial_residual": 851642,
+    "core": 0,
+    "rounds": 3,
+    "mask_checks": 1414172,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     315398,
+     509630,
+     26614
+    ],
+    "wall_s": 10.9357
+   },
+   "indep_peel": {
+    "initial_residual": 851642,
+    "core": 0,
+    "rounds": 3,
+    "mask_checks": 1414172,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     315398,
+     509630,
+     26614
+    ],
+    "wall_s": 25.8043
+   },
+   "cores_equal": true,
+   "verdict": "UNSAT_PC",
+   "e021_recorded": {
+    "closure": "CLOSED_BY_INHERITANCE",
+    "core": 0,
+    "bt7_verdict": "UNSAT_PC"
+   }
+  },
+  {
+   "tag": "d1_z3",
+   "family_file": "artifacts/E021/safe_u1/d1_z3/good_masks_code0.txt",
+   "family_sha256": "e2006b2e54d489161b1746de6208d0d9ef2ef8837d1f384ba6d09e58cf3ad56d",
+   "family_size": 213535,
+   "bt7_pc": {
+    "initial_residual": 1138543,
+    "core": 789,
+    "rounds": 29,
+    "mask_checks": 24193491,
+    "early_stop_lt_1024": true,
+    "removed_per_round": [
+     10427,
+     12129,
+     15574,
+     19561,
+     22552,
+     26899,
+     26392,
+     32513,
+     28812,
+     30089,
+     9729,
+     9557,
+     16095,
+     20006,
+     17182,
+     16396,
+     19214,
+     27297,
+     18837,
+     14234,
+     2698,
+     4517,
+     9213,
+     21619,
+     41304,
+     87951,
+     179370,
+     259049,
+     138538
+    ],
+    "wall_s": 119.532
+   },
+   "indep_peel": {
+    "initial_residual": 1138543,
+    "core": 789,
+    "rounds": 29,
+    "mask_checks": 24193491,
+    "early_stop_lt_1024": true,
+    "removed_per_round": [
+     10427,
+     12129,
+     15574,
+     19561,
+     22552,
+     26899,
+     26392,
+     32513,
+     28812,
+     30089,
+     9729,
+     9557,
+     16095,
+     20006,
+     17182,
+     16396,
+     19214,
+     27297,
+     18837,
+     14234,
+     2698,
+     4517,
+     9213,
+     21619,
+     41304,
+     87951,
+     179370,
+     259049,
+     138538
+    ],
+    "wall_s": 255.926
+   },
+   "cores_equal": true,
+   "verdict": "UNSAT_PC",
+   "e021_recorded": {
+    "closure": "CLOSED_BY_SCAN",
+    "core": 789,
+    "bt7_verdict": "UNSAT_PC"
+   }
+  },
+  {
+   "tag": "d1_z4",
+   "family_file": "artifacts/E021/dw/fam/d1_z4_U7S6/good_masks_code0.txt",
+   "family_sha256": "6e1afad3b4ceb286055787efac8e82ee9becfea1e13ddfa49b28ed39693c2761",
+   "family_size": 284334,
+   "bt7_pc": {
+    "initial_residual": 1067744,
+    "core": 0,
+    "rounds": 7,
+    "mask_checks": 5205054,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     29344,
+     49136,
+     73604,
+     134138,
+     344750,
+     423222,
+     13550
+    ],
+    "wall_s": 32.5217
+   },
+   "indep_peel": {
+    "initial_residual": 1067744,
+    "core": 0,
+    "rounds": 7,
+    "mask_checks": 5205054,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     29344,
+     49136,
+     73604,
+     134138,
+     344750,
+     423222,
+     13550
+    ],
+    "wall_s": 73.0758
+   },
+   "cores_equal": true,
+   "verdict": "UNSAT_PC",
+   "e021_recorded": {
+    "closure": "CLOSED_BY_INHERITANCE",
+    "core": 0,
+    "bt7_verdict": "UNSAT_PC"
+   }
+  },
+  {
+   "tag": "d1_z5",
+   "family_file": "artifacts/E021/safe_u1/d1_z5/good_masks_code0.txt",
+   "family_sha256": "de25d6f65f606377b21648d133a89f3ad1c0a94e3bd623c2e69bca7e13ca1851",
+   "family_size": 223814,
+   "bt7_pc": {
+    "initial_residual": 1128264,
+    "core": 0,
+    "rounds": 21,
+    "mask_checks": 17578492,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     14393,
+     16210,
+     10895,
+     14368,
+     21778,
+     30688,
+     25767,
+     38624,
+     60913,
+     26636,
+     5334,
+     3056,
+     4288,
+     8001,
+     19586,
+     48508,
+     88866,
+     168875,
+     258570,
+     257146,
+     5762
+    ],
+    "wall_s": 89.3887
+   },
+   "indep_peel": {
+    "initial_residual": 1128264,
+    "core": 0,
+    "rounds": 21,
+    "mask_checks": 17578492,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     14393,
+     16210,
+     10895,
+     14368,
+     21778,
+     30688,
+     25767,
+     38624,
+     60913,
+     26636,
+     5334,
+     3056,
+     4288,
+     8001,
+     19586,
+     48508,
+     88866,
+     168875,
+     258570,
+     257146,
+     5762
+    ],
+    "wall_s": 190.668
+   },
+   "cores_equal": true,
+   "verdict": "UNSAT_PC",
+   "e021_recorded": {
+    "closure": "CLOSED_BY_SCAN",
+    "core": 0,
+    "bt7_verdict": "UNSAT_PC"
+   }
+  },
+  {
+   "tag": "d1_z7",
+   "family_file": "artifacts/E021/dw/fam/d1_z7_U7S6/good_masks_code0.txt",
+   "family_sha256": "a97831f2e1b13fb100f2d05b6873abeb74e6dc8bd8fe279bec1f6041187b4fcc",
+   "family_size": 233104,
+   "bt7_pc": {
+    "initial_residual": 1118974,
+    "core": 0,
+    "rounds": 13,
+    "mask_checks": 11235642,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     11956,
+     18764,
+     22308,
+     25396,
+     25472,
+     23688,
+     39748,
+     63388,
+     47304,
+     79380,
+     239901,
+     476475,
+     45194
+    ],
+    "wall_s": 60.1462
+   },
+   "indep_peel": {
+    "initial_residual": 1118974,
+    "core": 0,
+    "rounds": 13,
+    "mask_checks": 11235642,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     11956,
+     18764,
+     22308,
+     25396,
+     25472,
+     23688,
+     39748,
+     63388,
+     47304,
+     79380,
+     239901,
+     476475,
+     45194
+    ],
+    "wall_s": 130.181
+   },
+   "cores_equal": true,
+   "verdict": "UNSAT_PC",
+   "e021_recorded": {
+    "closure": "CLOSED_BY_INHERITANCE",
+    "core": 0,
+    "bt7_verdict": "UNSAT_PC"
+   }
+  },
+  {
+   "tag": "d1_z8",
+   "family_file": "artifacts/E021/safe_u1/d1_z8/good_masks_code0.txt",
+   "family_sha256": "974cbf9cc0dbf03ca25d2b4f4e6498793d9f302624a0baa41effb999205d7b23",
+   "family_size": 203480,
+   "bt7_pc": {
+    "initial_residual": 1148598,
+    "core": 0,
+    "rounds": 46,
+    "mask_checks": 34137405,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     7996,
+     7255,
+     9296,
+     13205,
+     17188,
+     19829,
+     22644,
+     24398,
+     24675,
+     34915,
+     42072,
+     6166,
+     1892,
+     2718,
+     2183,
+     416,
+     438,
+     504,
+     484,
+     727,
+     1251,
+     1545,
+     2276,
+     1688,
+     479,
+     377,
+     435,
+     702,
+     913,
+     1179,
+     1675,
+     2778,
+     5042,
+     7998,
+     13236,
+     17736,
+     17186,
+     13678,
+     19896,
+     34256,
+     78056,
+     130545,
+     170328,
+     178016,
+     191082,
+     17244
+    ],
+    "wall_s": 160.853
+   },
+   "indep_peel": {
+    "initial_residual": 1148598,
+    "core": 0,
+    "rounds": 46,
+    "mask_checks": 34137405,
+    "early_stop_lt_1024": false,
+    "removed_per_round": [
+     7996,
+     7255,
+     9296,
+     13205,
+     17188,
+     19829,
+     22644,
+     24398,
+     24675,
+     34915,
+     42072,
+     6166,
+     1892,
+     2718,
+     2183,
+     416,
+     438,
+     504,
+     484,
+     727,
+     1251,
+     1545,
+     2276,
+     1688,
+     479,
+     377,
+     435,
+     702,
+     913,
+     1179,
+     1675,
+     2778,
+     5042,
+     7998,
+     13236,
+     17736,
+     17186,
+     13678,
+     19896,
+     34256,
+     78056,
+     130545,
+     170328,
+     178016,
+     191082,
+     17244
+    ],
+    "wall_s": 338.657
+   },
+   "cores_equal": true,
+   "verdict": "UNSAT_PC",
+   "e021_recorded": {
+    "closure": "CLOSED_BY_SCAN",
+    "core": 0,
+    "bt7_verdict": "UNSAT_PC"
+   }
+  }
+ ],
+ "e021_all_unsat_pc_both_peelers": true,
+ "peelers_agree_on_core_size": true,
+ "indep_peel_selftest": {
+  "status": "PASS",
+  "cases": 22,
+  "passed": 22,
+  "false_unsat": 0,
+  "mutations": [
+   {
+    "mutation": 1,
+    "status": "FAIL",
+    "rejected": true,
+    "first_failing_case": "planted_c0"
+   },
+   {
+    "mutation": 2,
+    "status": "FAIL",
+    "rejected": true,
+    "first_failing_case": "planted_c0"
+   },
+   {
+    "mutation": 3,
+    "status": "FAIL",
+    "rejected": true,
+    "first_failing_case": "planted_c0"
+   },
+   {
+    "mutation": 4,
+    "status": "FAIL",
+    "rejected": true,
+    "first_failing_case": "planted_c0"
+   },
+   {
+    "mutation": 5,
+    "status": "FAIL",
+    "rejected": true,
+    "first_failing_case": "planted_c0"
+   }
+  ],
+  "mutations_rejected": 5
+ },
+ "control_without_switch": {
+  "code": 46,
+  "family": "SwitchSafe_7(46) partial family minus its 3,271 SWITCH_SAFE masks = Good_<=6 u SAFE",
+  "family_size": 226275,
+  "bt7_pc": {
+   "initial_residual": 1125803,
+   "core": 0,
+   "rounds": 9,
+   "mask_checks": 7432238,
+   "early_stop_lt_1024": false,
+   "removed_per_round": [
+    14452,
+    25211,
+    32761,
+    40402,
+    69867,
+    144490,
+    393040,
+    389007,
+    16573
+   ],
+   "wall_s": 338.969
+  },
+  "verdict": "UNSAT_PC",
+  "reading": "code 46 closes without SwitchShift: the switch-safe masks are not needed for its UNSAT_PC"
+ },
+ "evidence_label": "LOCAL_CERTIFIED (two independent peelers) for the UNSAT_PC rows only",
+ "not_claimed": "B_7^{switch-safe}(c) = empty is NOT established for codes with CORE_NONEMPTY or NOT_RUN. No global bound: OBTM <= 52 stays unclaimed until all strata (depths 0..12) and independent checks pass."
+}

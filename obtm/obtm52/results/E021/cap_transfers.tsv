@@ -1,0 +1,3 @@
+from	to	cpu_s	reason
+E021-C	E021-B	15000	indep_pc2_fast at 1.5e11 nodes on d1_z1 U7S6 (both bits) after UNKNOWN at 3e10; C projected <= 12k of 43.2k (pilot 0.6k, gate ~8k)
+E021-C	E021-B	10000	finish d1_z6 (one batch left at the per-class cap, optimistic core 107) and indep_pc2_fast on the classes closed by scan; C used 6.8k

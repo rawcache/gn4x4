@@ -1,0 +1,2 @@
+from	to	cpu_s	reason
+E020-D	E020-0	900	verify_all before Commit 1 (CLAUDE.md: run verify_all before committing); ~390 CPU-s measured in E019

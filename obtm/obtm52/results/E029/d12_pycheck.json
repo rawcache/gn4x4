@@ -1,0 +1,86 @@
+{
+ "tool": "scripts/e029_d12_pycheck.py (plain Python; family from raw SS5 files, own G4D12C1 parser, E024 Python survives; no code shared with d12_peel_cert or d12_cert_verify)",
+ "input_signatures": "build/e029/d12_cert_verify dumpsigs (bit-0 (code, phi) records of the checker's own BFS)",
+ "rows": [
+  {
+   "id": 5044249755,
+   "R": 963,
+   "cert_R": 963,
+   "e027_R": 963,
+   "tested": 0,
+   "v": "CERTIFIED_PIG",
+   "records": 49921,
+   "cpu_s": 13.5
+  },
+  {
+   "id": 5037924946,
+   "R": 870,
+   "cert_R": 870,
+   "e027_R": 870,
+   "tested": 0,
+   "v": "CERTIFIED_PIG",
+   "records": 50021,
+   "cpu_s": 13.2
+  },
+  {
+   "id": 484409134,
+   "R": 6106,
+   "cert_R": 6106,
+   "e027_R": 6106,
+   "tested": 6106,
+   "core": 0,
+   "v": "CERTIFIED_PEEL",
+   "records": 35296,
+   "cpu_s": 9.6
+  },
+  {
+   "id": 6707710710,
+   "R": 7618,
+   "cert_R": 7618,
+   "e027_R": 7618,
+   "tested": 7618,
+   "core": 0,
+   "v": "CERTIFIED_PEEL",
+   "records": 34006,
+   "cpu_s": 9.1
+  },
+  {
+   "id": 5030736727,
+   "R": 7631,
+   "cert_R": 7631,
+   "e027_R": 7631,
+   "tested": 7631,
+   "core": 0,
+   "v": "CERTIFIED_PEEL",
+   "records": 33546,
+   "cpu_s": 8.8
+  }
+ ],
+ "rows_checked": 5,
+ "certified": 5,
+ "R_equal_cert_and_e027": 5,
+ "masks_retested": 21355,
+ "mutations": {
+  "cert_R_plus_1": {
+   "row": 5044249755,
+   "verdict": "REJECT_R_MISMATCH",
+   "rejected": true
+  },
+  "drop_covers_of_one_mask": {
+   "row": 484409134,
+   "mask": "023bbd",
+   "records_dropped": 128,
+   "mask_left_family": true,
+   "verdict": "REJECT_R_MISMATCH",
+   "rejected": true
+  },
+  "core_1024": {
+   "row": 484409134,
+   "verdict": "REJECT_CORE_GE_1024",
+   "rejected": true
+  }
+ },
+ "mutations_rejected": "3/3",
+ "cpu_s": 76.1,
+ "status": "PASS"
+}

@@ -1,0 +1,487 @@
+{
+ "per_code": {
+  "0": {
+   "e022_switchsafe6": 22422,
+   "streamed": {
+    "SWITCH_SAFE": 9912,
+    "UNSAFE_UNDISCHARGED": 48
+   },
+   "full": 32334,
+   "good6": 43086,
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code0.txt",
+   "sha256": "a6268aea899e15b957b8c92dbc8f7e4a371255c9c4dc52bb7d32789a5f9218f9"
+  },
+  "18": {
+   "e022_switchsafe6": 22056,
+   "streamed": {
+    "SWITCH_SAFE": 9072,
+    "UNSAFE_UNDISCHARGED": 8
+   },
+   "full": 31128,
+   "good6": 43792,
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code18.txt",
+   "sha256": "b052d8a17c54757d92e4293377a0cde1002ca212813376afabe6a36560648d05"
+  },
+  "28": {
+   "e022_switchsafe6": 19838,
+   "streamed": {
+    "SWITCH_SAFE": 9316,
+    "UNSAFE_UNDISCHARGED": 8
+   },
+   "full": 29154,
+   "good6": 40514,
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code28.txt",
+   "sha256": "7e2e33a7d7119e7af67e2444ac9e447f22d14c78c6dca96aedd33490a7487d95"
+  },
+  "46": {
+   "e022_switchsafe6": 47762,
+   "streamed": {
+    "SWITCH_SAFE": 8360
+   },
+   "full": 56122,
+   "good6": 79546,
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code46.txt",
+   "sha256": "7ec0bde699cbecb298cd268df6f050d77fe5d6a1187639cb7d6dd9829dcd4d75"
+  },
+  "54": {
+   "e022_switchsafe6": 19838,
+   "streamed": {
+    "SWITCH_SAFE": 9316,
+    "UNSAFE_UNDISCHARGED": 8
+   },
+   "full": 29154,
+   "good6": 40514,
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code54.txt",
+   "sha256": "11df782bc5f3ee52dc17e2c908c467e5f94a0e5785078686b25e29be33abbf24"
+  },
+  "56": {
+   "e022_switchsafe6": 22056,
+   "streamed": {
+    "SWITCH_SAFE": 9072,
+    "UNSAFE_UNDISCHARGED": 8
+   },
+   "full": 31128,
+   "good6": 43792,
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code56.txt",
+   "sha256": "3304b39986d43c196a7953b9726318142491f309dbd5591e4b086069876fd6ea"
+  }
+ },
+ "stream_verdicts": {
+  "SWITCH_SAFE": 55048,
+  "UNSAFE_UNDISCHARGED": 80
+ },
+ "undischarged": [
+  {
+   "code": 0,
+   "mask": "07b794",
+   "survivors_seen": 1833
+  },
+  {
+   "code": 0,
+   "mask": "0b7b49",
+   "survivors_seen": 58
+  },
+  {
+   "code": 0,
+   "mask": "0ded61",
+   "survivors_seen": 957
+  },
+  {
+   "code": 0,
+   "mask": "0ede16",
+   "survivors_seen": 988
+  },
+  {
+   "code": 0,
+   "mask": "12fea2",
+   "survivors_seen": 952
+  },
+  {
+   "code": 0,
+   "mask": "15d2b6",
+   "survivors_seen": 393
+  },
+  {
+   "code": 0,
+   "mask": "16be86",
+   "survivors_seen": 9088
+  },
+  {
+   "code": 0,
+   "mask": "18fe51",
+   "survivors_seen": 2015
+  },
+  {
+   "code": 0,
+   "mask": "1bae07",
+   "survivors_seen": 1501
+  },
+  {
+   "code": 0,
+   "mask": "1c7e1c",
+   "survivors_seen": 11028
+  },
+  {
+   "code": 0,
+   "mask": "1cbf24",
+   "survivors_seen": 306
+  },
+  {
+   "code": 0,
+   "mask": "1d5e0d",
+   "survivors_seen": 969
+  },
+  {
+   "code": 0,
+   "mask": "1e325d",
+   "survivors_seen": 392
+  },
+  {
+   "code": 0,
+   "mask": "1f2a4d",
+   "survivors_seen": 8603
+  },
+  {
+   "code": 0,
+   "mask": "22f5d4",
+   "survivors_seen": 3731
+  },
+  {
+   "code": 0,
+   "mask": "23e1d5",
+   "survivors_seen": 1593
+  },
+  {
+   "code": 0,
+   "mask": "25ddd0",
+   "survivors_seen": 127
+  },
+  {
+   "code": 0,
+   "mask": "27cdc1",
+   "survivors_seen": 8377
+  },
+  {
+   "code": 0,
+   "mask": "2abd70",
+   "survivors_seen": 1331
+  },
+  {
+   "code": 0,
+   "mask": "2b6d68",
+   "survivors_seen": 8918
+  },
+  {
+   "code": 0,
+   "mask": "2bcf42",
+   "survivors_seen": 1104
+  },
+  {
+   "code": 0,
+   "mask": "2d516b",
+   "survivors_seen": 68
+  },
+  {
+   "code": 0,
+   "mask": "2f2d2a",
+   "survivors_seen": 459
+  },
+  {
+   "code": 0,
+   "mask": "2f8d15",
+   "survivors_seen": 452
+  },
+  {
+   "code": 0,
+   "mask": "42fb54",
+   "survivors_seen": 2976
+  },
+  {
+   "code": 0,
+   "mask": "43db43",
+   "survivors_seen": 6516
+  },
+  {
+   "code": 0,
+   "mask": "43ef81",
+   "survivors_seen": 3143
+  },
+  {
+   "code": 0,
+   "mask": "4578e9",
+   "survivors_seen": 175
+  },
+  {
+   "code": 0,
+   "mask": "475b07",
+   "survivors_seen": 984
+  },
+  {
+   "code": 0,
+   "mask": "48fba8",
+   "survivors_seen": 1225
+  },
+  {
+   "code": 0,
+   "mask": "49eb29",
+   "survivors_seen": 8874
+  },
+  {
+   "code": 0,
+   "mask": "4bc857",
+   "survivors_seen": 690
+  },
+  {
+   "code": 0,
+   "mask": "4eab0d",
+   "survivors_seen": 731
+  },
+  {
+   "code": 0,
+   "mask": "4f8a17",
+   "survivors_seen": 12218
+  },
+  {
+   "code": 0,
+   "mask": "51d2f2",
+   "survivors_seen": 3045
+  },
+  {
+   "code": 0,
+   "mask": "52eed0",
+   "survivors_seen": 3179
+  },
+  {
+   "code": 0,
+   "mask": "5478f8",
+   "survivors_seen": 4222
+  },
+  {
+   "code": 0,
+   "mask": "58bb70",
+   "survivors_seen": 8463
+  },
+  {
+   "code": 0,
+   "mask": "707875",
+   "survivors_seen": 578
+  },
+  {
+   "code": 0,
+   "mask": "70d8ba",
+   "survivors_seen": 2076
+  },
+  {
+   "code": 0,
+   "mask": "71686d",
+   "survivors_seen": 11927
+  },
+  {
+   "code": 0,
+   "mask": "71c0e7",
+   "survivors_seen": 375
+  },
+  {
+   "code": 0,
+   "mask": "72c8cb",
+   "survivors_seen": 1767
+  },
+  {
+   "code": 0,
+   "mask": "734b8a",
+   "survivors_seen": 947
+  },
+  {
+   "code": 0,
+   "mask": "75182f",
+   "survivors_seen": 1837
+  },
+  {
+   "code": 0,
+   "mask": "770a8e",
+   "survivors_seen": 2802
+  },
+  {
+   "code": 0,
+   "mask": "78ab61",
+   "survivors_seen": 1338
+  },
+  {
+   "code": 0,
+   "mask": "7a888f",
+   "survivors_seen": 195
+  },
+  {
+   "code": 18,
+   "mask": "03fd91",
+   "survivors_seen": 149
+  },
+  {
+   "code": 18,
+   "mask": "0cf764",
+   "survivors_seen": 103
+  },
+  {
+   "code": 18,
+   "mask": "0f3e19",
+   "survivors_seen": 805
+  },
+  {
+   "code": 18,
+   "mask": "0fcb46",
+   "survivors_seen": 933
+  },
+  {
+   "code": 18,
+   "mask": "13bf90",
+   "survivors_seen": 515
+  },
+  {
+   "code": 18,
+   "mask": "2b3f09",
+   "survivors_seen": 1017
+  },
+  {
+   "code": 18,
+   "mask": "4cef60",
+   "survivors_seen": 95
+  },
+  {
+   "code": 18,
+   "mask": "7130f9",
+   "survivors_seen": 867
+  },
+  {
+   "code": 28,
+   "mask": "13e6e1",
+   "survivors_seen": 1155
+  },
+  {
+   "code": 28,
+   "mask": "2e391e",
+   "survivors_seen": 2203
+  },
+  {
+   "code": 28,
+   "mask": "4cb9b4",
+   "survivors_seen": 3077
+  },
+  {
+   "code": 28,
+   "mask": "64b1b6",
+   "survivors_seen": 3809
+  },
+  {
+   "code": 28,
+   "mask": "64bd94",
+   "survivors_seen": 2688
+  },
+  {
+   "code": 28,
+   "mask": "6e189e",
+   "survivors_seen": 3905
+  },
+  {
+   "code": 28,
+   "mask": "6e1b16",
+   "survivors_seen": 2479
+  },
+  {
+   "code": 28,
+   "mask": "7439b4",
+   "survivors_seen": 63
+  },
+  {
+   "code": 54,
+   "mask": "1a765a",
+   "survivors_seen": 1138
+  },
+  {
+   "code": 54,
+   "mask": "27a9a5",
+   "survivors_seen": 3203
+  },
+  {
+   "code": 54,
+   "mask": "4ad95a",
+   "survivors_seen": 3395
+  },
+  {
+   "code": 54,
+   "mask": "65a8ad",
+   "survivors_seen": 2870
+  },
+  {
+   "code": 54,
+   "mask": "65ab25",
+   "survivors_seen": 2041
+  },
+  {
+   "code": 54,
+   "mask": "6a517a",
+   "survivors_seen": 4092
+  },
+  {
+   "code": 54,
+   "mask": "6a5d58",
+   "survivors_seen": 846
+  },
+  {
+   "code": 54,
+   "mask": "72595a",
+   "survivors_seen": 2655
+  },
+  {
+   "code": 56,
+   "mask": "1abe91",
+   "survivors_seen": 399
+  },
+  {
+   "code": 56,
+   "mask": "1b3e15",
+   "survivors_seen": 564
+  },
+  {
+   "code": 56,
+   "mask": "23bd51",
+   "survivors_seen": 432
+  },
+  {
+   "code": 56,
+   "mask": "2bad19",
+   "survivors_seen": 856
+  },
+  {
+   "code": 56,
+   "mask": "4aeb64",
+   "survivors_seen": 616
+  },
+  {
+   "code": 56,
+   "mask": "4ecb45",
+   "survivors_seen": 175
+  },
+  {
+   "code": 56,
+   "mask": "7158b9",
+   "survivors_seen": 1015
+  },
+  {
+   "code": 56,
+   "mask": "7318ab",
+   "survivors_seen": 240
+  }
+ ],
+ "mirror_checks": {
+  "18=56": true,
+  "28=54": true
+ },
+ "undischarged_by_code": {
+  "0": 48,
+  "18": 8,
+  "28": 8,
+  "46": 0,
+  "54": 8,
+  "56": 8
+ }
+}

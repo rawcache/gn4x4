@@ -1,0 +1,75 @@
+{
+ "experiment": "E028-B3 exact B(SS6_complete(46), s), s = 0, 1",
+ "family": "artifacts/E027/ss6_complete/d6/good_masks_code46.txt",
+ "family_masks": 79530,
+ "family_sha256": "c704d09c8727bbb692e47b9ed54879a3340fc19218e7bcc880f1c0a5f1a0a258",
+ "parities": {
+  "p0": {
+   "status": "EXACT",
+   "pairings": 592,
+   "dumped": 592,
+   "distinct": true,
+   "rank_round_trip_first500": true,
+   "ballot_sets_done": 208012,
+   "search_nodes": 81743584518,
+   "wall_s": 1051.16,
+   "threads": 4,
+   "cpp_rechecked": 592,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 592,
+    "passed": 592
+   },
+   "b2_sample_pairings": 15,
+   "b2_sample_subset_of_exact": true,
+   "b2_estimate": 3120.2,
+   "b2_ci95": [
+    15,
+    8828.3
+   ],
+   "exact_within_b2_ci95": true,
+   "file": "artifacts/E028/b46_p0.u64",
+   "bytes": 4736,
+   "sha256": "18178b43452a0439fea55890437ef328dc8b937683f7af28f446b13d19d0edb6"
+  },
+  "p1": {
+   "status": "EXACT",
+   "pairings": 487,
+   "dumped": 487,
+   "distinct": true,
+   "rank_round_trip_first500": true,
+   "ballot_sets_done": 208012,
+   "search_nodes": 81743584518,
+   "wall_s": 1035.7,
+   "threads": 4,
+   "cpp_rechecked": 487,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 487,
+    "passed": 487
+   },
+   "b2_sample_pairings": 12,
+   "b2_sample_subset_of_exact": true,
+   "b2_estimate": 2496.1,
+   "b2_ci95": [
+    12,
+    6988.1
+   ],
+   "exact_within_b2_ci95": true,
+   "file": "artifacts/E028/b46_p1.u64",
+   "bytes": 3896,
+   "sha256": "4077740cd86c223c7b51a1a25a998b853fb84f7cf2ac12a7661dc2fe1993dace"
+  }
+ },
+ "ledger_cpu_s": {
+  "b3_exact_p0": 4260.0,
+  "b3_exact_p1": 4204.33
+ },
+ "ledger_cpu_total_s": 8464.33,
+ "gate": {
+  "rule": "both parities EXACT within 30,000 CPU-s and |B(46)| <= 500,000 per parity",
+  "met": true
+ },
+ "status": "PASS",
+ "evidence": "LOCAL EXACT enumeration (G4 clean-room enum_bset, each pairing generated once over the 208,012 ballot sets); 100% re-checked in C++, 2,000 per parity in Python; no global claim"
+}

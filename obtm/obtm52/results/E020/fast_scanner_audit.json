@@ -1,0 +1,505 @@
+{
+ "masks_file": "artifacts/E019/pilot_strat500.txt",
+ "masks": 6000,
+ "verdicts": {
+  "identical": 6000,
+  "different": 0,
+  "first_different_rows": [],
+  "fast_counts": {
+   "SAFE": 2529,
+   "UNSAFE": 3471
+  },
+  "rows": 6000,
+  "distinct_code_mask_b": 5997,
+  "same_witness_state": 65
+ },
+ "groups": [
+  {
+   "end_code": 0,
+   "flips_word1": [
+    12
+   ],
+   "masks": 1008,
+   "e019_masks": 1008,
+   "e019_F1_raw": 6097116,
+   "fast_safe_scanned": [
+    6084516
+   ],
+   "e019_safe_scanned": [
+    6097116
+   ],
+   "fast_unique": 6084516,
+   "fast_before_global_dedup": 6097116,
+   "ok": true
+  },
+  {
+   "end_code": 0,
+   "flips_word1": [
+    13
+   ],
+   "masks": 1030,
+   "e019_masks": 1030,
+   "e019_F1_raw": 6097116,
+   "fast_safe_scanned": [
+    6084516
+   ],
+   "e019_safe_scanned": [
+    6097116
+   ],
+   "fast_unique": 6084516,
+   "fast_before_global_dedup": 6097116,
+   "ok": true
+  },
+  {
+   "end_code": 0,
+   "flips_word1": [
+    12,
+    13
+   ],
+   "masks": 20,
+   "e019_masks": 20,
+   "e019_F1_raw": 199912,
+   "fast_safe_scanned": [
+    199332
+   ],
+   "e019_safe_scanned": [
+    199912
+   ],
+   "ok": true
+  },
+  {
+   "end_code": 0,
+   "flips_word1": [
+    15
+   ],
+   "masks": 13,
+   "e019_masks": 13,
+   "e019_F1_raw": 3994632,
+   "fast_safe_scanned": [
+    3980792
+   ],
+   "e019_safe_scanned": [
+    3994632
+   ],
+   "fast_unique": 3980792,
+   "fast_before_global_dedup": 3994632,
+   "ok": true
+  },
+  {
+   "end_code": 18,
+   "flips_word1": [
+    12
+   ],
+   "masks": 258,
+   "e019_masks": 258,
+   "e019_F1_raw": 3783068,
+   "fast_safe_scanned": [
+    3773364
+   ],
+   "e019_safe_scanned": [
+    3783068
+   ],
+   "fast_unique": 3773364,
+   "fast_before_global_dedup": 3783068,
+   "ok": true
+  },
+  {
+   "end_code": 18,
+   "flips_word1": [
+    13
+   ],
+   "masks": 280,
+   "e019_masks": 280,
+   "e019_F1_raw": 3783068,
+   "fast_safe_scanned": [
+    3773364
+   ],
+   "e019_safe_scanned": [
+    3783068
+   ],
+   "fast_unique": 3773364,
+   "fast_before_global_dedup": 3783068,
+   "ok": true
+  },
+  {
+   "end_code": 18,
+   "flips_word1": [
+    12,
+    13
+   ],
+   "masks": 19,
+   "e019_masks": 19,
+   "e019_F1_raw": 92840,
+   "fast_safe_scanned": [
+    92380
+   ],
+   "e019_safe_scanned": [
+    92840
+   ],
+   "ok": true
+  },
+  {
+   "end_code": 18,
+   "flips_word1": [
+    15
+   ],
+   "masks": 2,
+   "e019_masks": 2,
+   "e019_F1_raw": 2959844,
+   "fast_safe_scanned": [
+    2945292
+   ],
+   "e019_safe_scanned": [
+    2959844
+   ],
+   "fast_unique": 2945292,
+   "fast_before_global_dedup": 2959844,
+   "ok": true
+  },
+  {
+   "end_code": 28,
+   "flips_word1": [
+    12
+   ],
+   "masks": 269,
+   "e019_masks": 269,
+   "e019_F1_raw": 3783238,
+   "fast_safe_scanned": [
+    3773364
+   ],
+   "e019_safe_scanned": [
+    3783238
+   ],
+   "fast_unique": 3773364,
+   "fast_before_global_dedup": 3783238,
+   "ok": true
+  },
+  {
+   "end_code": 28,
+   "flips_word1": [
+    13
+   ],
+   "masks": 314,
+   "e019_masks": 314,
+   "e019_F1_raw": 3783238,
+   "fast_safe_scanned": [
+    3773364
+   ],
+   "e019_safe_scanned": [
+    3783238
+   ],
+   "fast_unique": 3773364,
+   "fast_before_global_dedup": 3783238,
+   "ok": true
+  },
+  {
+   "end_code": 28,
+   "flips_word1": [
+    12,
+    13
+   ],
+   "masks": 6,
+   "e019_masks": 6,
+   "e019_F1_raw": 93924,
+   "fast_safe_scanned": [
+    93468
+   ],
+   "e019_safe_scanned": [
+    93924
+   ],
+   "ok": true
+  },
+  {
+   "end_code": 28,
+   "flips_word1": [
+    15
+   ],
+   "masks": 6,
+   "e019_masks": 6,
+   "e019_F1_raw": 2959844,
+   "fast_safe_scanned": [
+    2945292
+   ],
+   "e019_safe_scanned": [
+    2959844
+   ],
+   "fast_unique": 2945292,
+   "fast_before_global_dedup": 2959844,
+   "ok": true
+  },
+  {
+   "end_code": 46,
+   "flips_word1": [
+    12
+   ],
+   "masks": 796,
+   "e019_masks": 796,
+   "e019_F1_raw": 2211676,
+   "fast_safe_scanned": [
+    2204948
+   ],
+   "e019_safe_scanned": [
+    2211676
+   ],
+   "fast_unique": 2204948,
+   "fast_before_global_dedup": 2211676,
+   "ok": true
+  },
+  {
+   "end_code": 46,
+   "flips_word1": [
+    13
+   ],
+   "masks": 768,
+   "e019_masks": 768,
+   "e019_F1_raw": 2211676,
+   "fast_safe_scanned": [
+    2204948
+   ],
+   "e019_safe_scanned": [
+    2211676
+   ],
+   "fast_unique": 2204948,
+   "fast_before_global_dedup": 2211676,
+   "ok": true
+  },
+  {
+   "end_code": 46,
+   "flips_word1": [
+    12,
+    13
+   ],
+   "masks": 8,
+   "e019_masks": 8,
+   "e019_F1_raw": 47560,
+   "fast_safe_scanned": [
+    47112
+   ],
+   "e019_safe_scanned": [
+    47560
+   ],
+   "ok": true
+  },
+  {
+   "end_code": 46,
+   "flips_word1": [
+    15
+   ],
+   "masks": 6,
+   "e019_masks": 6,
+   "e019_F1_raw": 1560368,
+   "fast_safe_scanned": [],
+   "e019_safe_scanned": [],
+   "fast_unique": 1550624,
+   "fast_before_global_dedup": 1560368,
+   "ok": true
+  },
+  {
+   "end_code": 54,
+   "flips_word1": [
+    12
+   ],
+   "masks": 288,
+   "e019_masks": 288,
+   "e019_F1_raw": 3783238,
+   "fast_safe_scanned": [
+    3773364
+   ],
+   "e019_safe_scanned": [
+    3783238
+   ],
+   "fast_unique": 3773364,
+   "fast_before_global_dedup": 3783238,
+   "ok": true
+  },
+  {
+   "end_code": 54,
+   "flips_word1": [
+    13
+   ],
+   "masks": 310,
+   "e019_masks": 310,
+   "e019_F1_raw": 3783238,
+   "fast_safe_scanned": [
+    3773364
+   ],
+   "e019_safe_scanned": [
+    3783238
+   ],
+   "fast_unique": 3773364,
+   "fast_before_global_dedup": 3783238,
+   "ok": true
+  },
+  {
+   "end_code": 54,
+   "flips_word1": [
+    12,
+    13
+   ],
+   "masks": 10,
+   "e019_masks": 10,
+   "e019_F1_raw": 93924,
+   "fast_safe_scanned": [
+    93468
+   ],
+   "e019_safe_scanned": [
+    93924
+   ],
+   "ok": true
+  },
+  {
+   "end_code": 54,
+   "flips_word1": [
+    15
+   ],
+   "masks": 5,
+   "e019_masks": 5,
+   "e019_F1_raw": 2959844,
+   "fast_safe_scanned": [
+    2945292
+   ],
+   "e019_safe_scanned": [
+    2959844
+   ],
+   "fast_unique": 2945292,
+   "fast_before_global_dedup": 2959844,
+   "ok": true
+  },
+  {
+   "end_code": 56,
+   "flips_word1": [
+    12
+   ],
+   "masks": 255,
+   "e019_masks": 255,
+   "e019_F1_raw": 3783068,
+   "fast_safe_scanned": [
+    3773364
+   ],
+   "e019_safe_scanned": [
+    3783068
+   ],
+   "fast_unique": 3773364,
+   "fast_before_global_dedup": 3783068,
+   "ok": true
+  },
+  {
+   "end_code": 56,
+   "flips_word1": [
+    13
+   ],
+   "masks": 316,
+   "e019_masks": 316,
+   "e019_F1_raw": 3783068,
+   "fast_safe_scanned": [
+    3773364
+   ],
+   "e019_safe_scanned": [
+    3783068
+   ],
+   "fast_unique": 3773364,
+   "fast_before_global_dedup": 3783068,
+   "ok": true
+  },
+  {
+   "end_code": 56,
+   "flips_word1": [
+    12,
+    13
+   ],
+   "masks": 12,
+   "e019_masks": 12,
+   "e019_F1_raw": 92840,
+   "fast_safe_scanned": [
+    92380
+   ],
+   "e019_safe_scanned": [
+    92840
+   ],
+   "ok": true
+  },
+  {
+   "end_code": 56,
+   "flips_word1": [
+    15
+   ],
+   "masks": 1,
+   "e019_masks": 1,
+   "e019_F1_raw": 2959844,
+   "fast_safe_scanned": [],
+   "e019_safe_scanned": [],
+   "fast_unique": 2945292,
+   "fast_before_global_dedup": 2959844,
+   "ok": true
+  }
+ ],
+ "failure_sets_vs_anatomy": {
+  "12": {
+   "fast_raw_summed": 23382920,
+   "anatomy_b16_m_raw": 23382920,
+   "move": "R2"
+  },
+  "13": {
+   "fast_raw_summed": 23382920,
+   "anatomy_b16_m_raw": 23382920,
+   "move": "L2"
+  },
+  "15": {
+   "fast_raw_summed": 17312584,
+   "anatomy_b16_m_raw": 17312584,
+   "move": "Rw2"
+  }
+ },
+ "speed": {
+  "cpu_s_total_incl_load": 451.11,
+  "cpu_s_per_mask": 0.075185,
+  "e019_cpu_s_per_mask": 1.31,
+  "speedup": 17.42368823568531,
+  "scan_wall_s": 46.9,
+  "threads": 10,
+  "membership_tests": 13154571392,
+  "bloom_pass": 2774553348,
+  "exact_lookups": 2775899158,
+  "set_bytes": 814617280
+ },
+ "variants_run": [
+  {
+   "label": "fast_diff_e019",
+   "cpu_s": 2402.23,
+   "status": "KILLED_CAP"
+  },
+  {
+   "label": "fast_diff_e019_v2",
+   "cpu_s": 462.62,
+   "status": "OK"
+  },
+  {
+   "label": "fast_diff_e019_v3",
+   "cpu_s": 463.04999999999995,
+   "status": "OK"
+  },
+  {
+   "label": "fast_diff_e019_v4",
+   "cpu_s": 459.69,
+   "status": "OK"
+  },
+  {
+   "label": "fast_diff_e019_v5",
+   "cpu_s": 451.11,
+   "status": "OK"
+  }
+ ],
+ "variant_notes": {
+  "fast_diff_e019": "first design: element-wise pseudo-random order over F_1 (128-bit modulo, one cache miss per candidate for F_1 and one for the Bloom word); killed at its 2,400 CPU-s job cap, no verdicts used",
+  "fast_diff_e019_v2": "chunked order; per-cell de-duplication keyed on key61 without the code (a state of one code could shadow a state of another code with the same c_local inside one cell); verdicts 6,000/6,000 identical and per-code unique sizes equal to the anatomy, but the per-code pre-dedup counts fell short of E019 F1_raw for codes 18/28/54/56 -> fixed, superseded",
+  "fast_diff_e019_v3": "per-cell de-duplication on (code, key61); verdicts and all F_1 group checks PASS; superseded by the memory changes below",
+  "fast_diff_e019_v4": "Center3 maps shared by (sigma, dbit) instead of one 29,400-entry map per word, B16 cells freed after the expansion, multi-flip F_1 intersections computed once per (end code, flip set); verdicts identical; superseded",
+  "fast_diff_e019_v5": "final binary: Center3 maps restricted to the base slice (4,900 entries) and shared by (sigma, dbit, end code); chunked order (512 consecutive sorted keys per chunk, chunks in pseudo-random order), word-2 keys computed per chunk with Bloom prefetch; final"
+ },
+ "checks": {
+  "verdicts_identical": true,
+  "F1_group_sizes": true,
+  "anatomy": true
+ },
+ "status": "PASS"
+}

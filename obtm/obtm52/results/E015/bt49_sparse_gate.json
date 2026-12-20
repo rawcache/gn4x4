@@ -1,0 +1,607 @@
+{
+ "experiment": "E015-A",
+ "claim": "BT <= 49 sparse-seed exact coverage gate (lift lemma: depth-4 seed at 10 => depth-9 class within distance 5 at 15)",
+ "evidence_label": "EXACT COUNTS (coverage) + SAMPLED CALIBRATION (peeling) + PROJECTION",
+ "u4": {
+  "classes": 30808,
+  "bytes": 5207044928,
+  "build_wall_s": 7.06619
+ },
+ "residual_hist": {
+  "<500k": 1505,
+  "500k-650k": 1469,
+  "650k-750k": 1409,
+  "750k-850k": 1754,
+  "850k-950k": 6030,
+  "950k-1.05M": 9043,
+  ">=1.05M": 9598
+ },
+ "residual_quantiles": {
+  "min": 11068,
+  "p10": 657519,
+  "median": 1018622,
+  "p90": 1163760,
+  "max": 1163760
+ },
+ "set_sizes": {
+  "S_R800k": 5280,
+  "S_R900k": 7786
+ },
+ "max_R_in": {
+  "top1000": 417486,
+  "top3000": 651754,
+  "top6000": 840190
+ },
+ "coverage": {
+  "tool": "build/e015/bt49_cover",
+  "status": "PASS",
+  "selfcheck": {
+   "classes": 1200,
+   "depth9": 1000,
+   "depth7": 200,
+   "depth4_ancestors_mean": 29.7,
+   "mismatches": 0,
+   "method": "explicit class-level descent with r54 literal moves + dense_id"
+  },
+  "no_depth4_ancestor_d9": 0,
+  "reached_per_layer": {
+   "4": {
+    "layer": 30808,
+    "any_depth4": 30808,
+    "rand3000": 3000,
+    "rand3000_d5": 0
+   },
+   "5": {
+    "layer": 713511,
+    "any_depth4": 713511,
+    "rand3000": 104185,
+    "rand3000_d5": 3000
+   },
+   "6": {
+    "layer": 16523281,
+    "any_depth4": 16523281,
+    "rand3000": 2638907,
+    "rand3000_d5": 116513
+   },
+   "7": {
+    "layer": 331895704,
+    "any_depth4": 331895704,
+    "rand3000": 61470448,
+    "rand3000_d5": 3055979
+   },
+   "8": {
+    "layer": 3415487644,
+    "any_depth4": 3415487644,
+    "rand3000": 1018926415,
+    "rand3000_d5": 62144774
+   },
+   "9": {
+    "layer": 3135725464,
+    "any_depth4": 3135725464,
+    "rand3000": 2756499911,
+    "rand3000_d5": 414323470
+   }
+  },
+  "step_wall_s": [
+   0.120552,
+   0.401867,
+   2.29076,
+   23.6747,
+   138.984
+  ]
+ },
+ "coverage_curve_prefix_n": [
+  {
+   "n": 50,
+   "max_R": 90640,
+   "uncovered_d9": 3125815107,
+   "mopup_cpu_h": 597087.9920472951
+  },
+  {
+   "n": 100,
+   "max_R": 131683,
+   "uncovered_d9": 3114309013,
+   "mopup_cpu_h": 594890.1171482384
+  },
+  {
+   "n": 200,
+   "max_R": 189632,
+   "uncovered_d9": 3086094432,
+   "mopup_cpu_h": 589500.61490992
+  },
+  {
+   "n": 300,
+   "max_R": 223783,
+   "uncovered_d9": 3050233980,
+   "mopup_cpu_h": 582650.6111363
+  },
+  {
+   "n": 500,
+   "max_R": 290568,
+   "uncovered_d9": 2941755134,
+   "mopup_cpu_h": 561929.1627714566
+  },
+  {
+   "n": 750,
+   "max_R": 371861,
+   "uncovered_d9": 2837367885,
+   "mopup_cpu_h": 541989.2844462249
+  },
+  {
+   "n": 1000,
+   "max_R": 417486,
+   "uncovered_d9": 2665938273,
+   "mopup_cpu_h": 509243.085678005
+  },
+  {
+   "n": 1500,
+   "max_R": 498681,
+   "uncovered_d9": 2393020974,
+   "mopup_cpu_h": 457110.87808518996
+  },
+  {
+   "n": 2000,
+   "max_R": 549641,
+   "uncovered_d9": 1991458424,
+   "mopup_cpu_h": 380405.06905510667
+  },
+  {
+   "n": 2500,
+   "max_R": 621050,
+   "uncovered_d9": 1790596536,
+   "mopup_cpu_h": 342036.76597916003
+  },
+  {
+   "n": 3000,
+   "max_R": 651754,
+   "uncovered_d9": 1549403741,
+   "mopup_cpu_h": 295964.52026625164
+  },
+  {
+   "n": 3500,
+   "max_R": 685102,
+   "uncovered_d9": 1271949523,
+   "mopup_cpu_h": 242965.67796758833
+  },
+  {
+   "n": 4000,
+   "max_R": 723901,
+   "uncovered_d9": 1093950898,
+   "mopup_cpu_h": 208964.67728446334
+  },
+  {
+   "n": 4500,
+   "max_R": 754888,
+   "uncovered_d9": 930712041,
+   "mopup_cpu_h": 177783.062885085
+  },
+  {
+   "n": 5000,
+   "max_R": 781664,
+   "uncovered_d9": 778805627,
+   "mopup_cpu_h": 148766.15286016167
+  },
+  {
+   "n": 5280,
+   "max_R": 799937,
+   "uncovered_d9": 717922448,
+   "mopup_cpu_h": 137136.34947954665
+  },
+  {
+   "n": 5500,
+   "max_R": 813922,
+   "uncovered_d9": 676768082,
+   "mopup_cpu_h": 129275.11107683666
+  },
+  {
+   "n": 6000,
+   "max_R": 840190,
+   "uncovered_d9": 586646154,
+   "mopup_cpu_h": 112060.17059349001
+  },
+  {
+   "n": 6500,
+   "max_R": 865607,
+   "uncovered_d9": 479947368,
+   "mopup_cpu_h": 91678.74632307999
+  },
+  {
+   "n": 7000,
+   "max_R": 866960,
+   "uncovered_d9": 422059315,
+   "mopup_cpu_h": 80621.06691910833
+  },
+  {
+   "n": 7500,
+   "max_R": 884688,
+   "uncovered_d9": 361324374,
+   "mopup_cpu_h": 69019.57971419
+  },
+  {
+   "n": 7786,
+   "max_R": 899995,
+   "uncovered_d9": 333726965,
+   "mopup_cpu_h": 63747.96864269167
+  },
+  {
+   "n": 8000,
+   "max_R": 902070,
+   "uncovered_d9": 323087333,
+   "mopup_cpu_h": 61715.603870771665
+  },
+  {
+   "n": 9000,
+   "max_R": 902070,
+   "uncovered_d9": 239557645,
+   "mopup_cpu_h": 45759.902085158334
+  },
+  {
+   "n": 10000,
+   "max_R": 902070,
+   "uncovered_d9": 159575873,
+   "mopup_cpu_h": 30481.917300671666
+  },
+  {
+   "n": 11000,
+   "max_R": 902070,
+   "uncovered_d9": 113832543,
+   "mopup_cpu_h": 21744.102642955
+  },
+  {
+   "n": 12000,
+   "max_R": 944495,
+   "uncovered_d9": 87280387,
+   "mopup_cpu_h": 16672.154057428335
+  },
+  {
+   "n": 13000,
+   "max_R": 977406,
+   "uncovered_d9": 66559152,
+   "mopup_cpu_h": 12714.01828312
+  },
+  {
+   "n": 14000,
+   "max_R": 1005900,
+   "uncovered_d9": 56632963,
+   "mopup_cpu_h": 10817.934203988332
+  },
+  {
+   "n": 15000,
+   "max_R": 1005900,
+   "uncovered_d9": 43046749,
+   "mopup_cpu_h": 8222.718249398333
+  },
+  {
+   "n": 16000,
+   "max_R": 1035808,
+   "uncovered_d9": 34948047,
+   "mopup_cpu_h": 6675.717691195
+  },
+  {
+   "n": 17000,
+   "max_R": 1035808,
+   "uncovered_d9": 24278171,
+   "mopup_cpu_h": 4637.575760801667
+  },
+  {
+   "n": 18000,
+   "max_R": 1045526,
+   "uncovered_d9": 20589012,
+   "mopup_cpu_h": 3932.8787572200004
+  },
+  {
+   "n": 19000,
+   "max_R": 1045526,
+   "uncovered_d9": 16403584,
+   "mopup_cpu_h": 3133.3852763733335
+  },
+  {
+   "n": 20000,
+   "max_R": 1045526,
+   "uncovered_d9": 11001572,
+   "mopup_cpu_h": 2101.5019474866667
+  },
+  {
+   "n": 21000,
+   "max_R": 1045526,
+   "uncovered_d9": 8440546,
+   "mopup_cpu_h": 1612.2990293433334
+  },
+  {
+   "n": 22000,
+   "max_R": 1059402,
+   "uncovered_d9": 6539716,
+   "mopup_cpu_h": 1249.2056507933335
+  },
+  {
+   "n": 23000,
+   "max_R": 1074066,
+   "uncovered_d9": 5081804,
+   "mopup_cpu_h": 970.7177304066668
+  },
+  {
+   "n": 24000,
+   "max_R": 1093892,
+   "uncovered_d9": 4004189,
+   "mopup_cpu_h": 764.8735091316667
+  },
+  {
+   "n": 25000,
+   "max_R": 1124020,
+   "uncovered_d9": 3201983,
+   "mopup_cpu_h": 611.6374560216667
+  },
+  {
+   "n": 26000,
+   "max_R": 1124020,
+   "uncovered_d9": 2420421,
+   "mopup_cpu_h": 462.344785385
+  },
+  {
+   "n": 27000,
+   "max_R": 1163760,
+   "uncovered_d9": 1856766,
+   "mopup_cpu_h": 354.67634671
+  },
+  {
+   "n": 28000,
+   "max_R": 1163760,
+   "uncovered_d9": 1203529,
+   "mopup_cpu_h": 229.89610369833332
+  },
+  {
+   "n": 29000,
+   "max_R": 1163760,
+   "uncovered_d9": 618245,
+   "mopup_cpu_h": 118.09612949166667
+  },
+  {
+   "n": 30000,
+   "max_R": 1163760,
+   "uncovered_d9": 208947,
+   "mopup_cpu_h": 39.912707694999995
+  },
+  {
+   "n": 30808,
+   "max_R": 1163760,
+   "uncovered_d9": 0,
+   "mopup_cpu_h": 0.0
+  }
+ ],
+ "peel_calibration": {
+  "per_bucket": 20,
+  "seed": 20261212,
+  "t_i_wall_s": 60,
+  "t_ii_wall_s": 90,
+  "pre_search": "none (pigeonhole then unsat_pc directly)",
+  "buckets": [
+   {
+    "bucket": "<650k",
+    "run": true,
+    "members": 2974,
+    "rows": 20,
+    "i_PIG": 0,
+    "i_PEEL": 20,
+    "i_CORE_NONEMPTY": 0,
+    "i_TIMEOUT": 0,
+    "ii_CERT": 0,
+    "ii_CORE_NONEMPTY": 0,
+    "ii_TIMEOUT": 0,
+    "CERT_PEEL": 20,
+    "pass_rate": 1,
+    "cpu_s_mean": 15.3382,
+    "cpu_s_median": 14.9174,
+    "cpu_s_max": 32.9194,
+    "source": "v2 (row wall)"
+   },
+   {
+    "bucket": "650k-750k",
+    "run": true,
+    "members": 1409,
+    "rows": 20,
+    "i_PIG": 0,
+    "i_PEEL": 20,
+    "i_CORE_NONEMPTY": 0,
+    "i_TIMEOUT": 0,
+    "ii_CERT": 0,
+    "ii_CORE_NONEMPTY": 0,
+    "ii_TIMEOUT": 0,
+    "CERT_PEEL": 20,
+    "pass_rate": 1,
+    "cpu_s_mean": 39.0861,
+    "cpu_s_median": 39.0708,
+    "cpu_s_max": 46.2846,
+    "source": "v2 (row wall)"
+   },
+   {
+    "bucket": "750k-850k",
+    "run": true,
+    "members": 1754,
+    "rows": 20,
+    "i_PIG": 0,
+    "i_PEEL": 16,
+    "i_CORE_NONEMPTY": 0,
+    "i_TIMEOUT": 4,
+    "ii_CERT": 0,
+    "ii_CORE_NONEMPTY": 0,
+    "ii_TIMEOUT": 0,
+    "CERT_PEEL": 16,
+    "pass_rate": 0.8,
+    "cpu_s_mean": 55.3916,
+    "cpu_s_median": 55.1841,
+    "cpu_s_max": 61.2009,
+    "source": "v2 (row wall)"
+   },
+   {
+    "bucket": "850k-950k",
+    "members": 6030,
+    "rows": 20,
+    "i_PIG": 0,
+    "i_PEEL": 0,
+    "i_CORE_NONEMPTY": 0,
+    "i_TIMEOUT": 20,
+    "ii_CERT": 0,
+    "ii_CORE_NONEMPTY": 0,
+    "ii_TIMEOUT": 0,
+    "CERT_PEEL": 0,
+    "pass_rate": 0,
+    "cpu_s_mean": 60,
+    "cpu_s_median": 60,
+    "cpu_s_max": 60,
+    "run": true,
+    "source": "v1 verdicts (all TIMEOUT); cost = t_i wall limit, a lower bound"
+   },
+   {
+    "bucket": "950k-1.05M",
+    "members": 9043,
+    "rows": 20,
+    "i_PIG": 0,
+    "i_PEEL": 0,
+    "i_CORE_NONEMPTY": 0,
+    "i_TIMEOUT": 20,
+    "ii_CERT": 0,
+    "ii_CORE_NONEMPTY": 0,
+    "ii_TIMEOUT": 0,
+    "CERT_PEEL": 0,
+    "pass_rate": 0,
+    "cpu_s_mean": 60,
+    "cpu_s_median": 60,
+    "cpu_s_max": 60,
+    "run": true,
+    "source": "v1 verdicts (all TIMEOUT); cost = t_i wall limit, a lower bound"
+   }
+  ],
+  "cost_measure": "row wall time (single-threaded row work, 10 rows on 10 cores)",
+  "v1_note": "v1 (artifacts/E015/a/peel_v1_threadclock_undercount.json) read the calling thread's CPU clock, which misses upc::peel's worker thread; its verdicts are valid, its per-row costs are not used"
+ },
+ "reference_costs": {
+  "d9_direct_9+6_s_per_row": 0.687666,
+  "d10_10+5_cpu_h": 35.6779,
+  "source": "results/E014/bt49_gate.json"
+ },
+ "sets": [
+  {
+   "set": "S_top1000",
+   "size": 1000,
+   "uncovered_d9": 2665938273,
+   "uncovered_fraction": 0.850182295486822,
+   "seed_buckets": {
+    "<650k": 1000
+   },
+   "seed_cpu_h": 4.260611111111144,
+   "expected_certified_seeds": 1000.0,
+   "min_bucket_pass_rate": 1,
+   "seed_cost_basis": "calibrated bucket means",
+   "mopup_d9_cpu_h": 509243.085678005,
+   "depth10_cpu_h": 35.6779,
+   "projected_total_cpu_h": 509283.02418911614,
+   "projected_wall_h_10core": 50928.30241891161
+  },
+  {
+   "set": "S_top3000",
+   "size": 3000,
+   "uncovered_d9": 1549403741,
+   "uncovered_fraction": 0.4941133268164193,
+   "seed_buckets": {
+    "<650k": 2974,
+    "650k-750k": 26
+   },
+   "seed_cpu_h": 12.953345944443596,
+   "expected_certified_seeds": 3000.0,
+   "min_bucket_pass_rate": 1,
+   "seed_cost_basis": "calibrated bucket means",
+   "mopup_d9_cpu_h": 295964.52026625164,
+   "depth10_cpu_h": 35.6779,
+   "projected_total_cpu_h": 296013.1515121961,
+   "projected_wall_h_10core": 29601.315151219613
+  },
+  {
+   "set": "S_top6000",
+   "size": 6000,
+   "uncovered_d9": 586646154,
+   "uncovered_fraction": 0.1870846669247828,
+   "seed_buckets": {
+    "<650k": 2974,
+    "650k-750k": 1409,
+    "750k-850k": 1617
+   },
+   "seed_cpu_h": 52.84898302777829,
+   "expected_certified_seeds": 5676.6,
+   "min_bucket_pass_rate": 0.8,
+   "seed_cost_basis": "calibrated bucket means",
+   "mopup_d9_cpu_h": 112060.17059349001,
+   "depth10_cpu_h": 35.6779,
+   "projected_total_cpu_h": 112148.69747651779,
+   "projected_wall_h_10core": 11214.86974765178
+  },
+  {
+   "set": "S_R800k",
+   "size": 5280,
+   "uncovered_d9": 717922448,
+   "uncovered_fraction": 0.22894939504181033,
+   "seed_buckets": {
+    "<650k": 2974,
+    "650k-750k": 1409,
+    "750k-850k": 897
+   },
+   "seed_cpu_h": 41.77066302777776,
+   "expected_certified_seeds": 5100.6,
+   "min_bucket_pass_rate": 0.8,
+   "seed_cost_basis": "calibrated bucket means",
+   "mopup_d9_cpu_h": 137136.34947954665,
+   "depth10_cpu_h": 35.6779,
+   "projected_total_cpu_h": 137213.79804257443,
+   "projected_wall_h_10core": 13721.379804257444
+  },
+  {
+   "set": "S_R900k",
+   "size": 7786,
+   "uncovered_d9": 333726965,
+   "uncovered_fraction": 0.10642735431764826,
+   "seed_buckets": {
+    "<650k": 2974,
+    "650k-750k": 1409,
+    "750k-850k": 1754,
+    "850k-950k": 1649
+   },
+   "seed_cpu_h": 82.44027447222282,
+   "expected_certified_seeds": 5786.2,
+   "min_bucket_pass_rate": 0,
+   "seed_cost_basis": "calibrated bucket means",
+   "mopup_d9_cpu_h": 63747.96864269167,
+   "depth10_cpu_h": 35.6779,
+   "projected_total_cpu_h": 63866.086817163894,
+   "projected_wall_h_10core": 6386.60868171639
+  },
+  {
+   "set": "S_rand3000",
+   "size": 3000,
+   "uncovered_d9": 379225553,
+   "uncovered_fraction": 0.1209371028662221,
+   "seed_cpu_h": 68.75716772970225,
+   "min_bucket_pass_rate": 0,
+   "seed_cost_basis": "expected over the layer's bucket shares (uniform sample)",
+   "mopup_d9_cpu_h": 72439.03309147166,
+   "depth10_cpu_h": 35.6779,
+   "projected_total_cpu_h": 72543.46815920137,
+   "projected_wall_h_10core": 7254.346815920137
+  },
+  {
+   "set": "S_rand3000_d5",
+   "size": 3000,
+   "uncovered_d9": 2721401994,
+   "uncovered_fraction": 0.8678699794491959,
+   "seed_cpu_h": 179.82583333333332,
+   "min_bucket_pass_rate": null,
+   "seed_cost_basis": "E014 depth-5 pilot mean (16/18 rows passed there)",
+   "mopup_d9_cpu_h": 519837.67322389,
+   "depth10_cpu_h": 35.6779,
+   "projected_total_cpu_h": 520053.17695722333,
+   "projected_wall_h_10core": 52005.31769572233
+  }
+ ],
+ "best_set": "S_R900k",
+ "best_projected_total_cpu_h": 63866.086817163894,
+ "gate_rule": "GO iff some S: seed + mop-up + 35.7 CPU-h <= 150 CPU-h and every used bucket's sampled pass rate == 1.0",
+ "decision": "NO-GO"
+}

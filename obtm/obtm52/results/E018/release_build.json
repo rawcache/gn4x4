@@ -1,0 +1,10 @@
+{
+ "dest_name": "project-g4-bt50-release",
+ "files": 172,
+ "bytes": 5136322,
+ "path_leaks": [],
+ "zenodo_files": 66,
+ "zenodo_bytes": 270683438,
+ "zenodo_pins_checked": 14,
+ "status": "PASS"
+}

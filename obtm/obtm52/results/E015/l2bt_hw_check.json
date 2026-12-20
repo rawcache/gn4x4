@@ -1,0 +1,23 @@
+{
+ "tool": "e015_hw_check",
+ "df_h": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   460Gi   105Gi   321Gi    25%    916k  3.4G    0%   /System/Volumes/Data",
+ "free_bytes": 344261820416,
+ "free_GiB": 320.6,
+ "bench_bytes": 2147483648,
+ "chunk_bytes": 8388608,
+ "cache_bypass": "fcntl F_NOCACHE on write and read; fsync before write timer stops",
+ "write_s": 0.54,
+ "read_s": 0.759,
+ "write_GBps": 3.97,
+ "read_GBps": 2.83,
+ "temp_file_deleted": true,
+ "l2bt_threshold": {
+  "free_GiB_min": 200,
+  "GBps_min": 2.0
+ },
+ "meets_free": true,
+ "meets_seq_write": true,
+ "meets_seq_read": true,
+ "note": "single 2 GiB sequential pass; a lower bound on sustained throughput, not a full storage characterisation",
+ "meets_threshold": true
+}

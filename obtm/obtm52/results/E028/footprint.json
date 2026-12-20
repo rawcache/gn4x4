@@ -1,0 +1,27 @@
+{
+ "artifacts_E028_final_bytes": 27945032,
+ "results_E028_bytes": 98068,
+ "build_e028_bytes": 1199350,
+ "data_dirs_peak_bytes_guard_sampled": 1331739668,
+ "artifacts_E028_peak_bytes": 1331739668,
+ "note": "peak = largest guard-sampled total of artifacts/E028 + results/E028 + build/e028 (includes the 1.2 GB stage-3 table rebuild, since deleted)",
+ "kept": {
+  "artifacts/E028/b46_p0.u64": {
+   "bytes": 4736,
+   "sha256": "18178b43452a0439fea55890437ef328dc8b937683f7af28f446b13d19d0edb6"
+  },
+  "artifacts/E028/b46_p1.u64": {
+   "bytes": 3896,
+   "sha256": "4077740cd86c223c7b51a1a25a998b853fb84f7cf2ac12a7661dc2fe1993dace"
+  },
+  "artifacts/E028/obtm_clean_targets.bin": {
+   "bytes": 1470,
+   "sha256": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e"
+  }
+ },
+ "deleted": "artifacts/E028/tmp (stage-3 tables rebuilt for Stage A; hashes equal E027) -> results/E028/deleted_intermediates.sha256",
+ "limits": {
+  "peak": 2147483648,
+  "final": 644245094
+ }
+}

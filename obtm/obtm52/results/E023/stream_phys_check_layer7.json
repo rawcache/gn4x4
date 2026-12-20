@@ -1,0 +1,32 @@
+{
+ "switch": {
+  "checked": 100,
+  "pass": 100
+ },
+ "undischarged": {
+  "checked": 0,
+  "pass": 0,
+  "cuts_in_good_checked": 0,
+  "cuts_in_good_per_survivor": null
+ },
+ "mutations": {
+  "checked": 10,
+  "rejected": 10,
+  "by_kind": {
+   "nokpar": 2,
+   "noalpha": 2,
+   "hinv": 2,
+   "noshift": 2,
+   "nonormal": 2
+  }
+ },
+ "errors": {},
+ "words_replayed": 200,
+ "flip_candidates": 200,
+ "shift_prediction_mismatch": 0,
+ "cube3d_not_e3": 0,
+ "no_rotation": 0,
+ "b": 7,
+ "seconds": 7.6,
+ "status": "PASS"
+}

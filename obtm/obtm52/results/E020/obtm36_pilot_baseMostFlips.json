@@ -1,0 +1,1027 @@
+{
+ "pilot_masks": 6000,
+ "unsafe": 3539,
+ "safe": 2461,
+ "unknown": 0,
+ "safe_rate_by_code_b": {
+  "0/6": {
+   "masks": 500,
+   "safe": 184,
+   "rate": 0.368,
+   "wilson95": [
+    0.3269,
+    0.4111
+   ]
+  },
+  "0/7": {
+   "masks": 500,
+   "safe": 269,
+   "rate": 0.538,
+   "wilson95": [
+    0.4942,
+    0.5812
+   ]
+  },
+  "18/6": {
+   "masks": 500,
+   "safe": 158,
+   "rate": 0.316,
+   "wilson95": [
+    0.2768,
+    0.358
+   ]
+  },
+  "18/7": {
+   "masks": 500,
+   "safe": 245,
+   "rate": 0.49,
+   "wilson95": [
+    0.4464,
+    0.5337
+   ]
+  },
+  "28/6": {
+   "masks": 500,
+   "safe": 141,
+   "rate": 0.282,
+   "wilson95": [
+    0.2443,
+    0.323
+   ]
+  },
+  "28/7": {
+   "masks": 500,
+   "safe": 236,
+   "rate": 0.472,
+   "wilson95": [
+    0.4286,
+    0.5158
+   ]
+  },
+  "46/6": {
+   "masks": 500,
+   "safe": 167,
+   "rate": 0.334,
+   "wilson95": [
+    0.2941,
+    0.3765
+   ]
+  },
+  "46/7": {
+   "masks": 500,
+   "safe": 260,
+   "rate": 0.52,
+   "wilson95": [
+    0.4762,
+    0.5635
+   ]
+  },
+  "54/6": {
+   "masks": 500,
+   "safe": 157,
+   "rate": 0.314,
+   "wilson95": [
+    0.2749,
+    0.356
+   ]
+  },
+  "54/7": {
+   "masks": 500,
+   "safe": 247,
+   "rate": 0.494,
+   "wilson95": [
+    0.4504,
+    0.5377
+   ]
+  },
+  "56/6": {
+   "masks": 500,
+   "safe": 144,
+   "rate": 0.288,
+   "wilson95": [
+    0.25,
+    0.3292
+   ]
+  },
+  "56/7": {
+   "masks": 500,
+   "safe": 253,
+   "rate": 0.506,
+   "wilson95": [
+    0.4623,
+    0.5496
+   ]
+  }
+ },
+ "safe_rate_by_k_eff": {
+  "1": {
+   "masks": 1685,
+   "safe": 0,
+   "rate": 0.0
+  },
+  "2": {
+   "masks": 1714,
+   "safe": 8,
+   "rate": 0.0047
+  },
+  "3": {
+   "masks": 470,
+   "safe": 364,
+   "rate": 0.7745
+  },
+  "4": {
+   "masks": 582,
+   "safe": 540,
+   "rate": 0.9278
+  },
+  "5": {
+   "masks": 213,
+   "safe": 213,
+   "rate": 1.0
+  },
+  "6": {
+   "masks": 286,
+   "safe": 286,
+   "rate": 1.0
+  },
+  "7": {
+   "masks": 151,
+   "safe": 151,
+   "rate": 1.0
+  },
+  "8": {
+   "masks": 185,
+   "safe": 185,
+   "rate": 1.0
+  },
+  "9": {
+   "masks": 80,
+   "safe": 80,
+   "rate": 1.0
+  },
+  "10": {
+   "masks": 86,
+   "safe": 86,
+   "rate": 1.0
+  },
+  "11": {
+   "masks": 33,
+   "safe": 33,
+   "rate": 1.0
+  },
+  "12": {
+   "masks": 88,
+   "safe": 88,
+   "rate": 1.0
+  },
+  "13": {
+   "masks": 38,
+   "safe": 38,
+   "rate": 1.0
+  },
+  "14": {
+   "masks": 31,
+   "safe": 31,
+   "rate": 1.0
+  },
+  "15": {
+   "masks": 38,
+   "safe": 38,
+   "rate": 1.0
+  },
+  "16": {
+   "masks": 43,
+   "safe": 43,
+   "rate": 1.0
+  },
+  "17": {
+   "masks": 25,
+   "safe": 25,
+   "rate": 1.0
+  },
+  "18": {
+   "masks": 30,
+   "safe": 30,
+   "rate": 1.0
+  },
+  "19": {
+   "masks": 20,
+   "safe": 20,
+   "rate": 1.0
+  },
+  "20": {
+   "masks": 17,
+   "safe": 17,
+   "rate": 1.0
+  },
+  "21": {
+   "masks": 13,
+   "safe": 13,
+   "rate": 1.0
+  },
+  "22": {
+   "masks": 14,
+   "safe": 14,
+   "rate": 1.0
+  },
+  "23": {
+   "masks": 5,
+   "safe": 5,
+   "rate": 1.0
+  },
+  "24": {
+   "masks": 30,
+   "safe": 30,
+   "rate": 1.0
+  },
+  "25": {
+   "masks": 7,
+   "safe": 7,
+   "rate": 1.0
+  },
+  "26": {
+   "masks": 8,
+   "safe": 8,
+   "rate": 1.0
+  },
+  "27": {
+   "masks": 8,
+   "safe": 8,
+   "rate": 1.0
+  },
+  "28": {
+   "masks": 15,
+   "safe": 15,
+   "rate": 1.0
+  },
+  "29": {
+   "masks": 8,
+   "safe": 8,
+   "rate": 1.0
+  },
+  "30": {
+   "masks": 9,
+   "safe": 9,
+   "rate": 1.0
+  },
+  "31": {
+   "masks": 2,
+   "safe": 2,
+   "rate": 1.0
+  },
+  "32": {
+   "masks": 5,
+   "safe": 5,
+   "rate": 1.0
+  },
+  "33": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "34": {
+   "masks": 2,
+   "safe": 2,
+   "rate": 1.0
+  },
+  "35": {
+   "masks": 5,
+   "safe": 5,
+   "rate": 1.0
+  },
+  "36": {
+   "masks": 6,
+   "safe": 6,
+   "rate": 1.0
+  },
+  "37": {
+   "masks": 3,
+   "safe": 3,
+   "rate": 1.0
+  },
+  "38": {
+   "masks": 2,
+   "safe": 2,
+   "rate": 1.0
+  },
+  "40": {
+   "masks": 3,
+   "safe": 3,
+   "rate": 1.0
+  },
+  "41": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "42": {
+   "masks": 3,
+   "safe": 3,
+   "rate": 1.0
+  },
+  "43": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "44": {
+   "masks": 2,
+   "safe": 2,
+   "rate": 1.0
+  },
+  "45": {
+   "masks": 3,
+   "safe": 3,
+   "rate": 1.0
+  },
+  "46": {
+   "masks": 3,
+   "safe": 3,
+   "rate": 1.0
+  },
+  "47": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "51": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "53": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "54": {
+   "masks": 2,
+   "safe": 2,
+   "rate": 1.0
+  },
+  "56": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "59": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "66": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "67": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "68": {
+   "masks": 3,
+   "safe": 3,
+   "rate": 1.0
+  },
+  "72": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "76": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "77": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "84": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "92": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "94": {
+   "masks": 2,
+   "safe": 2,
+   "rate": 1.0
+  },
+  "98": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "99": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "100": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "116": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "124": {
+   "masks": 1,
+   "safe": 1,
+   "rate": 1.0
+  },
+  "140": {
+   "masks": 2,
+   "safe": 2,
+   "rate": 1.0
+  }
+ },
+ "safe_rate_by_b_k_eff": {
+  "6/1": {
+   "masks": 951,
+   "safe": 0
+  },
+  "6/2": {
+   "masks": 997,
+   "safe": 2
+  },
+  "6/3": {
+   "masks": 224,
+   "safe": 152
+  },
+  "6/4": {
+   "masks": 297,
+   "safe": 266
+  },
+  "6/5": {
+   "masks": 96,
+   "safe": 96
+  },
+  "6/6": {
+   "masks": 108,
+   "safe": 108
+  },
+  "6/7": {
+   "masks": 51,
+   "safe": 51
+  },
+  "6/8": {
+   "masks": 54,
+   "safe": 54
+  },
+  "6/9": {
+   "masks": 23,
+   "safe": 23
+  },
+  "6/10": {
+   "masks": 31,
+   "safe": 31
+  },
+  "6/11": {
+   "masks": 10,
+   "safe": 10
+  },
+  "6/12": {
+   "masks": 33,
+   "safe": 33
+  },
+  "6/13": {
+   "masks": 10,
+   "safe": 10
+  },
+  "6/14": {
+   "masks": 7,
+   "safe": 7
+  },
+  "6/15": {
+   "masks": 10,
+   "safe": 10
+  },
+  "6/16": {
+   "masks": 19,
+   "safe": 19
+  },
+  "6/17": {
+   "masks": 3,
+   "safe": 3
+  },
+  "6/18": {
+   "masks": 16,
+   "safe": 16
+  },
+  "6/19": {
+   "masks": 3,
+   "safe": 3
+  },
+  "6/20": {
+   "masks": 4,
+   "safe": 4
+  },
+  "6/22": {
+   "masks": 6,
+   "safe": 6
+  },
+  "6/23": {
+   "masks": 1,
+   "safe": 1
+  },
+  "6/24": {
+   "masks": 13,
+   "safe": 13
+  },
+  "6/25": {
+   "masks": 1,
+   "safe": 1
+  },
+  "6/26": {
+   "masks": 2,
+   "safe": 2
+  },
+  "6/27": {
+   "masks": 4,
+   "safe": 4
+  },
+  "6/28": {
+   "masks": 10,
+   "safe": 10
+  },
+  "6/29": {
+   "masks": 2,
+   "safe": 2
+  },
+  "6/30": {
+   "masks": 3,
+   "safe": 3
+  },
+  "6/34": {
+   "masks": 1,
+   "safe": 1
+  },
+  "6/36": {
+   "masks": 3,
+   "safe": 3
+  },
+  "6/40": {
+   "masks": 1,
+   "safe": 1
+  },
+  "6/41": {
+   "masks": 1,
+   "safe": 1
+  },
+  "6/46": {
+   "masks": 2,
+   "safe": 2
+  },
+  "6/76": {
+   "masks": 1,
+   "safe": 1
+  },
+  "6/124": {
+   "masks": 1,
+   "safe": 1
+  },
+  "6/140": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/1": {
+   "masks": 734,
+   "safe": 0
+  },
+  "7/2": {
+   "masks": 717,
+   "safe": 6
+  },
+  "7/3": {
+   "masks": 246,
+   "safe": 212
+  },
+  "7/4": {
+   "masks": 285,
+   "safe": 274
+  },
+  "7/5": {
+   "masks": 117,
+   "safe": 117
+  },
+  "7/6": {
+   "masks": 178,
+   "safe": 178
+  },
+  "7/7": {
+   "masks": 100,
+   "safe": 100
+  },
+  "7/8": {
+   "masks": 131,
+   "safe": 131
+  },
+  "7/9": {
+   "masks": 57,
+   "safe": 57
+  },
+  "7/10": {
+   "masks": 55,
+   "safe": 55
+  },
+  "7/11": {
+   "masks": 23,
+   "safe": 23
+  },
+  "7/12": {
+   "masks": 55,
+   "safe": 55
+  },
+  "7/13": {
+   "masks": 28,
+   "safe": 28
+  },
+  "7/14": {
+   "masks": 24,
+   "safe": 24
+  },
+  "7/15": {
+   "masks": 28,
+   "safe": 28
+  },
+  "7/16": {
+   "masks": 24,
+   "safe": 24
+  },
+  "7/17": {
+   "masks": 22,
+   "safe": 22
+  },
+  "7/18": {
+   "masks": 14,
+   "safe": 14
+  },
+  "7/19": {
+   "masks": 17,
+   "safe": 17
+  },
+  "7/20": {
+   "masks": 13,
+   "safe": 13
+  },
+  "7/21": {
+   "masks": 13,
+   "safe": 13
+  },
+  "7/22": {
+   "masks": 8,
+   "safe": 8
+  },
+  "7/23": {
+   "masks": 4,
+   "safe": 4
+  },
+  "7/24": {
+   "masks": 17,
+   "safe": 17
+  },
+  "7/25": {
+   "masks": 6,
+   "safe": 6
+  },
+  "7/26": {
+   "masks": 6,
+   "safe": 6
+  },
+  "7/27": {
+   "masks": 4,
+   "safe": 4
+  },
+  "7/28": {
+   "masks": 5,
+   "safe": 5
+  },
+  "7/29": {
+   "masks": 6,
+   "safe": 6
+  },
+  "7/30": {
+   "masks": 6,
+   "safe": 6
+  },
+  "7/31": {
+   "masks": 2,
+   "safe": 2
+  },
+  "7/32": {
+   "masks": 5,
+   "safe": 5
+  },
+  "7/33": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/34": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/35": {
+   "masks": 5,
+   "safe": 5
+  },
+  "7/36": {
+   "masks": 3,
+   "safe": 3
+  },
+  "7/37": {
+   "masks": 3,
+   "safe": 3
+  },
+  "7/38": {
+   "masks": 2,
+   "safe": 2
+  },
+  "7/40": {
+   "masks": 2,
+   "safe": 2
+  },
+  "7/42": {
+   "masks": 3,
+   "safe": 3
+  },
+  "7/43": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/44": {
+   "masks": 2,
+   "safe": 2
+  },
+  "7/45": {
+   "masks": 3,
+   "safe": 3
+  },
+  "7/46": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/47": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/51": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/53": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/54": {
+   "masks": 2,
+   "safe": 2
+  },
+  "7/56": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/59": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/66": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/67": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/68": {
+   "masks": 3,
+   "safe": 3
+  },
+  "7/72": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/77": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/84": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/92": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/94": {
+   "masks": 2,
+   "safe": 2
+  },
+  "7/98": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/99": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/100": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/116": {
+   "masks": 1,
+   "safe": 1
+  },
+  "7/140": {
+   "masks": 1,
+   "safe": 1
+  }
+ },
+ "projection": {
+  "7": {
+   "0": {
+    "trivially_safe_good6": 43086,
+    "exact_layer": 162376,
+    "p_safe": 0.538,
+    "projected_safegood": 130444,
+    "projected_wilson95": [
+     123328,
+     137466
+    ],
+    "good_b": 205462
+   },
+   "18": {
+    "trivially_safe_good6": 43792,
+    "exact_layer": 238749,
+    "p_safe": 0.49,
+    "projected_safegood": 160779,
+    "projected_wilson95": [
+     150376,
+     171219
+    ],
+    "good_b": 282541
+   },
+   "28": {
+    "trivially_safe_good6": 40514,
+    "exact_layer": 201830,
+    "p_safe": 0.472,
+    "projected_safegood": 135778,
+    "projected_wilson95": [
+     127023,
+     144619
+    ],
+    "good_b": 242344
+   },
+   "46": {
+    "trivially_safe_good6": 79546,
+    "exact_layer": 360920,
+    "p_safe": 0.52,
+    "projected_safegood": 267224,
+    "projected_wilson95": [
+     251424,
+     282914
+    ],
+    "good_b": 440466
+   },
+   "54": {
+    "trivially_safe_good6": 40514,
+    "exact_layer": 201830,
+    "p_safe": 0.494,
+    "projected_safegood": 140218,
+    "projected_wilson95": [
+     131416,
+     149038
+    ],
+    "good_b": 242344
+   },
+   "56": {
+    "trivially_safe_good6": 43792,
+    "exact_layer": 238749,
+    "p_safe": 0.506,
+    "projected_safegood": 164599,
+    "projected_wilson95": [
+     154165,
+     175011
+    ],
+    "good_b": 282541
+   }
+  },
+  "6": {
+   "0": {
+    "trivially_safe_good5": 6576,
+    "exact_layer": 36510,
+    "p_safe": 0.368,
+    "projected_safegood": 20012,
+    "projected_wilson95": [
+     18511,
+     21586
+    ],
+    "good_b": 43086
+   },
+   "18": {
+    "trivially_safe_good5": 5126,
+    "exact_layer": 38666,
+    "p_safe": 0.316,
+    "projected_safegood": 17344,
+    "projected_wilson95": [
+     15828,
+     18969
+    ],
+    "good_b": 43792
+   },
+   "28": {
+    "trivially_safe_good5": 5600,
+    "exact_layer": 34914,
+    "p_safe": 0.282,
+    "projected_safegood": 15446,
+    "projected_wilson95": [
+     14131,
+     16877
+    ],
+    "good_b": 40514
+   },
+   "46": {
+    "trivially_safe_good5": 8614,
+    "exact_layer": 70932,
+    "p_safe": 0.334,
+    "projected_safegood": 32305,
+    "projected_wilson95": [
+     29472,
+     35318
+    ],
+    "good_b": 79546
+   },
+   "54": {
+    "trivially_safe_good5": 5600,
+    "exact_layer": 34914,
+    "p_safe": 0.314,
+    "projected_safegood": 16563,
+    "projected_wilson95": [
+     15197,
+     18028
+    ],
+    "good_b": 40514
+   },
+   "56": {
+    "trivially_safe_good5": 5126,
+    "exact_layer": 38666,
+    "p_safe": 0.288,
+    "projected_safegood": 16262,
+    "projected_wilson95": [
+     14794,
+     17854
+    ],
+    "good_b": 43792
+   }
+  }
+ },
+ "k_eff_le2": {
+  "pilot_masks": 3399,
+  "pilot_safe": 8,
+  "skip_allowed": false
+ },
+ "cost": {
+  "pilot_cpu_s_by_step": {
+   "c1_words": 11.51,
+   "c1_prep": 33.45,
+   "c1_scan": 146.64000000000001
+  },
+  "cpu_s_per_mask_all_steps": 0.03193,
+  "exact7_masks_all_codes": 1404454,
+  "exact6_masks_all_codes": 254602,
+  "projected_full_safegood7_cpu_s": 44849,
+  "projected_full_safegood7_cpu_h": 12.46,
+  "projected_full_safegood7_cpu_s_with_k_eff_le2_skip": 44849,
+  "projected_full_safegood6_cpu_s": 8130,
+  "e020_c_cap_s": 54000.0,
+  "e020_c_used_s": 219.4,
+  "e020_c_remaining_s": 53780.6,
+  "scan_set_bytes": 1494583936,
+  "scan_wall_s": 14.5
+ },
+ "go_rule": {
+  "a_fits_remaining_C_cap": true,
+  "b_projected_safegood7_ge_155000": {
+   "0": false,
+   "18": true,
+   "28": false,
+   "46": true,
+   "54": false,
+   "56": true
+  },
+  "b_all_codes": false,
+  "threshold": 155000,
+  "C2": "NO-GO"
+ },
+ "status": "PASS"
+}

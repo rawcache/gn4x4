@@ -1,0 +1,12 @@
+{
+ "pairs": 1000,
+ "shift_mismatch": 0,
+ "flip_checks": 1057,
+ "flip_mismatch": 0,
+ "domain_exits": 0,
+ "start_centre_mismatch": 0,
+ "masks": 156,
+ "by_b": {},
+ "seconds": 13.4,
+ "status": "PASS"
+}

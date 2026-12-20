@@ -1,0 +1,116 @@
+{
+ "experiment": "E030-A2 exact B(SS6_complete(18), s): two independent enumerations of s = 0",
+ "family": "artifacts/E027/ss6_complete/d6/good_masks_code18.txt",
+ "family_masks": 39920,
+ "family_sha256": "ed3ce06cf33ccaf2fc6c9e8627e8f7c4c5268d7be6f6a151a398a05331f5e058",
+ "selftest": {
+  "status": "PASS",
+  "planted_exact": "8/8",
+  "bt_good7": {
+   "family": "artifacts/E014/good_bt/d7/good_masks_code0.txt",
+   "masks": 562706,
+   "pairings": [
+    0,
+    0
+   ],
+   "nodes": 36612129,
+   "wall_s": 3.44576,
+   "ok": true
+  }
+ },
+ "pilot": {
+  "n": 2000,
+  "seed": 20261220,
+  "threads": 4,
+  "projected_full_cpu_s": 9603.4,
+  "ci95": [
+   7375.7,
+   11831.2
+  ],
+  "estimate_B": [
+   799732,
+   778931
+  ],
+  "pairings_in_sample": [
+   2153,
+   2097
+  ]
+ },
+ "rule_22000": {
+  "rule": "run both enumerators iff the pilot projection for bset_indep_enum plus the E029 projection for enum_bset parity 0 is <= 22,000 CPU-s; otherwise finish bset_indep_enum first and log the CPU left",
+  "bset_indep_enum_projection": 9603.4,
+  "enum_bset_p0_projection": 11191.0,
+  "sum": 20794.4,
+  "both": true
+ },
+ "bset_indep_enum": {
+  "tool": "bset_indep_enum run (src/e030/bset_indep_enum.cpp = E029 b46_indep_enum generalised; self-contained, no E007/E027/E028 code)",
+  "threads": 4,
+  "search_nodes": 200871956999,
+  "bases_searched": 742900,
+  "bases_open": 719844,
+  "pairings": [
+   995192,
+   1004838
+  ],
+  "distinct": true,
+  "cpp_recheck_failures": 0,
+  "wall_s": 2575.0,
+  "thread_cpu_s": 10274.6,
+  "status": "DONE",
+  "files": {
+   "p0": "artifacts/E030/b18_p0.u64",
+   "p1": "artifacts/E030/b18_p1.u64"
+  }
+ },
+ "enum_bset": {
+  "tool": "enum_bset run (src/e027/enum_bset.cpp; engine src/e007 pc_search)",
+  "threads": 4,
+  "status": "EXACT",
+  "pairings": 995192,
+  "dumped": 995192,
+  "ballot_sets_done": 208012,
+  "search_nodes": 204277422140,
+  "wall_s": 2891.95,
+  "cpp_rechecked": 995192,
+  "cpp_recheck_failures": 0,
+  "rank_round_trip_first500": true
+ },
+ "equality_p0": {
+  "bset_indep_enum": 995192,
+  "enum_bset": 995192,
+  "sorted_unique": true,
+  "exact_set_equality": true,
+  "sha256_bset_indep_enum": "f8e2f56e0267153c95da8dea0d0c9edec4155a5f47551fc10fda79d0dfa5a6e0",
+  "sha256_enum_bset": "f8e2f56e0267153c95da8dea0d0c9edec4155a5f47551fc10fda79d0dfa5a6e0",
+  "sha256_identical": true,
+  "file_sha256_p0": "f8e2f56e0267153c95da8dea0d0c9edec4155a5f47551fc10fda79d0dfa5a6e0",
+  "file_sha256_p1": "acb2af07c64944760905455aeaf38bd74d0e95aa157c76f9f666a4ddb9618a72"
+ },
+ "python_recheck": {
+  "p0": {
+   "checked": 2000,
+   "passed": 2000
+  },
+  "p1": {
+   "checked": 2000,
+   "passed": 2000
+  },
+  "definition": "E027 legal_cuts: exactly 1,024 legal cuts of the bit, none in the family"
+ },
+ "pilot_vs_exact": {
+  "estimate_p0": 799732,
+  "exact_p0": 995192,
+  "estimate_p1": 778931,
+  "exact_p1": 1004838
+ },
+ "ledger_cpu_s": {
+  "a2_selftest": 16.12,
+  "a2_pilot18": 26.29,
+  "a2_indep18": 10436.43,
+  "a2_enum18_p0": 11759.52
+ },
+ "ledger_cpu_total_s": 22238.36,
+ "status": "PASS",
+ "evidence": "LOCAL EXACT enumeration, two independent clean-room enumerators with identical sorted sets; 100% re-checked in C++ by both, 2,000 per bit in plain Python; no global claim"
+}

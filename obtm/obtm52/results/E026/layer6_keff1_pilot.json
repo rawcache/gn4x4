@@ -1,0 +1,512 @@
+{
+ "tool": "scripts/e026_b2_collect.py",
+ "stage": "E026-B2",
+ "keff1_layer6": {
+  "per_code": {
+   "0": 10704,
+   "18": 12656,
+   "28": 11352,
+   "46": 23424,
+   "54": 11352,
+   "56": 12656
+  },
+  "total": 82144,
+  "layer6_scan_records": {
+   "0": 36510,
+   "18": 38666,
+   "28": 34914,
+   "46": 70932,
+   "54": 34914,
+   "56": 38666
+  },
+  "layer6_total": 254602
+ },
+ "pilot": {
+  "n": 20,
+  "seed": 20261216,
+  "method": "uniform random.Random(20261216).sample of the keff = 1 layer-6 masks",
+  "per_mask_wall_cap_s": 30,
+  "tool": "build/e023/switch_stream, 1 thread, E023 switch_le6 (rescue M2 in Good_<=6)",
+  "verdicts": {
+   "UNSAFE_UNDISCHARGED": 9,
+   "SWITCH_SAFE": 11
+  },
+  "switch_safe_rate": 0.55,
+  "switch_safe_wilson95": [
+   0.342085,
+   0.741802
+  ],
+  "capped_65536": {
+   "UNSAFE_CAP": 19,
+   "UNSAFE_UNDISCHARGED": 1
+  },
+  "survivors_to_verdict": {
+   "min": 43029,
+   "median": 2204948,
+   "max": 6084516
+  },
+  "switch_safe_survivors": [
+   2204948,
+   2204948,
+   2204948,
+   2204948,
+   2204948,
+   2204948,
+   3065920,
+   3773364,
+   6084516,
+   6084516,
+   6084516
+  ],
+  "table_load_cpu_s": 4.82,
+  "mean_cpu_per_mask_above_load_s": 1.099
+ },
+ "projection": {
+  "cpu_s_all_keff1": 90276,
+  "cpu_h": 25.1,
+  "wall_h_10_cores": 2.5,
+  "switch_safe_masks_expected": 45179,
+  "switch_safe_masks_wilson95": [
+   28100,
+   60935
+  ],
+  "note": "single-thread per-mask CPU; a batched run adds one ~5 CPU-s table load per process; UNDISCHARGED masks stop at their first undischarged survivor, so their survivor counts are lower bounds on |F_1|"
+ },
+ "rows": [
+  {
+   "code": 0,
+   "mask": "3169e9",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 850411,
+    "cpu_s": 4.75
+   },
+   "uncapped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 1277528,
+    "scanned": 1277528,
+    "m2_tried": 17120716,
+    "scan_s": 0.4,
+    "cpu_s": 5.22
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 1277528,
+   "cpu_s": 5.22
+  },
+  {
+   "code": 0,
+   "mask": "499f62",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 2935105,
+    "cpu_s": 4.72
+   },
+   "uncapped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 1006661,
+    "scanned": 1006661,
+    "m2_tried": 46641176,
+    "scan_s": 0.8,
+    "cpu_s": 5.55
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 1006661,
+   "cpu_s": 5.55
+  },
+  {
+   "code": 0,
+   "mask": "5f524a",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 2176942,
+    "cpu_s": 4.75
+   },
+   "uncapped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 5121316,
+    "scanned": 5121316,
+    "m2_tried": 74509400,
+    "scan_s": 1.7,
+    "cpu_s": 6.48
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 5121316,
+   "cpu_s": 6.48
+  },
+  {
+   "code": 0,
+   "mask": "78b057",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 1170843,
+    "cpu_s": 4.73
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 6084516,
+    "scanned": 6084516,
+    "m2_tried": 103382088,
+    "scan_s": 2.3,
+    "cpu_s": 7.05
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 6084516,
+   "cpu_s": 7.05
+  },
+  {
+   "code": 18,
+   "mask": "659a2e",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 2213487,
+    "cpu_s": 4.78
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 2204948,
+    "scanned": 2204948,
+    "m2_tried": 70453799,
+    "scan_s": 1.4,
+    "cpu_s": 6.18
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 2204948,
+   "cpu_s": 6.18
+  },
+  {
+   "code": 28,
+   "mask": "263d99",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 1704104,
+    "cpu_s": 4.8
+   },
+   "uncapped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 541662,
+    "scanned": 541662,
+    "m2_tried": 13254699,
+    "scan_s": 0.3,
+    "cpu_s": 5.05
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 541662,
+   "cpu_s": 5.05
+  },
+  {
+   "code": 28,
+   "mask": "6d16ac",
+   "capped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 43029,
+    "scanned": 43029,
+    "m2_tried": 3415643,
+    "cpu_s": 4.81
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 43029,
+   "cpu_s": 4.81
+  },
+  {
+   "code": 46,
+   "mask": "248cfb",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 667564,
+    "cpu_s": 4.78
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 2204948,
+    "scanned": 2204948,
+    "m2_tried": 21770520,
+    "scan_s": 0.6,
+    "cpu_s": 5.36
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 2204948,
+   "cpu_s": 5.36
+  },
+  {
+   "code": 46,
+   "mask": "27dc26",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 1534572,
+    "cpu_s": 4.8
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 2204948,
+    "scanned": 2204948,
+    "m2_tried": 40587774,
+    "scan_s": 0.9,
+    "cpu_s": 5.7
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 2204948,
+   "cpu_s": 5.7
+  },
+  {
+   "code": 46,
+   "mask": "6955b8",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 1317767,
+    "cpu_s": 4.8
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 2204948,
+    "scanned": 2204948,
+    "m2_tried": 40271573,
+    "scan_s": 0.9,
+    "cpu_s": 5.72
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 2204948,
+   "cpu_s": 5.72
+  },
+  {
+   "code": 46,
+   "mask": "7c147c",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 1349592,
+    "cpu_s": 4.82
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 2204948,
+    "scanned": 2204948,
+    "m2_tried": 37533261,
+    "scan_s": 0.8,
+    "cpu_s": 5.67
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 2204948,
+   "cpu_s": 5.67
+  },
+  {
+   "code": 54,
+   "mask": "1e0f35",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 1766276,
+    "cpu_s": 4.82
+   },
+   "uncapped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 1764011,
+    "scanned": 1764011,
+    "m2_tried": 41070555,
+    "scan_s": 0.8,
+    "cpu_s": 5.6
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 1764011,
+   "cpu_s": 5.6
+  },
+  {
+   "code": 54,
+   "mask": "300bfe",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 961424,
+    "cpu_s": 4.82
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 3065920,
+    "scanned": 3065920,
+    "m2_tried": 51884336,
+    "scan_s": 1.1,
+    "cpu_s": 5.88
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 3065920,
+   "cpu_s": 5.88
+  },
+  {
+   "code": 54,
+   "mask": "491b5e",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 1928324,
+    "cpu_s": 4.84
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 3773364,
+    "scanned": 3773364,
+    "m2_tried": 113256302,
+    "scan_s": 2.1,
+    "cpu_s": 6.91
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 3773364,
+   "cpu_s": 6.91
+  },
+  {
+   "code": 54,
+   "mask": "544abd",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 624548,
+    "cpu_s": 4.82
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 6084516,
+    "scanned": 6084516,
+    "m2_tried": 43214808,
+    "scan_s": 1.4,
+    "cpu_s": 6.17
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 6084516,
+   "cpu_s": 6.17
+  },
+  {
+   "code": 54,
+   "mask": "7c7a30",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 3088299,
+    "cpu_s": 4.85
+   },
+   "uncapped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 1574229,
+    "scanned": 1574229,
+    "m2_tried": 79736560,
+    "scan_s": 1.3,
+    "cpu_s": 6.12
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 1574229,
+   "cpu_s": 6.12
+  },
+  {
+   "code": 56,
+   "mask": "1cdd1a",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 2131874,
+    "cpu_s": 4.85
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 2204948,
+    "scanned": 2204948,
+    "m2_tried": 70000718,
+    "scan_s": 1.4,
+    "cpu_s": 6.24
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 2204948,
+   "cpu_s": 6.24
+  },
+  {
+   "code": 56,
+   "mask": "3834f6",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 2087326,
+    "cpu_s": 4.87
+   },
+   "uncapped": {
+    "verdict": "SWITCH_SAFE",
+    "survivors": 6084516,
+    "scanned": 6084516,
+    "m2_tried": 203910896,
+    "scan_s": 3.8,
+    "cpu_s": 8.64
+   },
+   "verdict": "SWITCH_SAFE",
+   "survivors_to_verdict": 6084516,
+   "cpu_s": 8.64
+  },
+  {
+   "code": 56,
+   "mask": "6068f7",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 1493174,
+    "cpu_s": 4.85
+   },
+   "uncapped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 513741,
+    "scanned": 513741,
+    "m2_tried": 10276360,
+    "scan_s": 0.2,
+    "cpu_s": 5.05
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 513741,
+   "cpu_s": 5.05
+  },
+  {
+   "code": 56,
+   "mask": "74a4d9",
+   "capped": {
+    "verdict": "UNSAFE_CAP",
+    "survivors": 65537,
+    "scanned": 65537,
+    "m2_tried": 2753769,
+    "cpu_s": 4.85
+   },
+   "uncapped": {
+    "verdict": "UNSAFE_UNDISCHARGED",
+    "survivors": 178392,
+    "scanned": 178392,
+    "m2_tried": 8391504,
+    "scan_s": 0.2,
+    "cpu_s": 4.97
+   },
+   "verdict": "UNSAFE_UNDISCHARGED",
+   "survivors_to_verdict": 178392,
+   "cpu_s": 4.97
+  }
+ ],
+ "decision": "GO: stream all 82144 layer-6 keff = 1 masks with the cap removed in a dedicated run (projected 90276 CPU-s = 25.1 CPU-h, about 2.5 h wall on 10 cores; above this session's Stage B cap of 8,000 CPU-s, so NOT run here).  The pilot makes 11 of 20 SWITCH_SAFE (Wilson 95% [0.342085, 0.741802]), i.e. about 45179 masks could join SwitchSafe_6_full, which is exactly the family whose thinness blocks depth 11 (E025-C2).",
+ "go": true,
+ "evidence": "SAMPLED pilot (20 masks); verdicts LOCAL (switch_stream, single C++ implementation; not yet replayed in Python)"
+}

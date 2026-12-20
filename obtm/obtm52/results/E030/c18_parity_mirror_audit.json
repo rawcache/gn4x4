@@ -1,0 +1,124 @@
+{
+ "tool": "scripts/e030_c18_audit.py (plain Python; E027 legal_cuts, E028 prank / punrank)",
+ "seed": 20261220,
+ "mirror": {
+  "sigma": [
+   18,
+   20,
+   12,
+   23,
+   14,
+   21,
+   16,
+   22,
+   17,
+   13,
+   15,
+   19,
+   6,
+   8,
+   0,
+   11,
+   2,
+   9,
+   4,
+   10,
+   5,
+   1,
+   3,
+   7
+  ],
+  "sym_rows": 48,
+  "sigma_is_wing_action_of": [
+   2
+  ],
+  "sigma_proper": true,
+  "sigma_even": true,
+  "ss6c18": 39920,
+  "ss6c56": 39920,
+  "image_equal": true,
+  "symmetries_mapping_F18_onto_F56": [
+   2,
+   3,
+   6,
+   7,
+   10,
+   11,
+   14,
+   15
+  ],
+  "proper_among_them": [
+   2,
+   3,
+   6,
+   7
+  ]
+ },
+ "bset": {
+  "b18_0": 995192,
+  "images_distinct": 995192,
+  "bijection_onto_image": true,
+  "sample": 2000,
+  "sample_image_in_B56_0": 2000,
+  "sample_bit_preserved": 2000,
+  "b56_pilot": {
+   "bases_sampled": 2000,
+   "seed": 20261220,
+   "pairings_bit0": 2744,
+   "estimate_B": [
+    1019260.0,
+    1077950.0
+   ],
+   "pulled_back_into_B18_0": 2744
+  },
+  "estimate_ratio_B56_over_B18": 1.0241842780086656
+ },
+ "anchors": {
+  "rows": 100,
+  "code18": 100,
+  "code56": 0,
+  "b_anchor_exceptions": 0,
+  "frame_exceptions": 0,
+  "word_len_exceptions": 0,
+  "producer_selftest": {
+   "rows": 102,
+   "counts": {
+    "CLOSED_18_MIXED": 2,
+    "CLOSED_C18_ONLY": 98,
+    "FALLBACK_RESIDUAL": 2
+   },
+   "cand": 200003000,
+   "relabel_bad": 0,
+   "b0": 99519200,
+   "b0_realisable": 99519200,
+   "b1": 100483800,
+   "b1_realisable": 0,
+   "b_anchor_bad": 0,
+   "kill_pairs": 6000000,
+   "kill_bit_bad": 0,
+   "hash_mismatch": 0,
+   "mutations": "5/5",
+   "status": "PASS"
+  },
+  "physical": {
+   "rows": 20,
+   "seed": 20261220,
+   "per_bit": 3,
+   "bit0_realisable": "60/60",
+   "bit1_realisable": "0/60",
+   "rows_passed": 20,
+   "mutations_rejected": "5/5",
+   "status": "PASS"
+  }
+ },
+ "mutations": {
+  "sigma_two_entries_swapped": true,
+  "sigma_identity": true,
+  "b_anchor_flipped": true,
+  "b18_member_removed": true,
+  "code56_frame_without_sigma": true
+ },
+ "mutations_rejected": "5/5",
+ "cpu_s": 51.2,
+ "status": "PASS"
+}

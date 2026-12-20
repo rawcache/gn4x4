@@ -1,0 +1,272 @@
+{
+ "theorem": "D4^BT <= 50 (4x4x4, block-turn metric)",
+ "condition": "Rokicki et al. 2013 only",
+ "components": [
+  {
+   "id": "C0",
+   "claim": "cube3d physical model: 4x4x4 / 3x3x3 stickers as 3D integer points; 81 BT moves, 48 O_h symmetries, 29 H3_BT, 16 D4h, 38 MOVE2_BT, collapse map, all from rotation matrices (scripts/e017_cube3d.py, < 200 lines)",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E017/cube3d_audit.json"
+   ],
+   "evidence_ok": {
+    "results/E017/cube3d_audit.json": true
+   },
+   "note": "definitions; group closure, multiplication table and matrix homomorphism machine-checked; unique colour-preserving bijection to geom.py (coordinate identity) and to the r54 slot numbering; every geom/r54 table equal",
+   "evidence_sha256": {
+    "results/E017/cube3d_audit.json": "3448f8de69ebf0ce8a486c9201be580fa956855d16e66e9408d270da98b72b0a"
+   }
+  },
+  {
+   "id": "C1",
+   "claim": "r54 dense phase-1 index (third_party Byun header): a-orbits, tail folding, canonical ids, O_h invariance, target ids",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E017/r54_bijection_audit.json"
+   ],
+   "evidence_ok": {
+    "results/E017/r54_bijection_audit.json": true
+   },
+   "note": "own enumeration of all 7,018,911,900 raw states and own orbit computation from cube3d symmetry tables: 6,902,491,710 orbits = popcount, no id hit twice, sum 48/|Stab| = 331,292,911,950, 0 O_h violations",
+   "evidence_sha256": {
+    "results/E017/r54_bijection_audit.json": "87e1ec99d3d8e2b402b1793e2e3f6e36a25cad9f9947b858934516e981d6d4b1"
+   }
+  },
+  {
+   "id": "C2",
+   "claim": "18 literal stage-1 targets, centre codes and finish frames rho_t (formerly Byun sigtab.bin)",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E017/sigtab_free_audit.json"
+   ],
+   "evidence_ok": {
+    "results/E017/sigtab_free_audit.json": true
+   },
+   "note": "re-derived on cube3d; raw ids and codes 18/18; every sigtab rho_t is the wing action of a cube3d frame rotation; all candidate frames even and give the identical Good_6 image (96/96); sigtab.bin no longer read by any proof step",
+   "evidence_sha256": {
+    "results/E017/sigtab_free_audit.json": "3473e3032889040f06ec535fb4c4126c03b1d116e865ace35bef870b1be42ea1"
+   }
+  },
+  {
+   "id": "C3",
+   "claim": "Stage-1 exact BT depth table bt_r54_depth.nib (D1^BT = 10)",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E017/stage12_zerotrust_audit.json",
+    "results/E012/bellman_full.json"
+   ],
+   "evidence_ok": {
+    "results/E017/stage12_zerotrust_audit.json": true,
+    "results/E012/bellman_full.json": true
+   },
+   "note": "built by r54_bt_bfs (E012); verified by a full Bellman pass over 6,902,491,710 classes / 372,734,552,340 edges with cube3d-derived move tables, 0 violations, 5/5 mutations caught",
+   "evidence_sha256": {
+    "results/E017/stage12_zerotrust_audit.json": "0ee7cf46e8b759ba776f7ce7c41e89b3ed1d7cb07455b8251fd2988a0221846c",
+    "results/E012/bellman_full.json": "f5794de53982a2dc1bea03286a84afbe53848cf51845537289172d144e02fe36"
+   }
+  },
+  {
+   "id": "C4",
+   "claim": "Stage-2 tables Good_0..7^BT for the six codes",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E017/stage12_inputs.json",
+    "results/E014/indep_p2_bt.json",
+    "results/E014/bt_good7.json"
+   ],
+   "evidence_ok": {
+    "results/E017/stage12_inputs.json": true,
+    "results/E014/indep_p2_bt.json": true,
+    "results/E014/bt_good7.json": true
+   },
+   "note": "p2bfs_bt and indep_p2_bt agree bit for bit (E014); the p2 move tables they use are byte-identical to the cube3d derivation (p2bt_cube3d.txt == p2bt_geom.txt)",
+   "evidence_sha256": {
+    "results/E017/stage12_inputs.json": "17e0204c77c54c80907e8c565ae842cc75bbc1d2866f68651f984fd2fa366eb7",
+    "results/E014/indep_p2_bt.json": "73afed74a9be86cf0fc7e2793a093a3ff757ed19c583122db6f9a96af374f8c8",
+    "results/E014/bt_good7.json": "0073f88b1968202f0418c0b08b57203c15062b9ae0547f612310e135ebfb5f6a"
+   }
+  },
+  {
+   "id": "C5",
+   "claim": "Lemma 2 (stage-2 coverage semantics), Lemma P1 (class depth applies to raw states), Lemma P3, square lemma",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E014/lemma2_check.json"
+   ],
+   "evidence_ok": {
+    "results/E014/lemma2_check.json": true
+   },
+   "note": "docs/e014_bt50_complete_stage12.md, docs/e013_bt10_math.md",
+   "evidence_sha256": {
+    "results/E014/lemma2_check.json": "0195484ab246cc0b754720196963f274cf79b7a6962b5a52c9f4788027151130"
+   }
+  },
+  {
+   "id": "C6",
+   "claim": "Depths 0..9: B_7^BT(c) = empty for all six codes",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E014/b7_bt_proof.json",
+    "results/E014/unsat_pc_selftest.json"
+   ],
+   "evidence_ok": {
+    "results/E014/b7_bt_proof.json": "no_status_field:checked_by_extra",
+    "results/E014/unsat_pc_selftest.json": true,
+    "extra_check": true
+   },
+   "note": "core peeling and indep_pc2_fast (zero shared code) both UNSAT for all 6 codes; quantifies over all pairings, so independent of the choice of rho_t",
+   "evidence_sha256": {
+    "results/E014/b7_bt_proof.json": "d4d63d65151895749f90940fb3377899191bf8f2309f2dbeec6a7c6e8534448c",
+    "results/E014/unsat_pc_selftest.json": "7995b37804586ba4c67a0ecbc92dc5f93b9e791332d331ed169c5c7b8ca8835f"
+   }
+  },
+  {
+   "id": "C7",
+   "claim": "Depth 10: 2,113,678 row certificates at 10 + 6",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E017/stage12_zerotrust_audit.json"
+   ],
+   "evidence_ok": {
+    "results/E017/stage12_zerotrust_audit.json": true
+   },
+   "note": "bt10_cert (E013) produced them; verify_bt10_nosigtab re-verified 100% of records and 31,483,144 prefixes on cube3d tables with cube3d targets/frames, 0 rejected, 10/10 mutations rejected",
+   "evidence_sha256": {
+    "results/E017/stage12_zerotrust_audit.json": "0ee7cf46e8b759ba776f7ce7c41e89b3ed1d7cb07455b8251fd2988a0221846c"
+   }
+  },
+  {
+   "id": "C8",
+   "claim": "Bridge 1: a stage-2 end has even pi (lies in the stage-3 domain)",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E016/e2e_30bt_witnesses.json"
+   ],
+   "evidence_ok": {
+    "results/E016/e2e_30bt_witnesses.json": true
+   },
+   "note": "docs/bt50_theorem.md Bridge 1 (E014 Lemma L); tested",
+   "evidence_sha256": {
+    "results/E016/e2e_30bt_witnesses.json": "4f43e39eac8d172c0b8193dc24f752122e70718a009dc7875be7677ea9f45744"
+   }
+  },
+  {
+   "id": "C9",
+   "claim": "Stage-3 domain E3 and target R (key definition)",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E017/sigtab_free_audit.json"
+   ],
+   "evidence_ok": {
+    "results/E017/sigtab_free_audit.json": true
+   },
+   "note": "own key on cube3d (scripts/e017_cube3d_key.py); Center3 orbit 29,400 and depth histogram equal E016's; R is conjugation invariant under all 48 symmetries (48,000/48,000)",
+   "evidence_sha256": {
+    "results/E017/sigtab_free_audit.json": "3473e3032889040f06ec535fb4c4126c03b1d116e865ace35bef870b1be42ea1"
+   }
+  },
+  {
+   "id": "C10",
+   "claim": "Stage 3: d3 <= 15 on all 7,041,323,520,000 raw states; depth 15 = 5 cells / 56 raw states",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E016/bt_stage3_exact.json",
+    "results/E017/indep_bt_stage3_exact.json"
+   ],
+   "evidence_ok": {
+    "results/E016/bt_stage3_exact.json": true,
+    "results/E017/indep_bt_stage3_exact.json": true,
+    "extra_check": true
+   },
+   "note": "E016 bt_s3_bfs and E017 indep_s3_bt_bfs (zero shared code, inputs cube3d tables only, different Edge3 coordinate and ranker) agree on every layer, both equal Byun's published distribution; E017 checks Bellman descent exhaustively on every layer",
+   "evidence_sha256": {
+    "results/E016/bt_stage3_exact.json": "510f7dc3b35498ebb8102363028a6868aab31b4cd136dc4f57e50b62dee1481c",
+    "results/E017/indep_bt_stage3_exact.json": "96b8cd45a1375935f322d824e82de639cbbc62142a2acfbacf58a8b4190ccf3b"
+   }
+  },
+  {
+   "id": "C11",
+   "claim": "Strict maxima: all 145 cell neighbours (1,624 raw) of the depth-15 states at depth 14",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E016/d15_neighbors_replay.json",
+    "results/E017/indep_bt_stage3_exact.json",
+    "results/E017/junction_e2e_witnesses.json"
+   ],
+   "evidence_ok": {
+    "results/E016/d15_neighbors_replay.json": true,
+    "results/E017/indep_bt_stage3_exact.json": true,
+    "results/E017/junction_e2e_witnesses.json": true,
+    "extra_check": true
+   },
+   "note": "E016 exact IDA* words; E017 BFS neighbour check; 145/145 words replayed on cube3d; 56-state physical set equality",
+   "evidence_sha256": {
+    "results/E016/d15_neighbors_replay.json": "9b42a184dd6c81cc5cb2f1cee68b4f20bf8dcaf6982b1359367aa0d9944e68e3",
+    "results/E017/indep_bt_stage3_exact.json": "96b8cd45a1375935f322d824e82de639cbbc62142a2acfbacf58a8b4190ccf3b",
+    "results/E017/junction_e2e_witnesses.json": "b306f4a2c4b621b296f619994b51c3d12b7304d6450e481abcc1ef39a0bbb130"
+   }
+  },
+  {
+   "id": "C12",
+   "claim": "Junction Lemma J-BT and its 56-state application (42,336 cases)",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E012/bt_lemma_j.json",
+    "results/E016/bt_junction_56.json",
+    "results/E017/junction_e2e_witnesses.json"
+   ],
+   "evidence_ok": {
+    "results/E012/bt_lemma_j.json": true,
+    "results/E016/bt_junction_56.json": true,
+    "results/E017/junction_e2e_witnesses.json": true
+   },
+   "note": "exhaustive syllable table; every one of the 42,336 cases replayed physically on cube3d, |W_total| <= 30",
+   "evidence_sha256": {
+    "results/E012/bt_lemma_j.json": "d35635b2ecd0129fb0b11d3b4799150aa5ab2435b705b1f4a76ece5cc9d1bb56",
+    "results/E016/bt_junction_56.json": "b55a2981eaf24a7c47a8cb18339e9f9e20d3ffe41d62d939dc68ca6ca5563bab",
+    "results/E017/junction_e2e_witnesses.json": "b306f4a2c4b621b296f619994b51c3d12b7304d6450e481abcc1ef39a0bbb130"
+   }
+  },
+  {
+   "id": "C13",
+   "claim": "Bridge 2: the stage-3 target collapses to a legal 3x3x3; outer turns commute with collapse",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E016/collapse_audit.json",
+    "results/E017/cube3d_audit.json",
+    "results/E017/junction_e2e_witnesses.json"
+   ],
+   "evidence_ok": {
+    "results/E016/collapse_audit.json": true,
+    "results/E017/cube3d_audit.json": true,
+    "results/E017/junction_e2e_witnesses.json": true
+   },
+   "note": "Lemma B2* + Schreier-Sims (E016); independent cube3d legality predicate and collapse homomorphism (E017)",
+   "evidence_sha256": {
+    "results/E016/collapse_audit.json": "1d4ef79b734e806f6f7a43b152df62ff04ab5375fbb5f01a2114911518cfc0fd",
+    "results/E017/cube3d_audit.json": "3448f8de69ebf0ce8a486c9201be580fa956855d16e66e9408d270da98b72b0a",
+    "results/E017/junction_e2e_witnesses.json": "b306f4a2c4b621b296f619994b51c3d12b7304d6450e481abcc1ef39a0bbb130"
+   }
+  },
+  {
+   "id": "R",
+   "claim": "Every legal 3x3x3 position is solved in <= 20 face turns",
+   "tag": "CITED_EXTERNAL",
+   "evidence": [],
+   "evidence_ok": {},
+   "note": "Rokicki, Kociemba, Davidson, Dethridge, The diameter of the Rubik's Cube group is twenty, SIAM J. Discrete Math. 27(2), 2013",
+   "evidence_sha256": {}
+  }
+ ],
+ "tag_counts": {
+  "CITED_EXTERNAL": 1,
+  "INDEPENDENTLY_REPRODUCED": 8,
+  "PROVED": 6
+ },
+ "forbidden_tags_present": 0,
+ "residual_trust": [
+  "C++ compilers (Apple clang) and Python 3.12 interpreters, OS and hardware: mitigated by independent implementations in different code bases/languages agreeing exactly, and by mutation tests",
+  "third_party sources are read as data only (r54 cycle4 text parse); their compiled index is audited (C1)"
+ ],
+ "status": "PASS"
+}

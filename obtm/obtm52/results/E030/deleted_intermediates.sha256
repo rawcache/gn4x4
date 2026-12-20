@@ -1,0 +1,5 @@
+4ce5022d8777551a9542c0047201c611337a6827b763653db33530152aa27053  artifacts/E030/b1/reach67.bin  22536420 bytes (B1 depth-6/7 reach file; superseded by reach678.bin; regenerable by d11_dual_v2 reach-build --depths 6,7)
+3f674c1289f71aa1db6b0dc46bc918eab75377069448652f9b6183a7904d637f  artifacts/E030/a2/enum18_p0.dump.txt  61701904 bytes (A2 enum_bset parity-0 mate dump; its sorted ranks equal b18_p0.u64, SHA-256 f8e2f56e... in b18_exact.json)
+94a136528fba09556e17df1c26f18729614d913e4b4b49134f7417b44a8f2142  artifacts/E030/a3/t1_pre.json.cert  5572 bytes (A3 1-thread certificates before the exact automorphism skip; byte-identical to a3/t1.json.cert)
+d620193dcd1b8e238c30351c970aec852d3b09c48cbb0695881023294c7a4bbb  artifacts/E030/a3/t1_pre.json.rows.jsonl  42421 bytes (A3 1-thread per-row timings before the automorphism skip: mean 1,122 ms per row)
+59847bfe0ea8182dc745fcb282637c65025579df4c212d6be2adb355e5656bb9  artifacts/E030/b2/all_e029_a3.cert  432370 bytes (concatenation of the E029 a3_t10 + a3_u10k certificates and the E030 A3 t10 certificates; regenerable)

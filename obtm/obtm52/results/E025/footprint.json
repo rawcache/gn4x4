@@ -1,0 +1,13 @@
+{
+ "final_bytes_artifacts_E025": 115043188,
+ "results_E025_bytes": 180818,
+ "build_e025_bytes": 918440,
+ "peak_bytes_artifacts_E025": 1457147546,
+ "peak_measured_by": "guard new_data_bytes (artifacts/E025 + results/E025 + build/e025, sampled by e025_guard during jobs); an upper bound for artifacts/E025 alone",
+ "peak_job": "finish_d5",
+ "limits": {
+  "peak_bytes": 2147483648,
+  "final_bytes": 644245094
+ },
+ "deleted_intermediates": "results/E025/deleted_intermediates.sha256 (9 files)"
+}

@@ -1,0 +1,109 @@
+{
+ "experiment": "E032-A sigtab-free audit of the OBTM <= 52 proof chain",
+ "precedent": "results/E017/sigtab_free_audit.json (BT: sigtab replaced by cube3d targets)",
+ "clean_table": {
+  "file": "artifacts/E028/obtm_clean_targets.bin",
+  "sha256": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e",
+  "sha256_expected": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e",
+  "magic": "G4OBTM1",
+  "provenance": "results/E028/clean_obtm_targets.json (cube3d + r54 text; LM 36/36, symmetries 48/48, targets 18/18, family frame invariance 288/288)"
+ },
+ "sigtab_file": "artifacts/byun/main/P1_53_OBTM_verification/sigtab.bin",
+ "sigtab_present_on_disk": true,
+ "chain": [
+  {
+   "component": "PO-13c nib descent (depths 1..10)",
+   "tool": "build/e032/po13c_nosigtab",
+   "table": "artifacts/E028/obtm_clean_targets.bin",
+   "sigtab_read": false,
+   "evidence": "results/E032/po13c_nosigtab.json (re-run E032)"
+  },
+  {
+   "component": "PO-13c depth-1 families z0..z8 (U7, U8, U7S6; E021 builder)",
+   "tool": "build/e021/p2_depth_words",
+   "table": "artifacts/E028/obtm_clean_targets.bin",
+   "sigtab_read": false,
+   "evidence": "fam tree byte-identical to artifacts/E021/dw/fam (re-run E032)"
+  },
+  {
+   "component": "PO-13c SAFE / SWITCH scans on E021 candidates (E021-B, E022, E023)",
+   "tool": "build/e020/fast_safegood, build/e022/switch_safegood, build/e023/switch_stream",
+   "table": "none (stage-3 geom tables)",
+   "sigtab_read": false,
+   "evidence": "candidate (M, prefix word) sets equal (results/E032/sigtab_free_cand_equivalence.json)"
+  },
+  {
+   "component": "PO-13c peels (bt7_pc, indep_peel, Python peel certificates)",
+   "tool": "build/e014/bt7_pc, build/e022/indep_peel, scripts/e024_verify_peel_cert.py",
+   "table": "none (row-frame mask families)",
+   "sigtab_read": false,
+   "evidence": "inputs = the byte-identical families"
+  },
+  {
+   "component": "E024 depth-2/3 ancestor families (d3_sigs)",
+   "tool": "build/e024/d3_sigs + scripts/e024_ancestor.py",
+   "table": "artifacts/E028/obtm_clean_targets.bin",
+   "sigtab_read": false,
+   "evidence": "family sha256 equal 41/41 (depth 2), 50/50 (depth 3) (re-run E032)"
+  },
+  {
+   "component": "E022 d10_avoid_check (geodesic reachability, not load-bearing)",
+   "tool": "build/e022/d10_avoid_check",
+   "table": "artifacts/E028/obtm_clean_targets.bin",
+   "sigtab_read": false,
+   "evidence": "results/E032/d10_avoid_clean_compare.json (re-run E032)"
+  },
+  {
+   "component": "PO-13e depth 12 (E029)",
+   "tool": "build/e029/d12_peel_cert, build/e029/d12_cert_verify",
+   "table": "artifacts/E028/obtm_clean_targets.bin",
+   "sigtab_read": false,
+   "evidence": "src/e029 loaders refuse non-G4OBTM1 tables; scripts/e029_c2_shards.py pins the clean table"
+  },
+  {
+   "component": "PO-13b depth 11 (E030/E031)",
+   "tool": "build/e031/d11_dual_v3, d11_dual_verify_v3, d11_residual_words; build/e030/d11_residual_cert/verify",
+   "table": "artifacts/E028/obtm_clean_targets.bin",
+   "sigtab_read": false,
+   "evidence": "require(X.tab.g4clean) in the C++; scripts/e031_d11_prod.py refuses byun/sigtab/third_party paths"
+  },
+  {
+   "component": "SS5 / SS6_complete families (E026/E027)",
+   "tool": "build/e023/switch_stream + Python preps",
+   "table": "none (stage-3 geom tables, Good tables)",
+   "sigtab_read": false,
+   "evidence": "no sigtab input (grep below); independent re-check E032-C"
+  },
+  {
+   "component": "Stage 3 <= 15 outside B16 (E019; E032 independent BFS)",
+   "tool": "build/e019/obtm_s3_bfs; build/e032/indep_s3_obtm_bfs",
+   "table": "none",
+   "sigtab_read": false,
+   "evidence": "results/E019/obtm_stage3_exact.json; results/E032/indep_obtm_stage3_exact.json"
+  }
+ ],
+ "no_sigtab_in_sources": {
+  "files": {
+   "src/e023/switch_stream.cpp": 0,
+   "src/e022/switch_safegood.cpp": 0,
+   "src/e020/fast_safegood.cpp": 0,
+   "src/e014/unsat_pc.hpp": 0,
+   "src/e022/indep_peel.cpp": 0,
+   "src/e019/obtm_s3_bfs.cpp": 0,
+   "src/e032/indep_s3_obtm_bfs.cpp": 0,
+   "src/e032/indep_switch_verify.cpp": 0,
+   "src/e032/b16_xmap.cpp": 0,
+   "scripts/e022_switch_prep.py": 0,
+   "scripts/e024_verify_peel_cert.py": 0,
+   "scripts/e023_depth1.py": 0,
+   "scripts/e021_depth_prep.py": 0
+  }
+ },
+ "sigtab_dependency_in_chain": 0,
+ "po13c": {
+  "status": "PASS",
+  "file": "results/E032/po13c_nosigtab.json"
+ },
+ "note": "The E007 SigTab loader accepts both magics; every E032 run passed the G4OBTM1 table (sha256 pinned here). Earlier sigtab-era E015-lineage runs (E021-E027 builders) are superseded for the proof chain by the E032 re-runs above, whose outputs equal the earlier ones byte for byte where the chain consumes them.",
+ "status": "PASS"
+}

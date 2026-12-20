@@ -1,0 +1,265 @@
+{
+ "experiment": "E023-B pivot: SwitchSafe pull-backs close the open E021 depth-1 classes",
+ "definition": "A_sw(y0) = SafeU1_E021(y0) u U_{L=1} phi(SwitchSafe_7(c)) u U_{L=2} phi(SwitchSafe_6(c)) (scripts/e023_depth1.py; self-check reproduces E021's U7, U8, U7S6 exactly); for d1_z2 SwitchSafe_7(0) includes the 28,408 streamed CAP masks (all SWITCH_SAFE)",
+ "classes": {
+  "d1_z2": {
+   "e021": {
+    "family": 189970,
+    "core": 1112620,
+    "verdict": "CORE_NONEMPTY"
+   },
+   "full_U8": {
+    "tool": "bt7_pc",
+    "family_size": 289584,
+    "initial_residual": 1062494,
+    "core": 0,
+    "rounds": 7,
+    "early_stop_lt_1024": false,
+    "verdict": "UNSAT_PC",
+    "file": "artifacts/E023/pivot/bt7_U8_d1_z2.json"
+   },
+   "with_e022_verdicts": {
+    "sizes": {
+     "U8": 289584,
+     "SafeU1_E021": 189970,
+     "pull_SwitchSafe7_L1": 199280,
+     "pull_SwitchSafe6_L2": 169040,
+     "pull_CAP7_L1": 52944,
+     "pull_CAP6_L2": 159124,
+     "A_sw": 204872,
+     "A_sw_new_over_SafeU1": 14902,
+     "Opt_sw": 238192,
+     "Opt_sw_new_over_A_sw": 33320,
+     "U8_outside_Opt_sw": 51392
+    },
+    "A_sw": {
+     "tool": "bt7_pc",
+     "family_size": 204872,
+     "initial_residual": 1147206,
+     "core": 926394,
+     "rounds": 22,
+     "early_stop_lt_1024": false,
+     "verdict": "CORE_NONEMPTY",
+     "file": "artifacts/E023/pivot/bt7_d1_z2_Asw.json"
+    },
+    "oracles": {
+     "Opt_sw": {
+      "tool": "bt7_pc",
+      "family_size": 238192,
+      "initial_residual": 1113886,
+      "core": 1012,
+      "rounds": 21,
+      "early_stop_lt_1024": true,
+      "verdict": "UNSAT_PC",
+      "file": "artifacts/E023/pivot/bt7_d1_z2_Optsw.json"
+     },
+     "A_sw_u_2+CAP6": {
+      "tool": "bt7_pc",
+      "family_size": 235976,
+      "initial_residual": 1116102,
+      "core": 240,
+      "rounds": 23,
+      "early_stop_lt_1024": true,
+      "verdict": "UNSAT_PC",
+      "file": "artifacts/E023/pivot/bt7_d1_z2_Opt6.json"
+     }
+    }
+   },
+   "sizes": {
+    "U8": 289584,
+    "SafeU1_E021": 189970,
+    "pull_SwitchSafe7_L1": 238192,
+    "pull_SwitchSafe6_L2": 169040,
+    "pull_CAP7_L1": 0,
+    "pull_CAP6_L2": 159124,
+    "A_sw": 238192,
+    "A_sw_new_over_SafeU1": 48222,
+    "Opt_sw": 238192,
+    "Opt_sw_new_over_A_sw": 0,
+    "U8_outside_Opt_sw": 51392
+   },
+   "layer7_overrides": {
+    "files": [
+     "artifacts/E023/stream/cap7_c0_b0.tsv",
+     "artifacts/E023/stream/cap7_c0_b1.tsv",
+     "artifacts/E023/stream/cap7_c0_b2.tsv",
+     "artifacts/E023/stream/cap7_c0_b3.tsv"
+    ],
+    "verdicts": {
+     "0": {
+      "SWITCH_SAFE": 28408
+     }
+    }
+   },
+   "A_sw": [
+    {
+     "tool": "bt7_pc",
+     "family_size": 238192,
+     "initial_residual": 1113886,
+     "core": 1012,
+     "rounds": 21,
+     "early_stop_lt_1024": true,
+     "verdict": "UNSAT_PC",
+     "file": "artifacts/E023/pivot/bt7_d1_z2_Asw_stream.json"
+    },
+    {
+     "tool": "indep_peel",
+     "family_size": 238192,
+     "initial_residual": 1113886,
+     "core": 1012,
+     "rounds": 21,
+     "early_stop_lt_1024": true,
+     "verdict": "UNSAT_PC",
+     "file": "artifacts/E023/pivot/indep_d1_z2_Asw_stream.json"
+    }
+   ],
+   "audits": [
+    "prefix_switch_audit_d1_z2_big.json",
+    "prefix_switch_audit_d1_z2_stream.json"
+   ],
+   "audit_status": {
+    "prefix_switch_audit_d1_z2_big.json": {
+     "status": "PASS",
+     "checked": 500,
+     "pass": 500,
+     "frames_checked": 511,
+     "mutations": {
+      "checked": 40,
+      "rejected": 40,
+      "by_kind": {
+       "phi_reversed": 20,
+       "no_switch": 20
+      }
+     }
+    },
+    "prefix_switch_audit_d1_z2_stream.json": {
+     "status": "PASS",
+     "checked": 500,
+     "pass": 500,
+     "frames_checked": 500,
+     "mutations": {
+      "checked": 40,
+      "rejected": 40,
+      "by_kind": {
+       "phi_reversed": 20,
+       "no_switch": 20
+      }
+     }
+    }
+   },
+   "verdict": "CLOSED"
+  },
+  "d1_z6": {
+   "e021": {
+    "family": 198526,
+    "core": 924403,
+    "verdict": "CORE_NONEMPTY"
+   },
+   "sizes": {
+    "U8": 325199,
+    "SafeU1_E021": 198526,
+    "pull_SwitchSafe7_L1": 147322,
+    "pull_SwitchSafe6_L2": 169621,
+    "pull_CAP7_L1": 221538,
+    "pull_CAP6_L2": 155864,
+    "A_sw": 213956,
+    "A_sw_new_over_SafeU1": 15430,
+    "Opt_sw": 302727,
+    "Opt_sw_new_over_A_sw": 88771,
+    "U8_outside_Opt_sw": 22472
+   },
+   "layer7_sources": {
+    "0": "E022 verdicts (full)",
+    "28": "no layer-7 scan: A_sw uses Good_<=6, the oracle Good_<=7",
+    "54": "no layer-7 scan: A_sw uses Good_<=6, the oracle Good_<=7"
+   },
+   "A_sw": [
+    {
+     "tool": "bt7_pc",
+     "family_size": 213956,
+     "initial_residual": 1138122,
+     "core": 4,
+     "rounds": 48,
+     "early_stop_lt_1024": true,
+     "verdict": "UNSAT_PC",
+     "file": "artifacts/E023/pivot/bt7_d1_z6_Asw.json"
+    },
+    {
+     "tool": "indep_peel",
+     "family_size": 213956,
+     "initial_residual": 1138122,
+     "core": 4,
+     "rounds": 48,
+     "early_stop_lt_1024": true,
+     "verdict": "UNSAT_PC",
+     "file": "artifacts/E023/pivot/indep_d1_z6_Asw.json"
+    }
+   ],
+   "oracles": {
+    "Opt_sw": {
+     "tool": "bt7_pc",
+     "family_size": 302727,
+     "initial_residual": 1049351,
+     "core": 288,
+     "rounds": 6,
+     "early_stop_lt_1024": true,
+     "verdict": "UNSAT_PC",
+     "file": "artifacts/E023/pivot/bt7_d1_z6_Optsw.json"
+    }
+   },
+   "audits": [
+    "prefix_switch_audit_d1_z6.json",
+    "prefix_switch_audit_d1_z6_big.json"
+   ],
+   "audit_status": {
+    "prefix_switch_audit_d1_z6.json": {
+     "status": "PASS",
+     "checked": 120,
+     "pass": 120,
+     "frames_checked": 121,
+     "mutations": {
+      "checked": 20,
+      "rejected": 20,
+      "by_kind": {
+       "phi_reversed": 10,
+       "no_switch": 10
+      }
+     }
+    },
+    "prefix_switch_audit_d1_z6_big.json": {
+     "status": "PASS",
+     "checked": 1000,
+     "pass": 1000,
+     "frames_checked": 1012,
+     "mutations": {
+      "checked": 40,
+      "rejected": 40,
+      "by_kind": {
+       "phi_reversed": 20,
+       "no_switch": 20
+      }
+     }
+    }
+   },
+   "verdict": "CLOSED"
+  }
+ },
+ "depth1_status": {
+  "closed_e021": [
+   "d1_z0",
+   "d1_z1",
+   "d1_z3",
+   "d1_z4",
+   "d1_z5",
+   "d1_z7",
+   "d1_z8"
+  ],
+  "closed_e023": [
+   "d1_z2",
+   "d1_z6"
+  ],
+  "open": []
+ },
+ "evidence_label": "LOCAL_CERTIFIED: two independent C++ peelers on each closed family, physical prefix-switch audits (sampled), E022 SwitchShift audit; no Python re-check of the peels themselves",
+ "not_claimed": "No stratum is closed here: the composition of depth-1 closure with the phase-1 descent (E021's depth-10 route) is a separate proof obligation, depths 11 and 12 are untouched, and OBTM <= 52 stays unclaimed (Rule 0)"
+}

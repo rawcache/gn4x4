@@ -1,0 +1,398 @@
+{
+ "experiment": "E020-C3 SafeGood_6^OBTM36 certification",
+ "layer_masks": 254602,
+ "safe": 81982,
+ "unsafe": 172620,
+ "unknown": 0,
+ "per_code": {
+  "0": {
+   "good5": 6576,
+   "good6": 43086,
+   "layer6": 36510,
+   "safe": 13474,
+   "unsafe": 23036,
+   "safe_rate": 0.369,
+   "safegood6": 20050,
+   "safegood6_over_good6": 0.4653
+  },
+  "18": {
+   "good5": 5126,
+   "good6": 43792,
+   "layer6": 38666,
+   "safe": 12074,
+   "unsafe": 26592,
+   "safe_rate": 0.3123,
+   "safegood6": 17200,
+   "safegood6_over_good6": 0.3928
+  },
+  "28": {
+   "good5": 5600,
+   "good6": 40514,
+   "layer6": 34914,
+   "safe": 11258,
+   "unsafe": 23656,
+   "safe_rate": 0.3224,
+   "safegood6": 16858,
+   "safegood6_over_good6": 0.4161
+  },
+  "46": {
+   "good5": 8614,
+   "good6": 79546,
+   "layer6": 70932,
+   "safe": 21844,
+   "unsafe": 49088,
+   "safe_rate": 0.308,
+   "safegood6": 30458,
+   "safegood6_over_good6": 0.3829
+  },
+  "54": {
+   "good5": 5600,
+   "good6": 40514,
+   "layer6": 34914,
+   "safe": 11258,
+   "unsafe": 23656,
+   "safe_rate": 0.3224,
+   "safegood6": 16858,
+   "safegood6_over_good6": 0.4161
+  },
+  "56": {
+   "good5": 5126,
+   "good6": 43792,
+   "layer6": 38666,
+   "safe": 12074,
+   "unsafe": 26592,
+   "safe_rate": 0.3123,
+   "safegood6": 17200,
+   "safegood6_over_good6": 0.3928
+  }
+ },
+ "safe_by_k_eff": {
+  "1": {
+   "masks": 82144,
+   "safe": 0
+  },
+  "2": {
+   "masks": 82184,
+   "safe": 208
+  },
+  "3": {
+   "masks": 18800,
+   "safe": 12208
+  },
+  "4": {
+   "masks": 25904,
+   "safe": 23996
+  },
+  "5": {
+   "masks": 7696,
+   "safe": 7696
+  },
+  "6": {
+   "masks": 9280,
+   "safe": 9280
+  },
+  "7": {
+   "masks": 3904,
+   "safe": 3904
+  },
+  "8": {
+   "masks": 6192,
+   "safe": 6192
+  },
+  "9": {
+   "masks": 2120,
+   "safe": 2120
+  },
+  "10": {
+   "masks": 2776,
+   "safe": 2776
+  },
+  "11": {
+   "masks": 1016,
+   "safe": 1016
+  },
+  "12": {
+   "masks": 2600,
+   "safe": 2600
+  },
+  "13": {
+   "masks": 1448,
+   "safe": 1448
+  },
+  "14": {
+   "masks": 1000,
+   "safe": 1000
+  },
+  "15": {
+   "masks": 656,
+   "safe": 656
+  },
+  "16": {
+   "masks": 1528,
+   "safe": 1528
+  },
+  "17": {
+   "masks": 360,
+   "safe": 360
+  },
+  "18": {
+   "masks": 804,
+   "safe": 804
+  },
+  "19": {
+   "masks": 264,
+   "safe": 264
+  },
+  "20": {
+   "masks": 356,
+   "safe": 356
+  },
+  "21": {
+   "masks": 128,
+   "safe": 128
+  },
+  "22": {
+   "masks": 500,
+   "safe": 500
+  },
+  "23": {
+   "masks": 112,
+   "safe": 112
+  },
+  "24": {
+   "masks": 582,
+   "safe": 582
+  },
+  "25": {
+   "masks": 216,
+   "safe": 216
+  },
+  "26": {
+   "masks": 164,
+   "safe": 164
+  },
+  "27": {
+   "masks": 144,
+   "safe": 144
+  },
+  "28": {
+   "masks": 400,
+   "safe": 400
+  },
+  "29": {
+   "masks": 112,
+   "safe": 112
+  },
+  "30": {
+   "masks": 208,
+   "safe": 208
+  },
+  "31": {
+   "masks": 64,
+   "safe": 64
+  },
+  "32": {
+   "masks": 68,
+   "safe": 68
+  },
+  "33": {
+   "masks": 48,
+   "safe": 48
+  },
+  "34": {
+   "masks": 88,
+   "safe": 88
+  },
+  "35": {
+   "masks": 16,
+   "safe": 16
+  },
+  "36": {
+   "masks": 92,
+   "safe": 92
+  },
+  "37": {
+   "masks": 32,
+   "safe": 32
+  },
+  "38": {
+   "masks": 72,
+   "safe": 72
+  },
+  "39": {
+   "masks": 32,
+   "safe": 32
+  },
+  "40": {
+   "masks": 84,
+   "safe": 84
+  },
+  "41": {
+   "masks": 16,
+   "safe": 16
+  },
+  "42": {
+   "masks": 24,
+   "safe": 24
+  },
+  "44": {
+   "masks": 8,
+   "safe": 8
+  },
+  "46": {
+   "masks": 84,
+   "safe": 84
+  },
+  "48": {
+   "masks": 8,
+   "safe": 8
+  },
+  "50": {
+   "masks": 8,
+   "safe": 8
+  },
+  "52": {
+   "masks": 20,
+   "safe": 20
+  },
+  "59": {
+   "masks": 8,
+   "safe": 8
+  },
+  "60": {
+   "masks": 4,
+   "safe": 4
+  },
+  "64": {
+   "masks": 8,
+   "safe": 8
+  },
+  "68": {
+   "masks": 4,
+   "safe": 4
+  },
+  "71": {
+   "masks": 16,
+   "safe": 16
+  },
+  "72": {
+   "masks": 14,
+   "safe": 14
+  },
+  "76": {
+   "masks": 20,
+   "safe": 20
+  },
+  "78": {
+   "masks": 8,
+   "safe": 8
+  },
+  "82": {
+   "masks": 4,
+   "safe": 4
+  },
+  "92": {
+   "masks": 20,
+   "safe": 20
+  },
+  "104": {
+   "masks": 2,
+   "safe": 2
+  },
+  "108": {
+   "masks": 4,
+   "safe": 4
+  },
+  "112": {
+   "masks": 4,
+   "safe": 4
+  },
+  "124": {
+   "masks": 20,
+   "safe": 20
+  },
+  "130": {
+   "masks": 8,
+   "safe": 8
+  },
+  "140": {
+   "masks": 40,
+   "safe": 40
+  },
+  "144": {
+   "masks": 12,
+   "safe": 12
+  },
+  "160": {
+   "masks": 10,
+   "safe": 10
+  },
+  "176": {
+   "masks": 2,
+   "safe": 2
+  },
+  "186": {
+   "masks": 4,
+   "safe": 4
+  },
+  "204": {
+   "masks": 4,
+   "safe": 4
+  },
+  "228": {
+   "masks": 12,
+   "safe": 12
+  },
+  "236": {
+   "masks": 8,
+   "safe": 8
+  },
+  "276": {
+   "masks": 4,
+   "safe": 4
+  }
+ },
+ "mirror_pairs_equal": {
+  "18/56": true,
+  "28/54": true
+ },
+ "safe_word_records": 81982,
+ "tables": "artifacts/E020/safegood6/d6",
+ "scan": {
+  "flip_gens": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   19
+  ],
+  "raw_failure_set_sizes_summed_over_codes": [
+   23382920,
+   23382920,
+   15749032,
+   17312584,
+   15749032,
+   15749032
+  ],
+  "membership_tests": 285397508428,
+  "bloom_pass": 512813115,
+  "exact_lookups": 512981863,
+  "multi_flip_intersections": 18,
+  "center3_maps": 148483,
+  "scan_wall_s": 400.7,
+  "threads": 10
+ },
+ "prep": {
+  "masks": 254602,
+  "ok": 254602,
+  "errors": {},
+  "mean_nwords": 11.6,
+  "mean_actions": 7.15,
+  "mean_k_eff": 3.49,
+  "K": 16,
+  "base_rule": "most flips, then smallest per-code |F| (results/E020/failure_set_sizes.json)"
+ },
+ "semantics": "SAFE = certified with the scanned words; UNSAFE = not certified (never a proof of unsafety)",
+ "status": "PASS"
+}

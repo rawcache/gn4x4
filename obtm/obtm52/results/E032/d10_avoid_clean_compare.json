@@ -1,0 +1,103 @@
+{
+ "experiment": "E032-A1 d10_avoid_check re-run on G4OBTM1",
+ "raw": "artifacts/E032/logs/d10_avoid_clean_raw.json",
+ "raw_sha256": "a363b67062bb31264dbe7250967139055425cc50f09040fefb46df3bae138222",
+ "target_table": "artifacts/E028/obtm_clean_targets.bin",
+ "target_table_sha256": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e",
+ "reference": "results/E022/d10_7class_reach.json",
+ "fields_compared": [
+  "depth",
+  "layer",
+  "unreachable",
+  "one_move_detour",
+  "needs_2plus_detour",
+  "candidates"
+ ],
+ "layers": [
+  {
+   "depth": 1,
+   "equal_to_E022": true,
+   "unreachable": 2,
+   "one_move_detour": 0,
+   "sample": "0/0"
+  },
+  {
+   "depth": 2,
+   "equal_to_E022": true,
+   "unreachable": 10,
+   "one_move_detour": 1,
+   "sample": "100/100"
+  },
+  {
+   "depth": 3,
+   "equal_to_E022": true,
+   "unreachable": 105,
+   "one_move_detour": 21,
+   "sample": "100/100"
+  },
+  {
+   "depth": 4,
+   "equal_to_E022": true,
+   "unreachable": 1110,
+   "one_move_detour": 246,
+   "sample": "100/100"
+  },
+  {
+   "depth": 5,
+   "equal_to_E022": true,
+   "unreachable": 13529,
+   "one_move_detour": 3100,
+   "sample": "100/100"
+  },
+  {
+   "depth": 6,
+   "equal_to_E022": true,
+   "unreachable": 175815,
+   "one_move_detour": 44528,
+   "sample": "100/100"
+  },
+  {
+   "depth": 7,
+   "equal_to_E022": true,
+   "unreachable": 2295543,
+   "one_move_detour": 720400,
+   "sample": "100/100"
+  },
+  {
+   "depth": 8,
+   "equal_to_E022": true,
+   "unreachable": 28499405,
+   "one_move_detour": 14111299,
+   "sample": "100/100"
+  },
+  {
+   "depth": 9,
+   "equal_to_E022": true,
+   "unreachable": 266427815,
+   "one_move_detour": 241931998,
+   "sample": "100/100"
+  },
+  {
+   "depth": 10,
+   "equal_to_E022": true,
+   "unreachable": 409092525,
+   "one_move_detour": 409082885,
+   "sample": "100/100"
+  }
+ ],
+ "closed_depth1": [
+  12,
+  16,
+  27307,
+  27311,
+  362340839,
+  362340857,
+  362340861
+ ],
+ "open_depth1": [
+  27295,
+  362340847
+ ],
+ "note": "diagnostic (geodesic reachability), not load-bearing for PO-13c",
+ "status": "PASS"
+}

@@ -1,0 +1,237 @@
+{
+ "experiment": "E026-C1 depth-11 12-move geometry (OBTM neighbours, distinct depth-5 ancestors by path pattern)",
+ "tool": "build/e026/d11_comb geom (src/e026/d11_comb.cpp)",
+ "rows_seed": 20261212,
+ "rows": 1000,
+ "rows_identical_to_e022_e023": true,
+ "node_cap": 5000000,
+ "node_cap_hit_rows": 0,
+ "patterns": {
+  "i": "6-step descent 11 -> 5 (11-move route)",
+  "ii": "1 sideways step 11 -> 11, then 6-step descent (12 moves)",
+  "iii": "11 -> 10, 1 sideways step 10 -> 10, then 5-step descent (12 moves)",
+  "all12": "every 7-step path 11 -> 5 with exactly one sideways step (s = 0..6, depth 11..5): all 12-move table routes"
+ },
+ "neighbours": {
+  "moves_to_depth10": {
+   "mean": 24.34,
+   "min": 6,
+   "p25": 21,
+   "median": 25,
+   "p75": 29,
+   "p95": 33,
+   "max": 36
+  },
+  "moves_to_depth11": {
+   "mean": 11.66,
+   "min": 0,
+   "p25": 7,
+   "median": 11,
+   "p75": 16,
+   "p95": 22,
+   "max": 30
+  },
+  "moves_to_depth12": {
+   "mean": 0.0,
+   "min": 0,
+   "p25": 0,
+   "median": 0,
+   "p75": 0,
+   "p95": 0,
+   "max": 2
+  },
+  "classes_depth10": {
+   "mean": 17.97,
+   "min": 4,
+   "p25": 15,
+   "median": 18,
+   "p75": 21,
+   "p95": 24,
+   "max": 27
+  },
+  "classes_depth11": {
+   "mean": 8.48,
+   "min": 0,
+   "p25": 5,
+   "median": 8,
+   "p75": 11,
+   "p95": 16,
+   "max": 22
+  },
+  "classes_depth12": {
+   "mean": 0.0,
+   "min": 0,
+   "p25": 0,
+   "median": 0,
+   "p75": 0,
+   "p95": 0,
+   "max": 1
+  },
+  "rows_without_sideways_move": 6,
+  "rows_with_a_depth12_neighbour": 1
+ },
+ "depth5_ancestor_classes": {
+  "i": {
+   "mean": 46.68,
+   "min": 4,
+   "p25": 30,
+   "median": 42,
+   "p75": 60,
+   "p95": 90,
+   "max": 192
+  },
+  "ii": {
+   "mean": 271.16,
+   "min": 0,
+   "p25": 209,
+   "median": 270,
+   "p75": 334,
+   "p95": 426,
+   "max": 586
+  },
+  "iii": {
+   "mean": 616.65,
+   "min": 89,
+   "p25": 449,
+   "median": 594,
+   "p75": 757,
+   "p95": 1019,
+   "max": 1679
+  },
+  "all12": {
+   "mean": 992.81,
+   "min": 294,
+   "p25": 759,
+   "median": 954,
+   "p75": 1174,
+   "p95": 1574,
+   "max": 2734
+  },
+  "ii_new_vs_i": {
+   "mean": 238.92,
+   "min": 0,
+   "p25": 175,
+   "median": 237,
+   "p75": 301,
+   "p95": 400,
+   "max": 557
+  },
+  "iii_new_vs_i": {
+   "mean": 569.97,
+   "min": 85,
+   "p25": 415,
+   "median": 552,
+   "p75": 700,
+   "p95": 937,
+   "max": 1506
+  },
+  "all12_new_vs_i": {
+   "mean": 946.13,
+   "min": 290,
+   "p25": 727,
+   "median": 909,
+   "p75": 1121,
+   "p95": 1478,
+   "max": 2561
+  },
+  "union_11_12": {
+   "mean": 992.81,
+   "min": 294,
+   "p25": 759,
+   "median": 954,
+   "p75": 1174,
+   "p95": 1574,
+   "max": 2734
+  }
+ },
+ "depth5_ancestor_hits_slot_psi": {
+  "i": {
+   "mean": 133.94,
+   "min": 6,
+   "p25": 75,
+   "median": 114,
+   "p75": 165,
+   "p95": 301,
+   "max": 1118
+  },
+  "ii": {
+   "mean": 893.95,
+   "min": 0,
+   "p25": 655,
+   "median": 853,
+   "p75": 1103,
+   "p95": 1563,
+   "max": 2494
+  },
+  "iii": {
+   "mean": 2353.4,
+   "min": 227,
+   "p25": 1539,
+   "median": 2133,
+   "p75": 2891,
+   "p95": 4598,
+   "max": 15273
+  },
+  "all12": {
+   "mean": 4807.59,
+   "min": 995,
+   "p25": 3229,
+   "median": 4302,
+   "p75": 5603,
+   "p95": 9333,
+   "max": 31958
+  },
+  "all12_new_vs_i": {
+   "mean": 4673.64,
+   "min": 989,
+   "p25": 3158,
+   "median": 4192,
+   "p75": 5473,
+   "p95": 9064,
+   "max": 30840
+  }
+ },
+ "enum_ms": {
+  "i": {
+   "mean": 4.65,
+   "min": 0.36,
+   "p25": 2.6,
+   "median": 3.93,
+   "p75": 5.84,
+   "p95": 9.29,
+   "max": 146.08
+  },
+  "all12": {
+   "mean": 156.27,
+   "min": 39.19,
+   "p25": 113.5,
+   "median": 147.35,
+   "p75": 188.52,
+   "p95": 270.33,
+   "max": 456.08
+  }
+ },
+ "max_level_nodes": {
+  "ii": {
+   "mean": 6760.79,
+   "min": 0,
+   "p25": 4964,
+   "median": 6694,
+   "p75": 8511,
+   "p95": 11453,
+   "max": 17201
+  },
+  "iii": {
+   "mean": 17579,
+   "min": 1600,
+   "p25": 12224,
+   "median": 16730,
+   "p75": 21836,
+   "p95": 30779,
+   "max": 55952
+  }
+ },
+ "cpu_s": 184.3,
+ "reading": "A depth-11 class has ~25 descending, ~12 sideways and almost no ascending moves; one sideways step multiplies the reachable depth-5 ancestor classes ~23x (median 954 vs 42) and the (slot, psi) hits ~38x (4,302 vs 114).",
+ "evidence": "SAMPLED (1,000 uniform depth-11 classes); counts exact per row"
+}

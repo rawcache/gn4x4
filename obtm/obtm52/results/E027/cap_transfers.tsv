@@ -1,0 +1,4 @@
+from	to	cpu_s	reason
+E027-A	E027-B	4000	B: the 4,500-mask batch_c0_00 cost 13,671 CPU-s (2,670 SWITCH_SAFE) and the first uncontended 1,500-mask batch 3,505 CPU-s (2.34 CPU-s/mask vs 1.42 from the 17-mask calibration sample), so the 58,136 base masks need ~130k CPU-s. A used 26.5k of 32k (A1 23.0k, A2 rerun 2.1k, Python rebuild 1.1k) and keeps 1.5k for indep_peel / collectors.
+E027-C	E027-B	10000	B (same reason): C plans ~13k (probes 2 threads x 600 s on SS6_complete, ~1.1k each; C2 two passes x 2 thread settings ~5k) of 28k.
+E027-D	E027-B	1000	B (same reason): E026 verify_all cost 412 CPU-s; D keeps 4,000.

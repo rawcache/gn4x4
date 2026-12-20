@@ -1,0 +1,334 @@
+{
+ "experiment": "E015-B",
+ "claim": "OBTM <= 52 compute floor at stage-1+2 budget 16 (10+6 / 11+5 / 12+4)",
+ "evidence_label": "SAMPLED BENCHMARK + PROJECTION (no certificate)",
+ "obtm_phase1": {
+  "layers": [
+   4,
+   9,
+   41,
+   406,
+   4421,
+   54523,
+   712560,
+   9349475,
+   118573717,
+   1242871835,
+   4670577531,
+   860329718,
+   17470
+  ],
+  "published_histogram_match": true,
+  "diameter": 12,
+  "table": "artifacts/E015/obtm_r54_depth.nib",
+  "table_bytes": 3451245855
+ },
+ "u5": {
+  "U5_g6": {
+   "classes": 54523,
+   "bytes": 9215259368,
+   "build_wall_s": 9.40017,
+   "good_sizes": [
+    42942,
+    43712,
+    40386,
+    79482,
+    40386,
+    43712
+   ],
+   "coverage": {
+    "min": 64590,
+    "p10": 65716,
+    "median": 103866,
+    "p90": 225849,
+    "max": 1337700
+   },
+   "residual_median": 1248212,
+   "classes_residual_lt_1024": 0
+  },
+  "U5_g5": {
+   "classes": 54523,
+   "bytes": 9215259368,
+   "build_wall_s": 1.44606,
+   "good_sizes": [
+    6512,
+    5062,
+    5536,
+    8550,
+    5536,
+    5062
+   ],
+   "coverage": {
+    "min": 7958,
+    "p10": 8386,
+    "median": 11642,
+    "p90": 32503,
+    "max": 723644
+   },
+   "residual_median": 1340436,
+   "classes_residual_lt_1024": 0
+  },
+  "U5_g4": {
+   "classes": 54523,
+   "bytes": 9215259368,
+   "build_wall_s": 0.394901,
+   "good_sizes": [
+    1194,
+    716,
+    912,
+    914,
+    912,
+    716
+   ],
+   "coverage": {
+    "min": 1184,
+    "p10": 1410,
+    "median": 1730,
+    "p90": 5019,
+    "max": 127650
+   },
+   "residual_median": 1350348,
+   "classes_residual_lt_1024": 0
+  }
+ },
+ "selftests": {
+  "bruteforce": {
+   "classes": 20,
+   "words_enumerated": 1209323520,
+   "signature_set_mismatches": 0,
+   "U5_g6_bit_mismatches": 0,
+   "wall_s": 59.7488
+  },
+  "transport": {
+   "cases": 20,
+   "mismatches": 0
+  },
+  "obtm_nib_histogram_equal_published": "13/13",
+  "LM_equal_move_edges": "36/36"
+ },
+ "kmax": {
+  "10+6": 128,
+  "11+5": 256,
+  "12+4": 256
+ },
+ "t_peel_s": 30,
+ "rows_seed": 20261212,
+ "row_order": "seeded shuffle (seed ^ 0x5EED)",
+ "gather_pass_depth10": {
+  "rows": 1000,
+  "PIG": 0,
+  "R_min": 2754,
+  "R_median": 838916,
+  "R_max": 1287488,
+  "gather_ms_mean": 20.4267,
+  "gather_ms_p90": 39.0997,
+  "projected_cpu_h_lower_bound_gather_only": 26501.2
+ },
+ "gather_pass_depth11": {
+  "rows": 1000,
+  "PIG": 0,
+  "R_min": 46520,
+  "R_median": 551427,
+  "R_max": 1254446,
+  "gather_ms_mean": 141.977,
+  "gather_ms_p90": 196.063,
+  "projected_cpu_h_lower_bound_gather_only": 33929.6
+ },
+ "projected_cpu_h_lower_bound_gather_only": 60430.8,
+ "earlier_runs": [
+  "try1: stopped at start-up by the move-square check (first-found partner map; fixed to k2 = k), 33 CPU-s",
+  "try2: rows processed in ascending dense-id order, so the deadline subsample (54 + 68 rows) was not uniform; kept as artifacts/E015/b/try2_idorder_*, not used (mean 20.8 s/row there, same order of magnitude)"
+ ],
+ "depth10": {
+  "depth": 10,
+  "layer": 4670577531,
+  "rows": 1000,
+  "PIG": 0,
+  "PEEL": 14,
+  "FALLBACK": 24,
+  "OPEN": 0,
+  "NOT_RUN": 962,
+  "fallback_NOT_RUN": 0,
+  "primary_CORE_NONEMPTY": 0,
+  "primary_TIMEOUT": 24,
+  "cpu_ms": {
+   "mean": 26225,
+   "median": 32482.6,
+   "p90": 40736.7,
+   "max": 46703.6
+  },
+  "gather_ms": {
+   "mean": 93.5337,
+   "median": 93.8533,
+   "p90": 183.322,
+   "max": 195.711
+  },
+  "peel_ms": {
+   "mean": 26131.5,
+   "median": 32299.3,
+   "p90": 40597.4,
+   "max": 46528.6
+  },
+  "projected_cpu_h": 34023900.0
+ },
+ "depth11": {
+  "depth": 11,
+  "layer": 860329718,
+  "rows": 1000,
+  "PIG": 0,
+  "PEEL": 29,
+  "FALLBACK": 13,
+  "OPEN": 9,
+  "NOT_RUN": 949,
+  "fallback_NOT_RUN": 0,
+  "primary_CORE_NONEMPTY": 0,
+  "primary_TIMEOUT": 22,
+  "cpu_ms": {
+   "mean": 27184.4,
+   "median": 17594.7,
+   "p90": 60400.9,
+   "max": 62433.2
+  },
+  "gather_ms": {
+   "mean": 223.995,
+   "median": 194.536,
+   "p90": 366.339,
+   "max": 413.185
+  },
+  "peel_ms": {
+   "mean": 26960.4,
+   "median": 17441.6,
+   "p90": 60022.9,
+   "max": 62113.1
+  },
+  "projected_cpu_h": 6496540.0
+ },
+ "table_build_wall_s": {
+  "g6": 9.40017,
+  "g5": 1.44606,
+  "g4": 0.394901
+ },
+ "phase_wall_s": {
+  "d10_primary": 94.1599,
+  "d10_fallback": 16.6847,
+  "d11_primary": 107.423,
+  "d11_fallback": 60.5308
+ },
+ "audit_indep_pc2_fast": {
+  "rows": [
+   {
+    "id": 3158795830,
+    "depth": 11,
+    "parity": 0,
+    "R_before_peel": 430630,
+    "status": "UNSAT",
+    "nodes": 5263142,
+    "indep_residual": 430630,
+    "residual_equal": true
+   },
+   {
+    "id": 2895127997,
+    "depth": 10,
+    "parity": 1,
+    "R_before_peel": 510189,
+    "status": "UNSAT",
+    "nodes": 11884603,
+    "indep_residual": 510189,
+    "residual_equal": true
+   },
+   {
+    "id": 5375464244,
+    "depth": 11,
+    "parity": 0,
+    "R_before_peel": 250640,
+    "status": "UNSAT",
+    "nodes": 1234025,
+    "indep_residual": 250640,
+    "residual_equal": true
+   },
+   {
+    "id": 6344435418,
+    "depth": 11,
+    "parity": 0,
+    "R_before_peel": 425846,
+    "status": "UNSAT",
+    "nodes": 4934464,
+    "indep_residual": 425846,
+    "residual_equal": true
+   },
+   {
+    "id": 1519929831,
+    "depth": 11,
+    "parity": 1,
+    "R_before_peel": 430535,
+    "status": "UNSAT",
+    "nodes": 5214019,
+    "indep_residual": 430535,
+    "residual_equal": true
+   },
+   {
+    "id": 831428238,
+    "depth": 10,
+    "parity": 0,
+    "R_before_peel": 551180,
+    "status": "UNSAT",
+    "nodes": 29976714,
+    "indep_residual": 551180,
+    "residual_equal": true
+   },
+   {
+    "id": 2333183163,
+    "depth": 10,
+    "parity": 1,
+    "R_before_peel": 193879,
+    "status": "UNSAT",
+    "nodes": 594925,
+    "indep_residual": 193879,
+    "residual_equal": true
+   },
+   {
+    "id": 1230112699,
+    "depth": 11,
+    "parity": 1,
+    "R_before_peel": 208806,
+    "status": "UNSAT",
+    "nodes": 812657,
+    "indep_residual": 208806,
+    "residual_equal": true
+   },
+   {
+    "id": 1297859192,
+    "depth": 11,
+    "parity": 0,
+    "R_before_peel": 372927,
+    "status": "UNSAT",
+    "nodes": 3500219,
+    "indep_residual": 372927,
+    "residual_equal": true
+   },
+   {
+    "id": 6347551321,
+    "depth": 10,
+    "parity": 1,
+    "R_before_peel": 163549,
+    "status": "UNSAT",
+    "nodes": 551163,
+    "indep_residual": 163549,
+    "residual_equal": true
+   }
+  ],
+  "false_unsat": 0,
+  "unsat": 10,
+  "unknown": 0,
+  "nodes_total": 63965931,
+  "note": "the independent exact search settled each audited residual in <= 3.0e7 nodes (all 10 jobs: 11.8 CPU-s), about 20x cheaper than peeling on these rows; it does not change the gate (gather alone is >= 60k CPU-h)"
+ },
+ "projected_cpu_h_total": 40520400.0,
+ "projected_wall_days_10core": 168835.0,
+ "projected_wall_h_64core": 633131.25,
+ "gate_rule": "GO iff projected depth-10 + depth-11 closure <= 1,500 CPU-h and no OPEN or NOT_RUN row in the sample",
+ "cost_measure": "row wall time (single-threaded row work, 10 rows on 10 cores)",
+ "phase_deadline_s": 80,
+ "audit_complete": true,
+ "decision": "NO-GO"
+}

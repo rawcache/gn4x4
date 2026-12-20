@@ -1,0 +1,4 @@
+from	to	cpu_s	reason
+E022-C	E022-B	15000	B: full SwitchSafe7 scan killed at session end (16,600 CPU-s lost, booked); code-18 full-family peels near the collapse threshold and code-56 scan; C projected <= 35,000 (E021-C comparable work 6,830; SwitchSafe6 ~8,600)
+E022-B	E022-C	15000	returned: B finished within its own cap (codes 28/54/56 not scanned: code-18 full family 192,921 stayed CORE_NONEMPTY, so smaller/mirror families are not expected to close)
+E022-C	E022-A	20000	A1 exact through depth 10 (directive scope; deferred earlier): projected ~20,000 CPU-s at 5.3 us per class evaluation; C finished at ~12,400 of its cap

@@ -1,0 +1,310 @@
+{
+ "experiment": "E030-C2 chunked production dry run (scripts/e030_d11_prod.py)",
+ "meta": {
+  "workdir": "artifacts/E030/c2/run",
+  "chunk_size": 100000,
+  "chunks": [
+   0,
+   4301
+  ],
+  "threads": 10,
+  "crash_resume": {
+   "run1_rc": 17,
+   "run1_wall_s": 105.0,
+   "ledger_lines_after_crash": 1,
+   "crashed_chunk_files": [
+    "ids.u64",
+    "prod.json",
+    "prod.json.cert",
+    "prod.json.residual.txt",
+    "prod.json.rows.jsonl",
+    "prod.log",
+    "resid_ids.txt",
+    "ver.json",
+    "ver.json.rows.jsonl",
+    "ver.log"
+   ],
+   "crashed_attempt_sorted_sha256": "cabbb37e9556c7023c0522a794c479aac2b049b43615adf64253e4ea0140e114",
+   "run2_rc": 0,
+   "run2_wall_s": 50.2,
+   "run2_summary": {
+    "skipped": [
+     0
+    ],
+    "run": [
+     4301
+    ],
+    "failed": []
+   },
+   "final_ledger_lines": 2,
+   "redo_sorted_sha256": "cabbb37e9556c7023c0522a794c479aac2b049b43615adf64253e4ea0140e114",
+   "status": "PASS"
+  },
+  "setup": [
+   {
+    "chunk": 0,
+    "producer_setup_wall_s": 11.91,
+    "producer_rows_wall_s": 19.73,
+    "producer_stage_wall_s": 31.74,
+    "verifier_setup_s": 7.96,
+    "verifier_rows_wall_s": 14.66,
+    "verifier_stage_wall_s": 22.63
+   },
+   {
+    "chunk": 4301,
+    "producer_setup_wall_s": 11.92,
+    "producer_rows_wall_s": 18.91,
+    "producer_stage_wall_s": 30.93,
+    "verifier_setup_s": 8.02,
+    "verifier_rows_wall_s": 11.14,
+    "verifier_stage_wall_s": 19.17
+   }
+  ],
+  "run1_stderr_tail": "",
+  "run2_stderr_tail": ""
+ },
+ "ledger_lines": 2,
+ "chunks_ok": [
+  0,
+  4301
+ ],
+ "chunks": [
+  {
+   "chunk": 0,
+   "rows": 100000,
+   "first_id": 35563,
+   "last_id": 5947860,
+   "counts": {
+    "chunk_rows": 100000,
+    "dual_certs": 100000,
+    "dual_verified": 100000,
+    "open": 0,
+    "rejected": 0,
+    "residual_certified": 0,
+    "residual_rows": 0
+   },
+   "prod_counts": {
+    "CLOSED_11_MIXED": 311,
+    "CLOSED_C18_ONLY": 486,
+    "CLOSED_C46_ONLY": 99203
+   },
+   "residual_counts": null,
+   "count_check": "PASS",
+   "stages": {
+    "produce_dual": {
+     "cpu_s": 224.57,
+     "rc": 0,
+     "wall_s": 31.74
+    },
+    "verify_dual": {
+     "cpu_s": 152.19,
+     "rc": 0,
+     "wall_s": 22.63
+    }
+   },
+   "dual_cert_bytes": 3975292,
+   "kept_bytes": 45623,
+   "audit": {
+    "every": 100,
+    "records": 1000,
+    "sha256": "35ad16440fe53dbb2f58ebaa31b1906ca2f1dba25dfdde8891880fe888921e76"
+   },
+   "sha256": {
+    "dual_cert": "f4c7135548ad4742828a8104c93e930ef351e6b016320230f730f2427f624494",
+    "dual_cert_sorted": "3612c57975d6d1b1cfb6216444b22183b12f960c7e738f140e05b348f70df7ee",
+    "ids": "822b22e6ba7bfafa563b71722b49694519336f5dc5a5b1820390f9f0e3c6155c",
+    "prod_rows_jsonl": "7d0c62f704cd33fce12e4d027ce28e79ddc727c2a2e9614cfb97a7023b00e4c3",
+    "ver_rows_jsonl": "d283a0a0a5564727fd031f1eef041fc7515d9b6219d1d115b001f3eca05712c6"
+   }
+  },
+  {
+   "chunk": 4301,
+   "rows": 100000,
+   "first_id": 3766103487,
+   "last_id": 3767304488,
+   "counts": {
+    "chunk_rows": 100000,
+    "dual_certs": 100000,
+    "dual_verified": 100000,
+    "open": 0,
+    "rejected": 0,
+    "residual_certified": 0,
+    "residual_rows": 0
+   },
+   "prod_counts": {
+    "CLOSED_11_MIXED": 305,
+    "CLOSED_18_MIXED": 2,
+    "CLOSED_C18_ONLY": 349,
+    "CLOSED_C46_ONLY": 99344
+   },
+   "residual_counts": null,
+   "count_check": "PASS",
+   "stages": {
+    "produce_dual": {
+     "cpu_s": 217.18,
+     "rc": 0,
+     "wall_s": 30.93
+    },
+    "verify_dual": {
+     "cpu_s": 117.94,
+     "rc": 0,
+     "wall_s": 19.17
+    }
+   },
+   "dual_cert_bytes": 3936004,
+   "kept_bytes": 44869,
+   "audit": {
+    "every": 100,
+    "records": 1000,
+    "sha256": "6a424c9aa98b61627e8a482386c11d727986c758850de64a6ca9bbc8f446a8d9"
+   },
+   "sha256": {
+    "dual_cert": "7577e8cfaf7ddbd734c408780f88d8b3b60926d140ec34ef16ce065d7249ab85",
+    "dual_cert_sorted": "cabbb37e9556c7023c0522a794c479aac2b049b43615adf64253e4ea0140e114",
+    "ids": "8314e7d90d457ccc5b75585a0009e4ac3dffca9be5f4a2757d5978886ed91da8",
+    "prod_rows_jsonl": "e6bb955c9926763ea3b4a4168a854d7c6282753067a9b3c8d9baaf71b6cb6596",
+    "ver_rows_jsonl": "b4d115f42dfb06a80f20d859bc84203840f1f78ca0df939b8daa979f20d00cc7"
+   }
+  }
+ ],
+ "totals": {
+  "rows": 200000,
+  "produce_dual_wall_s": 62.67,
+  "produce_dual_cpu_s": 441.75,
+  "verify_dual_wall_s": 41.8,
+  "verify_dual_cpu_s": 270.13
+ },
+ "extrapolation_10threads": {
+  "chunk_size": 100000,
+  "classes": 860329718,
+  "chunks": 8604,
+  "produce_wall_hours": 74.9,
+  "verify_wall_hours": 49.9,
+  "end_to_end_wall_hours": 124.8,
+  "end_to_end_wall_days": 5.2,
+  "note": "includes per-chunk process start and table loading (dominant at 100,000-row chunks); see setup_share"
+ },
+ "setup_share": [
+  {
+   "chunk": 0,
+   "producer_setup_wall_s": 11.91,
+   "producer_rows_wall_s": 19.73,
+   "producer_stage_wall_s": 31.74,
+   "verifier_setup_s": 7.96,
+   "verifier_rows_wall_s": 14.66,
+   "verifier_stage_wall_s": 22.63
+  },
+  {
+   "chunk": 4301,
+   "producer_setup_wall_s": 11.92,
+   "producer_rows_wall_s": 18.91,
+   "producer_stage_wall_s": 30.93,
+   "verifier_setup_s": 8.02,
+   "verifier_rows_wall_s": 11.14,
+   "verifier_stage_wall_s": 19.17
+  }
+ ],
+ "crash_resume": {
+  "run1_rc": 17,
+  "run1_wall_s": 105.0,
+  "ledger_lines_after_crash": 1,
+  "crashed_chunk_files": [
+   "ids.u64",
+   "prod.json",
+   "prod.json.cert",
+   "prod.json.residual.txt",
+   "prod.json.rows.jsonl",
+   "prod.log",
+   "resid_ids.txt",
+   "ver.json",
+   "ver.json.rows.jsonl",
+   "ver.log"
+  ],
+  "crashed_attempt_sorted_sha256": "cabbb37e9556c7023c0522a794c479aac2b049b43615adf64253e4ea0140e114",
+  "run2_rc": 0,
+  "run2_wall_s": 50.2,
+  "run2_summary": {
+   "skipped": [
+    0
+   ],
+   "run": [
+    4301
+   ],
+   "failed": []
+  },
+  "final_ledger_lines": 2,
+  "redo_sorted_sha256": "cabbb37e9556c7023c0522a794c479aac2b049b43615adf64253e4ea0140e114",
+  "status": "PASS"
+ },
+ "extrapolation_rows_only_10threads": {
+  "produce_wall_hours": 46.2,
+  "verify_wall_hours": 30.8,
+  "end_to_end_wall_days": 3.21,
+  "setup_per_chunk_s": {
+   "producer": 11.91,
+   "verifier": 7.99
+  },
+  "chunk_1M_end_to_end_wall_days": 3.41,
+  "note": "these two chunks hold 0.42% secondary-anchor rows and no residual row; the uniform 10,000-row sample holds 1.02% and 0.02% (d11_v2_bench.json projection), so the uniform projection is the conservative one"
+ },
+ "residual_branch_chunk": {
+  "note": "driver run on the 1,000-id chunk holding the FALLBACK_RESIDUAL class 3120857790 (ordinal 320,250,994 of the ascending depth-11 ids, counted from the nib in plain Python), so the residual producer / verifier branch runs end to end",
+  "chunk": 320250,
+  "size": 1000,
+  "first_id": 3120855815,
+  "last_id": 3120857795,
+  "status": "OK",
+  "counts": {
+   "chunk_rows": 1000,
+   "dual_certs": 994,
+   "dual_verified": 994,
+   "open": 0,
+   "rejected": 0,
+   "residual_certified": 6,
+   "residual_rows": 6
+  },
+  "prod_counts": {
+   "CLOSED_11_MIXED": 23,
+   "CLOSED_18_MIXED": 4,
+   "CLOSED_C18_ONLY": 49,
+   "CLOSED_C46_ONLY": 918,
+   "FALLBACK_RESIDUAL": 6
+  },
+  "residual_counts": {
+   "PEEL": 6
+  },
+  "count_check": "PASS",
+  "stages": {
+   "produce_dual": {
+    "cpu_s": 47.53,
+    "rc": 0,
+    "wall_s": 13.65
+   },
+   "produce_residual": {
+    "cpu_s": 14.32,
+    "rc": 0,
+    "rows": 6,
+    "wall_s": 9.35
+   },
+   "verify_dual": {
+    "cpu_s": 25.32,
+    "rc": 0,
+    "wall_s": 9.41
+   },
+   "verify_residual": {
+    "cpu_s": 14.57,
+    "rc": 0,
+    "wall_s": 9.7
+   }
+  }
+ },
+ "ledger_cpu_s": {
+  "c2_smoke": 79.74,
+  "c2_dryrun": 1054.63,
+  "c2_ordinal": 0.88,
+  "c2_resid_chunk": 103.59
+ },
+ "ledger_cpu_total_s": 1238.84,
+ "status": "PASS",
+ "evidence": "DRY RUN (2 chunks, 200,000 classes); extrapolation only; no global claim"
+}

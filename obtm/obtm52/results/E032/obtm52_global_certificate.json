@@ -1,0 +1,92 @@
+{
+ "theorem": "Every 4x4x4 position is solvable in at most 52 OBTM moves",
+ "label": "GLOBAL_LITERATURE_CONDITIONAL",
+ "conditions": {
+  "PO-13d": "REPORTED (Byun Lemma 2, P1 section 4.6)",
+  "PO-15b": "ARGUED (Lemma 2 for non-shortest words)",
+  "PO-9": "CITED_EXTERNAL (Rokicki et al. 2013)"
+ },
+ "why_not_global_certified": "PO-13d is a REPORTED third-party lemma and PO-15b is argued, not proved; neither can be discharged by computation within the project's limits (docs/obtm52_theorem.md section 8)",
+ "phase1_classes": 6902491710,
+ "phase1_histogram": [
+  4,
+  9,
+  41,
+  406,
+  4421,
+  54523,
+  712560,
+  9349475,
+  118573717,
+  1242871835,
+  4670577531,
+  860329718,
+  17470
+ ],
+ "strata": [
+  {
+   "stratum": "0..10",
+   "classes": 6042144522,
+   "certificate": "PO-13c (E024 composition, E032 sigtab-free re-run)",
+   "component": "O5",
+   "stage12_max": 17,
+   "end_condition": "E3 \\ B16 at length 17, E3 at length <= 16"
+  },
+  {
+   "stratum": "11",
+   "classes": 860329718,
+   "certificate": "PO-13b (E031)",
+   "component": "O8",
+   "stage12_max": 17,
+   "end_condition": "E3 \\ B16 at length 17 (SS6_complete / SS5), E3 at length <= 16"
+  },
+  {
+   "stratum": "12",
+   "classes": 17470,
+   "certificate": "PO-13e (E029)",
+   "component": "O9",
+   "stage12_max": 17,
+   "end_condition": "E3 \\ B16 at length 17 (SS5), E3 at length <= 16"
+  }
+ ],
+ "strata_cover_all_classes": true,
+ "stage3": {
+  "max_outside_B16": 15,
+  "max_on_E3": 16,
+  "evidence": [
+   "O11"
+  ],
+  "diameter_indep": 16
+ },
+ "stage4": {
+  "max": 20,
+  "evidence": [
+   "R",
+   "O12"
+  ]
+ },
+ "bridges": {
+  "bridge1": "O10",
+  "bridge2": "O12"
+ },
+ "bound": {
+  "case_len_le_16": "16 + 16 + 20 = 52",
+  "case_len_17": "17 + 15 + 20 = 52",
+  "total": 52
+ },
+ "tcb_audit": {
+  "file": "results/E032/obtm52_proof_tcb_audit.json",
+  "status": "PASS",
+  "tag_counts": {
+   "ARGUED_CONDITION": 1,
+   "AUDITED": 1,
+   "CITED_EXTERNAL": 1,
+   "INDEPENDENTLY_REPRODUCED": 3,
+   "LOCAL_CERTIFIED": 6,
+   "PROVED": 3,
+   "REPORTED_CONDITION": 1
+  }
+ },
+ "theorem_doc": "docs/obtm52_theorem.md",
+ "status": "PASS"
+}

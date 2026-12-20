@@ -1,0 +1,147 @@
+{
+ "release": "project-g4-bt50-release",
+ "environment": "env -i HOME=<scratch> PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin THREADS=10",
+ "commands": [
+  "make -j10",
+  "bash verify_bt50_quick.sh"
+ ],
+ "steps": [
+  {
+   "step": "cube3d",
+   "status": "PASS"
+  },
+  {
+   "step": "s3coord",
+   "status": "PASS"
+  },
+  {
+   "step": "bfs7",
+   "status": "PASS"
+  },
+  {
+   "step": "good",
+   "status": "PASS"
+  },
+  {
+   "step": "b7",
+   "status": "PASS"
+  },
+  {
+   "step": "junction",
+   "status": "PASS"
+  },
+  {
+   "step": "refusal",
+   "status": "PASS"
+  },
+  {
+   "step": "r54small",
+   "status": "PASS"
+  },
+  {
+   "step": "recorded",
+   "status": "PASS"
+  },
+  {
+   "step": "zenodo",
+   "status": "PASS"
+  }
+ ],
+ "step_details": [
+  {
+   "status": "PASS",
+   "seconds": 0.6
+  },
+  {
+   "step": "s3coord",
+   "status": "PASS",
+   "files": 4,
+   "mismatched": []
+  },
+  {
+   "step": "bfs7",
+   "status": "PASS",
+   "layers": 8,
+   "mutation": "5/5"
+  },
+  {
+   "step": "good",
+   "status": "PASS",
+   "good6_7_files_checked": 12,
+   "mismatched": [],
+   "indep_vs_p2bfs": "42/42"
+  },
+  {
+   "step": "b7",
+   "status": "PASS",
+   "verdicts": {
+    "0": "UNSAT_PC",
+    "18": "UNSAT_PC",
+    "28": "UNSAT_PC",
+    "46": "UNSAT_PC",
+    "54": "UNSAT_PC",
+    "56": "UNSAT_PC"
+   },
+   "cores": {
+    "0": 0,
+    "18": 186,
+    "28": 0,
+    "46": 0,
+    "54": 0,
+    "56": 186
+   }
+  },
+  {
+   "step": "junction",
+   "status": "PASS",
+   "scenarios": 42336,
+   "passed": 42336,
+   "max_total": 30,
+   "keys56_equal_recorded": true
+  },
+  {
+   "step": "refusal",
+   "status": "PASS",
+   "sigtab_refused": true,
+   "non_cube3d_table_refused": true
+  },
+  {
+   "step": "r54small",
+   "status": "PASS",
+   "own_orbits": 8142158,
+   "target_ids": [
+    0,
+    8,
+    14,
+    18
+   ]
+  },
+  {
+   "step": "recorded",
+   "status": "PASS",
+   "manifest_mismatches": [],
+   "recorded_status_pass": 9,
+   "tcb": {
+    "CITED_EXTERNAL": 1,
+    "INDEPENDENTLY_REPRODUCED": 8,
+    "PROVED": 6
+   }
+  },
+  {
+   "step": "zenodo",
+   "status": "PASS",
+   "listed": 66,
+   "staged_present": 66,
+   "mismatched": [],
+   "note": "files absent from zenodo_staging/files are skipped (download the archive to check them)"
+  }
+ ],
+ "quick_script_verdict": "PASS",
+ "guard_cpu_s": 459.87,
+ "guard_max_rss_gib": 5.35,
+ "guard_agg_rss_gib": 5.35,
+ "files_scanned": 351,
+ "path_leaks": 0,
+ "path_leak_files": [],
+ "status": "PASS"
+}

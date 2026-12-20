@@ -1,0 +1,2 @@
+from	to	cpu_s	reason
+E012-A	E012-B	20000	E012-A full BT BFS needed 339 CPU-s (stage used 2495 of 54000); exhaustive PC decisions of B_6^BT (about 5e10 nodes each) exceed the 10800 E012-B cap

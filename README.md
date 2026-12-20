@@ -1,4 +1,42 @@
-# A 50-block-turn upper bound for the 4×4×4 Rubik’s Cube
+# 4×4×4 Rubik’s Cube Upper Bounds (Project G4)
+
+Computer-assisted upper-bound proofs and reproducible verification bundles for the 4×4×4 Rubik’s Cube (positions modulo whole-cube rotation).
+
+| Metric | Upper bound | Status | Paper | Verification bundle | Zenodo archive | Release tag |
+|---|---:|---|---|---|---|---|
+| **OBTM** (outer block turns) | **52** | `GLOBAL_LITERATURE_CONDITIONAL` (PO-13d, PO-15b, PO-9) | [Paper PDF](obtm/obtm52/paper/obtm52_paper.pdf) · [Explainer PDF](obtm/obtm52/paper/explainer/obtm52_explainer.pdf) | [`obtm/obtm52/`](obtm/obtm52/README.md) | [10.5281/zenodo.25441265](https://doi.org/10.5281/zenodo.25441265) | [`obtm52-v1.0`](https://github.com/rawcache/gn4x4/releases/tag/obtm52-v1.0) |
+| **BT** (block turns) | **50** | Author-reported proof (cites only PO-9) | [Revised PDF](bt/bt50/paper/bt50_paper.pdf) | [`bt/bt50/`](bt/bt50/README.md) | [10.5281/zenodo.25182569](https://doi.org/10.5281/zenodo.25182569) | [`bt50-v1.0`](https://github.com/rawcache/gn4x4/releases/tag/bt50-v1.0) |
+
+---
+
+## OBTM ≤ 52 (Conditional Upper Bound)
+
+[**Read the paper (PDF)**](obtm/obtm52/paper/obtm52_paper.pdf) · [**Accessible explainer (PDF)**](obtm/obtm52/paper/explainer/obtm52_explainer.pdf) · [Manuscript source](obtm/obtm52/paper/obtm52_paper.tex) · [Verification guide](obtm/obtm52/README.md) · [Zenodo archive](https://doi.org/10.5281/zenodo.25441265)
+
+**Research status** · `GLOBAL_LITERATURE_CONDITIONAL`.
+
+Every position of the 4×4×4 cube can be solved in **at most 52 outer block turns**, conditional on two class-transport statements not proved here, Byun’s Lemma 2 (`PO-13d`, reported) and its extension to non-shortest phase-1 words (`PO-15b`, argued), plus the cited 3×3×3 diameter-20 theorem of Rokicki et al. (`PO-9`). No OBTM junction lemma is used.
+
+The four-stage budget is
+
+$$
+\max(17+15, 16+16) + 20 = 52
+$$
+
+Every one of the 6,902,491,710 phase-1 symmetry classes closes at stage-1+2 length at most 17, ending outside the stage-3 depth-16 set $B_{16}$ (119,610,148 cells / 1,909,413,996 raw states) whenever the length is 17.
+
+### Quick verification
+
+Run on macOS or Linux. Estimated runtime is approximately two minutes.
+
+```bash
+cd obtm/obtm52
+bash verify_obtm52_quick.sh
+```
+
+---
+
+## BT ≤ 50 (Block Turn Upper Bound)
 
 [**Read the revised paper (PDF)**](bt/bt50/paper/bt50_paper.pdf) · [Original preprint (Zenodo)](https://zenodo.org/records/25182569) · [Revised manuscript source](bt/bt50/paper/bt50_paper.tex) · [Verification guide](bt/bt50/README.md) · [Computational artifacts](https://github.com/rawcache/gn4x4/releases/tag/bt50-v1.0)
 

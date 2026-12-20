@@ -1,0 +1,158 @@
+{
+ "cubes": 500,
+ "proper": 250,
+ "improper": 250,
+ "certificate_word_found": 500,
+ "phase1_end_is_literal_target": 500,
+ "end_equals_transported_target": 500,
+ "tracked_cut_in_Good6": 500,
+ "stage2_word_found": 500,
+ "E3_reached": 500,
+ "max_total_moves": 16,
+ "phase1_len": [
+  10
+ ],
+ "stage2_len_hist": {
+  "6": 493,
+  "5": 7
+ },
+ "E3_fixed_frame": 258,
+ "mutations": {
+  "mutated": 10,
+  "rejected": 10
+ },
+ "failures": [],
+ "samples": [
+  {
+   "id": 918345161,
+   "k": 0,
+   "proper": 1,
+   "phase1_bt_moves": [
+    23,
+    12,
+    36,
+    3,
+    49,
+    31,
+    0,
+    53,
+    24,
+    12
+   ],
+   "finish_frame_k": 35,
+   "stage2": [
+    "F[3]2",
+    "R",
+    "F'",
+    "U[2]2",
+    "B",
+    "R"
+   ]
+  },
+  {
+   "id": 4451002929,
+   "k": 15,
+   "proper": 0,
+   "phase1_bt_moves": [
+    48,
+    5,
+    48,
+    12,
+    35,
+    44,
+    18,
+    11,
+    23,
+    14
+   ],
+   "finish_frame_k": 0,
+   "stage2": [
+    "Fw2",
+    "R2",
+    "U'",
+    "L'",
+    "U[2]2",
+    "R"
+   ]
+  },
+  {
+   "id": 4678678459,
+   "k": 6,
+   "proper": 1,
+   "phase1_bt_moves": [
+    25,
+    53,
+    32,
+    49,
+    24,
+    50,
+    11,
+    26,
+    43,
+    26
+   ],
+   "finish_frame_k": 22,
+   "stage2": [
+    "F2",
+    "R[2]3",
+    "D'",
+    "L",
+    "D",
+    "R[3]1"
+   ]
+  },
+  {
+   "id": 5555607051,
+   "k": 30,
+   "proper": 0,
+   "phase1_bt_moves": [
+    24,
+    10,
+    49,
+    19,
+    48,
+    1,
+    21,
+    5,
+    29,
+    3
+   ],
+   "finish_frame_k": 35,
+   "stage2": [
+    "L2",
+    "U",
+    "Fw2",
+    "Rw2",
+    "F'",
+    "L"
+   ]
+  },
+  {
+   "id": 3067058813,
+   "k": 3,
+   "proper": 1,
+   "phase1_bt_moves": [
+    1,
+    39,
+    12,
+    22,
+    33,
+    14,
+    27,
+    49,
+    42,
+    30
+   ],
+   "finish_frame_k": 35,
+   "stage2": [
+    "D",
+    "R",
+    "Rw2",
+    "D",
+    "Fw2",
+    "R"
+   ]
+  }
+ ],
+ "status": "PASS"
+}

@@ -1,0 +1,2275 @@
+{
+ "experiment": "E021-A pull-back word families at OBTM phase-1 depth 1 and 2",
+ "evidence_label": "LOCAL_CERTIFIED (exact enumeration, all 36^L prefix words, L <= 3)",
+ "definitions": {
+  "U1_7": "1+6 u 2+5",
+  "U1_8": "1+7 u 2+6 u 3+5",
+  "U2_7": "2+5 u 3+4",
+  "U2_8": "2+6 u 3+5",
+  "U7S6": "U^(7) u inherited 2+SafeGood_6 (E020, certified at 2+6 = 8 moves)",
+  "k_eff": "distinct word actions after E020 twin merging (choose, K=16) with caps SCAP=WCAP=4"
+ },
+ "run_checks": {
+  "tool": "p2_depth_words",
+  "engine": "src/e015/obtm52_u5_bench.cpp before main() (included verbatim)",
+  "obtm_moves": 36,
+  "LM_equal_move_edges": "36/36",
+  "sym_centre_equal_r54": "48/48",
+  "sym_wing_even": "48/48",
+  "obtm_nib_histogram_equal_published": "13/13",
+  "depth1_classes": 9,
+  "depth2_classes": 41,
+  "good_tables": {
+   "0": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "1": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "2": [
+    28,
+    2,
+    4,
+    2,
+    4,
+    2
+   ],
+   "3": [
+    246,
+    72,
+    100,
+    78,
+    100,
+    72
+   ],
+   "4": [
+    1194,
+    716,
+    912,
+    914,
+    912,
+    716
+   ],
+   "5": [
+    6576,
+    5126,
+    5600,
+    8614,
+    5600,
+    5126
+   ],
+   "6": [
+    43086,
+    43792,
+    40514,
+    79546,
+    40514,
+    43792
+   ],
+   "7": [
+    205462,
+    282541,
+    242344,
+    440466,
+    242344,
+    282541
+   ]
+  },
+  "move_squares_g3": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+  "target_covariance_g3": "864/864",
+  "move_squares_g4": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+  "target_covariance_g4": "864/864",
+  "move_squares_g5": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+  "target_covariance_g5": "864/864",
+  "move_squares_g6": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+  "target_covariance_g6": "864/864",
+  "move_squares_g7": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+  "target_covariance_g7": "864/864",
+  "safegood6_sizes": [
+   20050,
+   17200,
+   16858,
+   30458,
+   16858,
+   17200
+  ],
+  "move_squares_g66": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+  "target_covariance_g66": "864/864",
+  "stabilizer_invariance": {
+   "checks": 90,
+   "failures": 0
+  },
+  "selftest_transport": {
+   "cases": 40,
+   "families_compared": 80,
+   "mismatches": 0
+  },
+  "wall_s": 23.4405,
+  "status": "PASS"
+ },
+ "classes": [
+  {
+   "tag": "d1_z0",
+   "depth": 1,
+   "dense_id": 12,
+   "parity": 0,
+   "stabilizer": 1,
+   "U7": 165452,
+   "U7S6": 332688,
+   "U8": 683943,
+   "U8_minus_U7": 518491,
+   "residual_U7": 1186626,
+   "residual_U8": 668135,
+   "prefix_words_by_L": [
+    4,
+    144,
+    4400
+   ],
+   "signatures_by_L": [
+    4,
+    128,
+    2784
+   ],
+   "sig_multiplicity": {
+    "min": 1,
+    "median": 6,
+    "p90": 23,
+    "max": 260
+   },
+   "k_eff_hist": {},
+   "k_eff_masks": 0,
+   "k_eff_source": "not scanned (class closed by inheritance)",
+   "k_eff_files": []
+  },
+  {
+   "tag": "d1_z1",
+   "depth": 1,
+   "dense_id": 16,
+   "parity": 0,
+   "stabilizer": 4,
+   "U7": 256386,
+   "U7S6": 500436,
+   "U8": 903916,
+   "U8_minus_U7": 647530,
+   "residual_U7": 1095692,
+   "residual_U8": 448162,
+   "prefix_words_by_L": [
+    4,
+    160,
+    5312
+   ],
+   "signatures_by_L": [
+    4,
+    144,
+    3464
+   ],
+   "sig_multiplicity": {
+    "min": 1,
+    "median": 10,
+    "p90": 35,
+    "max": 280
+   },
+   "k_eff_hist": {},
+   "k_eff_masks": 0,
+   "k_eff_source": "not scanned (class closed by inheritance)",
+   "k_eff_files": []
+  },
+  {
+   "tag": "d1_z2",
+   "depth": 1,
+   "dense_id": 27295,
+   "parity": 1,
+   "stabilizer": 4,
+   "U7": 65834,
+   "U7S6": 155856,
+   "U8": 289584,
+   "U8_minus_U7": 223750,
+   "residual_U7": 1286244,
+   "residual_U8": 1062494,
+   "prefix_words_by_L": [
+    4,
+    128,
+    3600
+   ],
+   "signatures_by_L": [
+    4,
+    96,
+    1740
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 12,
+    "p90": 38,
+    "max": 276
+   },
+   "k_eff_hist": {
+    "1": 14608,
+    "2": 40104,
+    "3": 13579,
+    "4": 33135,
+    "5": 8778,
+    "6": 16676,
+    "7": 2295,
+    "8": 4553
+   },
+   "k_eff_masks": 133728,
+   "k_eff_source": "closure scan batches",
+   "k_eff_files": [
+    "artifacts/E021/b/d1_z2_000_prep.json",
+    "artifacts/E021/b/d1_z2_001_prep.json",
+    "artifacts/E021/b/d1_z2_002_prep.json",
+    "artifacts/E021/b/d1_z2_003_prep.json",
+    "artifacts/E021/b/d1_z2_004_prep.json",
+    "artifacts/E021/b/d1_z2_005_prep.json",
+    "artifacts/E021/b/d1_z2_006_prep.json"
+   ]
+  },
+  {
+   "tag": "d1_z3",
+   "depth": 1,
+   "dense_id": 27307,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 66648,
+   "U7S6": 153475,
+   "U8": 379933,
+   "U8_minus_U7": 313285,
+   "residual_U7": 1285430,
+   "residual_U8": 972145,
+   "prefix_words_by_L": [
+    4,
+    96,
+    2528
+   ],
+   "signatures_by_L": [
+    4,
+    80,
+    1260
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 10,
+    "p90": 26,
+    "max": 272
+   },
+   "k_eff_hist": {
+    "1": 8823,
+    "2": 34773,
+    "3": 21246,
+    "4": 38791,
+    "5": 16805,
+    "6": 22880,
+    "7": 6730,
+    "8": 9952
+   },
+   "k_eff_masks": 160000,
+   "k_eff_source": "closure scan batches",
+   "k_eff_files": [
+    "artifacts/E021/b/d1_z3_000_prep.json",
+    "artifacts/E021/b/d1_z3_001_prep.json",
+    "artifacts/E021/b/d1_z3_002_prep.json",
+    "artifacts/E021/b/d1_z3_003_prep.json",
+    "artifacts/E021/b/d1_z3_004_prep.json",
+    "artifacts/E021/b/d1_z3_005_prep.json",
+    "artifacts/E021/b/d1_z3_006_prep.json",
+    "artifacts/E021/b/d1_z3_007_prep.json"
+   ]
+  },
+  {
+   "tag": "d1_z4",
+   "depth": 1,
+   "dense_id": 27311,
+   "parity": 1,
+   "stabilizer": 4,
+   "U7": 126210,
+   "U7S6": 284334,
+   "U8": 601300,
+   "U8_minus_U7": 475090,
+   "residual_U7": 1225868,
+   "residual_U8": 750778,
+   "prefix_words_by_L": [
+    4,
+    96,
+    2512
+   ],
+   "signatures_by_L": [
+    4,
+    80,
+    1244
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 10,
+    "p90": 26,
+    "max": 288
+   },
+   "k_eff_hist": {},
+   "k_eff_masks": 0,
+   "k_eff_source": "not scanned (class closed by inheritance)",
+   "k_eff_files": []
+  },
+  {
+   "tag": "d1_z5",
+   "depth": 1,
+   "dense_id": 362340839,
+   "parity": 1,
+   "stabilizer": 4,
+   "U7": 69916,
+   "U7S6": 159742,
+   "U8": 406120,
+   "U8_minus_U7": 336204,
+   "residual_U7": 1282162,
+   "residual_U8": 945958,
+   "prefix_words_by_L": [
+    4,
+    112,
+    2896
+   ],
+   "signatures_by_L": [
+    4,
+    80,
+    1244
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 10,
+    "p90": 26,
+    "max": 232
+   },
+   "k_eff_hist": {
+    "1": 9160,
+    "2": 37294,
+    "3": 15758,
+    "4": 43844,
+    "5": 14478,
+    "6": 20308,
+    "7": 7477,
+    "8": 11681
+   },
+   "k_eff_masks": 160000,
+   "k_eff_source": "closure scan batches",
+   "k_eff_files": [
+    "artifacts/E021/b/d1_z5_000_prep.json",
+    "artifacts/E021/b/d1_z5_001_prep.json",
+    "artifacts/E021/b/d1_z5_002_prep.json",
+    "artifacts/E021/b/d1_z5_003_prep.json",
+    "artifacts/E021/b/d1_z5_004_prep.json",
+    "artifacts/E021/b/d1_z5_005_prep.json",
+    "artifacts/E021/b/d1_z5_006_prep.json",
+    "artifacts/E021/b/d1_z5_007_prep.json"
+   ]
+  },
+  {
+   "tag": "d1_z6",
+   "depth": 1,
+   "dense_id": 362340847,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 65852,
+   "U7S6": 150497,
+   "U8": 325199,
+   "U8_minus_U7": 259347,
+   "residual_U7": 1286226,
+   "residual_U8": 1026879,
+   "prefix_words_by_L": [
+    4,
+    120,
+    3264
+   ],
+   "signatures_by_L": [
+    4,
+    88,
+    1508
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 10,
+    "p90": 32,
+    "max": 232
+   },
+   "k_eff_hist": {
+    "1": 18952,
+    "2": 52753,
+    "3": 17840,
+    "4": 50356,
+    "5": 11029,
+    "6": 15255,
+    "7": 2808,
+    "8": 5709
+   },
+   "k_eff_masks": 174702,
+   "k_eff_source": "closure scan batches",
+   "k_eff_files": [
+    "artifacts/E021/b/d1_z6_000_prep.json",
+    "artifacts/E021/b/d1_z6_001_prep.json",
+    "artifacts/E021/b/d1_z6_002_prep.json",
+    "artifacts/E021/b/d1_z6_003_prep.json",
+    "artifacts/E021/b/d1_z6_004_prep.json",
+    "artifacts/E021/b/d1_z6_005_prep.json",
+    "artifacts/E021/b/d1_z6_006_prep.json",
+    "artifacts/E021/b/d1_z6_007_prep.json",
+    "artifacts/E021/b/d1_z6_008_prep.json"
+   ]
+  },
+  {
+   "tag": "d1_z7",
+   "depth": 1,
+   "dense_id": 362340857,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 103930,
+   "U7S6": 233104,
+   "U8": 532522,
+   "U8_minus_U7": 428592,
+   "residual_U7": 1248148,
+   "residual_U8": 819556,
+   "prefix_words_by_L": [
+    4,
+    112,
+    2896
+   ],
+   "signatures_by_L": [
+    4,
+    80,
+    1244
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 8,
+    "p90": 26,
+    "max": 260
+   },
+   "k_eff_hist": {},
+   "k_eff_masks": 0,
+   "k_eff_source": "not scanned (class closed by inheritance)",
+   "k_eff_files": []
+  },
+  {
+   "tag": "d1_z8",
+   "depth": 1,
+   "dense_id": 362340861,
+   "parity": 1,
+   "stabilizer": 4,
+   "U7": 64742,
+   "U7S6": 140811,
+   "U8": 356345,
+   "U8_minus_U7": 291603,
+   "residual_U7": 1287336,
+   "residual_U8": 995733,
+   "prefix_words_by_L": [
+    4,
+    112,
+    2928
+   ],
+   "signatures_by_L": [
+    4,
+    80,
+    1276
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 8,
+    "p90": 28,
+    "max": 232
+   },
+   "k_eff_hist": {
+    "1": 14801,
+    "2": 37240,
+    "3": 22534,
+    "4": 36004,
+    "5": 16993,
+    "6": 20207,
+    "7": 5010,
+    "8": 7211
+   },
+   "k_eff_masks": 160000,
+   "k_eff_source": "closure scan batches",
+   "k_eff_files": [
+    "artifacts/E021/b/d1_z8_000_prep.json",
+    "artifacts/E021/b/d1_z8_001_prep.json",
+    "artifacts/E021/b/d1_z8_002_prep.json",
+    "artifacts/E021/b/d1_z8_003_prep.json",
+    "artifacts/E021/b/d1_z8_004_prep.json",
+    "artifacts/E021/b/d1_z8_005_prep.json",
+    "artifacts/E021/b/d1_z8_006_prep.json",
+    "artifacts/E021/b/d1_z8_007_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z0",
+   "depth": 2,
+   "dense_id": 4,
+   "parity": 0,
+   "stabilizer": 1,
+   "U7": 27466,
+   "U7S6": 50840,
+   "U8": 192965,
+   "U8_minus_U7": 165499,
+   "residual_U7": 1324612,
+   "residual_U8": 1159113,
+   "prefix_words_by_L": [
+    0,
+    8,
+    464
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    352
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 16,
+    "max": 136
+   },
+   "k_eff_hist": {
+    "2": 57,
+    "3": 3,
+    "4": 76,
+    "5": 11,
+    "6": 25,
+    "7": 3,
+    "8": 25
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z0_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z1",
+   "depth": 2,
+   "dense_id": 26963,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 12044,
+   "U7S6": 31946,
+   "U8": 82522,
+   "U8_minus_U7": 70478,
+   "residual_U7": 1340034,
+   "residual_U8": 1269556,
+   "prefix_words_by_L": [
+    0,
+    4,
+    160
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    120
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 12,
+    "max": 52
+   },
+   "k_eff_hist": {
+    "1": 31,
+    "2": 77,
+    "3": 18,
+    "4": 54,
+    "5": 4,
+    "6": 12,
+    "7": 1,
+    "8": 3
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z1_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z2",
+   "depth": 2,
+   "dense_id": 26977,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 9293,
+   "U7S6": 26573,
+   "U8": 74383,
+   "U8_minus_U7": 65090,
+   "residual_U7": 1342785,
+   "residual_U8": 1277695,
+   "prefix_words_by_L": [
+    0,
+    4,
+    112
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    88
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 60
+   },
+   "k_eff_hist": {
+    "1": 32,
+    "2": 82,
+    "3": 24,
+    "4": 46,
+    "5": 7,
+    "6": 7,
+    "7": 2
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z2_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z3",
+   "depth": 2,
+   "dense_id": 26985,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 15310,
+   "U7S6": 48654,
+   "U8": 136046,
+   "U8_minus_U7": 120736,
+   "residual_U7": 1336768,
+   "residual_U8": 1216032,
+   "prefix_words_by_L": [
+    0,
+    4,
+    112
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    88
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 8,
+    "max": 60
+   },
+   "k_eff_hist": {
+    "1": 24,
+    "2": 76,
+    "3": 24,
+    "4": 64,
+    "6": 9,
+    "7": 3
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z3_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z4",
+   "depth": 2,
+   "dense_id": 27249,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 17223,
+   "U7S6": 36751,
+   "U8": 98695,
+   "U8_minus_U7": 81472,
+   "residual_U7": 1334855,
+   "residual_U8": 1253383,
+   "prefix_words_by_L": [
+    0,
+    4,
+    160
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    120
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 12,
+    "max": 52
+   },
+   "k_eff_hist": {
+    "1": 40,
+    "2": 71,
+    "3": 11,
+    "4": 48,
+    "5": 7,
+    "6": 17,
+    "7": 2,
+    "8": 4
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z4_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z5",
+   "depth": 2,
+   "dense_id": 27269,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 10511,
+   "U7S6": 27630,
+   "U8": 77194,
+   "U8_minus_U7": 66683,
+   "residual_U7": 1341567,
+   "residual_U8": 1274884,
+   "prefix_words_by_L": [
+    0,
+    4,
+    112
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    88
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 52
+   },
+   "k_eff_hist": {
+    "1": 22,
+    "2": 56,
+    "3": 22,
+    "4": 71,
+    "5": 8,
+    "6": 16,
+    "7": 1,
+    "8": 4
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z5_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z6",
+   "depth": 2,
+   "dense_id": 27271,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 10505,
+   "U7S6": 27618,
+   "U8": 77106,
+   "U8_minus_U7": 66601,
+   "residual_U7": 1341573,
+   "residual_U8": 1274972,
+   "prefix_words_by_L": [
+    0,
+    4,
+    112
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    88
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 52
+   },
+   "k_eff_hist": {
+    "1": 18,
+    "2": 75,
+    "3": 23,
+    "4": 59,
+    "5": 8,
+    "6": 10,
+    "7": 2,
+    "8": 5
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z6_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z7",
+   "depth": 2,
+   "dense_id": 27281,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 16728,
+   "U7S6": 50088,
+   "U8": 143224,
+   "U8_minus_U7": 126496,
+   "residual_U7": 1335350,
+   "residual_U8": 1208854,
+   "prefix_words_by_L": [
+    0,
+    4,
+    112
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    88
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 8,
+    "max": 52
+   },
+   "k_eff_hist": {
+    "1": 27,
+    "2": 68,
+    "3": 16,
+    "4": 73,
+    "5": 2,
+    "6": 10,
+    "7": 1,
+    "8": 3
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z7_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z8",
+   "depth": 2,
+   "dense_id": 27303,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 29538,
+   "U7S6": 63684,
+   "U8": 213428,
+   "U8_minus_U7": 183890,
+   "residual_U7": 1322540,
+   "residual_U8": 1138650,
+   "prefix_words_by_L": [
+    0,
+    32,
+    1088
+   ],
+   "signatures_by_L": [
+    0,
+    16,
+    496
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 18,
+    "max": 272
+   },
+   "k_eff_hist": {
+    "1": 14,
+    "2": 60,
+    "3": 23,
+    "4": 52,
+    "5": 6,
+    "6": 30,
+    "7": 4,
+    "8": 11
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z8_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z9",
+   "depth": 2,
+   "dense_id": 27309,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 29538,
+   "U7S6": 63684,
+   "U8": 213428,
+   "U8_minus_U7": 183890,
+   "residual_U7": 1322540,
+   "residual_U8": 1138650,
+   "prefix_words_by_L": [
+    0,
+    32,
+    1088
+   ],
+   "signatures_by_L": [
+    0,
+    16,
+    496
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 18,
+    "max": 272
+   },
+   "k_eff_hist": {
+    "1": 11,
+    "2": 59,
+    "3": 13,
+    "4": 59,
+    "5": 6,
+    "6": 27,
+    "7": 8,
+    "8": 17
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z9_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z10",
+   "depth": 2,
+   "dense_id": 27313,
+   "parity": 1,
+   "stabilizer": 4,
+   "U7": 40470,
+   "U7S6": 104098,
+   "U8": 349002,
+   "U8_minus_U7": 308532,
+   "residual_U7": 1311608,
+   "residual_U8": 1003076,
+   "prefix_words_by_L": [
+    0,
+    32,
+    1152
+   ],
+   "signatures_by_L": [
+    0,
+    16,
+    560
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 22,
+    "max": 336
+   },
+   "k_eff_hist": {
+    "1": 11,
+    "2": 36,
+    "3": 28,
+    "4": 66,
+    "5": 5,
+    "6": 26,
+    "7": 6,
+    "8": 22
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z10_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z11",
+   "depth": 2,
+   "dense_id": 29471,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 10488,
+   "U7S6": 27494,
+   "U8": 76270,
+   "U8_minus_U7": 65782,
+   "residual_U7": 1341590,
+   "residual_U8": 1275808,
+   "prefix_words_by_L": [
+    0,
+    8,
+    256
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    184
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 20,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "2": 1,
+    "3": 76,
+    "4": 10,
+    "5": 1,
+    "6": 98,
+    "7": 3,
+    "8": 11
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z11_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z12",
+   "depth": 2,
+   "dense_id": 29485,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 17336,
+   "U7S6": 49848,
+   "U8": 151150,
+   "U8_minus_U7": 133814,
+   "residual_U7": 1334742,
+   "residual_U8": 1200928,
+   "prefix_words_by_L": [
+    0,
+    8,
+    272
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    200
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 16,
+    "max": 116
+   },
+   "k_eff_hist": {
+    "2": 1,
+    "3": 83,
+    "4": 9,
+    "5": 1,
+    "6": 92,
+    "7": 4,
+    "8": 10
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z12_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z13",
+   "depth": 2,
+   "dense_id": 29493,
+   "parity": 1,
+   "stabilizer": 4,
+   "U7": 12632,
+   "U7S6": 32546,
+   "U8": 76086,
+   "U8_minus_U7": 63454,
+   "residual_U7": 1339446,
+   "residual_U8": 1275992,
+   "prefix_words_by_L": [
+    0,
+    8,
+    320
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    216
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 10,
+    "p90": 24,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "2": 2,
+    "3": 71,
+    "4": 26,
+    "6": 71,
+    "7": 5,
+    "8": 25
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z13_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z14",
+   "depth": 2,
+   "dense_id": 349689013,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 12771,
+   "U7S6": 30480,
+   "U8": 98049,
+   "U8_minus_U7": 85278,
+   "residual_U7": 1339307,
+   "residual_U8": 1254029,
+   "prefix_words_by_L": [
+    0,
+    4,
+    144
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    104
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 50
+   },
+   "k_eff_hist": {
+    "1": 7,
+    "2": 65,
+    "3": 16,
+    "4": 85,
+    "5": 1,
+    "6": 11,
+    "7": 3,
+    "8": 12
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z14_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z15",
+   "depth": 2,
+   "dense_id": 349689031,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 16674,
+   "U7S6": 35174,
+   "U8": 98527,
+   "U8_minus_U7": 81853,
+   "residual_U7": 1335404,
+   "residual_U8": 1253551,
+   "prefix_words_by_L": [
+    0,
+    4,
+    152
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    112
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 50
+   },
+   "k_eff_hist": {
+    "1": 2,
+    "2": 87,
+    "3": 5,
+    "4": 89,
+    "5": 4,
+    "6": 10,
+    "8": 3
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z15_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z16",
+   "depth": 2,
+   "dense_id": 349689041,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 16652,
+   "U7S6": 35119,
+   "U8": 98314,
+   "U8_minus_U7": 81662,
+   "residual_U7": 1335426,
+   "residual_U8": 1253764,
+   "prefix_words_by_L": [
+    0,
+    4,
+    152
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    112
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 50
+   },
+   "k_eff_hist": {
+    "1": 6,
+    "2": 76,
+    "3": 8,
+    "4": 81,
+    "6": 11,
+    "7": 5,
+    "8": 13
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z16_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z17",
+   "depth": 2,
+   "dense_id": 349689053,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 15199,
+   "U7S6": 31935,
+   "U8": 96868,
+   "U8_minus_U7": 81669,
+   "residual_U7": 1336879,
+   "residual_U8": 1255210,
+   "prefix_words_by_L": [
+    0,
+    4,
+    144
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    104
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 50
+   },
+   "k_eff_hist": {
+    "1": 17,
+    "2": 68,
+    "3": 12,
+    "4": 73,
+    "5": 1,
+    "6": 7,
+    "7": 3,
+    "8": 19
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z17_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z18",
+   "depth": 2,
+   "dense_id": 349689067,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 17626,
+   "U7S6": 45361,
+   "U8": 144891,
+   "U8_minus_U7": 127265,
+   "residual_U7": 1334452,
+   "residual_U8": 1207187,
+   "prefix_words_by_L": [
+    0,
+    4,
+    144
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    104
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 8,
+    "max": 56
+   },
+   "k_eff_hist": {
+    "1": 6,
+    "2": 73,
+    "3": 6,
+    "4": 95,
+    "5": 5,
+    "6": 3,
+    "7": 2,
+    "8": 10
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z18_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z19",
+   "depth": 2,
+   "dense_id": 349689069,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 17560,
+   "U7S6": 45297,
+   "U8": 144655,
+   "U8_minus_U7": 127095,
+   "residual_U7": 1334518,
+   "residual_U8": 1207423,
+   "prefix_words_by_L": [
+    0,
+    4,
+    144
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    104
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 8,
+    "max": 56
+   },
+   "k_eff_hist": {
+    "1": 21,
+    "2": 98,
+    "3": 13,
+    "4": 48,
+    "5": 3,
+    "6": 6,
+    "7": 4,
+    "8": 7
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z19_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z20",
+   "depth": 2,
+   "dense_id": 361768399,
+   "parity": 1,
+   "stabilizer": 4,
+   "U7": 13814,
+   "U7S6": 30128,
+   "U8": 100462,
+   "U8_minus_U7": 86648,
+   "residual_U7": 1338264,
+   "residual_U8": 1251616,
+   "prefix_words_by_L": [
+    0,
+    8,
+    336
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    232
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 18,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "3": 81,
+    "4": 7,
+    "6": 91,
+    "7": 2,
+    "8": 19
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z20_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z21",
+   "depth": 2,
+   "dense_id": 361768415,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 15712,
+   "U7S6": 30746,
+   "U8": 91540,
+   "U8_minus_U7": 75828,
+   "residual_U7": 1336366,
+   "residual_U8": 1260538,
+   "prefix_words_by_L": [
+    0,
+    8,
+    336
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    232
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 20,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "3": 82,
+    "4": 7,
+    "6": 81,
+    "7": 6,
+    "8": 24
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z21_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z22",
+   "depth": 2,
+   "dense_id": 361768419,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 18410,
+   "U7S6": 44772,
+   "U8": 143527,
+   "U8_minus_U7": 125117,
+   "residual_U7": 1333668,
+   "residual_U8": 1208551,
+   "prefix_words_by_L": [
+    0,
+    8,
+    320
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    216
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 16,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "3": 82,
+    "4": 6,
+    "6": 94,
+    "7": 4,
+    "8": 14
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z22_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z23",
+   "depth": 2,
+   "dense_id": 361768425,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 16882,
+   "U7S6": 34172,
+   "U8": 98234,
+   "U8_minus_U7": 81352,
+   "residual_U7": 1335196,
+   "residual_U8": 1253844,
+   "prefix_words_by_L": [
+    0,
+    8,
+    336
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    232
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 20,
+    "max": 120
+   },
+   "k_eff_hist": {
+    "3": 80,
+    "4": 15,
+    "6": 73,
+    "7": 7,
+    "8": 25
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z23_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z24",
+   "depth": 2,
+   "dense_id": 361999003,
+   "parity": 1,
+   "stabilizer": 2,
+   "U7": 8833,
+   "U7S6": 26540,
+   "U8": 82776,
+   "U8_minus_U7": 73943,
+   "residual_U7": 1343245,
+   "residual_U8": 1269302,
+   "prefix_words_by_L": [
+    0,
+    4,
+    144
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    104
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 56
+   },
+   "k_eff_hist": {
+    "1": 31,
+    "2": 72,
+    "3": 28,
+    "4": 48,
+    "5": 5,
+    "6": 10,
+    "8": 6
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z24_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z25",
+   "depth": 2,
+   "dense_id": 361999013,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 11579,
+   "U7S6": 29983,
+   "U8": 76876,
+   "U8_minus_U7": 65297,
+   "residual_U7": 1340499,
+   "residual_U8": 1275202,
+   "prefix_words_by_L": [
+    0,
+    4,
+    152
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    112
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 12,
+    "max": 52
+   },
+   "k_eff_hist": {
+    "1": 36,
+    "2": 66,
+    "3": 12,
+    "4": 69,
+    "5": 4,
+    "6": 7,
+    "8": 6
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z25_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z26",
+   "depth": 2,
+   "dense_id": 361999035,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 11024,
+   "U7S6": 27550,
+   "U8": 78923,
+   "U8_minus_U7": 67899,
+   "residual_U7": 1341054,
+   "residual_U8": 1273155,
+   "prefix_words_by_L": [
+    0,
+    4,
+    144
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    104
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 52
+   },
+   "k_eff_hist": {
+    "1": 28,
+    "2": 95,
+    "3": 14,
+    "4": 47,
+    "5": 2,
+    "6": 12,
+    "7": 1,
+    "8": 1
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z26_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z27",
+   "depth": 2,
+   "dense_id": 361999043,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 13682,
+   "U7S6": 41360,
+   "U8": 126403,
+   "U8_minus_U7": 112721,
+   "residual_U7": 1338396,
+   "residual_U8": 1225675,
+   "prefix_words_by_L": [
+    0,
+    4,
+    144
+   ],
+   "signatures_by_L": [
+    0,
+    4,
+    104
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 8,
+    "max": 58
+   },
+   "k_eff_hist": {
+    "1": 41,
+    "2": 73,
+    "3": 36,
+    "4": 40,
+    "5": 2,
+    "6": 6,
+    "7": 1,
+    "8": 1
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z27_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z28",
+   "depth": 2,
+   "dense_id": 362340841,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 18356,
+   "U7S6": 42790,
+   "U8": 140388,
+   "U8_minus_U7": 122032,
+   "residual_U7": 1333722,
+   "residual_U8": 1211690,
+   "prefix_words_by_L": [
+    0,
+    8,
+    368
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    264
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 16,
+    "max": 136
+   },
+   "k_eff_hist": {
+    "1": 8,
+    "2": 60,
+    "3": 13,
+    "4": 75,
+    "5": 15,
+    "6": 13,
+    "7": 5,
+    "8": 11
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z28_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z29",
+   "depth": 2,
+   "dense_id": 362340845,
+   "parity": 1,
+   "stabilizer": 1,
+   "U7": 18356,
+   "U7S6": 42790,
+   "U8": 140388,
+   "U8_minus_U7": 122032,
+   "residual_U7": 1333722,
+   "residual_U8": 1211690,
+   "prefix_words_by_L": [
+    0,
+    8,
+    368
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    264
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 16,
+    "max": 136
+   },
+   "k_eff_hist": {
+    "1": 21,
+    "2": 68,
+    "3": 19,
+    "4": 50,
+    "5": 9,
+    "6": 17,
+    "7": 2,
+    "8": 14
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z29_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z30",
+   "depth": 2,
+   "dense_id": 362340859,
+   "parity": 1,
+   "stabilizer": 4,
+   "U7": 42620,
+   "U7S6": 116562,
+   "U8": 360400,
+   "U8_minus_U7": 317780,
+   "residual_U7": 1309458,
+   "residual_U8": 991678,
+   "prefix_words_by_L": [
+    0,
+    16,
+    768
+   ],
+   "signatures_by_L": [
+    0,
+    16,
+    560
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 20,
+    "max": 336
+   },
+   "k_eff_hist": {
+    "1": 14,
+    "2": 54,
+    "3": 24,
+    "4": 58,
+    "5": 13,
+    "6": 23,
+    "7": 4,
+    "8": 10
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z30_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z31",
+   "depth": 2,
+   "dense_id": 362399294,
+   "parity": 0,
+   "stabilizer": 1,
+   "U7": 8450,
+   "U7S6": 25832,
+   "U8": 66648,
+   "U8_minus_U7": 58198,
+   "residual_U7": 1343628,
+   "residual_U8": 1285430,
+   "prefix_words_by_L": [
+    0,
+    8,
+    224
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    152
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 20,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "1": 1,
+    "2": 40,
+    "4": 104,
+    "6": 4,
+    "7": 1,
+    "8": 50
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z31_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z32",
+   "depth": 2,
+   "dense_id": 362399300,
+   "parity": 0,
+   "stabilizer": 1,
+   "U7": 8450,
+   "U7S6": 25832,
+   "U8": 66648,
+   "U8_minus_U7": 58198,
+   "residual_U7": 1343628,
+   "residual_U8": 1285430,
+   "prefix_words_by_L": [
+    0,
+    8,
+    224
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    152
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 20,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "2": 47,
+    "3": 1,
+    "4": 98,
+    "5": 1,
+    "6": 23,
+    "7": 1,
+    "8": 29
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z32_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z33",
+   "depth": 2,
+   "dense_id": 362399302,
+   "parity": 0,
+   "stabilizer": 2,
+   "U7": 10208,
+   "U7S6": 30754,
+   "U8": 65834,
+   "U8_minus_U7": 55626,
+   "residual_U7": 1341870,
+   "residual_U8": 1286244,
+   "prefix_words_by_L": [
+    0,
+    8,
+    288
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    184
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 12,
+    "p90": 24,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "2": 47,
+    "3": 1,
+    "4": 91,
+    "6": 7,
+    "7": 1,
+    "8": 53
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z33_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z34",
+   "depth": 2,
+   "dense_id": 362399318,
+   "parity": 0,
+   "stabilizer": 2,
+   "U7": 14274,
+   "U7S6": 48090,
+   "U8": 126210,
+   "U8_minus_U7": 111936,
+   "residual_U7": 1337804,
+   "residual_U8": 1225868,
+   "prefix_words_by_L": [
+    0,
+    8,
+    224
+   ],
+   "signatures_by_L": [
+    0,
+    8,
+    152
+   ],
+   "sig_multiplicity": {
+    "min": 4,
+    "median": 8,
+    "p90": 16,
+    "max": 104
+   },
+   "k_eff_hist": {
+    "2": 64,
+    "3": 2,
+    "4": 83,
+    "6": 23,
+    "7": 2,
+    "8": 26
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z34_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z35",
+   "depth": 2,
+   "dense_id": 6535130020,
+   "parity": 0,
+   "stabilizer": 2,
+   "U7": 8006,
+   "U7S6": 26084,
+   "U8": 69916,
+   "U8_minus_U7": 61910,
+   "residual_U7": 1344072,
+   "residual_U8": 1282162,
+   "prefix_words_by_L": [
+    0,
+    8,
+    256
+   ],
+   "signatures_by_L": [
+    0,
+    5,
+    103
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 12,
+    "max": 65
+   },
+   "k_eff_hist": {
+    "1": 22,
+    "2": 76,
+    "3": 28,
+    "4": 38,
+    "5": 17,
+    "6": 16,
+    "8": 3
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z35_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z36",
+   "depth": 2,
+   "dense_id": 6535130042,
+   "parity": 0,
+   "stabilizer": 1,
+   "U7": 11690,
+   "U7S6": 40082,
+   "U8": 103930,
+   "U8_minus_U7": 92240,
+   "residual_U7": 1340388,
+   "residual_U8": 1248148,
+   "prefix_words_by_L": [
+    0,
+    8,
+    256
+   ],
+   "signatures_by_L": [
+    0,
+    5,
+    103
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 4,
+    "p90": 10,
+    "max": 65
+   },
+   "k_eff_hist": {
+    "1": 38,
+    "2": 66,
+    "3": 16,
+    "4": 64,
+    "5": 4,
+    "6": 11,
+    "8": 1
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z36_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z37",
+   "depth": 2,
+   "dense_id": 6535130044,
+   "parity": 0,
+   "stabilizer": 1,
+   "U7": 11690,
+   "U7S6": 40082,
+   "U8": 103930,
+   "U8_minus_U7": 92240,
+   "residual_U7": 1340388,
+   "residual_U8": 1248148,
+   "prefix_words_by_L": [
+    0,
+    8,
+    256
+   ],
+   "signatures_by_L": [
+    0,
+    5,
+    103
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 12,
+    "max": 65
+   },
+   "k_eff_hist": {
+    "1": 16,
+    "2": 97,
+    "3": 18,
+    "4": 59,
+    "5": 5,
+    "6": 5
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z37_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z38",
+   "depth": 2,
+   "dense_id": 6535130054,
+   "parity": 0,
+   "stabilizer": 2,
+   "U7": 8872,
+   "U7S6": 26030,
+   "U8": 64742,
+   "U8_minus_U7": 55870,
+   "residual_U7": 1343206,
+   "residual_U8": 1287336,
+   "prefix_words_by_L": [
+    0,
+    8,
+    256
+   ],
+   "signatures_by_L": [
+    0,
+    5,
+    103
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 13,
+    "max": 65
+   },
+   "k_eff_hist": {
+    "1": 32,
+    "2": 83,
+    "3": 18,
+    "4": 50,
+    "5": 5,
+    "6": 11,
+    "7": 1
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z38_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z39",
+   "depth": 2,
+   "dense_id": 6535130056,
+   "parity": 0,
+   "stabilizer": 1,
+   "U7": 9692,
+   "U7S6": 28980,
+   "U8": 65852,
+   "U8_minus_U7": 56160,
+   "residual_U7": 1342386,
+   "residual_U8": 1286226,
+   "prefix_words_by_L": [
+    0,
+    8,
+    272
+   ],
+   "signatures_by_L": [
+    0,
+    5,
+    111
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 14,
+    "max": 73
+   },
+   "k_eff_hist": {
+    "1": 50,
+    "2": 71,
+    "3": 8,
+    "4": 56,
+    "5": 6,
+    "6": 9
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z39_prep.json"
+   ]
+  },
+  {
+   "tag": "d2_z40",
+   "depth": 2,
+   "dense_id": 6535130064,
+   "parity": 0,
+   "stabilizer": 1,
+   "U7": 9692,
+   "U7S6": 28980,
+   "U8": 65852,
+   "U8_minus_U7": 56160,
+   "residual_U7": 1342386,
+   "residual_U8": 1286226,
+   "prefix_words_by_L": [
+    0,
+    8,
+    272
+   ],
+   "signatures_by_L": [
+    0,
+    5,
+    115
+   ],
+   "sig_multiplicity": {
+    "min": 2,
+    "median": 6,
+    "p90": 15,
+    "max": 77
+   },
+   "k_eff_hist": {
+    "1": 27,
+    "2": 87,
+    "3": 11,
+    "4": 60,
+    "5": 5,
+    "6": 6,
+    "7": 1,
+    "8": 3
+   },
+   "k_eff_masks": 200,
+   "k_eff_source": "E021-C pilot (200 uniform)",
+   "k_eff_files": [
+    "artifacts/E021/c/d2_z40_prep.json"
+   ]
+  }
+ ]
+}

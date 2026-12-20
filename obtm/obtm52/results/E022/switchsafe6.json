@@ -1,0 +1,167 @@
+{
+ "experiment": "E022-C SwitchSafe_6",
+ "definition": "SwitchSafe_6(c) = Good_<=5(c) u {layer-6 masks (k_eff >= 2) SAFE or SWITCH_SAFE}; build/e022/switch_safegood (cap 256), switch targets M2 in Good_<=6(c) (artifacts/E022/c/switch_le6.txt = the d <= 6 records)",
+ "per_code_runs": {
+  "0": {
+   "masks": 25806,
+   "verdicts": {
+    "SAFE": 13474,
+    "SWITCH_SAFE": 2372,
+    "UNSAFE_UNDISCHARGED": 0,
+    "UNSAFE_CAP": 9960
+   },
+   "status": "DONE"
+  },
+  "18": {
+   "masks": 26010,
+   "verdicts": {
+    "SAFE": 12074,
+    "SWITCH_SAFE": 4856,
+    "UNSAFE_UNDISCHARGED": 0,
+    "UNSAFE_CAP": 9080
+   },
+   "status": "DONE"
+  },
+  "28": {
+   "masks": 23562,
+   "verdicts": {
+    "SAFE": 11258,
+    "SWITCH_SAFE": 2980,
+    "UNSAFE_UNDISCHARGED": 0,
+    "UNSAFE_CAP": 9324
+   },
+   "status": "DONE"
+  },
+  "46": {
+   "masks": 47508,
+   "verdicts": {
+    "SAFE": 21844,
+    "SWITCH_SAFE": 17304,
+    "UNSAFE_UNDISCHARGED": 0,
+    "UNSAFE_CAP": 8360
+   },
+   "status": "DONE"
+  },
+  "54": {
+   "masks": 23562,
+   "verdicts": {
+    "SAFE": 11258,
+    "SWITCH_SAFE": 2980,
+    "UNSAFE_UNDISCHARGED": 0,
+    "UNSAFE_CAP": 9324
+   },
+   "status": "DONE"
+  },
+  "56": {
+   "masks": 26010,
+   "verdicts": {
+    "SAFE": 12074,
+    "SWITCH_SAFE": 4856,
+    "UNSAFE_UNDISCHARGED": 0,
+    "UNSAFE_CAP": 9080
+   },
+   "status": "DONE"
+  }
+ },
+ "verdict_totals": {
+  "SAFE": 81982,
+  "SWITCH_SAFE": 35348,
+  "UNSAFE_UNDISCHARGED": 0,
+  "UNSAFE_CAP": 55128
+ },
+ "errors": {
+  "domain_exit": 0,
+  "end_code_mismatch": 0,
+  "odd_pi2": 0,
+  "base_record_mismatch": 0
+ },
+ "survivors_examined": 3114296,
+ "survivors_discharged": 3114296,
+ "safe_total": 81982,
+ "e020_safegood6_safe_reference": 81982,
+ "families": {
+  "0": {
+   "good_le5": 6576,
+   "good_le6": 43086,
+   "layer6_verdicts": {
+    "SAFE": 13474,
+    "SWITCH_SAFE": 2372,
+    "UNSAFE_CAP": 9960
+   },
+   "added": 15846,
+   "family": 22422,
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code0.txt",
+   "sha256": "34f966b7f9fddb732e1933ab9bb5dd43cf2c8e3f73a8fb5b84abe2d67c4854e8"
+  },
+  "18": {
+   "good_le5": 5126,
+   "good_le6": 43792,
+   "layer6_verdicts": {
+    "SAFE": 12074,
+    "SWITCH_SAFE": 4856,
+    "UNSAFE_CAP": 9080
+   },
+   "added": 16930,
+   "family": 22056,
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code18.txt",
+   "sha256": "8dd6b7544c8a8b6e00264e3947052179a57e3fa479028b9f35c9ac70aebf9f3c"
+  },
+  "28": {
+   "good_le5": 5600,
+   "good_le6": 40514,
+   "layer6_verdicts": {
+    "SAFE": 11258,
+    "SWITCH_SAFE": 2980,
+    "UNSAFE_CAP": 9324
+   },
+   "added": 14238,
+   "family": 19838,
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code28.txt",
+   "sha256": "6842c16a1658f77a3df7cbbdc47fe97807f5f0c9a08065518a5d422b44d88378"
+  },
+  "46": {
+   "good_le5": 8614,
+   "good_le6": 79546,
+   "layer6_verdicts": {
+    "SAFE": 21844,
+    "SWITCH_SAFE": 17304,
+    "UNSAFE_CAP": 8360
+   },
+   "added": 39148,
+   "family": 47762,
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code46.txt",
+   "sha256": "617ef6c514819a5c1f1b8eac8e52b13576f9117a7413af74bdb44b5de7cf523e"
+  },
+  "54": {
+   "good_le5": 5600,
+   "good_le6": 40514,
+   "layer6_verdicts": {
+    "SAFE": 11258,
+    "SWITCH_SAFE": 2980,
+    "UNSAFE_CAP": 9324
+   },
+   "added": 14238,
+   "family": 19838,
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code54.txt",
+   "sha256": "a836e4a0c811e6715ff1421b01dd17fbb3e11787a8a1ec135c51ce0df71601af"
+  },
+  "56": {
+   "good_le5": 5126,
+   "good_le6": 43792,
+   "layer6_verdicts": {
+    "SAFE": 12074,
+    "SWITCH_SAFE": 4856,
+    "UNSAFE_CAP": 9080
+   },
+   "added": 16930,
+   "family": 22056,
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code56.txt",
+   "sha256": "5b5bd3de3b3d83d6ddb86c4c6602a721ac8532fa19cebb6920f5020d76369230"
+  }
+ },
+ "mirror_checks": {
+  "18=56": true,
+  "28=54": true
+ },
+ "evidence_label": "LOCAL_CERTIFIED tables (C++ scan; witnesses replayed in E022-D)"
+}

@@ -1,0 +1,239 @@
+{
+ "experiment": "E020-C2 full SafeGood_7^OBTM36 certification and B_7^safe(c) = empty test",
+ "status": "NOT_RUN",
+ "decision": "NO-GO",
+ "go_rule": {
+  "a_fits_remaining_C_cap": true,
+  "b_projected_safegood7_ge_155000": {
+   "0": false,
+   "18": true,
+   "28": false,
+   "46": true,
+   "54": false,
+   "56": true
+  },
+  "b_all_codes": false,
+  "threshold": 155000,
+  "C2": "NO-GO"
+ },
+ "go_rule_text": "run only if (a) the projected full certification fits in the remaining E020-C cap (k_eff <= 2 masks may be skipped as UNSAFE only if 0% safe in C1) and (b) projected |SafeGood_7^OBTM36(c)| >= 155,000 on all 6 codes (Good_6 counted as trivially safe)",
+ "projected_safegood7": {
+  "0": {
+   "point": 130444,
+   "wilson95": [
+    123328,
+    137466
+   ],
+   "good7": 205462,
+   "p_safe_exact7": 0.538
+  },
+  "18": {
+   "point": 160779,
+   "wilson95": [
+    150376,
+    171219
+   ],
+   "good7": 282541,
+   "p_safe_exact7": 0.49
+  },
+  "28": {
+   "point": 135778,
+   "wilson95": [
+    127023,
+    144619
+   ],
+   "good7": 242344,
+   "p_safe_exact7": 0.472
+  },
+  "46": {
+   "point": 267224,
+   "wilson95": [
+    251424,
+    282914
+   ],
+   "good7": 440466,
+   "p_safe_exact7": 0.52
+  },
+  "54": {
+   "point": 140218,
+   "wilson95": [
+    131416,
+    149038
+   ],
+   "good7": 242344,
+   "p_safe_exact7": 0.494
+  },
+  "56": {
+   "point": 164599,
+   "wilson95": [
+    154165,
+    175011
+   ],
+   "good7": 282541,
+   "p_safe_exact7": 0.506
+  }
+ },
+ "codes_failing_b": [
+  "0",
+  "28",
+  "54"
+ ],
+ "k_eff_le2": {
+  "pilot_masks": 3399,
+  "pilot_safe": 8,
+  "skip_allowed": false
+ },
+ "projected_cost": {
+  "projected_full_safegood7_cpu_s": 39484,
+  "projected_full_safegood7_cpu_h": 10.97,
+  "e020_c_remaining_s": 53622.0
+ },
+ "B7_safe_empty": {
+  "bt7_pc": "NOT_RUN",
+  "indep_pc2_fast": "NOT_RUN",
+  "verdict": "UNKNOWN"
+ },
+ "claims": "none: B_7^safe(c) = empty is not tested; OBTM <= 52 is not claimed",
+ "k_eff_exact_ceiling": {
+  "definition": "exact per-code counts of Good_7 \\ Good_6 by k_eff (all 1,404,454 masks); ceiling = |Good_6(c)| + #(k_eff >= 3), i.e. |SafeGood_7(c)| if every k_eff >= 3 mask were SAFE; stratified projection uses the b = 7 pilot safe rate of each k_eff stratum (pooled over codes)",
+  "pilot_b7_k_eff_le2": {
+   "masks": 1451,
+   "safe": 6,
+   "wilson95": [
+    0.0019,
+    0.00899
+   ]
+  },
+  "pilot_b7_rate_by_stratum": {
+   "1": {
+    "masks": 734,
+    "safe": 0
+   },
+   "2": {
+    "masks": 717,
+    "safe": 6
+   },
+   "3": {
+    "masks": 246,
+    "safe": 212
+   },
+   "4": {
+    "masks": 285,
+    "safe": 274
+   },
+   ">=5": {
+    "masks": 1018,
+    "safe": 1018
+   }
+  },
+  "per_code": {
+   "0": {
+    "good6": 43086,
+    "good7": 205462,
+    "layer7_by_k_eff": {
+     "1": 37888,
+     "2": 34856,
+     "3": 12080,
+     "4": 16904,
+     ">=5": 60648
+    },
+    "ceiling_if_all_k_eff_ge3_safe": 132718,
+    "ceiling_below_threshold": true,
+    "k_eff_le2_masks": 72744,
+    "k_eff_le2_safe_needed_to_reach_155000": 22282,
+    "k_eff_le2_safe_share_needed": 0.3063,
+    "stratified_projection": 130688
+   },
+   "18": {
+    "good6": 43792,
+    "good7": 282541,
+    "layer7_by_k_eff": {
+     "1": 56560,
+     "2": 62488,
+     "3": 20168,
+     "4": 27588,
+     ">=5": 71945
+    },
+    "ceiling_if_all_k_eff_ge3_safe": 163493,
+    "ceiling_below_threshold": false,
+    "k_eff_le2_masks": 119048,
+    "k_eff_le2_safe_needed_to_reach_155000": 0,
+    "k_eff_le2_safe_share_needed": 0.0,
+    "stratified_projection": 160164
+   },
+   "28": {
+    "good6": 40514,
+    "good7": 242344,
+    "layer7_by_k_eff": {
+     "1": 46880,
+     "2": 50608,
+     "3": 15480,
+     "4": 21852,
+     ">=5": 67010
+    },
+    "ceiling_if_all_k_eff_ge3_safe": 144856,
+    "ceiling_below_threshold": true,
+    "k_eff_le2_masks": 97488,
+    "k_eff_le2_safe_needed_to_reach_155000": 10144,
+    "k_eff_le2_safe_share_needed": 0.1041,
+    "stratified_projection": 142297
+   },
+   "46": {
+    "good6": 79546,
+    "good7": 440466,
+    "layer7_by_k_eff": {
+     "1": 77024,
+     "2": 86544,
+     "3": 30640,
+     "4": 40756,
+     ">=5": 125956
+    },
+    "ceiling_if_all_k_eff_ge3_safe": 276898,
+    "ceiling_below_threshold": false,
+    "k_eff_le2_masks": 163568,
+    "k_eff_le2_safe_needed_to_reach_155000": 0,
+    "k_eff_le2_safe_share_needed": 0.0,
+    "stratified_projection": 271814
+   },
+   "54": {
+    "good6": 40514,
+    "good7": 242344,
+    "layer7_by_k_eff": {
+     "1": 46880,
+     "2": 50608,
+     "3": 15480,
+     "4": 21852,
+     ">=5": 67010
+    },
+    "ceiling_if_all_k_eff_ge3_safe": 144856,
+    "ceiling_below_threshold": true,
+    "k_eff_le2_masks": 97488,
+    "k_eff_le2_safe_needed_to_reach_155000": 10144,
+    "k_eff_le2_safe_share_needed": 0.1041,
+    "stratified_projection": 142297
+   },
+   "56": {
+    "good6": 43792,
+    "good7": 282541,
+    "layer7_by_k_eff": {
+     "1": 56560,
+     "2": 62488,
+     "3": 20168,
+     "4": 27588,
+     ">=5": 71945
+    },
+    "ceiling_if_all_k_eff_ge3_safe": 163493,
+    "ceiling_below_threshold": false,
+    "k_eff_le2_masks": 119048,
+    "k_eff_le2_safe_needed_to_reach_155000": 0,
+    "k_eff_le2_safe_share_needed": 0.0,
+    "stratified_projection": 160164
+   }
+  },
+  "codes_with_ceiling_below_155000": [
+   "0",
+   "28",
+   "54"
+  ]
+ }
+}

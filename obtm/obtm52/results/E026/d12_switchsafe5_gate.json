@@ -1,0 +1,3318 @@
+{
+ "experiment": "E026-A2 depth-12 SwitchSafe_5 gate (12 + 5 = 17; Good_<=4 any E_3 end, layer 5 SAFE / SWITCH_SAFE escapes B16)",
+ "family": "SwitchSafe_5 (results/E026/switchsafe5.json), sizes {\"0\": 2616, \"18\": 2234, \"28\": 2456, \"46\": 3454, \"54\": 2456, \"56\": 2234}",
+ "sample": {
+  "seed": 20261215,
+  "n": 200,
+  "layer": 17470,
+  "rows_equal_e025": true
+ },
+ "t_peel_s": 120,
+ "node_cap": 50000000,
+ "counts": {
+  "PEEL": 199,
+  "PIG": 1
+ },
+ "PIG": 1,
+ "PIG_or_PEEL": 200,
+ "PIG_wilson95": [
+  0.000883,
+  0.027774
+ ],
+ "PIG_or_PEEL_wilson95": [
+  0.981155,
+  1.0
+ ],
+ "R": {
+  "min": 958,
+  "p25": 23629,
+  "median": 44393,
+  "p75": 74846,
+  "p95": 141290,
+  "max": 237654
+ },
+ "family_size": {
+  "min": 1114424,
+  "p25": 1278783,
+  "median": 1308904,
+  "p75": 1328532,
+  "p95": 1344322,
+  "max": 1351120
+ },
+ "rounds_max": 1,
+ "core_max_of_peel_rows": 0,
+ "ms_per_row": {
+  "min": 283.1322420259,
+  "p25": 689.0642,
+  "median": 1017.9404,
+  "p75": 1542.1045,
+  "p95": 2449.133,
+  "max": 3741.0814
+ },
+ "transitions_from_e025_good5": {
+  "PEEL->PEEL": 68,
+  "PIG->PEEL": 131,
+  "PIG->PIG": 1
+ },
+ "U5_table": {
+  "classes": 54523,
+  "bytes": 9215259368,
+  "build_wall_s": 0.877376,
+  "good_sizes": [
+   2616,
+   2234,
+   2456,
+   3454,
+   2456,
+   2234
+  ],
+  "coverage": {
+   "min": 3402,
+   "p10": 3686,
+   "median": 4774,
+   "p90": 13295,
+   "max": 354506
+  },
+  "residual_median": 1347304,
+  "classes_residual_lt_1024": 0
+ },
+ "independent_check": {
+  "python_family_rebuild": {
+   "status": "PASS",
+   "rows": 8,
+   "R_equal": 8
+  },
+  "indep_peel": [
+   {
+    "id": 3202311415,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 107446,
+    "bench_R": 107446,
+    "bench_verdict": "PEEL",
+    "agree": true
+   },
+   {
+    "id": 5368380842,
+    "verdict": "UNSAT_PC",
+    "core": 0,
+    "initial_residual": 11963,
+    "bench_R": 11963,
+    "bench_verdict": "PEEL",
+    "agree": true
+   }
+  ]
+ },
+ "ledger_cpu_s": {
+  "a2_pilot16": 563.28,
+  "a2_full200": 778.8,
+  "a2_py_audit": 75.67,
+  "a2_indep_5368380842": 0.28,
+  "a2_indep_3202311415": 2.58,
+  "a2_collect": 0.02
+ },
+ "rows": [
+  {
+   "id": 3202311415,
+   "parity": 1,
+   "family_size": 1244632,
+   "R": 107446,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1906.2,
+   "peel_ms": 1557.9,
+   "hits": 750,
+   "e025_good5": {
+    "R": 3718,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5368380842,
+   "parity": 0,
+   "family_size": 1340115,
+   "R": 11963,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 453.7,
+   "peel_ms": 167.6,
+   "hits": 1385,
+   "e025_good5": {
+    "R": 22,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5339518219,
+   "parity": 1,
+   "family_size": 1306794,
+   "R": 45284,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1068.1,
+   "peel_ms": 663.8,
+   "hits": 1158,
+   "e025_good5": {
+    "R": 521,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4984246302,
+   "parity": 0,
+   "family_size": 1338708,
+   "R": 13370,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 516.2,
+   "peel_ms": 197.8,
+   "hits": 1435,
+   "e025_good5": {
+    "R": 24,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5037616407,
+   "parity": 1,
+   "family_size": 1285751,
+   "R": 66327,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1334.7,
+   "peel_ms": 970.2,
+   "hits": 875,
+   "e025_good5": {
+    "R": 1112,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4681656479,
+   "parity": 1,
+   "family_size": 1294913,
+   "R": 57165,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1214.8,
+   "peel_ms": 835.7,
+   "hits": 1035,
+   "e025_good5": {
+    "R": 978,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4935786883,
+   "parity": 1,
+   "family_size": 1324437,
+   "R": 27641,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 726.2,
+   "peel_ms": 418.6,
+   "hits": 1024,
+   "e025_good5": {
+    "R": 146,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 6617363392,
+   "parity": 0,
+   "family_size": 1327956,
+   "R": 24122,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 644.6,
+   "peel_ms": 349.4,
+   "hits": 1245,
+   "e025_good5": {
+    "R": 119,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3285315433,
+   "parity": 1,
+   "family_size": 1336791,
+   "R": 15287,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 585.0,
+   "peel_ms": 219.5,
+   "hits": 1462,
+   "e025_good5": {
+    "R": 49,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4979557907,
+   "parity": 1,
+   "family_size": 1328449,
+   "R": 23629,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 645.7,
+   "peel_ms": 349.3,
+   "hits": 1106,
+   "e025_good5": {
+    "R": 124,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4888874647,
+   "parity": 1,
+   "family_size": 1245719,
+   "R": 106359,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1922.1,
+   "peel_ms": 1573.0,
+   "hits": 724,
+   "e025_good5": {
+    "R": 3279,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3375479256,
+   "parity": 0,
+   "family_size": 1306149,
+   "R": 45929,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1043.2,
+   "peel_ms": 663.0,
+   "hits": 1056,
+   "e025_good5": {
+    "R": 544,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3388038755,
+   "parity": 1,
+   "family_size": 1262609,
+   "R": 89469,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1703.4,
+   "peel_ms": 1320.4,
+   "hits": 886,
+   "e025_good5": {
+    "R": 2457,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4949657312,
+   "parity": 0,
+   "family_size": 1347991,
+   "R": 4087,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 489.3,
+   "peel_ms": 63.7,
+   "hits": 2175,
+   "e025_good5": {
+    "R": 4,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4464556498,
+   "parity": 0,
+   "family_size": 1168926,
+   "R": 183152,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 3109.3,
+   "peel_ms": 2735.0,
+   "hits": 612,
+   "e025_good5": {
+    "R": 13372,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4982191031,
+   "parity": 1,
+   "family_size": 1316183,
+   "R": 35895,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 871.6,
+   "peel_ms": 544.1,
+   "hits": 1129,
+   "e025_good5": {
+    "R": 363,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4809621023,
+   "parity": 1,
+   "family_size": 1333663,
+   "R": 18415,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 601.6,
+   "peel_ms": 276.5,
+   "hits": 1254,
+   "e025_good5": {
+    "R": 80,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4377527297,
+   "parity": 1,
+   "family_size": 1319648,
+   "R": 32430,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 810.8,
+   "peel_ms": 472.0,
+   "hits": 1178,
+   "e025_good5": {
+    "R": 308,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3053765935,
+   "parity": 1,
+   "family_size": 1307536,
+   "R": 44542,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 941.5,
+   "peel_ms": 637.2,
+   "hits": 957,
+   "e025_good5": {
+    "R": 459,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 6430668496,
+   "parity": 0,
+   "family_size": 1267937,
+   "R": 84141,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1726.6,
+   "peel_ms": 1225.8,
+   "hits": 1165,
+   "e025_good5": {
+    "R": 2457,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4930266823,
+   "parity": 1,
+   "family_size": 1349423,
+   "R": 2655,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 309.0,
+   "peel_ms": 46.2,
+   "hits": 1705,
+   "e025_good5": {
+    "R": 0,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5017076261,
+   "parity": 1,
+   "family_size": 1314280,
+   "R": 37798,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 906.2,
+   "peel_ms": 572.8,
+   "hits": 1082,
+   "e025_good5": {
+    "R": 453,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5118132620,
+   "parity": 0,
+   "family_size": 1159695,
+   "R": 192383,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 3280.9,
+   "peel_ms": 2882.5,
+   "hits": 638,
+   "e025_good5": {
+    "R": 13573,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5341858561,
+   "parity": 1,
+   "family_size": 1173657,
+   "R": 178421,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 3068.7,
+   "peel_ms": 2669.3,
+   "hits": 634,
+   "e025_good5": {
+    "R": 10512,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4454785438,
+   "parity": 0,
+   "family_size": 1314063,
+   "R": 38015,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 852.4,
+   "peel_ms": 549.8,
+   "hits": 935,
+   "e025_good5": {
+    "R": 343,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5038299250,
+   "parity": 0,
+   "family_size": 1290671,
+   "R": 61407,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1333.8,
+   "peel_ms": 925.6,
+   "hits": 1106,
+   "e025_good5": {
+    "R": 1169,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5029496253,
+   "parity": 1,
+   "family_size": 1272929,
+   "R": 79149,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1545.9,
+   "peel_ms": 1158.5,
+   "hits": 971,
+   "e025_good5": {
+    "R": 1770,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4982132349,
+   "parity": 1,
+   "family_size": 1241937,
+   "R": 110141,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2005.9,
+   "peel_ms": 1601,
+   "hits": 792,
+   "e025_good5": {
+    "R": 3797,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 6709963803,
+   "parity": 1,
+   "family_size": 1302019,
+   "R": 50059,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1076.4,
+   "peel_ms": 752.0,
+   "hits": 960,
+   "e025_good5": {
+    "R": 718,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 1723199586,
+   "parity": 0,
+   "family_size": 1325744,
+   "R": 26334,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 810.8,
+   "peel_ms": 377.5,
+   "hits": 1491,
+   "e025_good5": {
+    "R": 211,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4776094969,
+   "parity": 1,
+   "family_size": 1207915,
+   "R": 144163,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2540.9,
+   "peel_ms": 2143.6,
+   "hits": 698,
+   "e025_good5": {
+    "R": 7599,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5340297332,
+   "parity": 0,
+   "family_size": 1320277,
+   "R": 31801,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 804.9,
+   "peel_ms": 462.1,
+   "hits": 1191,
+   "e025_good5": {
+    "R": 277,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4776197129,
+   "parity": 1,
+   "family_size": 1288871,
+   "R": 63207,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1224.0,
+   "peel_ms": 942.3,
+   "hits": 874,
+   "e025_good5": {
+    "R": 1144,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5038184871,
+   "parity": 1,
+   "family_size": 1180380,
+   "R": 171698,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2911.8,
+   "peel_ms": 2527.4,
+   "hits": 629,
+   "e025_good5": {
+    "R": 10669,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3283075906,
+   "parity": 0,
+   "family_size": 1278783,
+   "R": 73295,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1444.5,
+   "peel_ms": 1079.5,
+   "hits": 915,
+   "e025_good5": {
+    "R": 1451,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3269169588,
+   "parity": 0,
+   "family_size": 1307674,
+   "R": 44404,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1017.9,
+   "peel_ms": 670.1,
+   "hits": 1009,
+   "e025_good5": {
+    "R": 471,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4849342706,
+   "parity": 0,
+   "family_size": 1303093,
+   "R": 48985,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1138.7,
+   "peel_ms": 709.3,
+   "hits": 1124,
+   "e025_good5": {
+    "R": 707,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5038249271,
+   "parity": 1,
+   "family_size": 1252329,
+   "R": 99749,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1896.5,
+   "peel_ms": 1496.3,
+   "hits": 843,
+   "e025_good5": {
+    "R": 3171,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4884857302,
+   "parity": 0,
+   "family_size": 1336795,
+   "R": 15283,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 557.1,
+   "peel_ms": 225.9,
+   "hits": 1490,
+   "e025_good5": {
+    "R": 50,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4986350663,
+   "parity": 1,
+   "family_size": 1325235,
+   "R": 26843,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 769.3,
+   "peel_ms": 423.9,
+   "hits": 1125,
+   "e025_good5": {
+    "R": 183,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5100139957,
+   "parity": 1,
+   "family_size": 1228909,
+   "R": 123169,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2215.9,
+   "peel_ms": 1804.3,
+   "hits": 789,
+   "e025_good5": {
+    "R": 5181,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3760387583,
+   "parity": 1,
+   "family_size": 1347566,
+   "R": 4512,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 432.0,
+   "peel_ms": 64.3,
+   "hits": 1749,
+   "e025_good5": {
+    "R": 3,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5099033819,
+   "parity": 1,
+   "family_size": 1289872,
+   "R": 62206,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1300.2,
+   "peel_ms": 942.3,
+   "hits": 933,
+   "e025_good5": {
+    "R": 972,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 678343095,
+   "parity": 1,
+   "family_size": 1308904,
+   "R": 43174,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 974.3,
+   "peel_ms": 650.9,
+   "hits": 1057,
+   "e025_good5": {
+    "R": 562,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3350850130,
+   "parity": 0,
+   "family_size": 1297811,
+   "R": 54267,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1199.7,
+   "peel_ms": 823.9,
+   "hits": 1030,
+   "e025_good5": {
+    "R": 796,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 6875131343,
+   "parity": 1,
+   "family_size": 1343492,
+   "R": 8586,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 467.7,
+   "peel_ms": 131.8,
+   "hits": 1597,
+   "e025_good5": {
+    "R": 12,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4367496072,
+   "parity": 0,
+   "family_size": 1309699,
+   "R": 42379,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1060.8,
+   "peel_ms": 611.8,
+   "hits": 1147,
+   "e025_good5": {
+    "R": 468,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 558261407,
+   "parity": 1,
+   "family_size": 1317799,
+   "R": 34279,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 837.8,
+   "peel_ms": 506.8,
+   "hits": 1070,
+   "e025_good5": {
+    "R": 289,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4404355144,
+   "parity": 0,
+   "family_size": 1231803,
+   "R": 120275,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2184.7,
+   "peel_ms": 1797.0,
+   "hits": 722,
+   "e025_good5": {
+    "R": 5148,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4985084085,
+   "parity": 1,
+   "family_size": 1281631,
+   "R": 70447,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1319.6,
+   "peel_ms": 1020.3,
+   "hits": 772,
+   "e025_good5": {
+    "R": 1274,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5636244959,
+   "parity": 1,
+   "family_size": 1296433,
+   "R": 55645,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1215.9,
+   "peel_ms": 815.6,
+   "hits": 1059,
+   "e025_good5": {
+    "R": 734,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5339326368,
+   "parity": 0,
+   "family_size": 1329860,
+   "R": 22218,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 616.7,
+   "peel_ms": 320.5,
+   "hits": 1174,
+   "e025_good5": {
+    "R": 97,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 1834812296,
+   "parity": 0,
+   "family_size": 1337889,
+   "R": 14189,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 551.0,
+   "peel_ms": 224.8,
+   "hits": 1427,
+   "e025_good5": {
+    "R": 30,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5196626476,
+   "parity": 0,
+   "family_size": 1335817,
+   "R": 16261,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 553.9,
+   "peel_ms": 241.7,
+   "hits": 1253,
+   "e025_good5": {
+    "R": 48,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4982135513,
+   "parity": 1,
+   "family_size": 1296405,
+   "R": 55673,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1244.6,
+   "peel_ms": 800.8,
+   "hits": 1122,
+   "e025_good5": {
+    "R": 877,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 1988659337,
+   "parity": 1,
+   "family_size": 1345261,
+   "R": 6817,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 399.6,
+   "peel_ms": 102.8,
+   "hits": 1516,
+   "e025_good5": {
+    "R": 8,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4810658316,
+   "parity": 0,
+   "family_size": 1344322,
+   "R": 7756,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 515.8,
+   "peel_ms": 121.4,
+   "hits": 1745,
+   "e025_good5": {
+    "R": 8,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3202497459,
+   "parity": 1,
+   "family_size": 1313859,
+   "R": 38219,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 913.3,
+   "peel_ms": 564.8,
+   "hits": 1208,
+   "e025_good5": {
+    "R": 409,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4962809607,
+   "parity": 1,
+   "family_size": 1274222,
+   "R": 77856,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1549.0,
+   "peel_ms": 1148.9,
+   "hits": 994,
+   "e025_good5": {
+    "R": 1858,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5426801106,
+   "parity": 0,
+   "family_size": 1305124,
+   "R": 46954,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1096.5,
+   "peel_ms": 686.7,
+   "hits": 1152,
+   "e025_good5": {
+    "R": 499,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3377956049,
+   "parity": 1,
+   "family_size": 1339634,
+   "R": 12444,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 515.4,
+   "peel_ms": 189.7,
+   "hits": 1367,
+   "e025_good5": {
+    "R": 29,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4456635582,
+   "parity": 0,
+   "family_size": 1310260,
+   "R": 41818,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 992.2,
+   "peel_ms": 629.3,
+   "hits": 1082,
+   "e025_good5": {
+    "R": 544,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5099253726,
+   "parity": 0,
+   "family_size": 1334030,
+   "R": 18048,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 561.8,
+   "peel_ms": 275.5,
+   "hits": 1211,
+   "e025_good5": {
+    "R": 55,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4070276124,
+   "parity": 0,
+   "family_size": 1268524,
+   "R": 83554,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1614.9,
+   "peel_ms": 1233.0,
+   "hits": 849,
+   "e025_good5": {
+    "R": 1965,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4465098964,
+   "parity": 0,
+   "family_size": 1333296,
+   "R": 18782,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 541.6,
+   "peel_ms": 289.4,
+   "hits": 940,
+   "e025_good5": {
+    "R": 69,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3376602148,
+   "parity": 0,
+   "family_size": 1320077,
+   "R": 32001,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 722.2,
+   "peel_ms": 480.0,
+   "hits": 854,
+   "e025_good5": {
+    "R": 272,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5785582693,
+   "parity": 1,
+   "family_size": 1347175,
+   "R": 4903,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 398.9,
+   "peel_ms": 69.2,
+   "hits": 2034,
+   "e025_good5": {
+    "R": 4,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4457933472,
+   "parity": 0,
+   "family_size": 1292938,
+   "R": 59140,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1217.8,
+   "peel_ms": 879.2,
+   "hits": 916,
+   "e025_good5": {
+    "R": 925,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5339477735,
+   "parity": 1,
+   "family_size": 1318767,
+   "R": 33311,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 848.5,
+   "peel_ms": 489.1,
+   "hits": 1153,
+   "e025_good5": {
+    "R": 258,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 2970844376,
+   "parity": 0,
+   "family_size": 1310807,
+   "R": 41271,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 957.0,
+   "peel_ms": 620.9,
+   "hits": 1096,
+   "e025_good5": {
+    "R": 445,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5644485711,
+   "parity": 1,
+   "family_size": 1318396,
+   "R": 33682,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 845.9,
+   "peel_ms": 500.0,
+   "hits": 1109,
+   "e025_good5": {
+    "R": 283,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5339534091,
+   "parity": 1,
+   "family_size": 1272243,
+   "R": 79835,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1545.4,
+   "peel_ms": 1205.1,
+   "hits": 854,
+   "e025_good5": {
+    "R": 1824,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3263939897,
+   "parity": 1,
+   "family_size": 1280620,
+   "R": 71458,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1430.4,
+   "peel_ms": 1041.8,
+   "hits": 942,
+   "e025_good5": {
+    "R": 1461,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5008968384,
+   "parity": 0,
+   "family_size": 1309831,
+   "R": 42247,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1023.2,
+   "peel_ms": 641.0,
+   "hits": 1124,
+   "e025_good5": {
+    "R": 460,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3293043528,
+   "parity": 0,
+   "family_size": 1211891,
+   "R": 140187,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2449.1,
+   "peel_ms": 2101.6,
+   "hits": 667,
+   "e025_good5": {
+    "R": 6951,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3376867880,
+   "parity": 0,
+   "family_size": 1269358,
+   "R": 82720,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1594.3,
+   "peel_ms": 1216.0,
+   "hits": 914,
+   "e025_good5": {
+    "R": 2317,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3202309478,
+   "parity": 0,
+   "family_size": 1309996,
+   "R": 42082,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 920.9,
+   "peel_ms": 615.6,
+   "hits": 964,
+   "e025_good5": {
+    "R": 434,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4381796157,
+   "parity": 1,
+   "family_size": 1303027,
+   "R": 49051,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1123.8,
+   "peel_ms": 729.3,
+   "hits": 1144,
+   "e025_good5": {
+    "R": 634,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3782730316,
+   "parity": 0,
+   "family_size": 1308981,
+   "R": 43097,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 978.9,
+   "peel_ms": 649.7,
+   "hits": 976,
+   "e025_good5": {
+    "R": 494,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3376981023,
+   "parity": 1,
+   "family_size": 1270436,
+   "R": 81642,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1553.4,
+   "peel_ms": 1176.7,
+   "hits": 849,
+   "e025_good5": {
+    "R": 1925,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5091245707,
+   "parity": 1,
+   "family_size": 1297400,
+   "R": 54678,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1128.7,
+   "peel_ms": 809.5,
+   "hits": 870,
+   "e025_good5": {
+    "R": 923,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3205240402,
+   "parity": 0,
+   "family_size": 1299594,
+   "R": 52484,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1093.5,
+   "peel_ms": 763.6,
+   "hits": 978,
+   "e025_good5": {
+    "R": 823,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 6874869320,
+   "parity": 0,
+   "family_size": 1293195,
+   "R": 58883,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1288.5,
+   "peel_ms": 881.3,
+   "hits": 1069,
+   "e025_good5": {
+    "R": 1115,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5356922098,
+   "parity": 0,
+   "family_size": 1309234,
+   "R": 42844,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 906.7,
+   "peel_ms": 625.6,
+   "hits": 962,
+   "e025_good5": {
+    "R": 559,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3146321616,
+   "parity": 0,
+   "family_size": 1340714,
+   "R": 11364,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 461.2,
+   "peel_ms": 173.7,
+   "hits": 1418,
+   "e025_good5": {
+    "R": 24,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4233581625,
+   "parity": 1,
+   "family_size": 1266609,
+   "R": 85469,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1626.2,
+   "peel_ms": 1241.0,
+   "hits": 849,
+   "e025_good5": {
+    "R": 2144,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3207275479,
+   "parity": 1,
+   "family_size": 1222427,
+   "R": 129651,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2344.4,
+   "peel_ms": 1918.4,
+   "hits": 798,
+   "e025_good5": {
+    "R": 5685,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4806268248,
+   "parity": 0,
+   "family_size": 1348613,
+   "R": 3465,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 365.6,
+   "peel_ms": 58.0,
+   "hits": 1924,
+   "e025_good5": {
+    "R": 1,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4070481607,
+   "parity": 1,
+   "family_size": 1335754,
+   "R": 16324,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 616.0,
+   "peel_ms": 244.1,
+   "hits": 1513,
+   "e025_good5": {
+    "R": 50,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5100120919,
+   "parity": 1,
+   "family_size": 1321349,
+   "R": 30729,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 829.4,
+   "peel_ms": 463.4,
+   "hits": 1229,
+   "e025_good5": {
+    "R": 225,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3259256574,
+   "parity": 0,
+   "family_size": 1301499,
+   "R": 50579,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1093.6,
+   "peel_ms": 735.9,
+   "hits": 968,
+   "e025_good5": {
+    "R": 699,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5490283569,
+   "parity": 1,
+   "family_size": 1321519,
+   "R": 30559,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 791.6,
+   "peel_ms": 456.1,
+   "hits": 1040,
+   "e025_good5": {
+    "R": 176,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3986862210,
+   "parity": 0,
+   "family_size": 1338211,
+   "R": 13867,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 562.4,
+   "peel_ms": 206.4,
+   "hits": 1373,
+   "e025_good5": {
+    "R": 27,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 2970441070,
+   "parity": 0,
+   "family_size": 1269533,
+   "R": 82545,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1601.5,
+   "peel_ms": 1209.5,
+   "hits": 888,
+   "e025_good5": {
+    "R": 2012,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5029625440,
+   "parity": 0,
+   "family_size": 1230362,
+   "R": 121716,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2162.8,
+   "peel_ms": 1826.2,
+   "hits": 684,
+   "e025_good5": {
+    "R": 5014,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4609978196,
+   "parity": 0,
+   "family_size": 1256274,
+   "R": 95804,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1776.1,
+   "peel_ms": 1424.7,
+   "hits": 793,
+   "e025_good5": {
+    "R": 2584,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3293043321,
+   "parity": 1,
+   "family_size": 1277232,
+   "R": 74846,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1542.1,
+   "peel_ms": 1128.1,
+   "hits": 999,
+   "e025_good5": {
+    "R": 1834,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3201518329,
+   "parity": 1,
+   "family_size": 1332640,
+   "R": 19438,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 622.2,
+   "peel_ms": 294.7,
+   "hits": 1244,
+   "e025_good5": {
+    "R": 96,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3385367859,
+   "parity": 1,
+   "family_size": 1322918,
+   "R": 29160,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 812.4,
+   "peel_ms": 436.0,
+   "hits": 1252,
+   "e025_good5": {
+    "R": 188,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 1436825731,
+   "parity": 1,
+   "family_size": 1261094,
+   "R": 90984,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1820.3,
+   "peel_ms": 1396.8,
+   "hits": 899,
+   "e025_good5": {
+    "R": 2508,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3257706957,
+   "parity": 1,
+   "family_size": 1320209,
+   "R": 31869,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 877.9,
+   "peel_ms": 496.6,
+   "hits": 1182,
+   "e025_good5": {
+    "R": 244,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4979780613,
+   "parity": 1,
+   "family_size": 1327272,
+   "R": 24806,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 718.5,
+   "peel_ms": 349.9,
+   "hits": 1315,
+   "e025_good5": {
+    "R": 144,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 680171989,
+   "parity": 1,
+   "family_size": 1342249,
+   "R": 9829,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 566.3,
+   "peel_ms": 184.2,
+   "hits": 1579,
+   "e025_good5": {
+    "R": 13,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 6695977708,
+   "parity": 0,
+   "family_size": 1351120,
+   "R": 958,
+   "verdict": "PIG",
+   "rounds": 0,
+   "core": 958,
+   "ms": 283.1,
+   "peel_ms": 0.0,
+   "hits": 2095,
+   "e025_good5": {
+    "R": 2,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 2581236960,
+   "parity": 0,
+   "family_size": 1331818,
+   "R": 20260,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 646.0,
+   "peel_ms": 310.9,
+   "hits": 1259,
+   "e025_good5": {
+    "R": 87,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5118203580,
+   "parity": 0,
+   "family_size": 1283474,
+   "R": 68604,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1642.1,
+   "peel_ms": 1164.3,
+   "hits": 1002,
+   "e025_good5": {
+    "R": 1709,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4982621916,
+   "parity": 0,
+   "family_size": 1342319,
+   "R": 9759,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 471.3,
+   "peel_ms": 158.1,
+   "hits": 1531,
+   "e025_good5": {
+    "R": 12,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 2484903251,
+   "parity": 1,
+   "family_size": 1345480,
+   "R": 6598,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 458.0,
+   "peel_ms": 122.3,
+   "hits": 1624,
+   "e025_good5": {
+    "R": 4,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5172042963,
+   "parity": 1,
+   "family_size": 1317160,
+   "R": 34918,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1092.4,
+   "peel_ms": 657.8,
+   "hits": 1200,
+   "e025_good5": {
+    "R": 287,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5339553185,
+   "parity": 1,
+   "family_size": 1244377,
+   "R": 107701,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2105.7,
+   "peel_ms": 1734.9,
+   "hits": 710,
+   "e025_good5": {
+    "R": 3530,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 2973997365,
+   "parity": 1,
+   "family_size": 1261934,
+   "R": 90144,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1899.0,
+   "peel_ms": 1490.7,
+   "hits": 887,
+   "e025_good5": {
+    "R": 3014,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3218836745,
+   "parity": 1,
+   "family_size": 1328532,
+   "R": 23546,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 800.6,
+   "peel_ms": 421.2,
+   "hits": 1223,
+   "e025_good5": {
+    "R": 135,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4938835448,
+   "parity": 0,
+   "family_size": 1337498,
+   "R": 14580,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 648.1,
+   "peel_ms": 300.0,
+   "hits": 1195,
+   "e025_good5": {
+    "R": 56,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5050610949,
+   "parity": 1,
+   "family_size": 1326242,
+   "R": 25836,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 736.5,
+   "peel_ms": 459.7,
+   "hits": 1123,
+   "e025_good5": {
+    "R": 215,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5042085587,
+   "parity": 1,
+   "family_size": 1237270,
+   "R": 114808,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2176.0,
+   "peel_ms": 1799.4,
+   "hits": 814,
+   "e025_good5": {
+    "R": 4422,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 1343813370,
+   "parity": 0,
+   "family_size": 1339656,
+   "R": 12422,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 525.0,
+   "peel_ms": 188.3,
+   "hits": 1383,
+   "e025_good5": {
+    "R": 30,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4380554141,
+   "parity": 1,
+   "family_size": 1326454,
+   "R": 25624,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 729.8,
+   "peel_ms": 381.8,
+   "hits": 1116,
+   "e025_good5": {
+    "R": 130,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4981930809,
+   "parity": 1,
+   "family_size": 1327527,
+   "R": 24551,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 754.6,
+   "peel_ms": 370.9,
+   "hits": 1299,
+   "e025_good5": {
+    "R": 110,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3899685603,
+   "parity": 1,
+   "family_size": 1279150,
+   "R": 72928,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1463.1,
+   "peel_ms": 1067.9,
+   "hits": 970,
+   "e025_good5": {
+    "R": 1816,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5416863832,
+   "parity": 0,
+   "family_size": 1327049,
+   "R": 25029,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 768.6,
+   "peel_ms": 381.5,
+   "hits": 1243,
+   "e025_good5": {
+    "R": 148,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3283028098,
+   "parity": 0,
+   "family_size": 1262133,
+   "R": 89945,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1723.9,
+   "peel_ms": 1362.2,
+   "hits": 801,
+   "e025_good5": {
+    "R": 2504,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 753779888,
+   "parity": 0,
+   "family_size": 1313864,
+   "R": 38214,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 937.2,
+   "peel_ms": 572.0,
+   "hits": 1156,
+   "e025_good5": {
+    "R": 369,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4462668397,
+   "parity": 1,
+   "family_size": 1299308,
+   "R": 52770,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1174.0,
+   "peel_ms": 770.2,
+   "hits": 1062,
+   "e025_good5": {
+    "R": 665,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3306330836,
+   "parity": 0,
+   "family_size": 1328337,
+   "R": 23741,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 689.1,
+   "peel_ms": 369.7,
+   "hits": 1222,
+   "e025_good5": {
+    "R": 127,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5336590354,
+   "parity": 0,
+   "family_size": 1316279,
+   "R": 35799,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 892.3,
+   "peel_ms": 523.4,
+   "hits": 1153,
+   "e025_good5": {
+    "R": 370,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3259036343,
+   "parity": 1,
+   "family_size": 1162762,
+   "R": 189316,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 3228.1,
+   "peel_ms": 2851.0,
+   "hits": 612,
+   "e025_good5": {
+    "R": 13488,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4365451052,
+   "parity": 0,
+   "family_size": 1337347,
+   "R": 14731,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 504.7,
+   "peel_ms": 220.0,
+   "hits": 1230,
+   "e025_good5": {
+    "R": 36,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3070275957,
+   "parity": 1,
+   "family_size": 1267514,
+   "R": 84564,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1667.0,
+   "peel_ms": 1230.4,
+   "hits": 922,
+   "e025_good5": {
+    "R": 2234,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5020185535,
+   "parity": 1,
+   "family_size": 1320675,
+   "R": 31403,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 814.9,
+   "peel_ms": 461.8,
+   "hits": 1199,
+   "e025_good5": {
+    "R": 195,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 2628515265,
+   "parity": 1,
+   "family_size": 1307478,
+   "R": 44600,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1122.7,
+   "peel_ms": 665.0,
+   "hits": 1163,
+   "e025_good5": {
+    "R": 564,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5268077973,
+   "parity": 1,
+   "family_size": 1250410,
+   "R": 101668,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1859.5,
+   "peel_ms": 1494.4,
+   "hits": 788,
+   "e025_good5": {
+    "R": 3058,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4238076799,
+   "parity": 1,
+   "family_size": 1346666,
+   "R": 5412,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 358.1,
+   "peel_ms": 79.1,
+   "hits": 1570,
+   "e025_good5": {
+    "R": 1,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3284037357,
+   "parity": 1,
+   "family_size": 1341591,
+   "R": 10487,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 524.4,
+   "peel_ms": 166.7,
+   "hits": 1699,
+   "e025_good5": {
+    "R": 14,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5507601271,
+   "parity": 1,
+   "family_size": 1299635,
+   "R": 52443,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1148.7,
+   "peel_ms": 782.9,
+   "hits": 1050,
+   "e025_good5": {
+    "R": 735,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5103357936,
+   "parity": 0,
+   "family_size": 1335550,
+   "R": 16528,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 519.8,
+   "peel_ms": 254.6,
+   "hits": 1170,
+   "e025_good5": {
+    "R": 42,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3202311451,
+   "parity": 1,
+   "family_size": 1281094,
+   "R": 70984,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1446.5,
+   "peel_ms": 1058.7,
+   "hits": 883,
+   "e025_good5": {
+    "R": 1290,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 2964420296,
+   "parity": 0,
+   "family_size": 1315575,
+   "R": 36503,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 885.3,
+   "peel_ms": 546.4,
+   "hits": 1019,
+   "e025_good5": {
+    "R": 344,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3075712789,
+   "parity": 1,
+   "family_size": 1254132,
+   "R": 97946,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1790.6,
+   "peel_ms": 1442.0,
+   "hits": 724,
+   "e025_good5": {
+    "R": 3036,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5050815972,
+   "parity": 0,
+   "family_size": 1314132,
+   "R": 37946,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 838.7,
+   "peel_ms": 558.2,
+   "hits": 961,
+   "e025_good5": {
+    "R": 298,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5037751662,
+   "parity": 0,
+   "family_size": 1245471,
+   "R": 106607,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1958.2,
+   "peel_ms": 1581.9,
+   "hits": 757,
+   "e025_good5": {
+    "R": 3649,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4776149281,
+   "parity": 1,
+   "family_size": 1266680,
+   "R": 85398,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1618.2,
+   "peel_ms": 1247.2,
+   "hits": 840,
+   "e025_good5": {
+    "R": 2021,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3070274629,
+   "parity": 1,
+   "family_size": 1338712,
+   "R": 13366,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 465.1,
+   "peel_ms": 202.0,
+   "hits": 1180,
+   "e025_good5": {
+    "R": 44,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4811336039,
+   "parity": 1,
+   "family_size": 1186040,
+   "R": 166038,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2834.2,
+   "peel_ms": 2477.9,
+   "hits": 627,
+   "e025_good5": {
+    "R": 10209,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5052632486,
+   "parity": 0,
+   "family_size": 1336335,
+   "R": 15743,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 527.4,
+   "peel_ms": 236.4,
+   "hits": 1254,
+   "e025_good5": {
+    "R": 88,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3560999568,
+   "parity": 0,
+   "family_size": 1337555,
+   "R": 14523,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 532.6,
+   "peel_ms": 216.8,
+   "hits": 1366,
+   "e025_good5": {
+    "R": 33,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 6680665807,
+   "parity": 1,
+   "family_size": 1343654,
+   "R": 8424,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 482.0,
+   "peel_ms": 133.5,
+   "hits": 1658,
+   "e025_good5": {
+    "R": 13,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5339925277,
+   "parity": 1,
+   "family_size": 1234589,
+   "R": 117489,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2181.1,
+   "peel_ms": 1813.1,
+   "hits": 751,
+   "e025_good5": {
+    "R": 4815,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 842328696,
+   "parity": 0,
+   "family_size": 1329004,
+   "R": 23074,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 808.6,
+   "peel_ms": 419.3,
+   "hits": 1483,
+   "e025_good5": {
+    "R": 104,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4415369310,
+   "parity": 0,
+   "family_size": 1316093,
+   "R": 35985,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 897.5,
+   "peel_ms": 511.6,
+   "hits": 1150,
+   "e025_good5": {
+    "R": 308,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3728577803,
+   "parity": 1,
+   "family_size": 1304419,
+   "R": 47659,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1080.5,
+   "peel_ms": 703.7,
+   "hits": 1037,
+   "e025_good5": {
+    "R": 599,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5020012697,
+   "parity": 1,
+   "family_size": 1241628,
+   "R": 110450,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1908.8,
+   "peel_ms": 1550.5,
+   "hits": 743,
+   "e025_good5": {
+    "R": 3756,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 6859984210,
+   "parity": 0,
+   "family_size": 1327557,
+   "R": 24521,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 698.6,
+   "peel_ms": 363.3,
+   "hits": 1335,
+   "e025_good5": {
+    "R": 163,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5717358579,
+   "parity": 1,
+   "family_size": 1337351,
+   "R": 14727,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 519.1,
+   "peel_ms": 217.8,
+   "hits": 1330,
+   "e025_good5": {
+    "R": 46,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3283117566,
+   "parity": 0,
+   "family_size": 1335766,
+   "R": 16312,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 531.0,
+   "peel_ms": 255.7,
+   "hits": 1340,
+   "e025_good5": {
+    "R": 58,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3376828001,
+   "parity": 1,
+   "family_size": 1223188,
+   "R": 128890,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2249.9,
+   "peel_ms": 1881,
+   "hits": 718,
+   "e025_good5": {
+    "R": 6077,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 680062573,
+   "parity": 1,
+   "family_size": 1282363,
+   "R": 69715,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1514.6,
+   "peel_ms": 1107.9,
+   "hits": 1011,
+   "e025_good5": {
+    "R": 1604,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4417000519,
+   "parity": 1,
+   "family_size": 1303060,
+   "R": 49018,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1071.1,
+   "peel_ms": 725.6,
+   "hits": 1012,
+   "e025_good5": {
+    "R": 549,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4375248097,
+   "parity": 1,
+   "family_size": 1287442,
+   "R": 64636,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1310.0,
+   "peel_ms": 940.8,
+   "hits": 894,
+   "e025_good5": {
+    "R": 1151,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3288572593,
+   "parity": 1,
+   "family_size": 1269465,
+   "R": 82613,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1559.2,
+   "peel_ms": 1178.1,
+   "hits": 882,
+   "e025_good5": {
+    "R": 1958,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3123913607,
+   "parity": 1,
+   "family_size": 1335763,
+   "R": 16315,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 550.7,
+   "peel_ms": 238.4,
+   "hits": 1420,
+   "e025_good5": {
+    "R": 51,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4465144550,
+   "parity": 0,
+   "family_size": 1324016,
+   "R": 28062,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 756.5,
+   "peel_ms": 422.7,
+   "hits": 1174,
+   "e025_good5": {
+    "R": 224,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3200926056,
+   "parity": 0,
+   "family_size": 1299101,
+   "R": 52977,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1151.7,
+   "peel_ms": 783.9,
+   "hits": 997,
+   "e025_good5": {
+    "R": 711,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 2978191127,
+   "parity": 1,
+   "family_size": 1308958,
+   "R": 43120,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 994.7,
+   "peel_ms": 628.4,
+   "hits": 1037,
+   "e025_good5": {
+    "R": 518,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3375446260,
+   "parity": 0,
+   "family_size": 1270010,
+   "R": 82068,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1687.2,
+   "peel_ms": 1232.2,
+   "hits": 1015,
+   "e025_good5": {
+    "R": 2353,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3474170147,
+   "parity": 1,
+   "family_size": 1305111,
+   "R": 46967,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1015.5,
+   "peel_ms": 691.6,
+   "hits": 958,
+   "e025_good5": {
+    "R": 633,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3200918145,
+   "parity": 1,
+   "family_size": 1253967,
+   "R": 98111,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1841.6,
+   "peel_ms": 1450.6,
+   "hits": 846,
+   "e025_good5": {
+    "R": 2918,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4836337144,
+   "parity": 0,
+   "family_size": 1306202,
+   "R": 45876,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1062.8,
+   "peel_ms": 679.4,
+   "hits": 1062,
+   "e025_good5": {
+    "R": 590,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 6389027880,
+   "parity": 0,
+   "family_size": 1284986,
+   "R": 67092,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1312.2,
+   "peel_ms": 956.4,
+   "hits": 876,
+   "e025_good5": {
+    "R": 1256,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5500594893,
+   "parity": 1,
+   "family_size": 1304175,
+   "R": 47903,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1057.0,
+   "peel_ms": 676.5,
+   "hits": 1061,
+   "e025_good5": {
+    "R": 684,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4462035967,
+   "parity": 1,
+   "family_size": 1259913,
+   "R": 92165,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1735.8,
+   "peel_ms": 1383.9,
+   "hits": 780,
+   "e025_good5": {
+    "R": 2357,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5014969034,
+   "parity": 0,
+   "family_size": 1281674,
+   "R": 70404,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1507.8,
+   "peel_ms": 1121.6,
+   "hits": 938,
+   "e025_good5": {
+    "R": 1615,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3123212686,
+   "parity": 0,
+   "family_size": 1211138,
+   "R": 140940,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2424.9,
+   "peel_ms": 2044.5,
+   "hits": 722,
+   "e025_good5": {
+    "R": 7169,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3201518307,
+   "parity": 1,
+   "family_size": 1337659,
+   "R": 14419,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 552.3,
+   "peel_ms": 210.5,
+   "hits": 1466,
+   "e025_good5": {
+    "R": 56,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3285777073,
+   "parity": 1,
+   "family_size": 1301227,
+   "R": 50851,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1163.4,
+   "peel_ms": 779.2,
+   "hits": 1029,
+   "e025_good5": {
+    "R": 637,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 6135991579,
+   "parity": 1,
+   "family_size": 1319015,
+   "R": 33063,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 890.0,
+   "peel_ms": 483.9,
+   "hits": 1233,
+   "e025_good5": {
+    "R": 268,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4365407737,
+   "parity": 1,
+   "family_size": 1289013,
+   "R": 63065,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1242.7,
+   "peel_ms": 910.0,
+   "hits": 846,
+   "e025_good5": {
+    "R": 1150,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5339429871,
+   "parity": 1,
+   "family_size": 1294589,
+   "R": 57489,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1227.4,
+   "peel_ms": 830.5,
+   "hits": 1141,
+   "e025_good5": {
+    "R": 971,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4229527136,
+   "parity": 0,
+   "family_size": 1327428,
+   "R": 24650,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 693.6,
+   "peel_ms": 363.7,
+   "hits": 1207,
+   "e025_good5": {
+    "R": 146,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4378427618,
+   "parity": 0,
+   "family_size": 1293914,
+   "R": 58164,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1322.7,
+   "peel_ms": 882.4,
+   "hits": 1154,
+   "e025_good5": {
+    "R": 1028,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 855852611,
+   "parity": 1,
+   "family_size": 1330909,
+   "R": 21169,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 630.0,
+   "peel_ms": 321.4,
+   "hits": 1203,
+   "e025_good5": {
+    "R": 85,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5348162066,
+   "parity": 0,
+   "family_size": 1323249,
+   "R": 28829,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 787.2,
+   "peel_ms": 429.6,
+   "hits": 1226,
+   "e025_good5": {
+    "R": 198,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4387265647,
+   "parity": 1,
+   "family_size": 1331505,
+   "R": 20573,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 658.0,
+   "peel_ms": 305.5,
+   "hits": 1341,
+   "e025_good5": {
+    "R": 89,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5148420472,
+   "parity": 0,
+   "family_size": 1114424,
+   "R": 237654,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 3741.1,
+   "peel_ms": 3359.1,
+   "hits": 549,
+   "e025_good5": {
+    "R": 21429,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3259189400,
+   "parity": 0,
+   "family_size": 1315682,
+   "R": 36396,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 955.6,
+   "peel_ms": 576.1,
+   "hits": 1168,
+   "e025_good5": {
+    "R": 368,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4702377488,
+   "parity": 0,
+   "family_size": 1313451,
+   "R": 38627,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 894.8,
+   "peel_ms": 520.9,
+   "hits": 1125,
+   "e025_good5": {
+    "R": 435,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3474964357,
+   "parity": 1,
+   "family_size": 1307685,
+   "R": 44393,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 994.2,
+   "peel_ms": 630.4,
+   "hits": 1087,
+   "e025_good5": {
+    "R": 441,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5016848648,
+   "parity": 0,
+   "family_size": 1332043,
+   "R": 20035,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 577.3,
+   "peel_ms": 294.4,
+   "hits": 1170,
+   "e025_good5": {
+    "R": 96,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4416547763,
+   "parity": 1,
+   "family_size": 1301027,
+   "R": 51051,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1083.2,
+   "peel_ms": 764.7,
+   "hits": 1008,
+   "e025_good5": {
+    "R": 809,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5038281669,
+   "parity": 1,
+   "family_size": 1210788,
+   "R": 141290,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2400.8,
+   "peel_ms": 2023.5,
+   "hits": 650,
+   "e025_good5": {
+    "R": 6683,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3259195140,
+   "parity": 0,
+   "family_size": 1173730,
+   "R": 178348,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 2728.5,
+   "peel_ms": 2381.1,
+   "hits": 562,
+   "e025_good5": {
+    "R": 11996,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 4413958868,
+   "parity": 0,
+   "family_size": 1330536,
+   "R": 21542,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 656.2,
+   "peel_ms": 314.6,
+   "hits": 1362,
+   "e025_good5": {
+    "R": 132,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 651358528,
+   "parity": 0,
+   "family_size": 1338947,
+   "R": 13131,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 463.4,
+   "peel_ms": 194.1,
+   "hits": 1301,
+   "e025_good5": {
+    "R": 27,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3284259051,
+   "parity": 1,
+   "family_size": 1285033,
+   "R": 67045,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1341.7,
+   "peel_ms": 962.8,
+   "hits": 965,
+   "e025_good5": {
+    "R": 1108,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 3375512480,
+   "parity": 0,
+   "family_size": 1295782,
+   "R": 56296,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1145.3,
+   "peel_ms": 811.9,
+   "hits": 914,
+   "e025_good5": {
+    "R": 820,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3052445043,
+   "parity": 1,
+   "family_size": 1323632,
+   "R": 28446,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 777.1,
+   "peel_ms": 420.1,
+   "hits": 1228,
+   "e025_good5": {
+    "R": 195,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4458142032,
+   "parity": 0,
+   "family_size": 1334257,
+   "R": 17821,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 586.1,
+   "peel_ms": 261.0,
+   "hits": 1370,
+   "e025_good5": {
+    "R": 69,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 4380094772,
+   "parity": 0,
+   "family_size": 1306215,
+   "R": 45863,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1029.1,
+   "peel_ms": 670.1,
+   "hits": 942,
+   "e025_good5": {
+    "R": 497,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 5066393880,
+   "parity": 0,
+   "family_size": 1319756,
+   "R": 32322,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 814.3,
+   "peel_ms": 431.3,
+   "hits": 1202,
+   "e025_good5": {
+    "R": 244,
+    "verdict": "PIG"
+   }
+  },
+  {
+   "id": 3262449954,
+   "parity": 0,
+   "family_size": 1286972,
+   "R": 65106,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1066.4,
+   "peel_ms": 737.5,
+   "hits": 850,
+   "e025_good5": {
+    "R": 1205,
+    "verdict": "PEEL"
+   }
+  },
+  {
+   "id": 5017015536,
+   "parity": 0,
+   "family_size": 1275471,
+   "R": 76607,
+   "verdict": "PEEL",
+   "rounds": 1,
+   "core": 0,
+   "ms": 1179.2,
+   "peel_ms": 825.0,
+   "hits": 880,
+   "e025_good5": {
+    "R": 1536,
+    "verdict": "PEEL"
+   }
+  }
+ ],
+ "status": "PASS",
+ "evidence": "SAMPLED (200 of 17,470 depth-12 classes); per-row verdicts LOCAL (in-process upc::peel; 8 rows rebuilt in Python, 2 PEEL rows re-peeled by build/e022/indep_peel); the family is B16-safe by construction (switch_stream + Python replay), so a full-layer run would be a certificate attempt, not an oracle; no global claim"
+}

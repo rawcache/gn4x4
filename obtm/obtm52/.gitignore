@@ -1,0 +1,6 @@
+build/
+out/
+out_full/
+zenodo_staging/files/
+zenodo_staging/*.tar
+__pycache__/

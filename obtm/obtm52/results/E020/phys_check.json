@@ -1,0 +1,23 @@
+{
+ "record_mismatch": 0,
+ "unsafe_checked": 200,
+ "unsafe_confirmed": 200,
+ "unsafe_k1_checked": 20,
+ "unsafe_k1_confirmed": 20,
+ "safe_checked": 100,
+ "safe_samples": 20000,
+ "safe_sample_failures": 0,
+ "safe_masks_short_of_samples": 0,
+ "phys_masks": 50,
+ "phys_cubes": 50,
+ "phys_start_fail": 0,
+ "phys_key_mismatch": 0,
+ "phys_cube3d_state_mismatch": 0,
+ "phys_cube3d_not_e3": 0,
+ "phys_candidates": 766,
+ "phys_escape": 50,
+ "phys_no_escape": 0,
+ "phys_max_total_moves": 22,
+ "seconds": 9.8,
+ "status": "PASS"
+}

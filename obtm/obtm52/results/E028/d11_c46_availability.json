@@ -1,0 +1,314 @@
+{
+ "experiment": "E028-B1 code-46 availability of the 11-move signatures (the 1,000 E026 depth-11 rows, seed 20261212)",
+ "tool": "build/e028/d11_dual_anchor (clean G4OBTM1 target table)",
+ "rows": 1000,
+ "distinct_11move_signatures_per_row": {
+  "n": 1000,
+  "mean": 2079.022,
+  "min": 105,
+  "p25": 1138,
+  "median": 1722,
+  "p75": 2517,
+  "p95": 4904,
+  "max": 15692
+ },
+ "by_code": {
+  "0": {
+   "n": 1000,
+   "mean": 297.851,
+   "min": 0,
+   "p25": 93,
+   "median": 205,
+   "p75": 372,
+   "p95": 876,
+   "max": 6424
+  },
+  "18": {
+   "n": 1000,
+   "mean": 351.889,
+   "min": 9,
+   "p25": 162,
+   "median": 275,
+   "p75": 439,
+   "p95": 857,
+   "max": 3084
+  },
+  "28": {
+   "n": 1000,
+   "mean": 367.37,
+   "min": 12,
+   "p25": 166,
+   "median": 282,
+   "p75": 480,
+   "p95": 917,
+   "max": 3093
+  },
+  "46": {
+   "n": 1000,
+   "mean": 341.497,
+   "min": 0,
+   "p25": 110,
+   "median": 220,
+   "p75": 402,
+   "p95": 951,
+   "max": 9920
+  },
+  "54": {
+   "n": 1000,
+   "mean": 369.313,
+   "min": 12,
+   "p25": 166,
+   "median": 291,
+   "p75": 463,
+   "p95": 939,
+   "max": 3111
+  },
+  "56": {
+   "n": 1000,
+   "mean": 351.102,
+   "min": 7,
+   "p25": 161,
+   "median": 269,
+   "p75": 436,
+   "p95": 871,
+   "max": 3329
+  }
+ },
+ "c46_hist": {
+  "0": 8,
+  "1": 0,
+  "2": 0,
+  "3-5": 0,
+  ">=6": 992
+ },
+ "frac_ge1": 0.992,
+ "frac_ge1_wilson95": [
+  0.984294,
+  0.995941
+ ],
+ "frac_ge2": 0.992,
+ "frac_ge2_wilson95": [
+  0.984294,
+  0.995941
+ ],
+ "zero_c46_rows": {
+  "n": 8,
+  "with_c46_12move": 8,
+  "c46_12move_signatures": {
+   "n": 8,
+   "mean": 4275.0,
+   "min": 2085,
+   "p25": 4015,
+   "median": 4670,
+   "p75": 5345,
+   "p95": 5513,
+   "max": 5513
+  },
+  "distinct_codes": {
+   "n": 8,
+   "mean": 4.75,
+   "min": 4,
+   "p25": 5,
+   "median": 5,
+   "p75": 5,
+   "p95": 5,
+   "max": 5
+  },
+  "distinct_codes_rest": {
+   "n": 992,
+   "mean": 5.979,
+   "min": 5,
+   "p25": 6,
+   "median": 6,
+   "p75": 6,
+   "p95": 6,
+   "max": 6
+  },
+  "n11": {
+   "n": 8,
+   "mean": 727.375,
+   "min": 105,
+   "p25": 489,
+   "median": 555,
+   "p75": 1328,
+   "p95": 1596,
+   "max": 1596
+  },
+  "n11_rest": {
+   "n": 992,
+   "mean": 2089.922,
+   "min": 128,
+   "p25": 1146,
+   "median": 1729,
+   "p75": 2522,
+   "p95": 4904,
+   "max": 15692
+  },
+  "primal_applied": {
+   "n": 8,
+   "mean": 1538.375,
+   "min": 512,
+   "p25": 1081,
+   "median": 1871,
+   "p75": 2019,
+   "p95": 2483,
+   "max": 2483
+  },
+  "primal_applied_rest": {
+   "n": 992,
+   "mean": 692.688,
+   "min": 29,
+   "p25": 145,
+   "median": 393,
+   "p75": 1132,
+   "p95": 2028,
+   "max": 3134
+  },
+  "primal_verdicts": {
+   "PIG": 5,
+   "PEEL": 3
+  },
+  "rows": [
+   {
+    "id": 844319002,
+    "n11": 1596,
+    "n11_by_code": [
+     161,
+     338,
+     291,
+     0,
+     311,
+     495
+    ],
+    "distinct_codes": 5,
+    "c46_12move_signatures": 5345,
+    "primal_v": "PIG",
+    "primal_applied": 512,
+    "primal_exit_pass": 2
+   },
+   {
+    "id": 1223532956,
+    "n11": 489,
+    "n11_by_code": [
+     0,
+     215,
+     37,
+     0,
+     26,
+     211
+    ],
+    "distinct_codes": 4,
+    "c46_12move_signatures": 3338,
+    "primal_v": "PEEL",
+    "primal_applied": 2013,
+    "primal_exit_pass": 0
+   },
+   {
+    "id": 2955078782,
+    "n11": 555,
+    "n11_by_code": [
+     81,
+     110,
+     123,
+     0,
+     126,
+     115
+    ],
+    "distinct_codes": 5,
+    "c46_12move_signatures": 4670,
+    "primal_v": "PIG",
+    "primal_applied": 1871,
+    "primal_exit_pass": 2
+   },
+   {
+    "id": 4051186165,
+    "n11": 105,
+    "n11_by_code": [
+     0,
+     14,
+     38,
+     0,
+     37,
+     16
+    ],
+    "distinct_codes": 4,
+    "c46_12move_signatures": 2085,
+    "primal_v": "PEEL",
+    "primal_applied": 1081,
+    "primal_exit_pass": 0
+   },
+   {
+    "id": 4683161281,
+    "n11": 876,
+    "n11_by_code": [
+     78,
+     224,
+     180,
+     0,
+     171,
+     223
+    ],
+    "distinct_codes": 5,
+    "c46_12move_signatures": 4015,
+    "primal_v": "PIG",
+    "primal_applied": 1696,
+    "primal_exit_pass": 2
+   },
+   {
+    "id": 5499042602,
+    "n11": 354,
+    "n11_by_code": [
+     99,
+     38,
+     89,
+     0,
+     80,
+     48
+    ],
+    "distinct_codes": 5,
+    "c46_12move_signatures": 4158,
+    "primal_v": "PEEL",
+    "primal_applied": 2483,
+    "primal_exit_pass": 0
+   },
+   {
+    "id": 5873351150,
+    "n11": 1328,
+    "n11_by_code": [
+     324,
+     167,
+     298,
+     0,
+     390,
+     149
+    ],
+    "distinct_codes": 5,
+    "c46_12move_signatures": 5076,
+    "primal_v": "PIG",
+    "primal_applied": 632,
+    "primal_exit_pass": 2
+   },
+   {
+    "id": 6396140583,
+    "n11": 516,
+    "n11_by_code": [
+     70,
+     72,
+     143,
+     0,
+     155,
+     76
+    ],
+    "distinct_codes": 5,
+    "c46_12move_signatures": 5513,
+    "primal_v": "PIG",
+    "primal_applied": 2019,
+    "primal_exit_pass": 2
+   }
+  ]
+ },
+ "counts_source": "raw-endpoint signatures (selftest.n11_direct_by_code) of 1000/1000 rows",
+ "primal_rows_matched": 1000,
+ "status": "PASS",
+ "evidence": "SAMPLED (1,000 uniform depth-11 rows); signatures from the clean-table engine; no global claim"
+}

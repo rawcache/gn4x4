@@ -1,0 +1,343 @@
+{
+ "label": "EMPIRICAL (pilot; exact per-mask verdicts, LOCALLY CERTIFIED SINGLE_IMPLEMENTATION scanner + independent Python re-check)",
+ "method": "results/E019 README in reports/E019_RESULTS.md; scanner src/e019/obtm_safegood.cpp; words scripts/e019_shift.py",
+ "pilot": {
+  "masks": 6000,
+  "per_code_b": 500,
+  "K": 16,
+  "scan_cap": "none (complete scans)",
+  "unknown": 0,
+  "per_code_b_results": {
+   "0_b6": {
+    "n": 500,
+    "safe": 175,
+    "unsafe": 325,
+    "safe_rate": 0.35,
+    "safe_rate_ci95": [
+     0.3095,
+     0.3928
+    ],
+    "sampler_acceptance": 1.0,
+    "sampler_trials": 2000
+   },
+   "0_b7": {
+    "n": 500,
+    "safe": 265,
+    "unsafe": 235,
+    "safe_rate": 0.53,
+    "safe_rate_ci95": [
+     0.4862,
+     0.5734
+    ],
+    "sampler_acceptance": 0.12292562999385372,
+    "sampler_trials": 16270
+   },
+   "18_b6": {
+    "n": 500,
+    "safe": 159,
+    "unsafe": 341,
+    "safe_rate": 0.318,
+    "safe_rate_ci95": [
+     0.2787,
+     0.3601
+    ],
+    "sampler_acceptance": 1.0,
+    "sampler_trials": 2000
+   },
+   "18_b7": {
+    "n": 500,
+    "safe": 239,
+    "unsafe": 261,
+    "safe_rate": 0.478,
+    "safe_rate_ci95": [
+     0.4346,
+     0.5218
+    ],
+    "sampler_acceptance": 0.17296549338406988,
+    "sampler_trials": 11563
+   },
+   "28_b6": {
+    "n": 500,
+    "safe": 174,
+    "unsafe": 326,
+    "safe_rate": 0.348,
+    "safe_rate_ci95": [
+     0.3076,
+     0.3908
+    ],
+    "sampler_acceptance": 1.0,
+    "sampler_trials": 2000
+   },
+   "28_b7": {
+    "n": 500,
+    "safe": 265,
+    "unsafe": 235,
+    "safe_rate": 0.53,
+    "safe_rate_ci95": [
+     0.4862,
+     0.5734
+    ],
+    "sampler_acceptance": 0.14771048744460857,
+    "sampler_trials": 13540
+   },
+   "46_b6": {
+    "n": 500,
+    "safe": 161,
+    "unsafe": 339,
+    "safe_rate": 0.322,
+    "safe_rate_ci95": [
+     0.2825,
+     0.3642
+    ],
+    "sampler_acceptance": 1.0,
+    "sampler_trials": 2000
+   },
+   "46_b7": {
+    "n": 500,
+    "safe": 274,
+    "unsafe": 226,
+    "safe_rate": 0.548,
+    "safe_rate_ci95": [
+     0.5042,
+     0.5911
+    ],
+    "sampler_acceptance": 0.2625705658395694,
+    "sampler_trials": 7617
+   },
+   "54_b6": {
+    "n": 500,
+    "safe": 145,
+    "unsafe": 355,
+    "safe_rate": 0.29,
+    "safe_rate_ci95": [
+     0.2519,
+     0.3313
+    ],
+    "sampler_acceptance": 1.0,
+    "sampler_trials": 2000
+   },
+   "54_b7": {
+    "n": 500,
+    "safe": 256,
+    "unsafe": 244,
+    "safe_rate": 0.512,
+    "safe_rate_ci95": [
+     0.4683,
+     0.5556
+    ],
+    "sampler_acceptance": 0.1532097441397273,
+    "sampler_trials": 13054
+   },
+   "56_b6": {
+    "n": 500,
+    "safe": 166,
+    "unsafe": 334,
+    "safe_rate": 0.332,
+    "safe_rate_ci95": [
+     0.2921,
+     0.3744
+    ],
+    "sampler_acceptance": 1.0,
+    "sampler_trials": 2000
+   },
+   "56_b7": {
+    "n": 500,
+    "safe": 250,
+    "unsafe": 250,
+    "safe_rate": 0.5,
+    "safe_rate_ci95": [
+     0.4563,
+     0.5437
+    ],
+    "sampler_acceptance": 0.17517736708417272,
+    "sampler_trials": 11417
+   }
+  },
+  "safe_rate_b7": 0.5163,
+  "safe_rate_b7_ci95": [
+   0.4984,
+   0.5342
+  ],
+  "safe_rate_b6": 0.3267,
+  "safe_rate_b6_ci95": [
+   0.3101,
+   0.3437
+  ],
+  "by_distinct_word_count": {
+   "b6_k2": {
+    "safe": 0,
+    "unsafe": 929
+   },
+   "b6_k4": {
+    "safe": 0,
+    "unsafe": 990
+   },
+   "b6_k10+": {
+    "safe": 583,
+    "unsafe": 1
+   },
+   "b6_k6": {
+    "safe": 130,
+    "unsafe": 78
+   },
+   "b6_k8": {
+    "safe": 267,
+    "unsafe": 22
+   },
+   "b7_k10+": {
+    "safe": 1039,
+    "unsafe": 0
+   },
+   "b7_k4": {
+    "safe": 0,
+    "unsafe": 751
+   },
+   "b7_k8": {
+    "safe": 321,
+    "unsafe": 21
+   },
+   "b7_k2": {
+    "safe": 0,
+    "unsafe": 627
+   },
+   "b7_k6": {
+    "safe": 189,
+    "unsafe": 52
+   }
+  },
+  "k_le_4_masks": 3297,
+  "k_le_4_safe": 0
+ },
+ "projection": {
+  "0": {
+   "good6": 42942,
+   "good5": 6512,
+   "good6_minus_good5": 36430,
+   "depth7_estimate": 166205,
+   "depth7_estimate_ci95": [
+    159545,
+    173201
+   ],
+   "safegood7_estimate": 131031,
+   "safegood7_estimate_range": [
+    120513,
+    142256
+   ],
+   "good7_estimate": 209147,
+   "safegood6_estimate": 19262
+  },
+  "18": {
+   "good6": 43712,
+   "good5": 5062,
+   "good6_minus_good5": 38650,
+   "depth7_estimate": 233863,
+   "depth7_estimate_ci95": [
+    224715,
+    243374
+   ],
+   "safegood7_estimate": 155498,
+   "safegood7_estimate_range": [
+    141373,
+    170705
+   ],
+   "good7_estimate": 277575,
+   "safegood6_estimate": 17353
+  },
+  "28": {
+   "good6": 40386,
+   "good5": 5536,
+   "good6_minus_good5": 34850,
+   "depth7_estimate": 199716,
+   "depth7_estimate_ci95": [
+    191725,
+    207950
+   ],
+   "safegood7_estimate": 146236,
+   "safegood7_estimate_range": [
+    133603,
+    159624
+   ],
+   "good7_estimate": 240102,
+   "safegood6_estimate": 17664
+  },
+  "46": {
+   "good6": 79482,
+   "good5": 8550,
+   "good6_minus_good5": 70932,
+   "depth7_estimate": 355016,
+   "depth7_estimate_ci95": [
+    341805,
+    368576
+   ],
+   "safegood7_estimate": 274031,
+   "safegood7_estimate_range": [
+    251820,
+    297348
+   ],
+   "good7_estimate": 434498,
+   "safegood6_estimate": 31390
+  },
+  "54": {
+   "good6": 40386,
+   "good5": 5536,
+   "good6_minus_good5": 34850,
+   "depth7_estimate": 207152,
+   "depth7_estimate_ci95": [
+    198891,
+    215656
+   ],
+   "safegood7_estimate": 146448,
+   "safegood7_estimate_range": [
+    133527,
+    160205
+   ],
+   "good7_estimate": 247538,
+   "safegood6_estimate": 15642
+  },
+  "56": {
+   "good6": 43712,
+   "good5": 5062,
+   "good6_minus_good5": 38650,
+   "depth7_estimate": 236853,
+   "depth7_estimate_ci95": [
+    227555,
+    246484
+   ],
+   "safegood7_estimate": 162139,
+   "safegood7_estimate_range": [
+    147545,
+    177725
+   ],
+   "good7_estimate": 280565,
+   "safegood6_estimate": 17894
+  }
+ },
+ "scale_rule": {
+  "b7_rule": "safe rate >= 0.60 of Good_7 minus Good_6, or >= 160,000 safe masks for every code",
+  "b7_met": false,
+  "codes_projected_ge_160k": [
+   46,
+   56
+  ],
+  "b6_rule": "SafeGood_6 retains >= 0.50 of Good_6 minus Good_5",
+  "b6_met": false
+ },
+ "not_run": {
+  "full_safegood7_certification": "scale rule not met; projected cost ~509 CPU-h at the pilot's 1.31 CPU-s/mask plus a C++ word enumerator (Python words cost ~0.2 CPU-s/mask)",
+  "b7_safe_empty_test": "needs the complete SafeGood_7(c) families (not built)",
+  "u5_safe_depth11_benchmark": "scale rule for SafeGood_6 not met (b = 6 safe rate below 0.50); E015 already projected the unfiltered U5 route at >= 60,431 CPU-h, and filtering only shrinks the families"
+ },
+ "decision": "PARTIAL_GATE",
+ "decision_reason": "every pilot mask with <= 4 Stage-3-distinct MOVE2 words is UNSAFE (3297/3297), masks with >= 10 words are SAFE at 1.0000, so SafeGood_7 is limited by the number of distinct minimal MOVE2 words; the directive's partial gate (expand word generation beyond MOVE2) applies",
+ "checks": {
+  "shift_action_audit": "PASS",
+  "phys_check": "PASS",
+  "b16_anatomy": "PASS"
+ },
+ "inputs_sha256": {
+  "artifacts/E019/safegood_pilot_verdicts.tsv": "e458409bf8e7d4670b045264cd48abbc761e5b890f05aa85804351ed4e21ecdd",
+  "artifacts/E019/pilot_strat500.txt": "e29dd7e120382c9cd566d98f7363a752be404d5a13a556131adb512b84ce4358",
+  "artifacts/E019/pilot_masks.txt": "b834519d02b9a3859092b3ec7b720bd563306b9e99e46574d1c8d2a1e4af814c",
+  "artifacts/E019/c3_code.txt": "2824063aa755cca57ef1bff7f053f50900144a917ef8d5ba147b8718257ed69b"
+ }
+}

@@ -1,0 +1,394 @@
+{
+ "experiment": "E027-C1 clean-room B-set probe: B(F, s) = pairings with no bit-s legal cut in F",
+ "tool": "build/e027/enum_bset (src/e027/enum_bset.cpp; engine = G4's src/e007 pc_search; no Byun code/bsets/witnesses)",
+ "selftests": {
+  "planted": {
+   "status": "PASS",
+   "cases": {
+    "p0": [
+     [
+      "full_union",
+      0,
+      true
+     ],
+     [
+      "planted_1",
+      1,
+      true
+     ],
+     [
+      "near_miss",
+      0,
+      true
+     ],
+     [
+      "wrong_parity",
+      0,
+      true
+     ],
+     [
+      "planted_2",
+      2,
+      true
+     ],
+     [
+      "planted_3",
+      3,
+      true
+     ]
+    ],
+    "p1": [
+     [
+      "full_union",
+      0,
+      true
+     ],
+     [
+      "planted_1",
+      1,
+      true
+     ],
+     [
+      "near_miss",
+      0,
+      true
+     ],
+     [
+      "wrong_parity",
+      0,
+      true
+     ],
+     [
+      "planted_2",
+      2,
+      true
+     ],
+     [
+      "planted_3",
+      3,
+      true
+     ]
+    ]
+   }
+  },
+  "bt_good7_code0": {
+   "p0": {
+    "status": "EXACT",
+    "pairings": 0,
+    "wall_cap_hit": false,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 208012,
+    "search_nodes": 34413038,
+    "wall_s": 1.73773,
+    "pairings_rechecked": 0,
+    "recheck_failures": 0
+   },
+   "p1": {
+    "status": "EXACT",
+    "pairings": 0,
+    "wall_cap_hit": false,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 208012,
+    "search_nodes": 34413038,
+    "wall_s": 1.73235,
+    "pairings_rechecked": 0,
+    "recheck_failures": 0
+   },
+   "family": "artifacts/E014/good_bt/d7/good_masks_code0.txt"
+  },
+  "d3_z41": {
+   "p0": {
+    "status": "EXACT",
+    "pairings": 1,
+    "wall_cap_hit": false,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 208012,
+    "search_nodes": 4298615726,
+    "wall_s": 186.554,
+    "pairings_rechecked": 1,
+    "recheck_failures": 0
+   },
+   "p1": {
+    "status": "EXACT",
+    "pairings": 0,
+    "wall_cap_hit": false,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 208012,
+    "search_nodes": 4298615726,
+    "wall_s": 186.692,
+    "pairings_rechecked": 0,
+    "recheck_failures": 0
+   },
+   "family": "artifacts/E024/anc/d3/d3_z41/good_masks_code0.txt",
+   "family_masks": 313114,
+   "recorded_pairing": [
+    [
+     0,
+     19
+    ],
+    [
+     1,
+     16
+    ],
+    [
+     2,
+     17
+    ],
+    [
+     3,
+     18
+    ],
+    [
+     4,
+     15
+    ],
+    [
+     5,
+     12
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     22,
+     23
+    ]
+   ],
+   "recorded_pairing_found": true,
+   "python_recheck_p0": {
+    "checked": 1,
+    "passed": 1
+   }
+  },
+  "status": "PASS"
+ },
+ "runs": [
+  {
+   "file": "artifacts/E027/c/good6_46_p0.json",
+   "family": "artifacts/E020/good36/d6/good_masks_code46.txt",
+   "family_masks": 79546,
+   "family_masks_python": 79546,
+   "par": 0,
+   "threads": 4,
+   "wall_cap_s": 300,
+   "pairing_cap": 5000000,
+   "result": {
+    "status": "LOWER_BOUND",
+    "pairings": 232,
+    "wall_cap_hit": true,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 1741,
+    "search_nodes": 11528376747,
+    "wall_s": 300.001,
+    "pairings_rechecked": 232,
+    "recheck_failures": 0
+   },
+   "python_recheck": {
+    "checked": 232,
+    "passed": 232
+   },
+   "family_label": "Good_<=6(46) (E020, oracle family; not B16-safe)",
+   "family_sha256": "0befb13852ae9b730820e21790fe0dad1f28ed1a0c11af7c2a5a8c177e15f6a7",
+   "ballot_sets_per_s": 5.803,
+   "naive_linear_extrapolation_full_bset": 27719
+  },
+  {
+   "file": "artifacts/E027/c/ss6c_46_p0.json",
+   "family": "artifacts/E027/c/fam_ss6c_code46.txt",
+   "family_masks": 79530,
+   "family_masks_python": 79530,
+   "par": 0,
+   "threads": 2,
+   "wall_cap_s": 600,
+   "pairing_cap": 5000000,
+   "result": {
+    "status": "LOWER_BOUND",
+    "pairings": 185,
+    "wall_cap_hit": true,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 987,
+    "search_nodes": 7678378549,
+    "wall_s": 600.002,
+    "pairings_rechecked": 185,
+    "recheck_failures": 0
+   },
+   "python_recheck": {
+    "checked": 185,
+    "passed": 185
+   },
+   "family_sha256": "6d152c4ce0e7d29505a9c83dd3d167028eccd689c50c3dfc989b6c7c0c06b9ae",
+   "identical_to_final_ss6_complete": true,
+   "family_label": "SS6_complete(46)",
+   "ballot_sets_per_s": 1.645,
+   "naive_linear_extrapolation_full_bset": 38989,
+   "identity_basis": "mask sets equal (the final file's header line was reworded by the symmetry-closure rebuild, so its sha256 differs)"
+  },
+  {
+   "file": "artifacts/E027/c/ss6c_46_p1.json",
+   "family": "artifacts/E027/c/fam_ss6c_code46.txt",
+   "family_masks": 79530,
+   "family_masks_python": 79530,
+   "par": 1,
+   "threads": 2,
+   "wall_cap_s": 600,
+   "pairing_cap": 5000000,
+   "result": {
+    "status": "LOWER_BOUND",
+    "pairings": 118,
+    "wall_cap_hit": true,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 986,
+    "search_nodes": 7580965851,
+    "wall_s": 600.001,
+    "pairings_rechecked": 118,
+    "recheck_failures": 0
+   },
+   "python_recheck": {
+    "checked": 118,
+    "passed": 118
+   },
+   "family_sha256": "6d152c4ce0e7d29505a9c83dd3d167028eccd689c50c3dfc989b6c7c0c06b9ae",
+   "identical_to_final_ss6_complete": true,
+   "family_label": "SS6_complete(46)",
+   "ballot_sets_per_s": 1.643,
+   "naive_linear_extrapolation_full_bset": 24894,
+   "identity_basis": "mask sets equal (the final file's header line was reworded by the symmetry-closure rebuild, so its sha256 differs)"
+  },
+  {
+   "file": "artifacts/E027/c/ss6c_0_p0.json",
+   "family": "artifacts/E027/c/fam_ss6c_code0.txt",
+   "family_masks": 38062,
+   "family_masks_python": 38062,
+   "par": 0,
+   "threads": 2,
+   "wall_cap_s": 600,
+   "pairing_cap": 5000000,
+   "result": {
+    "status": "LOWER_BOUND",
+    "pairings": 2481,
+    "wall_cap_hit": true,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 322,
+    "search_nodes": 6836835723,
+    "wall_s": 600.003,
+    "pairings_rechecked": 2481,
+    "recheck_failures": 0
+   },
+   "python_recheck": {
+    "checked": 2000,
+    "passed": 2000
+   },
+   "family_sha256": "dfc786bf175306904727bc4ff655103d16189853ba8740042f4873d4c2dd6de3",
+   "identical_to_final_ss6_complete": true,
+   "family_label": "SS6_complete(0)",
+   "ballot_sets_per_s": 0.537,
+   "naive_linear_extrapolation_full_bset": 1602726,
+   "identity_basis": "mask sets equal (the final file's header line was reworded by the symmetry-closure rebuild, so its sha256 differs)"
+  },
+  {
+   "file": "artifacts/E027/c/ss6c_18_p0.json",
+   "family": "artifacts/E027/c/fam_ss6c_code18.txt",
+   "family_masks": 39920,
+   "family_masks_python": 39920,
+   "par": 0,
+   "threads": 2,
+   "wall_cap_s": 600,
+   "pairing_cap": 5000000,
+   "result": {
+    "status": "LOWER_BOUND",
+    "pairings": 23148,
+    "wall_cap_hit": true,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 519,
+    "search_nodes": 7357199524,
+    "wall_s": 600.01,
+    "pairings_rechecked": 23148,
+    "recheck_failures": 0
+   },
+   "python_recheck": {
+    "checked": 2000,
+    "passed": 2000
+   },
+   "family_sha256": "6abbf07149a796be18f283c3f1768182082129f08b2c0e0c6766b758fe5c7269",
+   "identical_to_final_ss6_complete": true,
+   "family_label": "SS6_complete(18)",
+   "ballot_sets_per_s": 0.865,
+   "naive_linear_extrapolation_full_bset": 9277576,
+   "identity_basis": "mask sets equal (the final file's header line was reworded by the symmetry-closure rebuild, so its sha256 differs)"
+  },
+  {
+   "file": "artifacts/E027/c/ss6c_28_p0.json",
+   "family": "artifacts/E027/ss6_complete/d6/good_masks_code28.txt",
+   "family_masks": 34630,
+   "family_masks_python": 34630,
+   "par": 0,
+   "threads": 2,
+   "wall_cap_s": 600,
+   "pairing_cap": 5000000,
+   "result": {
+    "status": "LOWER_BOUND",
+    "pairings": 13137,
+    "wall_cap_hit": true,
+    "pairing_cap_hit": false,
+    "ballot_sets_done": 347,
+    "search_nodes": 5402682856,
+    "wall_s": 600.005,
+    "pairings_rechecked": 13137,
+    "recheck_failures": 0
+   },
+   "python_recheck": {
+    "checked": 2000,
+    "passed": 2000
+   },
+   "family_sha256": "e063884f67d609f2526d10b74b75ad54446e3f813ef53e24186d1da990a0f834",
+   "identical_to_final_ss6_complete": false,
+   "family_label": "SS6_complete(28)",
+   "ballot_sets_per_s": 0.578,
+   "naive_linear_extrapolation_full_bset": 7875083,
+   "family_relation_to_final": "pre-closure SS6_complete(28): 34,630 masks, sha256 e063884f67d609f2526d10b74b75ad54446e3f813ef53e24186d1da990a0f834; the final SS6_complete(28) is this family minus 4 masks removed by the E027-B2 symmetry closure (02e7d9, 0b8e67, 2c8f17, 423fd4). B(F, s) is antitone in F, so every pairing found is also in B(final, 0) and the count stays a valid LOWER_BOUND for the final family",
+   "python_recheck_vs_final_family": {
+    "checked": 2000,
+    "passed": 2000,
+    "family_masks": 34626
+   }
+  }
+ ],
+ "dual_bench_triggered": false,
+ "dual_bench_rule": "SS6_complete(46) EXACT with <= 1,000,000 pairings AND another code EXACT",
+ "ledger_cpu_s": {
+  "c1_planted_p0": 0.22,
+  "c1_planted_p1": 0.21,
+  "c1_bt7_p0": 2.74,
+  "c1_bt7_p1": 2.73,
+  "c1_z41_p0": 274.31,
+  "c1_z41_p1": 273.88,
+  "c1_good6_46_p0": 1073.79,
+  "c1_ss6c_0_p0": 1195.98,
+  "c1_ss6c_46_p0": 1194.55,
+  "c1_ss6c_46_p1": 1196.09,
+  "c1_ss6c_18_p0": 1197.32,
+  "c1_ss6c_28_p0": 1196.19
+ },
+ "status": "PASS",
+ "evidence": "LOCAL probe; EXACT counts are complete enumerations (each pairing generated once), LOWER_BOUND counts stopped at the wall / pairing cap; every reported pairing re-checked in C++ and the dumped ones in Python; no global claim",
+ "run_conditions": "enum_bset run on the M4 efficiency cores (taskpolicy -b) next to the B2 stream: Good_<=6(46) with 4 threads x 300 s, the five SS6_complete probes with 2 threads x 600 s (the B budget shortfall moved C CPU to B); wall-capped counts are therefore machine- and load-dependent lower bounds",
+ "extrapolation_note": "naive_linear_extrapolation_full_bset = pairings x 208,012 / ballot sets done: an order-of-magnitude indication only (ballot sets are taken in index order and their pairing yield is not uniform); NOT a count",
+ "dual_bench": "NOT TRIGGERED: no SS6_complete(46) run completed (both parities LOWER_BOUND at the 600 s cap)"
+}

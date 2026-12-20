@@ -1,0 +1,248 @@
+{
+ "experiment": "E020-C3 SafeGood_6^OBTM36 and OBTM depth-11 11+6 pigeonhole gate",
+ "evidence_label": "SafeGood_6: exact certification (SAFE = certified with the scanned words); depth 11: SAMPLED BENCHMARK + PROJECTION (no certificate)",
+ "safegood6": {
+  "per_code": {
+   "0": {
+    "good5": 6576,
+    "good6": 43086,
+    "layer6": 36510,
+    "safe": 13474,
+    "unsafe": 23036,
+    "safe_rate": 0.369,
+    "safegood6": 20050,
+    "safegood6_over_good6": 0.4653
+   },
+   "18": {
+    "good5": 5126,
+    "good6": 43792,
+    "layer6": 38666,
+    "safe": 12074,
+    "unsafe": 26592,
+    "safe_rate": 0.3123,
+    "safegood6": 17200,
+    "safegood6_over_good6": 0.3928
+   },
+   "28": {
+    "good5": 5600,
+    "good6": 40514,
+    "layer6": 34914,
+    "safe": 11258,
+    "unsafe": 23656,
+    "safe_rate": 0.3224,
+    "safegood6": 16858,
+    "safegood6_over_good6": 0.4161
+   },
+   "46": {
+    "good5": 8614,
+    "good6": 79546,
+    "layer6": 70932,
+    "safe": 21844,
+    "unsafe": 49088,
+    "safe_rate": 0.308,
+    "safegood6": 30458,
+    "safegood6_over_good6": 0.3829
+   },
+   "54": {
+    "good5": 5600,
+    "good6": 40514,
+    "layer6": 34914,
+    "safe": 11258,
+    "unsafe": 23656,
+    "safe_rate": 0.3224,
+    "safegood6": 16858,
+    "safegood6_over_good6": 0.4161
+   },
+   "56": {
+    "good5": 5126,
+    "good6": 43792,
+    "layer6": 38666,
+    "safe": 12074,
+    "unsafe": 26592,
+    "safe_rate": 0.3123,
+    "safegood6": 17200,
+    "safegood6_over_good6": 0.3928
+   }
+  },
+  "layer_masks": 254602,
+  "safe": 81982,
+  "unsafe": 172620,
+  "mirror_pairs_equal": {
+   "18/56": true,
+   "28/54": true
+  },
+  "tables": "artifacts/E020/safegood6/d6",
+  "status": "PASS"
+ },
+ "u5_safe6": {
+  "table": {
+   "classes": 54523,
+   "bytes": 9215259368,
+   "build_wall_s": 4.12108,
+   "good_sizes": [
+    20050,
+    17200,
+    16858,
+    30458,
+    16858,
+    17200
+   ],
+   "coverage": {
+    "min": 25832,
+    "p10": 25832,
+    "median": 40082,
+    "p90": 98771,
+    "max": 1182029
+   },
+   "residual_median": 1311996,
+   "classes_residual_lt_1024": 0
+  },
+  "move_squares": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+  "target_covariance": "864/864",
+  "selftest_bruteforce": {
+   "classes": 20,
+   "words_enumerated": 1209323520,
+   "signature_set_mismatches": 0,
+   "U5_safe6_bit_mismatches": 0,
+   "wall_s": 59.5493
+  },
+  "selftest_transport": {
+   "cases": 20,
+   "mismatches": 0
+  },
+  "nib_histogram": "13/13"
+ },
+ "depth11_11plus6": {
+  "rows": 1000,
+  "seed": 20261213,
+  "prefix_len": 6,
+  "kmax": 256,
+  "pigeonhole_threshold": 1024,
+  "gather_pass": {
+   "rows": 1000,
+   "PIG": 4,
+   "pig_rate": 0.004,
+   "R_after_gather": {
+    "n": 1000,
+    "mean": 165233,
+    "min": 1004,
+    "p10": 11315,
+    "p25": 33530,
+    "median": 101259,
+    "p75": 217134,
+    "p90": 427360,
+    "max": 1204250.0
+   },
+   "gather_ms": {
+    "n": 1000,
+    "mean": 70.8292,
+    "min": 13.2618,
+    "p10": 51.3706,
+    "p25": 61.5551,
+    "median": 70.8038,
+    "p75": 80.5051,
+    "p90": 89.142,
+    "max": 138.804
+   },
+   "wall_s": 7.11373,
+   "projected_cpu_h_lower_bound_gather_only": 16926.8
+  },
+  "primary_peel": {
+   "rows_run": 1000,
+   "NOT_RUN": 0,
+   "PIG": 4,
+   "PEEL": 959,
+   "TIMEOUT": 37,
+   "CORE_NONEMPTY": 0,
+   "pass_rate": 0.963,
+   "R1": {
+    "n": 1000,
+    "mean": 165302,
+    "min": 1010,
+    "p10": 10914,
+    "p25": 33714,
+    "median": 102432,
+    "p75": 216657,
+    "p90": 425155,
+    "max": 1204250.0
+   },
+   "core": {
+    "n": 1000,
+    "mean": 21878.5,
+    "min": 0,
+    "p10": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 0,
+    "p90": 12,
+    "max": 1204120.0
+   },
+   "cpu_ms_per_row": {
+    "n": 1000,
+    "mean": 4114.76,
+    "min": 22.792,
+    "p10": 230.937,
+    "p25": 587.717,
+    "median": 1649.72,
+    "p75": 3788.04,
+    "p90": 10397.2,
+    "max": 31832.1
+   },
+   "wall_s": 428.998,
+   "projected_cpu_h_all_depth11_at_mean_row_cost": 983348,
+   "projected_wall_days_10core": 4097.28
+  },
+  "t_peel_s": 30,
+  "phase_deadline_s": 600,
+  "rows_logged": 1000
+ },
+ "pass_rate": {
+  "pigeonhole_after_gather_all_rows": 0.004,
+  "pig_or_peel_primary_rows_run": 0.963,
+  "primary_rows_run": 1000
+ },
+ "projection": {
+  "gather_only_lower_bound_cpu_h": 16926.8,
+  "primary_mean_row_cost_cpu_h": 983348,
+  "primary_wall_days_10core": 4097.28,
+  "note": "mean row cost includes peeling cut at t_peel_s; rows that time out or keep a core are OPEN, so this is the cost of the attempt, not of closure; the depth-11 layer is 860329718 classes"
+ },
+ "comparison_E015_11plus5": {
+  "gather_pass": {
+   "rows": 1000,
+   "PIG": 0,
+   "R_min": 46520,
+   "R_median": 551427,
+   "R_max": 1254446,
+   "gather_ms_mean": 141.977,
+   "gather_ms_p90": 196.063,
+   "projected_cpu_h_lower_bound_gather_only": 33929.6
+  },
+  "u5_g5": {
+   "classes": 54523,
+   "bytes": 9215259368,
+   "build_wall_s": 1.44606,
+   "good_sizes": [
+    6512,
+    5062,
+    5536,
+    8550,
+    5536,
+    5062
+   ],
+   "coverage": {
+    "min": 7958,
+    "p10": 8386,
+    "median": 11642,
+    "p90": 32503,
+    "max": 723644
+   },
+   "residual_median": 1340436,
+   "classes_residual_lt_1024": 0
+  }
+ },
+ "bench_cpu_s_ledger": 4666.3,
+ "wall_s": 511.18,
+ "claims": "none: no depth-11 class is certified here; OBTM <= 52 is not claimed",
+ "status": "DONE"
+}

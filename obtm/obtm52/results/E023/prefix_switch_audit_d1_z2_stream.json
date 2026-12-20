@@ -1,0 +1,85 @@
+{
+ "checked": 500,
+ "pass": 500,
+ "by_L": {
+  "1": [
+   500,
+   500
+  ]
+ },
+ "errors": {},
+ "mutations": {
+  "checked": 40,
+  "rejected": 40,
+  "by_kind": {
+   "phi_reversed": 20,
+   "no_switch": 20
+  }
+ },
+ "max_stage2_moves": 8,
+ "frames_checked": 500,
+ "frames_with_phi_row_mask": 500,
+ "frames_per_pick_hist": {
+  "1": 500
+ },
+ "examples": [
+  {
+   "L": 1,
+   "code": 0,
+   "sid": 1,
+   "M": "75998c",
+   "g": "73c4c5",
+   "m2": "7dc445",
+   "m2_row": "0a76f2",
+   "prefix": [
+    20
+   ],
+   "w2_len": 7
+  },
+  {
+   "L": 1,
+   "code": 0,
+   "sid": 1,
+   "M": "318de6",
+   "g": "63e951",
+   "m2": "4beb50",
+   "m2_row": "308cf7",
+   "prefix": [
+    20
+   ],
+   "w2_len": 7
+  },
+  {
+   "L": 1,
+   "code": 0,
+   "sid": 3,
+   "M": "59d531",
+   "g": "28a55f",
+   "m2": "0885ff",
+   "m2_row": "5a5571",
+   "prefix": [
+    29
+   ],
+   "w2_len": 7
+  },
+  {
+   "L": 1,
+   "code": 0,
+   "sid": 2,
+   "M": "742af4",
+   "g": "03376d",
+   "m2": "1fb660",
+   "m2_row": "5609de",
+   "prefix": [
+    27
+   ],
+   "w2_len": 7
+  }
+ ],
+ "candidates": {
+  "1": 67040,
+  "2": 0
+ },
+ "seconds": 7.1,
+ "status": "PASS"
+}

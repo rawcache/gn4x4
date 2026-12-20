@@ -1,0 +1,22 @@
+{
+ "tool": "fast_safegood",
+ "masks": 6000,
+ "unsafe": 3471,
+ "safe": 2529,
+ "unknown": 0,
+ "flip_gens": [12, 13, 15],
+ "raw_failure_set_sizes_summed_over_codes": [23382920, 23382920, 17312584],
+ "per_code_sizes": [6084516, 6084516, 3980792, 3773364, 3773364, 2945292, 3773364, 3773364, 2945292, 2204948, 2204948, 1550624, 3773364, 3773364, 2945292, 3773364, 3773364, 2945292],
+ "per_code_sizes_before_global_dedup": [6097116, 6097116, 3994632, 3783068, 3783068, 2959844, 3783238, 3783238, 2959844, 2211676, 2211676, 1560368, 3783238, 3783238, 2959844, 3783068, 3783068, 2959844],
+ "multi_flip_intersections": 6,
+ "center3_maps": 17359,
+ "set_bytes": 814617280,
+ "membership_tests": 13154571392,
+ "bloom_pass": 2774553348,
+ "exact_lookups": 2775899158,
+ "load_s": 0.6,
+ "build_s": 0.5,
+ "scan_wall_s": 46.9,
+ "scan_ms_per_mask_wall": 7.809,
+ "threads": 10
+}

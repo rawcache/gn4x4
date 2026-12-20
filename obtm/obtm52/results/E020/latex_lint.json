@@ -1,0 +1,21 @@
+{
+ "tex": "paper/bt50_paper.tex",
+ "errors": [],
+ "error_count": 0,
+ "labels": 40,
+ "citations": [
+  "byun2026bt",
+  "byun2026obtm",
+  "chen2013",
+  "r54",
+  "rokicki2013",
+  "rokicki2015"
+ ],
+ "unused_bib_entries": [],
+ "tabulars": 9,
+ "floats": 11,
+ "words_estimate": 5261,
+ "page_estimate_UNCOMPILED": 16.5,
+ "tex_engine": "none installed (pdflatex/latexmk/tectonic/xelatex/lualatex not found)",
+ "status": "PASS"
+}

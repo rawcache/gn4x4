@@ -1,0 +1,15 @@
+{
+ "artifacts_E029_final_bytes": 25381714,
+ "results_E029_bytes": 82647,
+ "build_e029_bytes": 2592781,
+ "artifacts_E029_peak_bytes_bound": 128774180,
+ "peak_note": "max of the guard's sampled new-data column over artifacts/E029 + results/E029 + build/e029 (all jobs); it includes b3/r11.bin (100,717,370 B) before deletion",
+ "deleted": [
+  "artifacts/E029/b3/r11.bin (sha256 in results/E029/deleted_intermediates.sha256)"
+ ],
+ "kept": "a1/a2/a3 run JSONs, row logs and d11 certificates (a3_u10k.json.cert 432 KiB); b1 sample dumps; b2 E028-tool rows; c1 B(46) sets (b46_p{0,1}.u64); c2 depth-12 certificates for all 17,470 classes (pilot + s00a + s01..s22), checker outputs, census, spec, Python re-check signature dumps; logs",
+ "limits": {
+  "final_bytes_max": 644245094,
+  "peak_bytes_max": 2147483648
+ }
+}

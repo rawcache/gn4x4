@@ -1,0 +1,15 @@
+{
+ "final_bytes": 38883491,
+ "final_bytes_artifacts_E026": 38883491,
+ "results_E026_bytes": 112247,
+ "build_e026_bytes": 522952,
+ "peak_bytes_guard": 1630148296,
+ "peak_job": "c1_collect3",
+ "peak_measured_by": "guard new_data_bytes (artifacts/E026 + results/E026 + build/e026, sampled by e026_guard during jobs); an upper bound for artifacts/E026 alone",
+ "limits": {
+  "peak_bytes": 2147483648,
+  "final_bytes": 644245094
+ },
+ "deleted_intermediates": "results/E026/deleted_intermediates.sha256 (16 files: stage-3 tables, C2 pass-1 residuals, A2 audit families)",
+ "note": "measured before verify_all (its logs add a few kB to artifacts/E026/logs)"
+}

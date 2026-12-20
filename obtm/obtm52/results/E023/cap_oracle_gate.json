@@ -1,0 +1,67 @@
+{
+ "experiment": "E023-A optimistic CAP-oracle gate (layer-7 single-target route)",
+ "rows": [
+  {
+   "code": 0,
+   "oracle": "Opt_7",
+   "family_size": 167574,
+   "family_sha256": "4dfdba0aa95487587d08c16037f1ad99dcd6fa712064fcc61a8dfbcf40c1aaa2",
+   "initial_residual": 1184504,
+   "core": 1136744,
+   "rounds": 28,
+   "early_stop_lt_1024": false,
+   "wall_s": 97.6649,
+   "verdict": "CORE_NONEMPTY",
+   "bt7_json": "artifacts/E023/oracle/bt7_opt_c0.json"
+  },
+  {
+   "code": 18,
+   "oracle": "Opt_7",
+   "family_size": 225981,
+   "family_sha256": "49033287ca1141184c170e9e911f2c3a654396807aa7825e257bb8258f0c68a1",
+   "initial_residual": 1126097,
+   "core": 22,
+   "rounds": 22,
+   "early_stop_lt_1024": true,
+   "wall_s": 93.7872,
+   "verdict": "UNSAT_PC",
+   "bt7_json": "artifacts/E023/oracle/bt7_opt_c18.json"
+  },
+  {
+   "code": 28,
+   "oracle": "Good_le7",
+   "family_size": 242344,
+   "family_sha256": "bef66898425ac167d58b410ba4feb6982a82946993ccc98d389bb8b058b07c94",
+   "initial_residual": 1109734,
+   "core": 312,
+   "rounds": 13,
+   "early_stop_lt_1024": true,
+   "wall_s": 59.3542,
+   "verdict": "UNSAT_PC",
+   "bt7_json": "artifacts/E023/oracle/bt7_good7_c28.json"
+  },
+  {
+   "code": 0,
+   "oracle": "Good_le7",
+   "family_size": 205462,
+   "family_sha256": "8dc4c2d049e4e251c24b15067c544f24927c543195117f3b896585100ae3faef",
+   "initial_residual": 1146616,
+   "core": 1071496,
+   "rounds": 13,
+   "early_stop_lt_1024": false,
+   "wall_s": 32.6492,
+   "verdict": "CORE_NONEMPTY",
+   "bt7_json": "artifacts/E023/oracle/bt7_good7_c0.json"
+  }
+ ],
+ "per_code_decision": {
+  "0": "STOP: CORE_NONEMPTY even on Good_<=7 (no layer-7 family closes this code)",
+  "18": "PASS: UNSAT_PC under the CAP oracle Opt_7",
+  "28": "PASS (upper-bound oracle Good_<=7 only; no SAFE/CAP split available)"
+ },
+ "gate": "FAIL",
+ "next": "STAGE B pivot (directive): the same optimistic oracle on the open E021 depth-1 classes d1_z2 and d1_z6 with SwitchSafe_7",
+ "monotonicity": "peeling is monotone: a larger family never has a larger core, so a nonempty core under an oracle (a superset of any family the scan could certify) is final for that family type",
+ "evidence_label": "LOCAL_CERTIFIED (bt7_pc) for each row's verdict; CORE_NONEMPTY rows are single-peeler",
+ "not_claimed": "No global bound; OBTM <= 52 stays unclaimed"
+}

@@ -1,0 +1,128 @@
+{
+ "experiment": "E027-C2 fast depth-11 primal: U_11(SS6_complete) then U_12(SS5) side order 1, 0, 2..6, true early exit at |R| <= 1,023",
+ "tool": "d11_fast fast (src/e027/d11_fast.cpp; engine src/e026/d11_comb.cpp verbatim)",
+ "rows": 1000,
+ "rows_seed": 20261212,
+ "rows_equal_e026": true,
+ "counts": {
+  "PIG": 967,
+  "PEEL": 33
+ },
+ "PIG_11only": 294,
+ "PIG": 967,
+ "PEEL": 33,
+ "TIMEOUT": 0,
+ "CORE_NONEMPTY": 0,
+ "ENUM_CAP": 0,
+ "e026": {
+  "PIG_11only": 155,
+  "PIG": 961,
+  "PEEL": 39
+ },
+ "transitions_from_e026": {
+  "PIG->PIG": 961,
+  "PEEL->PIG": 6,
+  "PEEL->PEEL": 33
+ },
+ "regressions_vs_e026": 0,
+ "regression_ids": [],
+ "exit_side_hist": {
+  "1": 512,
+  "0": 135,
+  "2": 15,
+  "3": 6,
+  "4": 3,
+  "5": 2,
+  "6": 0
+ },
+ "hits_applied": {
+  "n": 1000,
+  "min": 29,
+  "p25": 145,
+  "median": 400,
+  "p75": 1150,
+  "p95": 2035,
+  "max": 3134,
+  "mean": 699.45
+ },
+ "hits_applied_pass1": {
+  "n": 1000,
+  "min": 6,
+  "p25": 70,
+  "median": 98,
+  "p75": 128,
+  "p95": 167,
+  "max": 231,
+  "mean": 99.83
+ },
+ "hits_applied_pass2": {
+  "n": 1000,
+  "min": 0,
+  "p25": 0,
+  "median": 280,
+  "p75": 1073,
+  "p95": 1984,
+  "max": 3090,
+  "mean": 599.62
+ },
+ "e026_reference": {
+  "hits12_mean_all_applied": 6041.2,
+  "hits11_plus_hits12_per_row": {
+   "n": 1000,
+   "min": 1081,
+   "p25": 4043,
+   "median": 5456,
+   "p75": 7279,
+   "p95": 12260,
+   "max": 42733,
+   "mean": 6175.12
+  }
+ },
+ "ms_per_row_10threads": {
+  "n": 1000,
+  "min": 8.79538,
+  "p25": 42.6975,
+  "median": 135.72708,
+  "p75": 174.2568,
+  "p95": 234.15177500000001,
+  "max": 1183.4117999999999,
+  "mean": 127.59
+ },
+ "ms_per_row_1thread_first100": {
+  "n": 100,
+  "min": 15.3068,
+  "p25": 24.3952,
+  "median": 74.72403,
+  "p75": 104.15605,
+  "p95": 137.68695,
+  "max": 270.5656,
+  "mean": 67.65
+ },
+ "throughput": {
+  "rows_per_wall_s_10threads": 77.56,
+  "rows_per_wall_s_1thread": 14.73,
+  "wall_row_loops_10threads_s": 12.89,
+  "wall_row_loops_1thread_s": 6.79,
+  "table_build_excluded": true
+ },
+ "extrapolation": {
+  "classes": 860329718,
+  "cores": 10,
+  "thread_time_cpu_s": 109765739,
+  "thread_time_wall_days_10_cores": 127.0,
+  "single_thread_cpu_s": 58202396,
+  "single_thread_wall_days_10_cores": 67.4,
+  "measured_throughput_wall_days": 128.4,
+  "e026_wall_days_10_cores": 231.2,
+  "note": "per-row thread time of the sampled rows, tables loaded once; the M4 has 4 performance + 6 efficiency cores, so 10-thread thread time is inflated relative to 1-thread; ignores symmetry quotients; TIMEOUT rows counted at their cap"
+ },
+ "ledger_cpu_s": {
+  "c2_pass1": 715.23,
+  "c2_pass2": 690.33,
+  "c2_t1_pass1": 684.95,
+  "c2_t1_pass2": 609.83,
+  "c2_collect": 0.02
+ },
+ "status": "PASS",
+ "evidence": "SAMPLED BENCHMARK (the 1,000 E022/E023/E026 depth-11 rows); single C++ implementation; no global claim"
+}

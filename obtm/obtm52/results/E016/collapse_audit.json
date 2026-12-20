@@ -1,0 +1,197 @@
+{
+ "outer_turn_commutation": {
+  "turns": 18,
+  "stickers": 96,
+  "checks": 1728,
+  "violations": 0
+ },
+ "local_checks": {
+  "edge_cases_per_turn": 288,
+  "corner_cases_per_turn": 192,
+  "violations": 0,
+  "turns": 18
+ },
+ "predicate_sanity": {
+  "solved_legal": true,
+  "random_words_legal": "500/500",
+  "single_twist_illegal": true,
+  "single_flip_illegal": true
+ },
+ "cube_group_order_schreier_sims": 43252003274489856000,
+ "predicate_set_size": 43252003274489856000,
+ "schreier_sims_base_length": 18,
+ "predicate_equals_group": true,
+ "lemma_B2star": {
+  "states": 5000,
+  "arrangements": 24,
+  "legal": 2461,
+  "illegal_reasons": {
+   "parity": 2539,
+   "ok": 2461
+  },
+  "violations": 0,
+  "relation": "collapsed legal <=> par(cp) xor par(D) = chi(rho)",
+  "chi_values": [
+   0,
+   1
+  ],
+  "per_arrangement": [
+   {
+    "rho": 0,
+    "chi": 0,
+    "states": 209,
+    "legal": 109
+   },
+   {
+    "rho": 1,
+    "chi": 1,
+    "states": 209,
+    "legal": 101
+   },
+   {
+    "rho": 2,
+    "chi": 1,
+    "states": 209,
+    "legal": 100
+   },
+   {
+    "rho": 3,
+    "chi": 0,
+    "states": 209,
+    "legal": 98
+   },
+   {
+    "rho": 4,
+    "chi": 1,
+    "states": 209,
+    "legal": 102
+   },
+   {
+    "rho": 5,
+    "chi": 1,
+    "states": 209,
+    "legal": 107
+   },
+   {
+    "rho": 6,
+    "chi": 1,
+    "states": 209,
+    "legal": 108
+   },
+   {
+    "rho": 7,
+    "chi": 0,
+    "states": 209,
+    "legal": 113
+   },
+   {
+    "rho": 8,
+    "chi": 0,
+    "states": 208,
+    "legal": 98
+   },
+   {
+    "rho": 9,
+    "chi": 1,
+    "states": 208,
+    "legal": 95
+   },
+   {
+    "rho": 10,
+    "chi": 0,
+    "states": 208,
+    "legal": 97
+   },
+   {
+    "rho": 11,
+    "chi": 0,
+    "states": 208,
+    "legal": 98
+   },
+   {
+    "rho": 12,
+    "chi": 0,
+    "states": 208,
+    "legal": 107
+   },
+   {
+    "rho": 13,
+    "chi": 1,
+    "states": 208,
+    "legal": 95
+   },
+   {
+    "rho": 14,
+    "chi": 1,
+    "states": 208,
+    "legal": 86
+   },
+   {
+    "rho": 15,
+    "chi": 0,
+    "states": 208,
+    "legal": 110
+   },
+   {
+    "rho": 16,
+    "chi": 1,
+    "states": 208,
+    "legal": 102
+   },
+   {
+    "rho": 17,
+    "chi": 0,
+    "states": 208,
+    "legal": 111
+   },
+   {
+    "rho": 18,
+    "chi": 1,
+    "states": 208,
+    "legal": 104
+   },
+   {
+    "rho": 19,
+    "chi": 1,
+    "states": 208,
+    "legal": 90
+   },
+   {
+    "rho": 20,
+    "chi": 1,
+    "states": 208,
+    "legal": 112
+   },
+   {
+    "rho": 21,
+    "chi": 0,
+    "states": 208,
+    "legal": 102
+   },
+   {
+    "rho": 22,
+    "chi": 0,
+    "states": 208,
+    "legal": 122
+   },
+   {
+    "rho": 23,
+    "chi": 0,
+    "states": 208,
+    "legal": 94
+   }
+  ]
+ },
+ "K4_target_key_equivalence": {
+  "states": 832,
+  "violations": 0,
+  "relation": "e3_key == target <=> collapsed legal (K4 arrangements)"
+ },
+ "lift": {
+  "states": 300,
+  "checks": 5400,
+  "violations": 0
+ },
+ "wall_s": 9.9,
+ "status": "PASS"
+}

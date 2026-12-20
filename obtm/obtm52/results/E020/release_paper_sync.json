@@ -1,0 +1,23 @@
+{
+ "release": "project-g4-bt50-release",
+ "synced": [
+  {
+   "file": "paper/bt50_paper.tex",
+   "old_sha256": "09cec65d02747d925a8095daecfc467abaa97b5e5856c5aeacb1f7d7ca6d21d4",
+   "new_sha256": "608541f1f3ab656e360b8c92f96d4277a22adc6c1ee57d76e46ed3e71a28746f"
+  },
+  {
+   "file": "paper/src/bt50_paper.tex.in",
+   "old_sha256": "d45cd527e2e5b8855329c19b0579a8edcb67660184d3c03e9d5c38ae35ac80c3",
+   "new_sha256": "5535c23c52f858190f69db7a7e7684e493c0ce56e59590e3d39a0c8ed0b8922c"
+  },
+  {
+   "file": "scripts/e018_make_paper.py",
+   "old_sha256": "b789fb4e6785fe44867fd1986dc8bd603096098acdf3a2cd69e2467f649d8bb7",
+   "new_sha256": "cc874317bfe04adc6202706a8ff594dde2839ff245edbabff41366eccd702258"
+  }
+ ],
+ "manifest_lines": 172,
+ "manifest_mismatches_after": 0,
+ "status": "PASS"
+}

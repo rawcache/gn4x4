@@ -1,0 +1,38 @@
+{
+ "experiment": "E023-B switch_stream on the 28,408 layer-7 UNSAFE_CAP masks of code 0 (cap 65,536)",
+ "batches": [
+  "artifacts/E023/stream/cap7_c0_b0.json",
+  "artifacts/E023/stream/cap7_c0_b1.json",
+  "artifacts/E023/stream/cap7_c0_b2.json",
+  "artifacts/E023/stream/cap7_c0_b3.json"
+ ],
+ "verdicts": {
+  "SAFE": 0,
+  "SWITCH_SAFE": 28408,
+  "UNSAFE_UNDISCHARGED": 0,
+  "UNSAFE_CAP": 0
+ },
+ "survivors_examined": 84870920,
+ "survivors_discharged": 84870920,
+ "survivor_count_hist_pow2_bins": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  3472,
+  4352,
+  14280,
+  2400,
+  2032,
+  832,
+  576,
+  464,
+  0,
+  0
+ ],
+ "consequence": "SwitchSafe_7(0) = Opt_7(0) (all CAP masks SWITCH_SAFE), whose bt7_pc core is 1,136,744 (results/E023/cap_oracle_gate.json): the layer-7 single-target route stays closed off for code 0; the masks are used for d1_z2 through its L = 1 prefixes (all land at code 0)"
+}

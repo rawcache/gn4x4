@@ -1,0 +1,84 @@
+{
+ "n444_positions": 7401196841564901869874093974498574336000000000,
+ "n444_digits": 46,
+ "stickers_444": 96,
+ "ob.moves": 36,
+ "p1.moves": 54,
+ "ob.diameter": 12,
+ "p1.diameter": 10,
+ "bound.s12": 16,
+ "bound.s3": 15,
+ "bound.s3j": 14,
+ "bound.rokicki": 20,
+ "bound.s123": 30,
+ "bound.total": 50,
+ "p1.classes": 6902491710,
+ "p1.raw": 331292911950,
+ "p1.dmax_classes": 2113678,
+ "p1.le9_classes": 6900378032,
+ "p1.le9_pct": 99.96937804362825,
+ "p1.d10_pct": 0.03062195637175202,
+ "s3.raw": 7041323520000,
+ "s3.cells": 440974716000,
+ "b2.order": 43252003274489856000,
+ "s3.d14": 5715816866,
+ "s3.d15_cells": 5,
+ "s3.d15_raw": 56,
+ "s3.layers_cells": [
+  1,
+  2,
+  21,
+  161,
+  1241,
+  11370,
+  118119,
+  1343991,
+  16060630,
+  193946480,
+  2292495217,
+  23951494782,
+  161124758056,
+  247678669058,
+  5715816866,
+  5
+ ],
+ "ns.maxres": 1023,
+ "d10.records": 2113678,
+ "cuts_per_pairing": 1024,
+ "e2e.cubes": 100,
+ "e2e.pass": 100,
+ "e2e.max": 29,
+ "pw.total": 1000,
+ "history_bounds": [
+  [
+   "OBTM",
+   57
+  ],
+  [
+   "OBTM",
+   55
+  ],
+  [
+   "OBTM",
+   54
+  ],
+  [
+   "OBTM",
+   53
+  ],
+  [
+   "BT",
+   53
+  ],
+  [
+   "BT",
+   51
+  ]
+ ],
+ "sources": {
+  "n444_positions": "results/E002/n4_c4_result.json:N_states (= 7! 3^6 24!^2 / 4!^6)",
+  "other": "scripts/e018_paper_values.py registry over results/E012..E017 (key = registry key)",
+  "cuts_per_pairing": "2^12 identical-wing swaps / 2 (even) / 2 (complement); lemma pig",
+  "history_bounds": "paper/src/bt50_paper.tex.in tab:history (published bounds, REPORTED)"
+ }
+}

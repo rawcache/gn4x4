@@ -1,0 +1,5 @@
+{"targets": 250, "solved": 250, "word_length_equals_depth": 250, "ball_radius": 8, "maxdepth": 15,
+ "same_axis_commutation_violations": 0, "edge3_raw_table_vs_class_table_mismatches": 0,
+ "edge3_bt_raw_depth_hist": [1, 3, 23, 194, 1779, 15348, 139547, 1186433, 8889478, 49677286, 134599332, 44981624, 9752],
+ "ball_raw_per_depth": [1, 3, 49, 600, 7814, 102809, 1348606, 17868420, 234452146],
+ "seconds": {"edge_table": 22.5, "tables_and_ball": 51.7, "total": 114.8}}

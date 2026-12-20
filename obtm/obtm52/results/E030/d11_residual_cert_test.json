@@ -1,0 +1,286 @@
+{
+ "experiment": "E030-C1 residual primal certificates for depth-11 rows: 11 + SS6_complete u 12 + SS5 (all 12-move paths, one sideways step), PIG / Jacobi peel; producer build/e030/d11_residual_cert, independent checker build/e030/d11_residual_verify",
+ "rows": 12,
+ "residual_rows": [
+  3120857790,
+  3284183728
+ ],
+ "random_fallback_rows": [
+  885145970,
+  1344090746,
+  2970547139,
+  3203570418,
+  3433800936,
+  3650529307,
+  4693186389,
+  4758010954,
+  4816804256,
+  4951027844
+ ],
+ "seed": 20261220,
+ "producer_counts": {
+  "PEEL": 5,
+  "PIG": 7
+ },
+ "verify_counts": {
+  "CERTIFIED_PEEL": 5,
+  "CERTIFIED_PIG": 7
+ },
+ "certified": 12,
+ "verify_status": "PASS",
+ "mutations": {
+  "corrupted_witness": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_SURVIVOR_NOT_ALIVE": 4
+   }
+  },
+  "omitted_residual_mask": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_R_MISMATCH": 4
+   }
+  },
+  "flipped_family_bit": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_R_MISMATCH": 4
+   }
+  },
+  "wrong_class_id": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_R_MISMATCH": 4
+   }
+  },
+  "core_eq_1024": {
+   "rejected": 4,
+   "of": 4,
+   "verdicts": {
+    "REJECT_CORE_GE_1024": 4
+   }
+  }
+ },
+ "mutations_rejected": "5/5",
+ "per_row": [
+  {
+   "id": 3120857790,
+   "residual_row": true,
+   "v": "PEEL",
+   "R": 8913,
+   "sigs11": 144,
+   "sigs12": 38680,
+   "rounds": 1,
+   "ms": 1045.8,
+   "verify": "CERTIFIED_PEEL",
+   "verify_ms": 1015.1,
+   "e029_primal": "PEEL"
+  },
+  {
+   "id": 3284183728,
+   "residual_row": true,
+   "v": "PEEL",
+   "R": 1620,
+   "sigs11": 48,
+   "sigs12": 52024,
+   "rounds": 1,
+   "ms": 1272.2,
+   "verify": "CERTIFIED_PEEL",
+   "verify_ms": 1358.6,
+   "e029_primal": "PEEL"
+  },
+  {
+   "id": 885145970,
+   "residual_row": false,
+   "v": "PIG",
+   "R": 0,
+   "sigs11": 2266,
+   "sigs12": 162160,
+   "rounds": 0,
+   "ms": 3208.6,
+   "verify": "CERTIFIED_PIG",
+   "verify_ms": 3225.9,
+   "e029_primal": "PIG"
+  },
+  {
+   "id": 1344090746,
+   "residual_row": false,
+   "v": "PIG",
+   "R": 560,
+   "sigs11": 736,
+   "sigs12": 75954,
+   "rounds": 0,
+   "ms": 1758.2,
+   "verify": "CERTIFIED_PIG",
+   "verify_ms": 1829.6,
+   "e029_primal": "PIG"
+  },
+  {
+   "id": 2970547139,
+   "residual_row": false,
+   "v": "PEEL",
+   "R": 1514,
+   "sigs11": 978,
+   "sigs12": 82842,
+   "rounds": 1,
+   "ms": 1773.5,
+   "verify": "CERTIFIED_PEEL",
+   "verify_ms": 1752.7,
+   "e029_primal": "PEEL"
+  },
+  {
+   "id": 3203570418,
+   "residual_row": false,
+   "v": "PEEL",
+   "R": 12643,
+   "sigs11": 192,
+   "sigs12": 36147,
+   "rounds": 1,
+   "ms": 1208.3,
+   "verify": "CERTIFIED_PEEL",
+   "verify_ms": 1113.8,
+   "e029_primal": "PEEL"
+  },
+  {
+   "id": 3433800936,
+   "residual_row": false,
+   "v": "PIG",
+   "R": 264,
+   "sigs11": 1199,
+   "sigs12": 87342,
+   "rounds": 0,
+   "ms": 1850.4,
+   "verify": "CERTIFIED_PIG",
+   "verify_ms": 1867.3,
+   "e029_primal": "PIG"
+  },
+  {
+   "id": 3650529307,
+   "residual_row": false,
+   "v": "PIG",
+   "R": 365,
+   "sigs11": 1632,
+   "sigs12": 79254,
+   "rounds": 0,
+   "ms": 1418.9,
+   "verify": "CERTIFIED_PIG",
+   "verify_ms": 1421.9,
+   "e029_primal": "PIG"
+  },
+  {
+   "id": 4693186389,
+   "residual_row": false,
+   "v": "PEEL",
+   "R": 1679,
+   "sigs11": 496,
+   "sigs12": 52652,
+   "rounds": 1,
+   "ms": 1459.6,
+   "verify": "CERTIFIED_PEEL",
+   "verify_ms": 1414.6,
+   "e029_primal": "PEEL"
+  },
+  {
+   "id": 4758010954,
+   "residual_row": false,
+   "v": "PIG",
+   "R": 116,
+   "sigs11": 896,
+   "sigs12": 86427,
+   "rounds": 0,
+   "ms": 1973.6,
+   "verify": "CERTIFIED_PIG",
+   "verify_ms": 1959.3,
+   "e029_primal": "PIG"
+  },
+  {
+   "id": 4816804256,
+   "residual_row": false,
+   "v": "PIG",
+   "R": 13,
+   "sigs11": 1004,
+   "sigs12": 109664,
+   "rounds": 0,
+   "ms": 2135.8,
+   "verify": "CERTIFIED_PIG",
+   "verify_ms": 2074.6,
+   "e029_primal": "PIG"
+  },
+  {
+   "id": 4951027844,
+   "residual_row": false,
+   "v": "PIG",
+   "R": 4,
+   "sigs11": 2064,
+   "sigs12": 155928,
+   "rounds": 0,
+   "ms": 2465.5,
+   "verify": "CERTIFIED_PIG",
+   "verify_ms": 2464.9,
+   "e029_primal": "PIG"
+  }
+ ],
+ "ms_producer": {
+  "n": 12,
+  "mean": 1797.5417,
+  "median": 1773.48,
+  "p95": 3208.62,
+  "max": 3208.62,
+  "min": 1045.85
+ },
+ "ms_verifier": {
+  "n": 12,
+  "mean": 1791.5275,
+  "median": 1829.56,
+  "p95": 3225.93,
+  "max": 3225.93,
+  "min": 1015.07
+ },
+ "ms_producer_residual_rows": {
+  "n": 2,
+  "mean": 1159.03,
+  "median": 1272.21,
+  "p95": 1272.21,
+  "max": 1272.21,
+  "min": 1045.85
+ },
+ "ms_verifier_residual_rows": {
+  "n": 2,
+  "mean": 1186.825,
+  "median": 1358.58,
+  "p95": 1358.58,
+  "max": 1358.58,
+  "min": 1015.07
+ },
+ "diagnostic_signature_sets": {
+  "row": 3120857790,
+  "bfs_11move_bit0_signatures": 144,
+  "engine_words_signatures": 128,
+  "engine_subset_of_bfs": true,
+  "extra_in_bfs": 16,
+  "extra_by_code": {
+   "28": 11,
+   "0": 4,
+   "54": 1
+  },
+  "extra_with_coverage_equal_to_an_engine_signature": 16,
+  "union_coverage_engine": 350169,
+  "union_coverage_bfs": 350169,
+  "union_coverage_equal": true,
+  "e028_tool_n11": 129,
+  "note": "the dual engine (prefix + witness table, one word per representative signature) lists 128 distinct (code, phi); the full BFS lists 144; every extra phi has exactly the coverage of an engine signature (they differ by a family automorphism), so the coverage is identical"
+ },
+ "ledger_cpu_s": {
+  "c1_prod": 35.23,
+  "c1_verify": 35.23,
+  "c1_mutate": 48.53,
+  "c1_sigdump": 13.64
+ },
+ "ledger_cpu_total_s": 132.63,
+ "status": "PASS",
+ "evidence": "LOCAL sample (12 rows); produce + independent verify + 5/5 mutations; no global claim"
+}

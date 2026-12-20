@@ -1,0 +1,74 @@
+{
+ "artifacts_E030_final_bytes": 350569292,
+ "artifacts_E030_final_gib": 0.3265,
+ "results_E030_bytes": 65058,
+ "build_e030_bytes": 1479560,
+ "largest": [
+  [
+   "artifacts/E030/b1/reach678.bin",
+   295985558
+  ],
+  [
+   "artifacts/E030/c1/words102.json.words.jsonl",
+   12300968
+  ],
+  [
+   "artifacts/E030/c3/words.json.words.jsonl",
+   11731250
+  ],
+  [
+   "artifacts/E030/b18_p1.u64",
+   8038704
+  ],
+  [
+   "artifacts/E030/b18_p0.u64",
+   7961536
+  ],
+  [
+   "artifacts/E030/b2/u10k.json.rows.jsonl",
+   4075319
+  ],
+  [
+   "artifacts/E030/dbg/sig_3120857790.txt",
+   2634312
+  ],
+  [
+   "artifacts/E030/b2/vall_cuts.json.rows.jsonl",
+   973775
+  ],
+  [
+   "artifacts/E030/b2/vall_hash.json.rows.jsonl",
+   973698
+  ],
+  [
+   "artifacts/E030/b2/v_u10k_hash.json.rows.jsonl",
+   885970
+  ],
+  [
+   "artifacts/E030/b2/v_u10k_cuts.json.rows.jsonl",
+   885337
+  ],
+  [
+   "artifacts/E030/b2/p0_1k.json.rows.jsonl",
+   408283
+  ],
+  [
+   "artifacts/E030/b2/p1_1k.json.rows.jsonl",
+   407513
+  ],
+  [
+   "artifacts/E030/b2/t10.json.rows.jsonl",
+   407503
+  ],
+  [
+   "artifacts/E030/b2/u10k.json.cert",
+   393582
+  ]
+ ],
+ "limits": {
+  "final_gib": 0.6,
+  "peak_gib": 2.0
+ },
+ "guard_sampled_new_data_peak_bytes": 436829369,
+ "deleted_intermediates": "results/E030/deleted_intermediates.sha256"
+}

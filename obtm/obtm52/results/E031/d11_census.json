@@ -1,0 +1,70 @@
+{
+ "experiment": "E031-C independent census of the depth-11 layer against the production ledger",
+ "nib": "artifacts/E015/obtm_r54_depth.nib",
+ "nib_classes": 6902491710,
+ "nib_histogram": [
+  4,
+  9,
+  41,
+  406,
+  4421,
+  54523,
+  712560,
+  9349475,
+  118573717,
+  1242871835,
+  4670577531,
+  860329718,
+  17470
+ ],
+ "histogram_equal_published": true,
+ "depth11_classes": 860329718,
+ "chunks": 861,
+ "expected_chunks": 861,
+ "ledger_lines": 861,
+ "ok_chunks": 861,
+ "duplicate_ok_lines": 0,
+ "chunks_disagreeing": [],
+ "missing_chunks": 0,
+ "missing_chunk_list": [],
+ "extra_chunks": [],
+ "totals": {
+  "rows": 860329718,
+  "dual_verified": 860058474,
+  "residual_certified": 271244,
+  "open": 0,
+  "rejected": 0
+ },
+ "status_counts": {
+  "CLOSED_11_MIXED": 5567708,
+  "CLOSED_18_MIXED": 297390,
+  "CLOSED_18_SS5": 11986,
+  "CLOSED_C18_ONLY": 9288474,
+  "CLOSED_C46_ONLY": 844888762,
+  "FALLBACK_RESIDUAL": 271244,
+  "CLOSED_12_SS5": 4154
+ },
+ "residual_verdicts": {
+  "PEEL": 221414,
+  "PIG": 49830
+ },
+ "audit_ids": {
+  "records": 8600981,
+  "bad": 0,
+  "dup": 0
+ },
+ "residual_ids": {
+  "records": 271244,
+  "bad": 0,
+  "dup": 0,
+  "count_mismatch_chunks": 0
+ },
+ "partial": false,
+ "missing": 0,
+ "extra": 0,
+ "duplicates": 0,
+ "open": 0,
+ "rejected": 0,
+ "status": "PASS",
+ "wall_s": 49.6
+}

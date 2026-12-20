@@ -1,0 +1,4 @@
+from	to	cpu_s	reason
+E029-A	E029-C	13500	C2 depth-12 certificate shards (directive: run as many shards as possible); A used ~393 of 14000
+E029-B	E029-C	14200	C2 depth-12 certificate shards; B used ~1706 of 16000
+E029-D	E029-C	3000	C2 depth-12 certificate shards; D keeps 3000 (E028 Stage D used 519)

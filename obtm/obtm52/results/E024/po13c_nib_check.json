@@ -1,0 +1,323 @@
+{
+ "status": "PASS",
+ "depth_counts": [
+  4,
+  9,
+  41,
+  406,
+  4421,
+  54523,
+  712560,
+  9349475,
+  118573717,
+  1242871835,
+  4670577531,
+  860329718,
+  17470
+ ],
+ "d1_ids_matched": true,
+ "missing_descent_by_depth": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 0
+ },
+ "spot_check_passed": 900,
+ "spot_check_total": 900,
+ "nib_sha256": "28a9b10c0f5c29543b44cb75a9d6cbf7d7d36d8e68e206588d283d656b1b7002",
+ "nib_sha256_matches_results_E015_MANIFEST": true,
+ "nib": "artifacts/E015/obtm_r54_depth.nib",
+ "tool": "build/e024/po13c_nib_check (src/e024/po13c_nib_check.cpp, E015 engine included verbatim)",
+ "evidence": "LOCAL_CERTIFIED (exhaustive over the nib; Python spot replay of the descent words is the A3 physical audit)",
+ "notes": [
+  "depths 1..10 hold 6,042,144,518 classes (2..10: 6,042,144,509); the directive figures are not used",
+  "forward marking from every class of depth < 10 is equivalent to \"every depth-d class has a depth-(d-1) neighbour\" because the class graph is undirected (36-move set closed under inverse; 48 symmetries)"
+ ],
+ "ledger": {
+  "cpu_s": 6346.27,
+  "wall_s": 967.33,
+  "maxrss_bytes": 4411080704
+ },
+ "depth_counts_equal_kObtm": true,
+ "nib_values_out_of_range": 0,
+ "depth0_ids": [
+  0,
+  8,
+  14,
+  18
+ ],
+ "depth1_ids": [
+  12,
+  16,
+  27295,
+  27307,
+  27311,
+  362340839,
+  362340847,
+  362340857,
+  362340861
+ ],
+ "certified_depth1": {
+  "d1_z0": 12,
+  "d1_z1": 16,
+  "d1_z2": 27295,
+  "d1_z3": 27307,
+  "d1_z4": 27311,
+  "d1_z5": 362340839,
+  "d1_z6": 362340847,
+  "d1_z7": 362340857,
+  "d1_z8": 362340861
+ },
+ "d1_missing": [],
+ "d1_extra": [],
+ "depth0": [
+  {
+   "id": 0,
+   "depth1_neighbours": [
+    27295,
+    362340847
+   ]
+  },
+  {
+   "id": 8,
+   "depth1_neighbours": [
+    12,
+    27307,
+    362340847,
+    362340861
+   ]
+  },
+  {
+   "id": 14,
+   "depth1_neighbours": [
+    12,
+    27307,
+    362340839,
+    362340857
+   ]
+  },
+  {
+   "id": 18,
+   "depth1_neighbours": [
+    16,
+    27311,
+    362340857
+   ]
+  }
+ ],
+ "depth0_without_depth1_neighbour": 0,
+ "depth1_without_depth0_neighbour": 0,
+ "marked_from_classes": 1371566991,
+ "lipschitz_violations": 0,
+ "missing_descent_total": 0,
+ "classes_depth1_to_dmax": 6042144518,
+ "spot_check_by_depth": {
+  "2": [
+   100,
+   100
+  ],
+  "3": [
+   100,
+   100
+  ],
+  "4": [
+   100,
+   100
+  ],
+  "5": [
+   100,
+   100
+  ],
+  "6": [
+   100,
+   100
+  ],
+  "7": [
+   100,
+   100
+  ],
+  "8": [
+   100,
+   100
+  ],
+  "9": [
+   100,
+   100
+  ],
+  "10": [
+   100,
+   100
+  ]
+ },
+ "spot_check_landing": {
+  "d1_z0": 49,
+  "d1_z1": 3,
+  "d1_z2": 50,
+  "d1_z3": 213,
+  "d1_z4": 70,
+  "d1_z5": 77,
+  "d1_z6": 159,
+  "d1_z7": 178,
+  "d1_z8": 101
+ },
+ "spot_examples": [
+  {
+   "id": 3451064122,
+   "depth": 10,
+   "moves": [
+    26,
+    3,
+    16,
+    23,
+    4,
+    20,
+    6,
+    17,
+    21
+   ],
+   "end": 12
+  },
+  {
+   "id": 6614145712,
+   "depth": 10,
+   "moves": [
+    9,
+    16,
+    24,
+    3,
+    3,
+    21,
+    9,
+    16,
+    20
+   ],
+   "end": 362340857
+  },
+  {
+   "id": 3293530475,
+   "depth": 10,
+   "moves": [
+    8,
+    10,
+    24,
+    1,
+    18,
+    1,
+    24,
+    24,
+    17
+   ],
+   "end": 362340847
+  },
+  {
+   "id": 929127655,
+   "depth": 10,
+   "moves": [
+    4,
+    17,
+    20,
+    8,
+    16,
+    20,
+    22,
+    17,
+    23
+   ],
+   "end": 12
+  },
+  {
+   "id": 2994842797,
+   "depth": 10,
+   "moves": [
+    6,
+    24,
+    26,
+    10,
+    17,
+    18,
+    7,
+    23,
+    15
+   ],
+   "end": 27295
+  },
+  {
+   "id": 340501771,
+   "depth": 10,
+   "moves": [
+    2,
+    23,
+    6,
+    19,
+    26,
+    23,
+    2,
+    26,
+    17
+   ],
+   "end": 362340861
+  },
+  {
+   "id": 4426799893,
+   "depth": 10,
+   "moves": [
+    9,
+    18,
+    11,
+    26,
+    11,
+    21,
+    4,
+    3,
+    20
+   ],
+   "end": 362340847
+  },
+  {
+   "id": 2488382529,
+   "depth": 10,
+   "moves": [
+    0,
+    7,
+    23,
+    10,
+    23,
+    26,
+    12,
+    26,
+    17
+   ],
+   "end": 362340847
+  },
+  {
+   "id": 6215685246,
+   "depth": 10,
+   "moves": [
+    5,
+    24,
+    4,
+    22,
+    7,
+    24,
+    2,
+    16,
+    20
+   ],
+   "end": 362340861
+  }
+ ],
+ "dmax": 10,
+ "threads": 10,
+ "obtm_moves": 36,
+ "LM_equal_move_edges": "36/36",
+ "sym_centre_equal_r54": "48/48",
+ "sym_wing_even": "48/48",
+ "mark_wall_s": 954.42,
+ "wall_s": 958.715
+}

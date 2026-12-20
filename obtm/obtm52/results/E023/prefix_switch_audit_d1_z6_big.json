@@ -1,0 +1,90 @@
+{
+ "checked": 1000,
+ "pass": 1000,
+ "by_L": {
+  "1": [
+   500,
+   500
+  ],
+  "2": [
+   500,
+   500
+  ]
+ },
+ "errors": {},
+ "mutations": {
+  "checked": 40,
+  "rejected": 40,
+  "by_kind": {
+   "phi_reversed": 20,
+   "no_switch": 20
+  }
+ },
+ "max_stage2_moves": 8,
+ "frames_checked": 1012,
+ "frames_with_phi_row_mask": 1002,
+ "frames_per_pick_hist": {
+  "1": 988,
+  "2": 12
+ },
+ "examples": [
+  {
+   "L": 1,
+   "code": 0,
+   "sid": 3,
+   "M": "256f94",
+   "g": "322e5e",
+   "m2": "32a45f",
+   "m2_row": "332f94",
+   "prefix": [
+    32
+   ],
+   "w2_len": 6
+  },
+  {
+   "L": 1,
+   "code": 0,
+   "sid": 1,
+   "M": "607979",
+   "g": "2cc5b3",
+   "m2": "2de523",
+   "m2_row": "62794d",
+   "prefix": [
+    23
+   ],
+   "w2_len": 6
+  },
+  {
+   "L": 1,
+   "code": 0,
+   "sid": 3,
+   "M": "4e8b9c",
+   "g": "1b0ceb",
+   "m2": "180feb",
+   "m2_row": "0ecb5c",
+   "prefix": [
+    32
+   ],
+   "w2_len": 7
+  },
+  {
+   "L": 1,
+   "code": 0,
+   "sid": 3,
+   "M": "49f235",
+   "g": "0ee959",
+   "m2": "4ef151",
+   "m2_row": "4df314",
+   "prefix": [
+    32
+   ],
+   "w2_len": 7
+  }
+ ],
+ "candidates": {
+  "1": 10936,
+  "2": 31182
+ },
+ "seconds": 10.2,
+ "status": "PASS"
+}

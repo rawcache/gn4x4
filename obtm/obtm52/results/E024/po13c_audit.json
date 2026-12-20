@@ -1,0 +1,209 @@
+{
+ "seed": 20261214,
+ "cuts_per_cube": 6,
+ "cases_total": 100,
+ "cases_passed": 100,
+ "by_d1_class": {
+  "d1_z0": {
+   "cases": 9,
+   "passed": 9,
+   "cuts_checked": 54,
+   "switch_triggered": 0
+  },
+  "d1_z1": {
+   "cases": 9,
+   "passed": 9,
+   "cuts_checked": 54,
+   "switch_triggered": 0
+  },
+  "d1_z3": {
+   "cases": 9,
+   "passed": 9,
+   "cuts_checked": 54,
+   "switch_triggered": 0
+  },
+  "d1_z4": {
+   "cases": 9,
+   "passed": 9,
+   "cuts_checked": 54,
+   "switch_triggered": 0
+  },
+  "d1_z5": {
+   "cases": 8,
+   "passed": 8,
+   "cuts_checked": 48,
+   "switch_triggered": 0
+  },
+  "d1_z7": {
+   "cases": 8,
+   "passed": 8,
+   "cuts_checked": 48,
+   "switch_triggered": 0
+  },
+  "d1_z8": {
+   "cases": 8,
+   "passed": 8,
+   "cuts_checked": 48,
+   "switch_triggered": 0
+  },
+  "d1_z2": {
+   "cases": 20,
+   "passed": 20,
+   "cuts_checked": 120,
+   "switch_triggered": 0
+  },
+  "d1_z6": {
+   "cases": 20,
+   "passed": 20,
+   "cuts_checked": 120,
+   "switch_triggered": 0
+  }
+ },
+ "cuts_checked": 600,
+ "cuts_passed": 600,
+ "routes": {
+  "S6": 226,
+  "U7": 182,
+  "SAFE": 72,
+  "SW": 120
+ },
+ "switch_triggered": 0,
+ "improper_transport": 24,
+ "covered_cuts": {
+  "min": 100,
+  "median": 174,
+  "max": 540
+ },
+ "max_s12_len": 17,
+ "max_s123_len": 32,
+ "errors": {},
+ "examples": [
+  {
+   "tag": "d1_z0",
+   "depth10_id": 2041756572,
+   "cut": "35cc17",
+   "kind": "S6",
+   "L": 2,
+   "code": 54,
+   "g": "78f258",
+   "switch_M2": null,
+   "s12": 17,
+   "escape": true
+  },
+  {
+   "tag": "d1_z0",
+   "depth10_id": 4070013382,
+   "cut": "0fbd09",
+   "kind": "S6",
+   "L": 2,
+   "code": 56,
+   "g": "0ff684",
+   "switch_M2": null,
+   "s12": 17,
+   "escape": true
+  },
+  {
+   "tag": "d1_z0",
+   "depth10_id": 2541852621,
+   "cut": "58c65b",
+   "kind": "S6",
+   "L": 2,
+   "code": 54,
+   "g": "410efd",
+   "switch_M2": null,
+   "s12": 17,
+   "escape": true
+  },
+  {
+   "tag": "d1_z0",
+   "depth10_id": 737102968,
+   "cut": "18cc7e",
+   "kind": "S6",
+   "L": 2,
+   "code": 56,
+   "g": "77300f",
+   "switch_M2": null,
+   "s12": 17,
+   "escape": true
+  },
+  {
+   "tag": "d1_z0",
+   "depth10_id": 3513130455,
+   "cut": "62f259",
+   "kind": "S6",
+   "L": 2,
+   "code": 56,
+   "g": "44cbce",
+   "switch_M2": null,
+   "s12": 17,
+   "escape": true
+  },
+  {
+   "tag": "d1_z0",
+   "depth10_id": 1905132778,
+   "cut": "0547eb",
+   "kind": "S6",
+   "L": 2,
+   "code": 28,
+   "g": "485b3b",
+   "switch_M2": null,
+   "s12": 17,
+   "escape": true
+  }
+ ],
+ "mutations": {
+  "m1": {
+   "checked": 5,
+   "rejected": 5
+  },
+  "m2a": {
+   "checked": 5,
+   "rejected": 5
+  },
+  "m2b": {
+   "checked": 0,
+   "rejected": 0
+  }
+ },
+ "mutations_total": 10,
+ "mutations_rejected": 10,
+ "seconds": 13.1,
+ "status": "PASS",
+ "stage3_table_hashes": {
+  "tables": {
+   "cls.u32": {
+    "sha256": "45c308dee297db68b2028bd2e8d67ce5911714f1e8ffd748676f6f34275ee866",
+    "matches_E023": true
+   },
+   "csym.u8": {
+    "sha256": "72a05ba7280fe184b5f2919ae855f41ab0e0af74ba532672113a1f9074298f51",
+    "matches_E023": true
+   },
+   "edist.u8": {
+    "sha256": "628b23d0d350f243d182f4ec95d9ec46a9ec5850b7ecf5c220e2aa7a2c44c0ca",
+    "matches_E023": true
+   },
+   "meta.txt": {
+    "sha256": "d350be04a5a7629bceffb057fb2255ef00ef09f633a55a879f58bbdef27eddf0",
+    "matches_E023": true
+   },
+   "rep.u32": {
+    "sha256": "f2823d6d79d48e199060a220689b9bd43a6f30a12f6d199b00c2d4206e77738b",
+    "matches_E023": true
+   },
+   "stab.u16": {
+    "sha256": "dd138eda17375ff193c17613730d8ce049c0bb5c75d48248f41cc046b4c1384f",
+    "matches_E023": true
+   },
+   "trans.u32": {
+    "sha256": "0deae98c040dbdce38c59f4eecb01e775873cfd5623d59e834e8186f20a122df",
+    "matches_E023": true,
+    "E023_record": "sha256 of trans.u32.sha = 8e6e914913abfc758344d2b4d227e69dfca01e828beab6310ed6e246e4b4c569"
+   }
+  },
+  "all_match_E023": true,
+  "builder": "scripts/e024_s3_build.sh 6 keep (build/e016/build_s3_tables; cross-check move_mismatch 0, 14,999,140 classes, 0 transition violations)"
+ },
+ "switchshift_note": "SwitchShift was not triggered in any of the 120 z2/z6 SW cut replays (the plain base word escaped each time), so mutation m2b had 0 cases; the 10/10 mutations are m1 x5 and m2a x5. SwitchShift physical evidence: results/E022/switch_shift_audit.json, results/E023/prefix_switch_audit_*.json",
+ "improper_transport_note": "24 of 100 cubes use an improper (mirror-conjugated) symmetry frame in the transport T_k"
+}

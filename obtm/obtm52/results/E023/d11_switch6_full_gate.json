@@ -1,0 +1,177 @@
+{
+ "experiment": "E023-C depth-11 re-gate: Control Good_6 vs Target SwitchSafe_6_full (uncapped, exact descent)",
+ "bench": {
+  "tool": "d11_uncapped_bench",
+  "rows_seed": 20261212,
+  "n11": 1000,
+  "t_peel_s": 60,
+  "node_cap": 5000000,
+  "depth11_layer": 860329718,
+  "status": "DONE"
+ },
+ "selftests": {
+  "CONTROL_Good6": {
+   "bruteforce_classes": 20,
+   "signature_set_mismatches": 0,
+   "U5_bit_mismatches": 0,
+   "transport_cases": 20,
+   "transport_mismatches": 0
+  },
+  "TARGET_SwitchSafe6": {
+   "bruteforce_classes": 20,
+   "signature_set_mismatches": 0,
+   "U5_bit_mismatches": 0,
+   "transport_cases": 20,
+   "transport_mismatches": 0
+  }
+ },
+ "target_root": "artifacts/E023/switchsafe6full (results/E023/switchsafe6_full.json)",
+ "rates": {
+  "CONTROL_Good6": {
+   "counts": {
+    "PIG": 354,
+    "PEEL": 646
+   },
+   "pigeonhole_rate": 0.354,
+   "pigeonhole_wilson95": [
+    0.324971,
+    0.384146
+   ],
+   "pig_or_peel_rate": 1.0,
+   "pig_or_peel_wilson95": [
+    0.996173,
+    1.0
+   ]
+  },
+  "TARGET_SwitchSafe6_full": {
+   "counts": {
+    "PIG": 155,
+    "PEEL": 842,
+    "TIMEOUT": 3
+   },
+   "pigeonhole_rate": 0.155,
+   "pigeonhole_wilson95": [
+    0.133894,
+    0.178747
+   ],
+   "pig_or_peel_rate": 0.997,
+   "pig_or_peel_wilson95": [
+    0.991217,
+    0.998979
+   ]
+  }
+ },
+ "control_identical_to_e022": true,
+ "target_transitions_e022_switchsafe6_to_e023_full": {
+  "PIG->PIG": 71,
+  "PEEL->PIG": 84,
+  "PEEL->PEEL": 840,
+  "TIMEOUT->TIMEOUT": 3,
+  "TIMEOUT->PEEL": 2
+ },
+ "target_rows_worse_than_e022": 0,
+ "timeout_rows": [
+  {
+   "id": 439999202,
+   "parity": 0,
+   "e022": {
+    "v": "TIMEOUT",
+    "R": 905808,
+    "core": 831685,
+    "peel_ms": 60016.4
+   },
+   "e023": {
+    "v": "TIMEOUT",
+    "R": 798368,
+    "core": 388251,
+    "peel_ms": 60011.3
+   },
+   "control": {
+    "v": "PEEL",
+    "R": 652452
+   }
+  },
+  {
+   "id": 3474533174,
+   "parity": 0,
+   "e022": {
+    "v": "TIMEOUT",
+    "R": 939120,
+    "core": 896607,
+    "peel_ms": 60011.1
+   },
+   "e023": {
+    "v": "TIMEOUT",
+    "R": 819685,
+    "core": 509646,
+    "peel_ms": 60012.4
+   },
+   "control": {
+    "v": "PEEL",
+    "R": 681232
+   }
+  },
+  {
+   "id": 4051186165,
+   "parity": 1,
+   "e022": {
+    "v": "TIMEOUT",
+    "R": 1037813,
+    "core": 1028192,
+    "peel_ms": 60013.7
+   },
+   "e023": {
+    "v": "TIMEOUT",
+    "R": 922323,
+    "core": 823329,
+    "peel_ms": 60009.3
+   },
+   "control": {
+    "v": "PEEL",
+    "R": 798556
+   }
+  },
+  {
+   "id": 4301324371,
+   "parity": 1,
+   "e022": {
+    "v": "TIMEOUT",
+    "R": 731692,
+    "core": 89361,
+    "peel_ms": 60008.2
+   },
+   "e023": {
+    "v": "PEEL",
+    "R": 568200,
+    "core": 0,
+    "peel_ms": 25993
+   },
+   "control": {
+    "v": "PEEL",
+    "R": 405023
+   }
+  },
+  {
+   "id": 4863472190,
+   "parity": 0,
+   "e022": {
+    "v": "TIMEOUT",
+    "R": 845512,
+    "core": 707210,
+    "peel_ms": 60016.1
+   },
+   "e023": {
+    "v": "PEEL",
+    "R": 743680,
+    "core": 0,
+    "peel_ms": 56224.7
+   },
+   "control": {
+    "v": "PEEL",
+    "R": 588157
+   }
+  }
+ ],
+ "evidence_label": "SAMPLED BENCHMARK (1,000 uniform depth-11 classes); per-row verdicts exact for the sampled rows; TIMEOUT rows are UNKNOWN",
+ "not_claimed": "No certificate for the depth-11 layer and no global bound: OBTM <= 52 stays unclaimed."
+}

@@ -1,0 +1,175 @@
+{
+ "experiment": "E028-B2 unbiased |B(46)| sample (uniform ballot sets, P-cores, no taskpolicy)",
+ "tool": "build/e028/enum_bset_fast sample (src/e028/enum_bset_fast.cpp; engine src/e027/enum_bset.cpp verbatim)",
+ "runs": [
+  {
+   "file": "artifacts/E028/b/sample_ss6c46_p0.json",
+   "family": "artifacts/E027/ss6_complete/d6/good_masks_code46.txt",
+   "family_masks": 79530,
+   "par": 0,
+   "n": 1000,
+   "seed": 20261218,
+   "threads": 4,
+   "pairings_in_sample": 15,
+   "nonzero_ballot_sets": 2,
+   "max_per_ballot_set": 14,
+   "per_ballot_set_hist": {
+    "0": 998,
+    "6-20": 1,
+    "1": 1
+   },
+   "mean_pairings_per_ballot_set": 0.015,
+   "sd": 0.443815,
+   "se_mean": 0.014001,
+   "estimate_B": 3120.2,
+   "se_B": 2912.4,
+   "ci95_normal": [
+    15,
+    8828.3
+   ],
+   "ci_note": "normal approximation; the per-ballot-set counts are heavy tailed (few non-zero sets), so the CI is indicative",
+   "cpp_rechecked": 15,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 15,
+    "passed": 15,
+    "distinct": true,
+    "ballot_index_consistent": true
+   },
+   "cpu_per_ballot_set_s": {
+    "mean": 0.019821,
+    "se": 0.003839,
+    "max": 2.0696,
+    "p99": 0.4609
+   },
+   "ballot_sets_per_cpu_s": 50.5,
+   "ballot_sets_per_wall_s": 184.8,
+   "projected_full_cpu_s": {
+    "est": 4123.0,
+    "ci95": [
+     2558.0,
+     5688.0
+    ]
+   },
+   "projected_full_wall_s_4threads": 1031.0
+  },
+  {
+   "file": "artifacts/E028/b/sample_ss6c46_p1.json",
+   "family": "artifacts/E027/ss6_complete/d6/good_masks_code46.txt",
+   "family_masks": 79530,
+   "par": 1,
+   "n": 1000,
+   "seed": 20261218,
+   "threads": 4,
+   "pairings_in_sample": 12,
+   "nonzero_ballot_sets": 2,
+   "max_per_ballot_set": 11,
+   "per_ballot_set_hist": {
+    "0": 998,
+    "6-20": 1,
+    "1": 1
+   },
+   "mean_pairings_per_ballot_set": 0.012,
+   "sd": 0.349253,
+   "se_mean": 0.011018,
+   "estimate_B": 2496.1,
+   "se_B": 2291.8,
+   "ci95_normal": [
+    12,
+    6988.1
+   ],
+   "ci_note": "normal approximation; the per-ballot-set counts are heavy tailed (few non-zero sets), so the CI is indicative",
+   "cpp_rechecked": 12,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 12,
+    "passed": 12,
+    "distinct": true,
+    "ballot_index_consistent": true
+   },
+   "cpu_per_ballot_set_s": {
+    "mean": 0.019845,
+    "se": 0.003848,
+    "max": 2.0721,
+    "p99": 0.4596
+   },
+   "ballot_sets_per_cpu_s": 50.4,
+   "ballot_sets_per_wall_s": 184.5,
+   "projected_full_cpu_s": {
+    "est": 4128.0,
+    "ci95": [
+     2559.0,
+     5697.0
+    ]
+   },
+   "projected_full_wall_s_4threads": 1032.0
+  },
+  {
+   "file": "artifacts/E028/b/sample_good6_46_p0.json",
+   "family": "artifacts/E020/good36/d6/good_masks_code46.txt",
+   "family_masks": 79546,
+   "par": 0,
+   "n": 1000,
+   "seed": 20261218,
+   "threads": 4,
+   "pairings_in_sample": 14,
+   "nonzero_ballot_sets": 1,
+   "max_per_ballot_set": 14,
+   "per_ballot_set_hist": {
+    "0": 999,
+    "6-20": 1
+   },
+   "mean_pairings_per_ballot_set": 0.014,
+   "sd": 0.442719,
+   "se_mean": 0.013966,
+   "estimate_B": 2912.2,
+   "se_B": 2905.2,
+   "ci95_normal": [
+    14,
+    8606.2
+   ],
+   "ci_note": "normal approximation; the per-ballot-set counts are heavy tailed (few non-zero sets), so the CI is indicative",
+   "cpp_rechecked": 14,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 14,
+    "passed": 14,
+    "distinct": true,
+    "ballot_index_consistent": true
+   },
+   "cpu_per_ballot_set_s": {
+    "mean": 0.019823,
+    "se": 0.003839,
+    "max": 2.0692,
+    "p99": 0.4589
+   },
+   "ballot_sets_per_cpu_s": 50.4,
+   "ballot_sets_per_wall_s": 184.6,
+   "projected_full_cpu_s": {
+    "est": 4123.0,
+    "ci95": [
+     2558.0,
+     5688.0
+    ]
+   },
+   "projected_full_wall_s_4threads": 1031.0
+  }
+ ],
+ "b3_gate": {
+  "rule": "full exact enumeration of BOTH parities <= 30,000 CPU-s AND |B(46)| <= 500,000 per parity",
+  "projected_cpu_both_parities_upper": 11385.0,
+  "B_upper_ci95": 8828.3,
+  "decision": "EXACT"
+ },
+ "ledger_cpu_s": {
+  "b2_val_bt7": 2.79,
+  "b2_val_z41": 696.91,
+  "b2_pilot_ss6c46p0": 1.85,
+  "b2_ss6c46_p0": 20.17,
+  "b2_ss6c46_p1": 20.17,
+  "b2_good6_46_p0": 20.15
+ },
+ "ledger_cpu_total_s": 762.04,
+ "status": "PASS",
+ "evidence": "SAMPLED (unbiased estimator); every sampled pairing re-checked in C++ and Python; no global claim"
+}

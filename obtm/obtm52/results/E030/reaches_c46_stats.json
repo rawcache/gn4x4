@@ -1,0 +1,67 @@
+{
+ "experiment": "E030-B1 exact reaches_c46: a class reaches a depth-5 representative with a code-46 witness entry by strictly descending moves (depth 5: the E029 per-representative flag; depth d: OR over descending children)",
+ "tool": "build/e030/d11_dual_v2 reach-build",
+ "witness_table": {
+  "reps": 54523,
+  "entries": 1158004,
+  "code46_entries": 197019,
+  "reps_with_c46": 15021,
+  "code18_56_entries": 401364,
+  "reps_with_c18_56": 32373
+ },
+ "depths": {
+  "5": {
+   "classes": 54523,
+   "alive": 15021,
+   "fraction": 0.275498,
+   "wall_s": null,
+   "thread_cpu_s": null
+  },
+  "6": {
+   "classes": 712560,
+   "alive": 197712,
+   "fraction": 0.277467,
+   "wall_s": 1.92114,
+   "thread_cpu_s": 3.42484
+  },
+  "7": {
+   "classes": 9349475,
+   "alive": 2619333,
+   "fraction": 0.280158,
+   "wall_s": 12.228,
+   "thread_cpu_s": 42.6176
+  },
+  "8": {
+   "classes": 118573717,
+   "alive": 34181139,
+   "fraction": 0.288269,
+   "wall_s": 138.783,
+   "thread_cpu_s": 520.711
+  }
+ },
+ "depth8_sample_estimate": {
+  "classes": 118573717,
+  "sampled": 199852,
+  "alive": 57535,
+  "fraction": 0.287888,
+  "ci95": [
+   0.285903,
+   0.289873
+  ],
+  "wall_s": 0.339696,
+  "thread_cpu_s": 1.31412,
+  "projected_full_cpu_s": 779.678
+ },
+ "reach_file": "artifacts/E030/b1/reach678.bin",
+ "reach_file_bytes": 295985558,
+ "build_wall_s": 168.785,
+ "ledger_cpu_s": {
+  "b1_reach67": 95.97,
+  "b1_reach6788": 648.47
+ },
+ "ledger_cpu_total_s": 744.44,
+ "peak_rss_gib": 6.87,
+ "pruning_rule": "prune where density < 0.90: depths 5, 6, 7, 8 all qualify (0.28-0.29)",
+ "status": "DONE",
+ "note": "the minority (alive) id sets of depths 6-8 are stored in a G4RC46A1 file and loaded into open-addressing hash sets; peak RSS 6.87 GiB for the depth-8 build (guard record b1_reach6788)"
+}

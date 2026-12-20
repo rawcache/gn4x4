@@ -1,0 +1,14 @@
+{
+ "tex": "paper/bt50_paper.tex",
+ "tex_sha256": "9118c01cd32e884064d6c4946f37cc82fb024c1d61fd153251cc48a41f736709",
+ "dv_tags": 461,
+ "distinct_keys": 342,
+ "registry_keys": 366,
+ "table_rows_and_hashes_rederived": 75,
+ "relations_checked": 13,
+ "untagged_numbers": 0,
+ "junction_keys_file_checked": true,
+ "mismatches": 0,
+ "errors": [],
+ "status": "PASS"
+}

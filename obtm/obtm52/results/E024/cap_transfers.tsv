@@ -1,0 +1,2 @@
+from	to	cpu_s	reason
+E024-C	E024-B	2000	B margin: at 10,600 CPU-s B still needs the d1_z8 Python replay (~420), the m4 rerun after a tuple-format crash (~350), a redesigned m2 rerun (~360; the first m2 was not a falsification because the early-stopped core is not a fixpoint) and a survival probe (~30): ~11,760 of 12,000. C2 peels end in round 1 (~35 CPU-s per class), so C has a large surplus. Session budget unchanged (60,000)

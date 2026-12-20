@@ -1,0 +1,77 @@
+{
+ "alphabet": "MOVE2_BT (38 moves, geom tables artifacts/E014/p2bt_geom.txt)",
+ "method": "exact 1-step pull-back Good_7(c) = D_6(c) U_k inv_k(D_6(move_k c)); no depth-7 table",
+ "canonical_masks_total": 1352078,
+ "bfs_layers_0_6": [
+  6,
+  36,
+  606,
+  11936,
+  223560,
+  4515770,
+  90001860
+ ],
+ "bfs_states": 94753774,
+ "layers_equal_E012": true,
+ "good_0_6_files_equal_E012": "42/42",
+ "selftest_depth6_one_step_identity": {
+  "codes": 6,
+  "canonical_masks_compared_per_code": 1352078,
+  "mismatches": 0,
+  "status": "PASS"
+ },
+ "good6_sizes": {
+  "0": 119786,
+  "18": 131338,
+  "28": 121012,
+  "46": 201532,
+  "54": 121012,
+  "56": 131338
+ },
+ "good7_sizes": {
+  "0": 562706,
+  "18": 707848,
+  "28": 631056,
+  "46": 848012,
+  "54": 631056,
+  "56": 707848
+ },
+ "good7_residual_sizes": {
+  "0": 789372,
+  "18": 644230,
+  "28": 721022,
+  "46": 504066,
+  "54": 721022,
+  "56": 644230
+ },
+ "good7_intersection": 440080,
+ "good7_intersection_residual": 911998,
+ "good7_forward_recheck": {
+  "masks": 4088526,
+  "failures": 0
+ },
+ "second_implementation": {
+  "tool": "p2bfs_bt good7 (E012 engine + thin extractor)",
+  "sizes": {
+   "0": 562706,
+   "18": 707848,
+   "28": 631056,
+   "46": 848012,
+   "54": 631056,
+   "56": 707848
+  },
+  "pre1_centres": 22,
+  "bit_for_bit_equal": "6/6"
+ },
+ "good7_files_sha256": {
+  "0": "f48c861714c02c13dd87e9cdfdd8177c1caa179931cfb5fe7f716561c67e3aac",
+  "18": "d84ee261fbb4e3f33fc1261139594e9127ac62c81312b35fb563eab36e887959",
+  "28": "5d04aea5048ca2274e0a8edc2dec2bb04024fd47d4a181f139ec69710ae98902",
+  "46": "96326065ba18ca5bfe958335e01598852aba2abed021aeab41f4c071c8174c25",
+  "54": "05140684caac8384359c118c9c74423c258e4affdd6091fff8c37aaba39fc060",
+  "56": "079e7010f1201822fdf715922f982081f1307c72aed1ae1324a2db0619ef0d9e"
+ },
+ "good7_intersection_sha256": "d973831c0da3f5b10c5a5e9bef37c162404f4a1dcaecff330e01a66ddd58e590",
+ "status": "PASS",
+ "label": "LOCALLY CERTIFIED + INDEPENDENTLY VERIFIED (two implementations, bit for bit)"
+}

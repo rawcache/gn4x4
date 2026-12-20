@@ -1,0 +1,246 @@
+{
+ "experiment": "E028-B3 dual-anchor depth-11 benchmark (the 1,000 E026 rows, seed 20261212)",
+ "tool": "build/e028/d11_dual_anchor (src/e028/d11_dual_anchor.cpp; engine src/e026/d11_comb.cpp verbatim; clean G4OBTM1 table)",
+ "b46": {
+  "p0": 592,
+  "p1": 487
+ },
+ "engine_checks": {
+  "LM_equal_move_edges": "36/36",
+  "sym_centre_equal_r54": "48/48",
+  "target_covariance_g6": "864/864",
+  "move_squares_g6": "1728/1728 (closed with k2 = k, bijective per symmetry)",
+  "obtm_nib_histogram_equal_published": "13/13",
+  "b46_reload_recheck": "1079/1079",
+  "target_table_g4clean": true
+ },
+ "counts": {
+  "CLOSED_C46_ONLY": 985,
+  "CLOSED_11_MIXED": 7,
+  "CLOSED_12_SS5": 0,
+  "FALLBACK_NO_C46": 8,
+  "OPEN": 0,
+  "ENUM_CAP": 0
+ },
+ "rows": 1000,
+ "selftest": {
+  "cands": 1070368,
+  "anchor_covered": 0,
+  "mutated_anchor_covered": 1070368,
+  "hash_pairs": 393264209,
+  "hash_mismatch": 0,
+  "table_hits": 133945,
+  "table_vs_direct_cover_mismatch_hits": 0,
+  "table_rows": 1000,
+  "status": "PASS"
+ },
+ "selftest_rows": 1000,
+ "self_verdicts_equal_t10": 1000,
+ "witness_table": {
+  "reps": 54523,
+  "signatures": 1158004
+ },
+ "self_runs": [
+  "artifacts/E028/b3/self_a.json",
+  "artifacts/E028/b3/self_b.json"
+ ],
+ "t1_rows": 100,
+ "t1_verdicts_equal_t10": 100,
+ "primal_e027_all_closed": true,
+ "open_vs_primal": "0 OPEN rows: the dual (exact criterion) closes every row with a code-46 anchor, consistent with the E027 primal (all PIG/PEEL)",
+ "funnel": {
+  "cand0": {
+   "n": 992,
+   "mean": 1079.0,
+   "min": 1079,
+   "p25": 1079,
+   "median": 1079,
+   "p75": 1079,
+   "p95": 1079,
+   "max": 1079
+  },
+  "after_phase1_c46": {
+   "n": 992,
+   "mean": 5.05,
+   "min": 0,
+   "p25": 0,
+   "median": 0,
+   "p75": 0,
+   "p95": 0,
+   "max": 1079
+  },
+  "after_phase2_11mixed": {
+   "n": 992,
+   "mean": 0.0,
+   "min": 0,
+   "p25": 0,
+   "median": 0,
+   "p75": 0,
+   "p95": 0,
+   "max": 0
+  },
+  "after_phase3_12ss5": {
+   "n": 992,
+   "mean": 0.0,
+   "min": 0,
+   "p25": 0,
+   "median": 0,
+   "p75": 0,
+   "p95": 0,
+   "max": 0
+  },
+  "rows_needing_phase2": 7,
+  "rows_needing_phase3": 0,
+  "exit_side_hist": {}
+ },
+ "ms_per_row_1thread_first100": {
+  "n": 100,
+  "mean": 6.508,
+  "min": 1.43225,
+  "p25": 3.66529,
+  "median": 5.03642,
+  "p75": 6.60204,
+  "p95": 9.59446,
+  "max": 129.611
+ },
+ "ms_per_row_10threads": {
+  "n": 1000,
+  "mean": 7.518,
+  "min": 1.54312,
+  "p25": 4.34521,
+  "median": 6.11787,
+  "p75": 8.47508,
+  "p95": 13.0805,
+  "max": 209.934
+ },
+ "ms_per_row_10threads_by_status": {
+  "CLOSED_C46_ONLY": {
+   "n": 985,
+   "mean": 6.69,
+   "min": 1.54312,
+   "p25": 4.33429,
+   "median": 6.08596,
+   "p75": 8.40467,
+   "p95": 12.7807,
+   "max": 19.3103
+  },
+  "CLOSED_11_MIXED": {
+   "n": 7,
+   "mean": 5.965,
+   "min": 2.72304,
+   "p25": 3.58258,
+   "median": 6.48775,
+   "p75": 7.30046,
+   "p95": 8.54996,
+   "max": 8.54996
+  },
+  "FALLBACK_NO_C46": {
+   "n": 8,
+   "mean": 110.902,
+   "min": 53.3128,
+   "p25": 93.2957,
+   "median": 95.2413,
+   "p75": 148.214,
+   "p95": 209.934,
+   "max": 209.934
+  }
+ },
+ "wall_rows_s": {
+  "t1": 0.659609,
+  "t10": 0.845589
+ },
+ "projection": {
+  "classes": 860329718,
+  "dual_only_ms_mean_10threads": 7.518,
+  "dual_plus_primal_fallback_ms_mean_10threads": 10.136,
+  "e027_primal_ms_mean_10threads": 127.59,
+  "wall_days_10cores_dual_plus_fallback": 10.09,
+  "wall_days_10cores_e027_primal": 127.05,
+  "speedup_vs_e027_primal_10threads": 12.59,
+  "ms_mean_1thread_first100": 6.508,
+  "e027_primal_ms_mean_1thread_first100": 67.65,
+  "wall_days_by_1thread_time_10cores": 6.48,
+  "note": "10-thread per-row times are thread CPU on 4 P + 6 E cores; fallback rows are charged the dual's 11-move enumeration plus their E027 primal time (pass 1 + pass 2 + peel). The sample has no OPEN row; an OPEN row would also need the primal."
+ },
+ "physical_replay": {
+  "file": "artifacts/E028/b3/phys20.json",
+  "tool": "scripts/e028_dual_phys.py (geom + cube3d, E026-C2 helpers)",
+  "rows": 20,
+  "rows_passed": 20,
+  "totals": {
+   "rows": 20,
+   "check1_ok": 20,
+   "cuts_compared": 20480,
+   "coverage_mismatches": 0,
+   "rep_cut_errors": 0,
+   "covered_cuts": 2778,
+   "psi_mismatch": 0,
+   "check3_sig_target_fail": 0,
+   "check3_word_replay_fail": 0,
+   "check3_cut_starts": 972,
+   "check3_cut_start_fail": 0,
+   "check4_x11_ok_covered_not_in_cand": 20,
+   "check4_cand_n": 21580,
+   "check4_cand_comb_bad": 0,
+   "check4_cand_comb_covered": 0,
+   "check4_cand_built": 424,
+   "check4_cand_unrealisable": 376,
+   "check4_cand_build_fail": 0,
+   "check4_cand_setup_fail": 0,
+   "check4_cand_pairing_mismatch": 0,
+   "check4_cand_covered_comb": 0,
+   "check4_cand_covered_phys": 0,
+   "check4_cand_phys_comb_disagree": 0,
+   "check4_cand_rep_cut_errors": 0,
+   "check4_cand_physical_sample": 800
+  },
+  "mutations": {
+   "frame": {
+    "checked": 1,
+    "rejected": 1
+   },
+   "prefix": {
+    "checked": 1,
+    "rejected": 1
+   },
+   "short": {
+    "checked": 1,
+    "rejected": 1
+   },
+   "sym": {
+    "checked": 1,
+    "rejected": 1
+   },
+   "anchor": {
+    "checked": 1,
+    "rejected": 1
+   }
+  },
+  "mutations_rejected": "5/5",
+  "status": "PASS",
+  "note": "candidate cubes built physically for a seeded sample of 40 candidates per row (E28_PHYS_CAND_MAX=40); all candidates checked combinatorially; 'unrealisable' = the pairing occurs physically with x0 only for the other bit (the C++ keeps both bits: conservative)"
+ },
+ "ledger_cpu_s": {
+  "b3_dual_smoke": 23.04,
+  "b3_dual_smoke2": 31.37,
+  "b3_dual_smoke3": 172.59,
+  "b3_exact_p0": 4260.0,
+  "b3_dual_smoke4": 31.12,
+  "b3_phys_dev1": 9.29,
+  "b3_phys_dev2": 9.51,
+  "b3_phys_dev3": 9.27,
+  "b3_exact_p1": 4204.33,
+  "b3_exact_collect": 2.33,
+  "b3_dual_self": 3019.7,
+  "b3_dual_self_b": 8567.73,
+  "b3_dual_t1": 28.14,
+  "b3_phys20b": 136.77,
+  "b3_dual_t10": 38.9,
+  "b3_dual_collect": 0.11,
+  "b3_dual_collect2": 0.11,
+  "b3_phys20_stopped": 1950.0
+ },
+ "ledger_cpu_total_s": 22494.31,
+ "status": "PASS",
+ "evidence": "SAMPLED BENCHMARK (1,000 uniform depth-11 rows); single C++ implementation of the dual criterion; no global claim"
+}

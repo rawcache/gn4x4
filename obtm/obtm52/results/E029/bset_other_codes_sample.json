@@ -1,0 +1,203 @@
+{
+ "experiment": "E029-B1 unbiased B-set samples for the other SS6_complete codes (N = 1,000 ballot sets, seed 20261219, 4 threads)",
+ "tool": "build/e028/enum_bset_fast sample (unchanged); estimator and Python re-check = scripts/e028_collect_b.py cmd_b2",
+ "runs": [
+  {
+   "code": 0,
+   "par": 0,
+   "family": "artifacts/E027/ss6_complete/d6/good_masks_code0.txt",
+   "family_masks": 38062,
+   "n": 1000,
+   "seed": 20261219,
+   "threads": 4,
+   "pairings_in_sample": 18274,
+   "nonzero_ballot_sets": 408,
+   "max_per_ballot_set": 1748,
+   "per_ballot_set_hist": {
+    "0": 592,
+    ">20": 129,
+    "2-5": 105,
+    "1": 87,
+    "6-20": 87
+   },
+   "estimate_B": 3801211.3,
+   "ci95_normal": [
+    2618370.4,
+    4984052.2
+   ],
+   "ci_note": "normal approximation; the per-ballot-set counts are heavy tailed (few non-zero sets), so the CI is indicative",
+   "cpp_rechecked": 18274,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 2000,
+    "passed": 2000,
+    "distinct": true,
+    "ballot_index_consistent": true
+   },
+   "cpu_per_ballot_set_s": {
+    "mean": 0.065801,
+    "se": 0.008357,
+    "max": 4.1228,
+    "p99": 1.3805
+   },
+   "projected_full_cpu_s": {
+    "est": 13687.0,
+    "ci95": [
+     10280.0,
+     17095.0
+    ]
+   },
+   "projected_full_wall_s_4threads": 3422.0
+  },
+  {
+   "code": 0,
+   "par": 1,
+   "family": "artifacts/E027/ss6_complete/d6/good_masks_code0.txt",
+   "family_masks": 38062,
+   "n": 1000,
+   "seed": 20261219,
+   "threads": 4,
+   "pairings_in_sample": 18742,
+   "nonzero_ballot_sets": 412,
+   "max_per_ballot_set": 1825,
+   "per_ballot_set_hist": {
+    "0": 588,
+    ">20": 133,
+    "2-5": 105,
+    "1": 83,
+    "6-20": 91
+   },
+   "estimate_B": 3898560.9,
+   "ci95_normal": [
+    2686503.6,
+    5110618.2
+   ],
+   "ci_note": "normal approximation; the per-ballot-set counts are heavy tailed (few non-zero sets), so the CI is indicative",
+   "cpp_rechecked": 18742,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 2000,
+    "passed": 2000,
+    "distinct": true,
+    "ballot_index_consistent": true
+   },
+   "cpu_per_ballot_set_s": {
+    "mean": 0.06564,
+    "se": 0.008364,
+    "max": 4.1451,
+    "p99": 1.3763
+   },
+   "projected_full_cpu_s": {
+    "est": 13654.0,
+    "ci95": [
+     10244.0,
+     17064.0
+    ]
+   },
+   "projected_full_wall_s_4threads": 3413.0
+  },
+  {
+   "code": 18,
+   "par": 0,
+   "family": "artifacts/E027/ss6_complete/d6/good_masks_code18.txt",
+   "family_masks": 39920,
+   "n": 1000,
+   "seed": 20261219,
+   "threads": 4,
+   "pairings_in_sample": 4046,
+   "nonzero_ballot_sets": 264,
+   "max_per_ballot_set": 820,
+   "per_ballot_set_hist": {
+    "0": 736,
+    "2-5": 85,
+    ">20": 41,
+    "6-20": 69,
+    "1": 69
+   },
+   "estimate_B": 841616.6,
+   "ci95_normal": [
+    444440.9,
+    1238792.2
+   ],
+   "ci_note": "normal approximation; the per-ballot-set counts are heavy tailed (few non-zero sets), so the CI is indicative",
+   "cpp_rechecked": 4046,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 2000,
+    "passed": 2000,
+    "distinct": true,
+    "ballot_index_consistent": true
+   },
+   "cpu_per_ballot_set_s": {
+    "mean": 0.053799,
+    "se": 0.007056,
+    "max": 3.8688,
+    "p99": 1.2349
+   },
+   "projected_full_cpu_s": {
+    "est": 11191.0,
+    "ci95": [
+     8314.0,
+     14068.0
+    ]
+   },
+   "projected_full_wall_s_4threads": 2798.0
+  },
+  {
+   "code": 28,
+   "par": 0,
+   "family": "artifacts/E027/ss6_complete/d6/good_masks_code28.txt",
+   "family_masks": 34626,
+   "n": 1000,
+   "seed": 20261219,
+   "threads": 4,
+   "pairings_in_sample": 33430,
+   "nonzero_ballot_sets": 481,
+   "max_per_ballot_set": 2670,
+   "per_ballot_set_hist": {
+    "0": 519,
+    ">20": 167,
+    "2-5": 109,
+    "6-20": 109,
+    "1": 96
+   },
+   "estimate_B": 6953841.2,
+   "ci95_normal": [
+    4972260.4,
+    8935421.9
+   ],
+   "ci_note": "normal approximation; the per-ballot-set counts are heavy tailed (few non-zero sets), so the CI is indicative",
+   "cpp_rechecked": 33430,
+   "cpp_recheck_failures": 0,
+   "python_recheck": {
+    "checked": 2000,
+    "passed": 2000,
+    "distinct": true,
+    "ballot_index_consistent": true
+   },
+   "cpu_per_ballot_set_s": {
+    "mean": 0.063984,
+    "se": 0.00843,
+    "max": 4.5841,
+    "p99": 1.3738
+   },
+   "projected_full_cpu_s": {
+    "est": 13310.0,
+    "ci95": [
+     9873.0,
+     16746.0
+    ]
+   },
+   "projected_full_wall_s_4threads": 3327.0
+  }
+ ],
+ "ledger_cpu_s": {
+  "b1_c0_p0": 67.43,
+  "b1_c0_p1": 67.25,
+  "b1_c18_p0": 54.74,
+  "b1_c28_p0": 66.12
+ },
+ "ledger_cpu_total_s": 255.54,
+ "status": "PASS",
+ "evidence": "LOCAL sample estimates (not exact counts)"
+}

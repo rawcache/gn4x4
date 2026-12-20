@@ -1,0 +1,22 @@
+{
+ "final_bytes": 59202541,
+ "final_bytes_artifacts_E027": 59202541,
+ "results_E027_bytes": 77871,
+ "build_e027_bytes": 956129,
+ "peak_bytes_guard": 1749011107,
+ "peak_job": "a2_collect",
+ "peak_measured_by": "guard new_data_bytes (artifacts/E027 + results/E027 + build/e027, sampled by the guard chain during jobs); an upper bound for artifacts/E027 alone",
+ "limits": {
+  "peak_bytes": 2684354560,
+  "final_bytes": 858993459
+ },
+ "deleted_intermediates": "results/E027/deleted_intermediates.sha256 (59 files: 50 A2 audit families, 7 stage-3 s3tab table files, 2 C2 pass-1 residual files)",
+ "kept": [
+  "artifacts/E027/ss6_complete/d6 (final SS6_complete families)",
+  "artifacts/E027/d12_full_rows.jsonl.gz (A1 per-row ledger)",
+  "artifacts/E027/b/out (switch_stream verdict + witness TSVs)",
+  "artifacts/E027/c (B-set probe JSON + dumps)",
+  "artifacts/E027/logs"
+ ],
+ "note": "measured after verify_all and cleanup"
+}

@@ -1,0 +1,88 @@
+{
+ "experiment": "E029-A1 profile of the E028 dual anchor (first 100 E026 rows, seed 20261212, 1 thread)",
+ "tool": "build/e029/d11_dual_profile = src/e028/d11_dual_anchor.cpp with three extra timers (ms_desc, ms_comp, ms_cand)",
+ "rows": 100,
+ "dual_rows": 99,
+ "fallback_rows": 1,
+ "breakdown_ms_dual_rows": {
+  "a_descent_enum": {
+   "n": 99,
+   "mean": 3.518,
+   "median": 3.295,
+   "p95": 6.4376,
+   "max": 9.1999,
+   "min": 0.4057
+  },
+  "b_witness_composition": {
+   "n": 99,
+   "mean": 0.4784,
+   "median": 0.4164,
+   "p95": 1.0635,
+   "max": 1.4662,
+   "min": 0.0198
+  },
+  "c_candidate_init": {
+   "n": 99,
+   "mean": 0.4519,
+   "median": 0.4492,
+   "p95": 0.4788,
+   "max": 0.49,
+   "min": 0.422
+  },
+  "d_phase1_c46_hash": {
+   "n": 99,
+   "mean": 0.4203,
+   "median": 0.4104,
+   "p95": 0.5085,
+   "max": 0.825,
+   "min": 0.3819
+  },
+  "e_phase2_other_codes": {
+   "n": 99,
+   "mean": 0.0001,
+   "median": 0.0001,
+   "p95": 0.0001,
+   "max": 0.0001,
+   "min": 0.0
+  },
+  "f_phase3_12move": {
+   "n": 99,
+   "mean": 0.0001,
+   "median": 0.0001,
+   "p95": 0.0001,
+   "max": 0.0002,
+   "min": 0.0
+  },
+  "total": {
+   "n": 99,
+   "mean": 4.8696,
+   "median": 4.5403,
+   "p95": 8.4825,
+   "max": 11.2975,
+   "min": 1.291
+  }
+ },
+ "share_of_total_dual_rows": {
+  "a_descent_enum": 0.7224,
+  "b_witness_composition": 0.0982,
+  "c_candidate_init": 0.0928,
+  "d_phase1_c46_hash": 0.0863,
+  "e_phase2_other_codes": 0.0,
+  "f_phase3_12move": 0.0
+ },
+ "fallback_ms": [
+  119.829
+ ],
+ "fallback_note": "fallback rows spend their time counting code-46 12-move signatures (B1 statistic), not closing",
+ "hits11_mean": 161.3,
+ "distinct_sigs11_mean": 2587.1,
+ "mean_ms_all_rows": 6.0192,
+ "counts": {
+  "CLOSED_C46_ONLY": 99,
+  "FALLBACK_NO_C46": 1
+ },
+ "ledger_cpu_s": {
+  "a1_profile": 26.17
+ },
+ "status": "PASS"
+}
