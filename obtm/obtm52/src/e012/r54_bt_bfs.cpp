@@ -30,6 +30,22 @@
 #include <fstream>
 #include <sstream>
 #include <thread>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <bit>
+#include <chrono>
+#include <cstddef>
+#include <cstdint>
+#include <exception>
+#include <iostream>
+#include <memory>
+#include <random>
+#include <set>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace e12 {
 using u64 = uint64_t;

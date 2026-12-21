@@ -4,18 +4,20 @@ Computer-assisted upper-bound proofs and reproducible verification bundles for t
 
 | Metric | Upper bound | Status | Paper | Verification bundle | Zenodo archive | Release tag |
 |---|---:|---|---|---|---|---|
-| **OBTM** (outer block turns) | **52** | `GLOBAL_CERTIFIED` (cites only PO-9) | [Paper PDF](obtm/obtm52/paper/obtm52_paper.pdf) · [Explainer PDF](obtm/obtm52/paper/explainer/obtm52_explainer.pdf) | [`obtm/obtm52/`](obtm/obtm52/README.md) | [10.5281/zenodo.25441265](https://doi.org/10.5281/zenodo.25441265) | [`obtm52-v2.0`](https://github.com/rawcache/gn4x4/releases/tag/obtm52-v2.0) |
+| **OBTM** (outer block turns) | **52** | `GLOBAL_CERTIFIED` (cites only PO-9) | [Paper PDF](obtm/obtm52/paper/obtm52_paper.pdf) · [Explainer PDF](obtm/obtm52/paper/explainer/obtm52_explainer.pdf) | [`obtm/obtm52/`](obtm/obtm52/README.md) | [10.5281/zenodo.25441264](https://doi.org/10.5281/zenodo.25441264) | [`obtm52-v2.1`](https://github.com/rawcache/gn4x4/releases/tag/obtm52-v2.1) |
 | **BT** (block turns) | **50** | Author-reported proof (cites only PO-9) | [Revised PDF](bt/bt50/paper/bt50_paper.pdf) | [`bt/bt50/`](bt/bt50/README.md) | [10.5281/zenodo.25182569](https://doi.org/10.5281/zenodo.25182569) | [`bt50-v1.0`](https://github.com/rawcache/gn4x4/releases/tag/bt50-v1.0) |
 
 ---
 
 ## OBTM ≤ 52 (Outer Block Turn Metric)
 
-[**Read the paper (PDF, 27 pp.)**](obtm/obtm52/paper/obtm52_paper.pdf) · [**Accessible explainer (PDF, 7 pp.)**](obtm/obtm52/paper/explainer/obtm52_explainer.pdf) · [Manuscript source](obtm/obtm52/paper/obtm52_paper.tex) · [Verification guide](obtm/obtm52/README.md) · [Zenodo archive](https://doi.org/10.5281/zenodo.25441265)
+[**Read the paper (PDF, 35 pp.)**](obtm/obtm52/paper/obtm52_paper.pdf) · [**Accessible explainer (PDF, 8 pp.)**](obtm/obtm52/paper/explainer/obtm52_explainer.pdf) · [Manuscript source](obtm/obtm52/paper/obtm52_paper.tex) · [Verification guide](obtm/obtm52/README.md) · [Zenodo archive](https://doi.org/10.5281/zenodo.25441264)
 
 **Research status** · `GLOBAL_CERTIFIED` (author-reported computer-assisted proof; independent review and reproduction are invited). Every position of the 4×4×4 cube can be solved in **at most 52 outer block turns**, citing only the 3×3×3 diameter-20 theorem (`PO-9`). Class transport for all 48 symmetries and all word lengths (discharging the earlier `PO-13d` and `PO-15b` conditions), $D_{4h}$-invariance of the stage-3 sets, and the `SwitchShift` rule are proved in the paper with exhaustive checks of all finite hypotheses. No OBTM junction lemma is used.
 
 The four-stage budget is $\max(17+15, 16+16) + 20 = 52$: every one of the 6,902,491,710 phase-1 symmetry classes closes at stage-1+2 length at most 17, ending outside the stage-3 depth-16 set $B_{16}$ (119,610,148 cells / 1,909,413,996 raw states) whenever the length is 17.
+
+**Trusted computing base (E036, `obtm52-v2.1`)** · 6 `PROVED`, 6 `INDEPENDENTLY_REPRODUCED`, 4 `LOCAL_CERTIFIED`, 1 `CITED_EXTERNAL` (PO-9), with **0 `SAMPLED`** second-implementation checks and **0 single-implementation components**. A clean-room generator reproduces every OBTM36 stage-2 table (layers 0–7, six codes) bit for bit; a second program re-checks every load-bearing switch-safe verdict (31,278 masks of $SS_5$ plus 354,530 layer-6/7 masks, 0 mismatches, 4,425,520 layer-6/7 witnesses replayed); and two programs that share no code check every finite fact of the paper's appendices. The four `LOCAL_CERTIFIED` components are exhaustive production runs, each re-checked in full by an independent checker. See [`results/E036/`](obtm/obtm52/results/E036/) and the TCB audit `obtm52_proof_tcb_audit.json` there.
 
 Quick audit (macOS or Linux, ~3 minutes):
 
@@ -24,7 +26,7 @@ cd obtm/obtm52
 bash verify_obtm52_quick.sh
 ```
 
-Original computations ran on a 10-core Apple M4 Mac mini (32 GiB RAM), consuming 987.6 CPU-hours across sessions E015–E032 (plus 23 s for the E034 exhaustive transport checks). Code and scripts are MIT-licensed; manuscripts, figures, and certificate data are CC BY 4.0.
+Computations consumed 1,103.2 CPU-hours across sessions E015–E036 on a 10-core Apple M4 Mac mini (32 GiB RAM), with 11 of the 17 E036 switch-verification shards on a 12-core Apple M4 Pro MacBook Pro (24 GiB RAM). Code and scripts are MIT-licensed; manuscripts, figures, and certificate data are CC BY 4.0.
 
 ---
 

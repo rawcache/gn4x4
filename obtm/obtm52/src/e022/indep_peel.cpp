@@ -25,6 +25,10 @@
 #include <string>
 #include <thread>
 #include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
+#include <exception>
+#include <iterator>
 
 namespace ip {
 using u16 = uint16_t;

@@ -1,0 +1,55 @@
+{
+ "experiment": "E035 Linux build and run check of the shipped OBTM <= 52 C++ sources",
+ "environment": "Docker, Debian GNU/Linux 13 (trixie) aarch64 (ubuntu:24.04 could not be pulled: the Docker credential helper needs an interactive keychain); repository mounted read-only, built in a container-local copy of the release layout",
+ "compilers": {
+  "gcc": "g++ (Debian 14.2.0-19) 14.2.0",
+  "clang": "Debian clang version 19.1.7",
+  "apple_clang_macos": "Apple clang 21.0.0 arm64"
+ },
+ "builds": [
+  {
+   "cxx": "g++",
+   "arch": "-mcpu=native (auto, aarch64)",
+   "targets_built": "20/20",
+   "errors": 0,
+   "warnings": "only -Wsubobject-linkage (anonymous-namespace types of the included r54 sources; benign)"
+  },
+  {
+   "cxx": "clang++",
+   "arch": "-mcpu=native (auto, aarch64)",
+   "targets_built": "20/20",
+   "errors": 0,
+   "warnings": 0
+  },
+  {
+   "cxx": "g++",
+   "arch": "ARCH= (portable)",
+   "targets_built": "20/20",
+   "errors": 0
+  },
+  {
+   "cxx": "Apple clang (macOS)",
+   "targets_built": "20/20 shipped + all scripts/verify_all.sh build targets",
+   "errors": 0
+  }
+ ],
+ "before_fix": "g++ 14 on Linux: 2/20 targets failed (src/e019/obtm_s3_bfs.cpp memset without <cstring>; src/e032/b16_xmap.cpp std::function without <functional>); 12 unguarded macOS-only API occurrences in 3 sources",
+ "runs_on_linux": {
+  "negative_tests_fast_gcc": "31/31 negative, 2/2 positive, 8 skipped (--fast)",
+  "negative_tests_fast_clang": "31/31 negative, 2/2 positive, 8 skipped (--fast)",
+  "negative_tests_full_gcc": "36/36 negative, 5/5 positive, 0 skipped",
+  "d12_census_gcc": {
+   "nib_histogram_equal_published": "13/13",
+   "depth12_classes": 17470,
+   "certificate_rows": 17470,
+   "distinct_ids": 17470,
+   "missing": 0,
+   "extra": 0,
+   "duplicates": 0,
+   "status": "PASS"
+  },
+  "portability_lint_bundle_layout": "31 files, 11 occurrences, 11 guarded, 0 unguarded, PASS"
+ },
+ "not_tested": "x86_64 (-march=native path); no amd64 / Ubuntu image could be pulled non-interactively",
+ "status": "PASS"
+}

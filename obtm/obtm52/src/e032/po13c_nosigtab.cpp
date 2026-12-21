@@ -11,11 +11,33 @@
 //   5. (new, sigtab-free) TARGETS: each of the 18 G4OBTM1 literal targets decodes to a state of a depth-0 class of the
 //      nib, the 18 targets cover exactly the 4 depth-0 classes, and the 18 raw ids are distinct.
 // Usage: po13c_nosigtab <obtm_nib> <g4obtm1_table> <symtab> <threads> <dmax> <samples_per_depth> <seed> <out.json>
+// Exit status (E035 audit hardening): 0 = PASS; 2 = FAIL (any count / histogram / descent / target mismatch; status
+// "FAIL" in <out.json>); 1 = FATAL input error (missing, empty, truncated or padded nib, a target table that is not
+// exactly 1,470 bytes of G4OBTM1 with permutation rows, even rho, parity-0 distinct targets, bad arguments; <out.json>
+// is still written with status "FAIL" and a reason).  The file sizes and the table are checked before the nib is read.
 #include "../../build/e020/obtm52_engine.inc"
 
+#include <algorithm>
+#include <array>
 #include <atomic>
+#include <cctype>
+#include <chrono>
+#include <cstdint>
 #include <fstream>
+#include <iostream>
+#include <map>
+#include <mutex>
+#include <random>
+#include <set>
+#include <sstream>
+#include <stdexcept>
+#include <string>
 #include <thread>
+#include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
+#include <exception>
+#include <utility>
 
 using namespace e13;
 using namespace o15;
@@ -42,6 +64,21 @@ void par(int T, u64 n, u64 grain, F f) {  // f(tid, s, e) over [0, n) in dynamic
     });
   for (auto& x : th) x.join();
 }
+
+std::string g_out;  // set once the argument paths passed the refusal check
+std::string jesc(const std::string& s) {
+  std::string o;
+  for (const char ch : s) {
+    if (ch == '"' || ch == '\\') { o += '\\'; o += ch; }
+    else if ((unsigned char)ch < 0x20) o += ' ';
+    else o += ch;
+  }
+  return o;
+}
+std::streamoff file_size(const std::string& p) {
+  std::ifstream f(p, std::ios::binary | std::ios::ate);
+  return f ? std::streamoff(f.tellg()) : std::streamoff(-1);
+}
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -52,11 +89,37 @@ int main(int argc, char** argv) {
       std::transform(s.begin(), s.end(), s.begin(), [](unsigned char ch) { return char(std::tolower(ch)); });
       require(s.find("sigtab") == std::string::npos, "sigtab inputs are refused by po13c_nosigtab");
     }
+    g_out = argv[8];
     const int T = std::stoi(argv[4]), dmax = std::stoi(argv[5]), nsamp = std::stoi(argv[6]);
     const u64 seed = std::stoull(argv[7]);
     require(dmax >= 2 && dmax <= 12, "dmax");
+    require(T >= 1 && T <= 1024, "threads");
+    require(nsamp >= 0, "samples");
+    // input sizes before any work: nib = ceil(NCLS / 2) bytes; G4OBTM1 = 8 + 36*24 + 4 + 18*(8+1+24) = 1,470 bytes
+    {
+      const std::streamoff nb = file_size(argv[1]), tb = file_size(argv[2]), sb = file_size(argv[3]);
+      require(nb >= 0, std::string("cannot open nib ") + argv[1]);
+      require(nb == std::streamoff((NCLS + 1) / 2), "nib size " + std::to_string(nb) + " != " + std::to_string((NCLS + 1) / 2) + " bytes (empty, truncated or padded nib)");
+      require(tb >= 0, std::string("cannot open target table ") + argv[2]);
+      require(tb == 1470, "target table size " + std::to_string(tb) + " != 1470 bytes (truncated or trailing bytes)");
+      require(sb > 0, std::string("missing or empty symmetry table ") + argv[3]);
+    }
     Ctx X(argv[2]);
     require(X.tab.g4clean, "the target table is not G4's clean table (magic G4OBTM1)");
+    {  // value ranges of the target records (the E007 loader checks LM rows only)
+      std::set<u64> distinct;
+      for (int t = 0; t < 18; ++t) {
+        uint32_t m = 0;
+        for (int i = 0; i < 24; ++i) { require(X.tab.rho[t][i] < 24, "target table: rho entry out of range"); m |= 1u << X.tab.rho[t][i]; }
+        require(m == 0xFFFFFFu, "target table: rho not a permutation of 0..23");
+        require(parity24(X.tab.rho[t]) == 0, "target table: rho is odd");
+        const int c = X.tab.code[t];
+        require(c == 0 || c == 18 || c == 28 || c == 46 || c == 54 || c == 56, "target table: code outside {0,18,28,46,54,56}");
+        require((X.tab.traw[t] & 1) == 0, "target table: target parity bit set (targets are raw_encode(a, b, c, 0))");
+        distinct.insert(X.tab.traw[t]);
+      }
+      require(distinct.size() == 18, "target table: raw target ids not distinct");
+    }
     std::ostringstream js;
     js << "{\"tool\":\"po13c_nosigtab\",\"target_table_magic\":\"G4OBTM1\",\"sigtab_opened\":false,";
     build_obtm(X, js);
@@ -165,10 +228,12 @@ int main(int argc, char** argv) {
     u64 miss_tot = 0;
     for (int d = 1; d <= dmax; ++d) miss_tot += miss[d];
     // 4. spot check: neighbour-by-neighbour descent from random classes of each depth 2..dmax
-    auto pick = [&](int d, u64 r) -> u64 {
+    auto pick = [&](int d, u64 r) -> u64 {  // returns NCLS if the layer is shorter than published (then FAIL)
       u64 c = 0;
-      while (r >= cL[c][d]) { r -= cL[c][d]; ++c; }
-      for (u64 i = c * CH;; ++i) if (X.depth(i) == d && r-- == 0) return i;
+      while (c < NC && r >= cL[c][d]) { r -= cL[c][d]; ++c; }
+      if (c >= NC) return NCLS;
+      for (u64 i = c * CH; i < std::min<u64>(NCLS, (c + 1) * CH); ++i) if (X.depth(i) == d && r-- == 0) return i;
+      return NCLS;
     };
     std::mt19937_64 rng(seed);
     u64 sp_tot = 0, sp_ok = 0;
@@ -182,7 +247,7 @@ int main(int argc, char** argv) {
         const u64 id = pick(d, rng() % kObtm[d]);
         u64 cur = id;
         std::vector<int> path;
-        bool ok = X.depth(id) == d;
+        bool ok = id < NCLS && X.depth(id) == d;
         for (int step = d; ok && step > 1; --step) {
           u64 n[NM];
           nb(cur, n);
@@ -246,12 +311,25 @@ int main(int argc, char** argv) {
     js << "],\"target_classes_equal_depth0_layer\":" << (targets_ok ? "true" : "false");
     const bool pass = targets_ok && layers_ok && out_of_range == 0 && missing.empty() && extra.empty() && d0.size() == 4 && d1.size() == 9 &&
                       d0_without_d1 == 0 && d1_without_d0 == 0 && miss_tot == 0 && lip == 0 && sp_ok == sp_tot;
-    js << ",\"status\":\"" << (pass ? "PASS" : "FAIL") << "\"}";
+    js << ",\"status\":\"" << (pass ? "PASS" : "FAIL") << "\"";
+    if (!pass) {
+      std::string why;
+      if (!layers_ok || out_of_range) why += "nib layer histogram differs from the published counts; ";
+      if (!targets_ok) why += "targets are not exactly the depth-0 layer; ";
+      if (!missing.empty() || !extra.empty() || d0.size() != 4 || d1.size() != 9) why += "depth-0 / depth-1 ids differ; ";
+      if (d0_without_d1 || d1_without_d0) why += "depth-0 / depth-1 adjacency; ";
+      if (miss_tot) why += std::to_string(miss_tot) + " classes without a descent; ";
+      if (lip) why += std::to_string(lip) + " Lipschitz violations; ";
+      if (sp_ok != sp_tot) why += "spot check " + std::to_string(sp_ok) + "/" + std::to_string(sp_tot) + "; ";
+      js << ",\"reason\":\"" << jesc(why) << "\"";
+    }
+    js << "}";
     std::ofstream(argv[8]) << js.str() << "\n";
     std::cout << js.str() << "\n";
     return pass ? 0 : 2;
   } catch (const std::exception& e) {
     std::cerr << "FATAL " << e.what() << "\n";
+    if (!g_out.empty()) std::ofstream(g_out) << "{\"tool\":\"po13c_nosigtab\",\"status\":\"FAIL\",\"reason\":\"FATAL: " << jesc(e.what()) << "\"}\n";
     return 1;
   }
 }

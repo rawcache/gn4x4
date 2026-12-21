@@ -52,6 +52,11 @@
 #include <string>
 #include <thread>
 #include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cmath>
+#include <cstddef>
+#include <exception>
+#include <utility>
 
 namespace c30 {
 int g_only = -1;  // --parity: only this legality bit is completed

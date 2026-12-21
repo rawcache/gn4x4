@@ -1,8 +1,14 @@
 """Evaluate the outputs of verify_obtm52_quick.sh against the recorded, verified results shipped in results/.
 
-    python3 -I scripts/rel_quick_checks.py <step> <outdir>
-steps: s3coord | bfs7 | bridge | d11audit | d11mutate | refusal | transport | tcb | recorded | paper | zenodo
+    python3 -I scripts/rel_quick_checks.py <step> <outdir> [--mode quick|archive]
+steps: s3coord | bfs7 | bridge | d11audit | d11mutate | refusal | negative | transport | indep | bridgefacts | tcb | recorded |
+       paper | zenodo
 Each step prints one JSON line and exits 0 (PASS) or 1 (FAIL).  Standard library only.
+
+zenodo --mode quick (default): hashes every staged Zenodo file that is present and DISCLOSES how many of the listed
+       files were skipped because they are not staged (skipped_not_staged, with a few example paths).
+zenodo --mode archive: hard-fails unless every one of the listed archive files is present in zenodo_staging/files
+       and matches its SHA-256 (and every ledger pin matches).
 
 What these steps do NOT re-check (see README, 'What the quick audit covers'): the 3.2 GB phase-1 table and the
 depth 0..10 descent, the 860,329,718 depth-11 dual certificates (pruned during production; only the 1-in-100
@@ -15,10 +21,15 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LABEL = "GLOBAL_CERTIFIED"            # E034; the E032 certificate (GLOBAL_LITERATURE_CONDITIONAL) is kept as a record
-TCB = {"PROVED": 6, "INDEPENDENTLY_REPRODUCED": 3, "LOCAL_CERTIFIED": 7, "CITED_EXTERNAL": 1}
-# fields of the E034 records that depend on the run (time, output path), not on the checked facts
-VOLATILE = {"seconds", "file"}
+LABEL = "GLOBAL_CERTIFIED"            # E034/E035; the E032 certificate (GLOBAL_LITERATURE_CONDITIONAL) is kept as a record
+# E036: O4 (stage-2 tables) and O6 (switch verdicts) INDEPENDENTLY_REPRODUCED; no SAMPLED second-implementation check
+TCB = {"PROVED": 6, "INDEPENDENTLY_REPRODUCED": 6, "LOCAL_CERTIFIED": 4, "CITED_EXTERNAL": 1}
+# E035: O15 (the E034 finite facts) is INDEPENDENTLY_REPRODUCED by the clean-room checker (kept as a record)
+TCB_E035 = {"PROVED": 6, "INDEPENDENTLY_REPRODUCED": 4, "LOCAL_CERTIFIED": 6, "CITED_EXTERNAL": 1}
+TCB_E034 = {"PROVED": 6, "INDEPENDENTLY_REPRODUCED": 3, "LOCAL_CERTIFIED": 7, "CITED_EXTERNAL": 1}
+ZENODO_FILES = 2943                   # entries of zenodo_staging/SHA256SUMS.txt (ZENODO_MANIFEST.json)
+# fields of the recorded results that depend on the run (time, output path), not on the checked facts
+VOLATILE = {"seconds", "file", "files_read"}
 
 
 def strip(o):
@@ -83,8 +94,8 @@ def bridge_check(geom, coord):
 
 
 def main(step, out):
-    exp = R("data/expected_sha256.json")
     if step == "s3coord":
+        exp = R("data/expected_sha256.json")
         got = {f: sha(os.path.join(out, "s3coord", f)) for f in exp["s3coord"]}
         bad = [f for f in got if got[f] != exp["s3coord"][f]]
         done(step, not bad, files=len(got), mismatched=bad)
@@ -132,15 +143,59 @@ def main(step, out):
         t = R(os.path.join(out, "e3_r_d4h_invariance.json"))["summary"]
         done(step, all(res.values()), equal_to_record=res, E3_invariant=t["E3_invariant"], R_invariant=t["R_invariant"],
              centre_key_checks=t["centre_key_checks"], C3_violations=t["C3_membership_violations"])
+    if step == "negative":
+        o = R(os.path.join(out, "negative_tests.json"))
+        neg = [c for c in o["cases"] if c.get("expected") != "0"]
+        d12 = [c for c in neg if c["program"].endswith("d12_cert_verify")]
+        d12_kinds = {k for c in d12 for k in ("truncated", "empty", "missing", "magic_only", "duplicate") if k in c["name"]}
+        ok = o["status"] == "PASS" and not o["failed"] and all(c["pass"] and c["exit_code"] not in (0, None) for c in neg) \
+            and all(c["pass"] and c["exit_code"] == 0 for c in o["cases"] if c.get("expected") == "0") \
+            and {"truncated", "empty"} <= d12_kinds and len(neg) >= 10
+        done(step, ok, negative_cases=len(neg), negative_nonzero=sum(c["exit_code"] != 0 for c in neg),
+             d12_cert_verify_cases=sorted(c["name"] for c in d12), skipped=o.get("skipped_count"),
+             note="cases that need the 3.4 GB phase-1 table are skipped here and run by verify_obtm52_full.sh / the repository")
+    if step == "indep":
+        o, rec = R(os.path.join(out, "indep_transport_check.json")), R("results/E035/indep_transport_check.json")
+        ag = o.get("agreement_with_E034", {})
+        ok = o.get("status") == "PASS" and o.get("sigtab_opened") is False and o.get("failed_checks") == [] and \
+            ag.get("n_mismatches") == 0 and ag.get("status") == "PASS" and strip(o) == strip(rec)
+        done(step, ok, equal_to_record=strip(o) == strip(rec), compared=ag.get("n_compared"),
+             mismatches=ag.get("n_mismatches"), centre_key_checks=o.get("facts", {}).get("F9", {}).get("centre_key_checks"))
+    if step == "bridgefacts":
+        o, rec = R(os.path.join(out, "bridge_facts.json")), R("results/E035/bridge_facts.json")
+        done(step, o.get("status") == "PASS" and o.get("sigtab_opened") is False and strip(o) == strip(rec),
+             checks=o.get("checks_pass"), equal_to_record=strip(o) == strip(rec))
     if step == "tcb":
         o, c = R(os.path.join(out, "obtm52_proof_tcb_audit.json")), R(os.path.join(out, "obtm52_global_certificate.json"))
-        rec = R("results/E034/obtm52_proof_tcb_audit.json")
+        rec = R("results/E035/obtm52_proof_tcb_audit.json")
         tags = {x["id"]: x["tag"] for x in o["components"]}
-        ok = o["status"] == "PASS" and o["tag_counts"] == TCB and tags == {x["id"]: x["tag"] for x in rec["components"]} \
+        ok = o["status"] == "PASS" and o["tag_counts"] == TCB_E035 and tags == {x["id"]: x["tag"] for x in rec["components"]} \
             and o["literature_conditions"] == [] and o["cited_external"] == ["R"] and c["label"] == LABEL \
             and c["status"] == "PASS" and sorted(c["external_citation"]) == ["PO-9"]
         done(step, ok, tag_counts=o["tag_counts"], label=c["label"], cited=sorted(c["external_citation"]),
              discharged=sorted(c["discharged_conditions"]))
+    if step == "tcb36":
+        o, c = R(os.path.join(out, "e036_tcb_audit.json")), R(os.path.join(out, "e036_global_certificate.json"))
+        rec = R("results/E036/obtm52_proof_tcb_audit.json")
+        tags = {x["id"]: x["tag"] for x in o["components"]}
+        ok = o["status"] == "PASS" and o["tag_counts"] == TCB and tags == {x["id"]: x["tag"] for x in rec["components"]} \
+            and o["sampled_second_implementation_checks"] == 0 and o["single_implementation_components"] == [] \
+            and o["literature_conditions"] == [] and o["cited_external"] == ["R"] and c["label"] == LABEL \
+            and c["status"] == "PASS" and sorted(c["external_citation"]) == ["PO-9"]
+        done(step, ok, tag_counts=o["tag_counts"], label=c["label"], sampled=o["sampled_second_implementation_checks"])
+    if step == "stage2indep":
+        o, rec = R(os.path.join(out, "indep_stage2_obtm36.json")), R("results/E036/indep_stage2_obtm36.json")
+        t = o.get("totals", {})
+        ok = o.get("status") == "PASS" and t == rec["totals"] and t.get("layers_equal") == t.get("layers_compared") == 48 \
+            and t.get("files_bit_for_bit") == 48 and t.get("missing_masks") == 0 and t.get("extra_masks") == 0
+        done(step, ok, layers_equal=t.get("layers_equal"), files_bit_for_bit=t.get("files_bit_for_bit"),
+             masks=t.get("masks_compared"))
+    if step == "bridgeindep":
+        o, rec = R(os.path.join(out, "indep_bridge_facts.json")), R("results/E036/indep_bridge_facts.json")
+        c = o.get("comparison", {})
+        done(step, o.get("status") == "PASS" and o.get("sigtab_opened") is False and c.get("mismatches") == 0
+             and strip(o) == strip(rec), compared=c.get("fields_compared"), mismatches=c.get("mismatches"),
+             equal_to_record=strip(o) == strip(rec))
     if step == "recorded":
         bad = []
         for line in open(os.path.join(ROOT, "RELEASE_MANIFEST.sha256")):
@@ -156,10 +211,19 @@ def main(step, out):
             "results/E032/indep_switch_stream_audit.json", "results/E032/obtm_sigtab_free_audit.json",
             "results/E032/obtm52_proof_tcb_audit.json", "results/E032/obtm52_global_certificate.json",
             "results/E034/obtm_transport_check.json", "results/E034/e3_r_d4h_invariance.json",
-            "results/E034/obtm52_proof_tcb_audit.json", "results/E034/obtm52_global_certificate.json")}
+            "results/E034/obtm52_proof_tcb_audit.json", "results/E034/obtm52_global_certificate.json",
+            "results/E035/indep_transport_check.json", "results/E035/bridge_facts.json",
+            "results/E035/obtm52_proof_tcb_audit.json", "results/E035/obtm52_global_certificate.json",
+            "results/E036/indep_stage2_obtm36.json", "results/E036/indep_bridge_facts.json",
+            "results/E036/hardened_closeout.json", "results/E036/e2e_physical_test.json",
+            "results/E036/indep_switch_complete.json", "results/E036/obtm52_proof_tcb_audit.json",
+            "results/E036/obtm52_global_certificate.json")}
         d12 = R("results/E029/d12_full_certified.json")["status"]
-        tcb = R("results/E034/obtm52_proof_tcb_audit.json")["tag_counts"]
-        gc = R("results/E034/obtm52_global_certificate.json")
+        tcb = R("results/E036/obtm52_proof_tcb_audit.json")["tag_counts"]
+        tcb35 = R("results/E035/obtm52_proof_tcb_audit.json")["tag_counts"]
+        tcb34 = R("results/E034/obtm52_proof_tcb_audit.json")["tag_counts"]
+        gc = R("results/E036/obtm52_global_certificate.json")
+        gc34 = R("results/E034/obtm52_global_certificate.json")
         gc32 = R("results/E032/obtm52_global_certificate.json")
         hist = gc["phase1_histogram"]
         s12 = max(s["stage12_max"] for s in gc["strata"])
@@ -174,8 +238,11 @@ def main(step, out):
             [(x["stratum"], x["classes"], x["stage12_max"]) for x in gc32["strata"]]
         disch = gc["discharged_conditions"]
         ok = not bad and all(v == "PASS" for v in st.values()) and d12 == "LOCAL_CERTIFIED" and tcb == TCB and \
-            gc["label"] == LABEL and comp_ok and same_strata and sorted(gc["external_citation"]) == ["PO-9"] and \
-            sorted(disch) == ["PO-13d", "PO-15b", "SwitchShift"] and all(v.startswith("PROVED") for v in disch.values())
+            tcb35 == TCB_E035 and \
+            tcb34 == TCB_E034 and gc["label"] == gc34["label"] == LABEL and gc["bound"] == gc34["bound"] and \
+            gc["strata"] == gc34["strata"] and comp_ok and same_strata and sorted(gc["external_citation"]) == ["PO-9"] \
+            and sorted(disch) == ["PO-13d", "PO-15b", "SwitchShift", "self-containment"] and \
+            all(v.startswith("PROVED") for v in disch.values())
         done(step, ok, manifest_mismatches=bad, recorded_status_pass=f"{sum(v == 'PASS' for v in st.values())}/{len(st)}",
              d12=d12, tcb=tcb, label=gc["label"], bound=f"max({s12}+{s3 - 1}, {s12 - 1}+{s3}) + 20 = {total}",
              cited=sorted(gc["external_citation"]), discharged=sorted(disch))
@@ -195,7 +262,9 @@ def main(step, out):
         z = os.path.join(zs, "files")
         sums = [line.rstrip("\n").split("  ", 1) for line in open(os.path.join(zs, "SHA256SUMS.txt"))
                 if line.strip() and not line.startswith("#")]
+        malformed = [x for x in sums if len(x) != 2 or len(x[0]) != 64]
         present = [(h, p) for h, p in sums if os.path.exists(os.path.join(z, p))]
+        missing = [p for h, p in sums if not os.path.exists(os.path.join(z, p))]
         bad = [p for h, p in present if sha(os.path.join(z, p)) != h]
         # the per-chunk certificates are additionally pinned by the hash-pinned production ledger
         pins, pin_bad = 0, []
@@ -209,11 +278,30 @@ def main(step, out):
                         pins += 1
                         if sha(os.path.join(c, f)) != h:
                             pin_bad.append(f"{c}/{f}")
-        done(step, not bad and not pin_bad, listed=len(sums), staged_present=len(present), mismatched=bad,
-             ledger_pins_checked=pins, ledger_pin_mismatches=pin_bad,
-             note="files absent from zenodo_staging/files are skipped (stage the archive to check them)")
+        if MODE == "archive":
+            ok = len(sums) == ZENODO_FILES and not malformed and not missing and not bad and not pin_bad and pins > 0
+            done(step, ok, mode="archive", listed=len(sums), expected=ZENODO_FILES, present=len(present),
+                 missing=len(missing), missing_examples=missing[:5], mismatched=bad, malformed=len(malformed),
+                 ledger_pins_checked=pins, ledger_pin_mismatches=pin_bad)
+        done(step, not bad and not pin_bad and not malformed and len(sums) == ZENODO_FILES, mode="quick",
+             listed=len(sums), staged_present=len(present), skipped_not_staged=len(missing),
+             skipped_examples=missing[:3], mismatched=bad, ledger_pins_checked=pins, ledger_pin_mismatches=pin_bad,
+             note=f"DISCLOSURE: {len(missing)} of {len(sums)} Zenodo archive files are not staged in "
+                  "zenodo_staging/files and were NOT checked; run with --mode archive after staging the archive "
+                  "to check every one of them (missing files then fail)")
     raise SystemExit(f"unknown step {step}")
 
 
+MODE = "quick"
+
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "")
+    argv = sys.argv[1:]
+    if "--mode" in argv:
+        i = argv.index("--mode")
+        if i + 1 >= len(argv) or argv[i + 1] not in ("quick", "archive"):
+            raise SystemExit("--mode expects quick or archive")
+        MODE = argv[i + 1]
+        del argv[i:i + 2]
+    if not argv:
+        raise SystemExit(__doc__)
+    main(argv[0], argv[1] if len(argv) > 1 else "")

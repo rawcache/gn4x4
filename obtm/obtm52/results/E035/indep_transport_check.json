@@ -1,0 +1,2567 @@
+{
+ "checker": "scripts/e035_indep_transport_check.py (clean-room second implementation of the E034 facts)",
+ "spec": "docs/e034_obtm_transport_math.md section 1; E017 stage-3 key spec; docs/bt50_theorem.md 1, 3, 4",
+ "n_random": 300,
+ "conventions": {
+  "element": "E[j] = source slot of the sticker ending in slot j; (a.b)[j] = a[b[j]]",
+  "matrix_to_element": "a symmetry with matrix M moves the sticker at (p,n) to (Mp,Mn), so E[j] = M^-1 j",
+  "moves": "clockwise seen from the face = right-hand rotation by -90 degrees about the outward normal",
+  "y2x": "the element product y2 . x (right action)",
+  "colour_map": "key = colour of s^-1[h], value = colour of h (h a centre home slot)"
+ },
+ "model": {
+  "slots": 96,
+  "positions": 56,
+  "O_h": 48,
+  "rotations": 24,
+  "D4h": 16,
+  "solved_key": [
+   [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   51,
+   85,
+   240,
+   0
+  ],
+  "solved_key_matches_spec_(id,51,85,240,0)": true,
+  "LOW_size": 12,
+  "H3_BT_moves": 29,
+  "H3_OBTM_moves": 20
+ },
+ "raw_data_consistency": {
+  "r54_json_names_equal_model_names": true,
+  "cpp_center_move_equals_r54_json": "36/36",
+  "cpp_move_edges_equals_G4OBTM1_LM": "36/36",
+  "cpp_wing_parity_rule": "36/36",
+  "target_ranks": [
+   0,
+   9,
+   14,
+   23,
+   27,
+   28
+  ]
+ },
+ "bijections": {
+  "gamma_solutions": 1,
+  "omega_solutions": 1
+ },
+ "facts": {
+  "F18": {
+   "centre_tables": "36/36",
+   "wing_tables": "36/36",
+   "model_wing_parity_equals_r54": "36/36",
+   "LM_parity_equals_r54": "36/36"
+  },
+  "F3": {
+   "g_k_unique": "48/48",
+   "g_k_bijective": true,
+   "g_k_properness_matches_r54_flag": "48/48",
+   "info_W_k_equals_r54_wing_action_of_g_k": "48/48"
+  },
+  "F1": {
+   "conj_bijection_on_36_obtm": "48/48",
+   "proper_improper": [
+    24,
+    24
+   ],
+   "power_block_map": {
+    "improper e1->e3 outer->outer": 144,
+    "improper e1->e3 wide->wide": 144,
+    "improper e2->e2 outer->outer": 144,
+    "improper e2->e2 wide->wide": 144,
+    "improper e3->e1 outer->outer": 144,
+    "improper e3->e1 wide->wide": 144,
+    "proper e1->e1 outer->outer": 144,
+    "proper e1->e1 wide->wide": 144,
+    "proper e2->e2 outer->outer": 144,
+    "proper e2->e2 wide->wide": 144,
+    "proper e3->e3 outer->outer": 144,
+    "proper e3->e3 wide->wide": 144
+   }
+  },
+  "F2": {
+   "rotations_closed_under_conjugation": "48/48"
+  },
+  "F4": {
+   "mu_matrix": [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "mu_in_D4h": true,
+   "mu_proper": false,
+   "mu_colour_map": {
+    "R": [
+     "L"
+    ],
+    "D": [
+     "D"
+    ],
+    "B": [
+     "B"
+    ],
+    "F": [
+     "F"
+    ],
+    "U": [
+     "U"
+    ],
+    "L": [
+     "R"
+    ]
+   },
+   "mu_fixes_colour_pairs": true
+  },
+  "F5": {
+   "rotation_wing_actions_even": "24/24",
+   "improper_wing_actions_even": "24/24"
+  },
+  "F6": {
+   "c_in_a_patterns": "70/70",
+   "b_in_complement_patterns": "12870/12870"
+  },
+  "F7": {
+   "H3_OBTM_moves": 20,
+   "closed_under_D4h": "16/16",
+   "closed_symmetries_equal_D4h": true,
+   "D4h_reflections": 8
+  },
+  "F10": {
+   "one_LOW_one_HIGH_per_edge": "12/12",
+   "partner_swaps_LOW_HIGH": "24/24"
+  },
+  "C3": {
+   "size": 29400
+  },
+  "F8": {
+   "D4h_elements": 16,
+   "wing_structure_preserved": "16/16",
+   "LOW_to_LOW": 8,
+   "LOW_to_HIGH": 8,
+   "centre_axis_consistent": "16/16",
+   "corner_positions_preserved": "16/16",
+   "outside_D4h_LOW_mixed": "32/32"
+  },
+  "F9": {
+   "centre_key_checks": 10976000,
+   "C3_membership_violations": 0,
+   "per_element_K4_normal_form_function": "16/16",
+   "per_element_bijective": "16/16",
+   "solved_key_fixed": "16/16"
+  },
+  "F11": {
+   "squares_kprime_eq_k_unique": "1728/1728",
+   "sigma_bijective_per_k": "48/48",
+   "parity_equal": "1728/1728",
+   "solutions_with_kprime_ne_k": 864,
+   "kprime_ne_k_moves": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "kprime_ne_k_are_exactly_wide_x48": true
+  },
+  "F12": {
+   "sigma_of_conjugate_is_identity": "1728/1728"
+  },
+  "F13": {
+   "targets_raw_regenerated_equal_G4OBTM1": "18/18",
+   "targets_rho_is_rotation_wing_action": "18/18",
+   "targets_regenerated_equal_G4OBTM1": "18/18",
+   "target_codes_regenerated_from_finish_frame": "18/18",
+   "target_code_frame_reading": {
+    "pull": 18,
+    "push": 16,
+    "direction": [
+     "pull"
+    ]
+   },
+   "target_images_are_targets": "864/864",
+   "sym_wing_actions_even": "48/48",
+   "target_frames_rho_even": "18/18",
+   "lm_parity_equals_r54_parity": "36/36",
+   "r54_syms_fixing_RL_block": 16,
+   "r54_D4h_improper": 8,
+   "r54_RL_fixing_syms_equal_g_k_in_D4h": true
+  },
+  "F14": {
+   "Phi_in_D4h_wing_actions": "864/864",
+   "Phi_properness_matches_k": "864/864",
+   "distinct_maps": 16,
+   "maps_equal_D4h_set": true,
+   "code_map_t_to_tprime": {
+    "proper": {
+     "0->0": 72,
+     "18->18": 36,
+     "18->56": 36,
+     "28->28": 36,
+     "28->54": 36,
+     "46->46": 72,
+     "54->28": 36,
+     "54->54": 36,
+     "56->18": 36,
+     "56->56": 36
+    },
+    "improper": {
+     "0->0": 72,
+     "18->18": 36,
+     "18->56": 36,
+     "28->28": 36,
+     "28->54": 36,
+     "46->46": 72,
+     "54->28": 36,
+     "54->54": 36,
+     "56->18": 36,
+     "56->56": 36
+    }
+   },
+   "code_map_only_0_46_fixed_18_56_28_54_swaps": true
+  },
+  "F15": {
+   "families": {
+    "Good36_d0": {
+     "dir": "artifacts/E020/good36/d0",
+     "sizes": {
+      "0": 1,
+      "18": 1,
+      "28": 1,
+      "46": 1,
+      "54": 1,
+      "56": 1
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "Good36_d1": {
+     "dir": "artifacts/E020/good36/d1",
+     "sizes": {
+      "0": 3,
+      "18": 1,
+      "28": 1,
+      "46": 1,
+      "54": 1,
+      "56": 1
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "Good36_d2": {
+     "dir": "artifacts/E020/good36/d2",
+     "sizes": {
+      "0": 28,
+      "18": 2,
+      "28": 4,
+      "46": 2,
+      "54": 4,
+      "56": 2
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "Good36_d3": {
+     "dir": "artifacts/E020/good36/d3",
+     "sizes": {
+      "0": 246,
+      "18": 72,
+      "28": 100,
+      "46": 78,
+      "54": 100,
+      "56": 72
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "Good36_d4": {
+     "dir": "artifacts/E020/good36/d4",
+     "sizes": {
+      "0": 1194,
+      "18": 716,
+      "28": 912,
+      "46": 914,
+      "54": 912,
+      "56": 716
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "Good36_d5": {
+     "dir": "artifacts/E020/good36/d5",
+     "sizes": {
+      "0": 6576,
+      "18": 5126,
+      "28": 5600,
+      "46": 8614,
+      "54": 5600,
+      "56": 5126
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "Good36_d6": {
+     "dir": "artifacts/E020/good36/d6",
+     "sizes": {
+      "0": 43086,
+      "18": 43792,
+      "28": 40514,
+      "46": 79546,
+      "54": 40514,
+      "56": 43792
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "Good36_d7": {
+     "dir": "artifacts/E020/good36/d7",
+     "sizes": {
+      "0": 205462,
+      "18": 282541,
+      "28": 242344,
+      "46": 440466,
+      "54": 242344,
+      "56": 282541
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "SafeGood6": {
+     "dir": "artifacts/E020/safegood6/d6",
+     "sizes": {
+      "0": 20050,
+      "18": 17200,
+      "28": 16858,
+      "46": 30458,
+      "54": 16858,
+      "56": 17200
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "SwitchSafe6": {
+     "dir": "artifacts/E022/switchsafe6/d6",
+     "sizes": {
+      "0": 22422,
+      "18": 22056,
+      "28": 19838,
+      "46": 47762,
+      "54": 19838,
+      "56": 22056
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "SS6full": {
+     "dir": "artifacts/E023/switchsafe6full/d6",
+     "sizes": {
+      "0": 32334,
+      "18": 31128,
+      "28": 29154,
+      "46": 56122,
+      "54": 29154,
+      "56": 31128
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "SS6_complete": {
+     "dir": "artifacts/E027/ss6_complete/d6",
+     "sizes": {
+      "0": 38062,
+      "18": 39920,
+      "28": 34626,
+      "46": 79530,
+      "54": 34626,
+      "56": 39920
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    },
+    "SS5": {
+     "dir": "artifacts/E026/ss5/d5",
+     "sizes": {
+      "0": 2616,
+      "18": 2234,
+      "28": 2456,
+      "46": 3454,
+      "54": 2456,
+      "56": 2234
+     },
+     "file_lines_equal_canonical_set_sizes": true,
+     "covariant": "864/864",
+     "proper": 432,
+     "improper": 432,
+     "failing_pairs": 0,
+     "symmetric_difference_masks": 0
+    }
+   },
+   "distinct_(Phi,c,c')_computations": 96
+  },
+  "F16": {
+   "flip_merge_square_in_H3_D4h_rotations": "128/128",
+   "flip_merge_square_in_H3_all_rotations": "384/384"
+  },
+  "F17": {
+   "obtm36_moves": 27,
+   "cover_36_up_to_rotation": "36/36",
+   "closed_up_to_rotation_under_O_h": "48/48"
+  },
+  "F19": {
+   "K_elements": {
+    "id": {
+     "matrix": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "x": {
+     "matrix": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    },
+    "y2": {
+     "matrix": [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    },
+    "y2x": {
+     "matrix": [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "K_size": 4,
+   "K_in_D4h_and_rotations": "4/4",
+   "K_wing_actions_even": "4/4",
+   "K_colour_maps": {
+    "id": {
+     "L": "L",
+     "D": "D",
+     "B": "B",
+     "F": "F",
+     "U": "U",
+     "R": "R"
+    },
+    "x": {
+     "L": "L",
+     "B": "D",
+     "U": "B",
+     "D": "F",
+     "F": "U",
+     "R": "R"
+    },
+    "y2": {
+     "R": "L",
+     "D": "D",
+     "F": "B",
+     "B": "F",
+     "U": "U",
+     "L": "R"
+    },
+    "y2x": {
+     "R": "L",
+     "B": "D",
+     "D": "B",
+     "U": "F",
+     "F": "U",
+     "L": "R"
+    }
+   },
+   "K_action_on_BC_choice": {
+    "id": [
+     0,
+     0
+    ],
+    "x": [
+     1,
+     0
+    ],
+    "y2": [
+     0,
+     1
+    ],
+    "y2x": [
+     1,
+     1
+    ]
+   },
+   "K_fixes_A": "4/4",
+   "K_simply_transitive_on_4_choices": "4/4 start choices",
+   "D4h_rotations": 8,
+   "D4h_rotations_fix_A": "8/8",
+   "kernel_on_choices": [
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "K_transversal_of_kernel": true,
+   "K_is_subgroup": false,
+   "order4_subgroups_of_D4h_rotations": 3,
+   "order4_subgroups_simply_transitive": 0,
+   "relative_rank_fibres_are_complement_pairs": {
+    "c_in_a": "35 values, fibres True",
+    "b_in_complement": "6435 values, fibres True"
+   }
+  }
+ },
+ "new_facts": {
+  "F22": {
+   "C3_size": 29400,
+   "normal_forms": 14700,
+   "every_normal_form_with_both_bits": true,
+   "holds": true,
+   "statement": "C3 = C3' x {0,1}: every centre normal form in C3 occurs with both bits"
+  },
+  "F20": {
+   "orbits": 4,
+   "orbit_sizes_and_kinds_(size,#pm3coords)": [
+    [
+     24,
+     1
+    ],
+    [
+     24,
+     2
+    ],
+    [
+     24,
+     2
+    ],
+    [
+     24,
+     3
+    ]
+   ],
+   "orbits_pure_by_cubie_kind": true,
+   "wing_slot_twin_in_other_orbit": "48/48",
+   "relabellings_checked": 4096,
+   "relabellings_colour_preserving": 4096,
+   "nonempty_relabellings_not_in_G_by_orbit_criterion": "4095/4095",
+   "empty_relabelling_is_identity": true,
+   "consequence": "no non-identity twin relabelling lambda_P lies in G (G preserves each slot orbit, lambda_P moves a wing slot to the other wing orbit); hence lambda X is not in G for X in G and P nonempty: relabellings are representation changes on Sym(96)",
+   "holds": true
+  },
+  "F21": {
+   "P0_pairs_r54": [
+    [
+     0,
+     12
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     15
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     5,
+     17
+    ],
+    [
+     6,
+     18
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     11,
+     23
+    ]
+   ],
+   "H_low_r54_slots": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "H_low_mask_hex": "fff000",
+   "canonical_H_low_mask_hex": "000fff",
+   "f_P0_H_low": 0,
+   "Good36_d0_seed_masks_hex": {
+    "0": [
+     "000fff"
+    ],
+    "18": [
+     "000fff"
+    ],
+    "28": [
+     "000fff"
+    ],
+    "46": [
+     "000fff"
+    ],
+    "54": [
+     "000fff"
+    ],
+    "56": [
+     "000fff"
+    ]
+   },
+   "canonical_H_low_equals_stage2_seed_mask_all_codes": true,
+   "P0_canonical_cuts_by_bit": {
+    "0": 1024,
+    "1": 1024
+   },
+   "numbering": "r54 wing slots via the unique bijection omega carrying the 36 model wing position actions onto the G4OBTM1 LM tables (= parsed move_edges)",
+   "holds": true
+  }
+ },
+ "regressions": {
+  "coord_T_k_equals_S_k": "14400/14400",
+  "word_transport_identity": "14400/14400",
+  "H3_BT_states_centre_key_in_C3": "300/300",
+  "lemma_D_relabelled_states": {
+   "cases": 480,
+   "ok": 480,
+   "with_flipped_wings": 480
+  },
+  "lemma_D_per_element": {
+   "elements": 16,
+   "E3_states_each": 150,
+   "non_E3_states_each": 150,
+   "all_pass": true,
+   "pool_E3_states_with_flipped_wings": 3
+  },
+  "lemma_SS": {
+   "cases": 1200,
+   "key_equal": 1200,
+   "alpha_beta_parity_identity_and_bijective": 1200,
+   "cases_with_flipped_wings": 1187,
+   "relabelling_cases": 1200,
+   "relabelling_ok": 1200
+  },
+  "F19_physical": {
+   "sX_colour_sets": "1200/1200",
+   "four_preimages_same_raw_state": "300/300",
+   "word_identity_X_W_s": "1200/1200"
+  }
+ },
+ "e3_r_d4h_invariance": {
+  "C3_size": 29400,
+  "one_LOW_one_HIGH_per_edge": true,
+  "partner_swaps_LOW_HIGH": true,
+  "summary": {
+   "D4h_elements": 16,
+   "reflections": 8,
+   "wing_structure_preserved": "16/16",
+   "LOW_to_LOW": 8,
+   "LOW_to_HIGH": 8,
+   "centre_axis_consistent": "16/16",
+   "centre_key_checks": 10976000,
+   "C3_membership_violations": 0,
+   "solved_key_fixed": "16/16",
+   "E3_invariant": "16/16",
+   "R_invariant": "16/16",
+   "outside_D4h_wing_and_centre_structure": {
+    "LOW_mixed": 32,
+    "count": 32
+   }
+  },
+  "symmetries": [
+   {
+    "k": 0,
+    "proper": true,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "LOW",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 1,
+    "proper": true,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "LOW",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 2,
+    "proper": true,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "HIGH",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 3,
+    "proper": true,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "HIGH",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 4,
+    "proper": true,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "LOW",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 5,
+    "proper": true,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "LOW",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 6,
+    "proper": true,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "HIGH",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 7,
+    "proper": true,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "HIGH",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 8,
+    "proper": false,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "HIGH",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 9,
+    "proper": false,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "HIGH",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 10,
+    "proper": false,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "LOW",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 11,
+    "proper": false,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "LOW",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 12,
+    "proper": false,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "HIGH",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 13,
+    "proper": false,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "HIGH",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 14,
+    "proper": false,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "LOW",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 15,
+    "proper": false,
+    "in_D4h": true,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "LOW",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true,
+    "centre_colourings_checked": 343000,
+    "centre_key_checks": 686000,
+    "C3_membership_violations": 0,
+    "centre_image_depends_only_on_K4_normal_form": true,
+    "normalised_centre_map_bijective": true,
+    "solved_centre_key_fixed": true,
+    "R_solved_key_fixed": true,
+    "regression_E3_states": "150/150 stay in E3",
+    "regression_non_E3_states": "150/150 stay outside E3",
+    "regression_key_formula": "150/150"
+   },
+   {
+    "k": 16,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 17,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 18,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 19,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 20,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 21,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 22,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 23,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 24,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 25,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 26,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 27,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 28,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 29,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 30,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 31,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 32,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 33,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 34,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 35,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 36,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 37,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 38,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 39,
+    "proper": true,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 40,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 41,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 42,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 43,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 44,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 45,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": false,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 46,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   },
+   {
+    "k": 47,
+    "proper": false,
+    "in_D4h": false,
+    "wing_structure_preserved": true,
+    "LOW_maps_to": "MIXED",
+    "centre_axis_maps_consistent": true,
+    "corner_positions_preserved": true
+   }
+  ],
+  "sigtab_opened": false,
+  "status": "PASS"
+ },
+ "e034_shaped_view": {
+  "C3_size": 29400,
+  "inputs": {
+   "G4OBTM1_sha256": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e"
+  },
+  "a_alphabet_and_squares": {
+   "conj_bijection_on_36_obtm": "48/48",
+   "conj_bijection_proper_improper": [
+    24,
+    24
+   ],
+   "conj_power_block_map": {
+    "improper e1->e3 outer->outer": 144,
+    "improper e1->e3 wide->wide": 144,
+    "improper e2->e2 outer->outer": 144,
+    "improper e2->e2 wide->wide": 144,
+    "improper e3->e1 outer->outer": 144,
+    "improper e3->e1 wide->wide": 144,
+    "proper e1->e1 outer->outer": 144,
+    "proper e1->e1 wide->wide": 144,
+    "proper e2->e2 outer->outer": 144,
+    "proper e2->e2 wide->wide": 144,
+    "proper e3->e3 outer->outer": 144,
+    "proper e3->e3 wide->wide": 144
+   },
+   "r54_squares_kprime_eq_k_unique": "1728/1728",
+   "r54_squares_bijective_per_k": "48/48",
+   "r54_squares_parity_equal": "1728/1728",
+   "r54_square_solutions_with_kprime_ne_k": 864,
+   "r54_square_kprime_ne_k_moves": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+   ],
+   "r54_square_kprime_ne_k_are_exactly_wide_x48": true,
+   "cube3d_conjugate_equals_sigma_inverse": "1728/1728",
+   "obtm36_moves": 27,
+   "obtm36_cover_36_up_to_rotation": "36/36",
+   "obtm36_closed_up_to_rotation_under": "48/48",
+   "rotations_closed_under_conjugation": "48/48"
+  },
+  "b_targets_frames_parity": {
+   "targets_regenerated_equal_G4OBTM1": "18/18",
+   "sym_wing_actions_even": "48/48",
+   "target_frames_rho_even": "18/18",
+   "lm_parity_equals_r54_parity": "36/36",
+   "target_images_are_targets": "864/864",
+   "r54_syms_fixing_RL_block": 16,
+   "r54_D4h_improper": 8,
+   "frame_change_Phi_in_D4h_wing_actions": "864/864",
+   "frame_change_properness_matches_k": "864/864",
+   "frame_change_distinct_maps": 16,
+   "frame_change_maps_equal_D4h_set": true,
+   "code_map_t_to_tprime": {
+    "proper": {
+     "0->0": 72,
+     "18->18": 36,
+     "18->56": 36,
+     "28->28": 36,
+     "28->54": 36,
+     "46->46": 72,
+     "54->28": 36,
+     "54->54": 36,
+     "56->18": 36,
+     "56->56": 36
+    },
+    "improper": {
+     "0->0": 72,
+     "18->18": 36,
+     "18->56": 36,
+     "28->28": 36,
+     "28->54": 36,
+     "46->46": 72,
+     "54->28": 36,
+     "54->54": 36,
+     "56->18": 36,
+     "56->56": 36
+    }
+   },
+   "code_map_only_0_46_fixed_18_56_28_54_swaps": true
+  },
+  "c_family_covariance": {
+   "Good36_d0": {
+    "dir": "artifacts/E020/good36/d0",
+    "sizes": {
+     "0": 1,
+     "18": 1,
+     "28": 1,
+     "46": 1,
+     "54": 1,
+     "56": 1
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "Good36_d1": {
+    "dir": "artifacts/E020/good36/d1",
+    "sizes": {
+     "0": 3,
+     "18": 1,
+     "28": 1,
+     "46": 1,
+     "54": 1,
+     "56": 1
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "Good36_d2": {
+    "dir": "artifacts/E020/good36/d2",
+    "sizes": {
+     "0": 28,
+     "18": 2,
+     "28": 4,
+     "46": 2,
+     "54": 4,
+     "56": 2
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "Good36_d3": {
+    "dir": "artifacts/E020/good36/d3",
+    "sizes": {
+     "0": 246,
+     "18": 72,
+     "28": 100,
+     "46": 78,
+     "54": 100,
+     "56": 72
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "Good36_d4": {
+    "dir": "artifacts/E020/good36/d4",
+    "sizes": {
+     "0": 1194,
+     "18": 716,
+     "28": 912,
+     "46": 914,
+     "54": 912,
+     "56": 716
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "Good36_d5": {
+    "dir": "artifacts/E020/good36/d5",
+    "sizes": {
+     "0": 6576,
+     "18": 5126,
+     "28": 5600,
+     "46": 8614,
+     "54": 5600,
+     "56": 5126
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "Good36_d6": {
+    "dir": "artifacts/E020/good36/d6",
+    "sizes": {
+     "0": 43086,
+     "18": 43792,
+     "28": 40514,
+     "46": 79546,
+     "54": 40514,
+     "56": 43792
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "Good36_d7": {
+    "dir": "artifacts/E020/good36/d7",
+    "sizes": {
+     "0": 205462,
+     "18": 282541,
+     "28": 242344,
+     "46": 440466,
+     "54": 242344,
+     "56": 282541
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "SafeGood6": {
+    "dir": "artifacts/E020/safegood6/d6",
+    "sizes": {
+     "0": 20050,
+     "18": 17200,
+     "28": 16858,
+     "46": 30458,
+     "54": 16858,
+     "56": 17200
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "SwitchSafe6": {
+    "dir": "artifacts/E022/switchsafe6/d6",
+    "sizes": {
+     "0": 22422,
+     "18": 22056,
+     "28": 19838,
+     "46": 47762,
+     "54": 19838,
+     "56": 22056
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "SS6full": {
+    "dir": "artifacts/E023/switchsafe6full/d6",
+    "sizes": {
+     "0": 32334,
+     "18": 31128,
+     "28": 29154,
+     "46": 56122,
+     "54": 29154,
+     "56": 31128
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "SS6_complete": {
+    "dir": "artifacts/E027/ss6_complete/d6",
+    "sizes": {
+     "0": 38062,
+     "18": 39920,
+     "28": 34626,
+     "46": 79530,
+     "54": 34626,
+     "56": 39920
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "SS5": {
+    "dir": "artifacts/E026/ss5/d5",
+    "sizes": {
+     "0": 2616,
+     "18": 2234,
+     "28": 2456,
+     "46": 3454,
+     "54": 2456,
+     "56": 2234
+    },
+    "covariant": "864/864",
+    "proper": 432,
+    "improper": 432,
+    "failing_pairs": 0,
+    "symmetric_difference_masks": 0
+   },
+   "distinct_(Phi,c,c')_computations": 96
+  },
+  "d_H3_and_flip_merge": {
+   "H3_OBTM_moves": 20,
+   "H3_OBTM_closed_under_D4h": "16/16",
+   "H3_OBTM_closed_symmetries_equal_D4h": true,
+   "D4h_reflections": 8,
+   "flip_merge_square_in_H3_D4h_rotations": "128/128",
+   "flip_merge_square_in_H3_all_rotations": "384/384"
+  },
+  "T_physical_realisation": {
+   "g_k_unique_per_symmetry": "48/48",
+   "g_k_bijective": true,
+   "g_k_properness_matches_r54_flag": "48/48",
+   "mu": {
+    "matrix": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "in_D4h": true,
+    "proper": false
+   },
+   "mu_colour_map": {
+    "R": [
+     "L"
+    ],
+    "D": [
+     "D"
+    ],
+    "B": [
+     "B"
+    ],
+    "F": [
+     "F"
+    ],
+    "U": [
+     "U"
+    ],
+    "L": [
+     "R"
+    ]
+   },
+   "mu_fixes_colour_pairs": true,
+   "rotation_wing_actions_even": "24/24",
+   "all_O_h_wing_parities": {
+    "proper_even": 24,
+    "improper_even": 24
+   },
+   "relative_rank_complement_invariant": {
+    "c_in_a_patterns": "70/70",
+    "b_in_complement_patterns": "12870/12870"
+   },
+   "regression_coord_T_k_equals_S_k": "14400/14400",
+   "regression_word_transport_identity": "14400/14400"
+  },
+  "K_colour_complement_preimages": {
+   "K_elements": {
+    "id": {
+     "matrix": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    "x": {
+     "matrix": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    },
+    "y2": {
+     "matrix": [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ]
+    },
+    "y2x": {
+     "matrix": [
+      [
+       -1,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ]
+    }
+   },
+   "K_size": 4,
+   "K_in_D4h_and_rotations": "4/4",
+   "K_wing_actions_even": "4/4",
+   "K_colour_maps": {
+    "id": {
+     "L": "L",
+     "D": "D",
+     "B": "B",
+     "F": "F",
+     "U": "U",
+     "R": "R"
+    },
+    "x": {
+     "L": "L",
+     "B": "D",
+     "U": "B",
+     "D": "F",
+     "F": "U",
+     "R": "R"
+    },
+    "y2": {
+     "R": "L",
+     "D": "D",
+     "F": "B",
+     "B": "F",
+     "U": "U",
+     "L": "R"
+    },
+    "y2x": {
+     "R": "L",
+     "B": "D",
+     "D": "B",
+     "U": "F",
+     "F": "U",
+     "L": "R"
+    }
+   },
+   "K_action_on_BC_choice": {
+    "id": [
+     0,
+     0
+    ],
+    "x": [
+     1,
+     0
+    ],
+    "y2": [
+     0,
+     1
+    ],
+    "y2x": [
+     1,
+     1
+    ]
+   },
+   "K_fixes_A": "4/4",
+   "K_simply_transitive_on_4_choices": "4/4 start choices",
+   "D4h_rotations": 8,
+   "D4h_rotations_fix_A": "8/8",
+   "kernel_on_choices": [
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ],
+    [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ]
+    ]
+   ],
+   "K_transversal_of_kernel": true,
+   "K_is_subgroup": false,
+   "order4_subgroups_of_D4h_rotations": 3,
+   "order4_subgroups_simply_transitive": 0,
+   "relative_rank_fibres_are_complement_pairs": {
+    "c_in_a": "35 values, fibres True",
+    "b_in_complement": "6435 values, fibres True"
+   },
+   "regression_sX_colour_sets": "1200/1200",
+   "regression_four_preimages_same_raw_state": "300/300",
+   "regression_word_identity_X_W_s": "1200/1200"
+  },
+  "SS_switchshift_regression": {
+   "cases": 1200,
+   "key_equal": 1200,
+   "alpha_beta_parity_identity_and_bijective": 1200,
+   "cases_with_flipped_wings": 1187,
+   "relabelling_cases": 1200,
+   "relabelling_ok": 1200
+  },
+  "sigtab_opened": false,
+  "checks_pass": {
+   "a": true,
+   "b": true,
+   "c": true,
+   "d": true,
+   "T": true,
+   "K": true,
+   "SS": true
+  },
+  "e3_r_d4h_invariance": {
+   "status": "PASS",
+   "summary": {
+    "D4h_elements": 16,
+    "reflections": 8,
+    "wing_structure_preserved": "16/16",
+    "LOW_to_LOW": 8,
+    "LOW_to_HIGH": 8,
+    "centre_axis_consistent": "16/16",
+    "centre_key_checks": 10976000,
+    "C3_membership_violations": 0,
+    "solved_key_fixed": "16/16",
+    "E3_invariant": "16/16",
+    "R_invariant": "16/16",
+    "outside_D4h_wing_and_centre_structure": {
+     "LOW_mixed": 32,
+     "count": 32
+    }
+   }
+  },
+  "status": "PASS"
+ },
+ "agreement_with_E034": {
+  "compared_fields": [
+   "inputs.G4OBTM1_sha256",
+   "C3_size",
+   "a_alphabet_and_squares.conj_bijection_on_36_obtm",
+   "a_alphabet_and_squares.conj_bijection_proper_improper",
+   "a_alphabet_and_squares.conj_power_block_map.improper e1->e3 outer->outer",
+   "a_alphabet_and_squares.conj_power_block_map.improper e1->e3 wide->wide",
+   "a_alphabet_and_squares.conj_power_block_map.improper e2->e2 outer->outer",
+   "a_alphabet_and_squares.conj_power_block_map.improper e2->e2 wide->wide",
+   "a_alphabet_and_squares.conj_power_block_map.improper e3->e1 outer->outer",
+   "a_alphabet_and_squares.conj_power_block_map.improper e3->e1 wide->wide",
+   "a_alphabet_and_squares.conj_power_block_map.proper e1->e1 outer->outer",
+   "a_alphabet_and_squares.conj_power_block_map.proper e1->e1 wide->wide",
+   "a_alphabet_and_squares.conj_power_block_map.proper e2->e2 outer->outer",
+   "a_alphabet_and_squares.conj_power_block_map.proper e2->e2 wide->wide",
+   "a_alphabet_and_squares.conj_power_block_map.proper e3->e3 outer->outer",
+   "a_alphabet_and_squares.conj_power_block_map.proper e3->e3 wide->wide",
+   "a_alphabet_and_squares.r54_squares_kprime_eq_k_unique",
+   "a_alphabet_and_squares.r54_squares_bijective_per_k",
+   "a_alphabet_and_squares.r54_squares_parity_equal",
+   "a_alphabet_and_squares.r54_square_solutions_with_kprime_ne_k",
+   "a_alphabet_and_squares.r54_square_kprime_ne_k_moves",
+   "a_alphabet_and_squares.r54_square_kprime_ne_k_are_exactly_wide_x48",
+   "a_alphabet_and_squares.cube3d_conjugate_equals_sigma_inverse",
+   "a_alphabet_and_squares.obtm36_moves",
+   "a_alphabet_and_squares.obtm36_cover_36_up_to_rotation",
+   "a_alphabet_and_squares.obtm36_closed_up_to_rotation_under",
+   "a_alphabet_and_squares.rotations_closed_under_conjugation",
+   "b_targets_frames_parity.targets_regenerated_equal_G4OBTM1",
+   "b_targets_frames_parity.sym_wing_actions_even",
+   "b_targets_frames_parity.target_frames_rho_even",
+   "b_targets_frames_parity.lm_parity_equals_r54_parity",
+   "b_targets_frames_parity.target_images_are_targets",
+   "b_targets_frames_parity.r54_syms_fixing_RL_block",
+   "b_targets_frames_parity.r54_D4h_improper",
+   "b_targets_frames_parity.frame_change_Phi_in_D4h_wing_actions",
+   "b_targets_frames_parity.frame_change_properness_matches_k",
+   "b_targets_frames_parity.frame_change_distinct_maps",
+   "b_targets_frames_parity.frame_change_maps_equal_D4h_set",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.0->0",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.18->18",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.18->56",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.28->28",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.28->54",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.46->46",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.54->28",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.54->54",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.56->18",
+   "b_targets_frames_parity.code_map_t_to_tprime.improper.56->56",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.0->0",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.18->18",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.18->56",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.28->28",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.28->54",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.46->46",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.54->28",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.54->54",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.56->18",
+   "b_targets_frames_parity.code_map_t_to_tprime.proper.56->56",
+   "b_targets_frames_parity.code_map_only_0_46_fixed_18_56_28_54_swaps",
+   "c_family_covariance.Good36_d0.sizes.0",
+   "c_family_covariance.Good36_d0.sizes.18",
+   "c_family_covariance.Good36_d0.sizes.28",
+   "c_family_covariance.Good36_d0.sizes.46",
+   "c_family_covariance.Good36_d0.sizes.54",
+   "c_family_covariance.Good36_d0.sizes.56",
+   "c_family_covariance.Good36_d0.covariant",
+   "c_family_covariance.Good36_d0.proper",
+   "c_family_covariance.Good36_d0.improper",
+   "c_family_covariance.Good36_d0.failing_pairs",
+   "c_family_covariance.Good36_d0.symmetric_difference_masks",
+   "c_family_covariance.Good36_d1.sizes.0",
+   "c_family_covariance.Good36_d1.sizes.18",
+   "c_family_covariance.Good36_d1.sizes.28",
+   "c_family_covariance.Good36_d1.sizes.46",
+   "c_family_covariance.Good36_d1.sizes.54",
+   "c_family_covariance.Good36_d1.sizes.56",
+   "c_family_covariance.Good36_d1.covariant",
+   "c_family_covariance.Good36_d1.proper",
+   "c_family_covariance.Good36_d1.improper",
+   "c_family_covariance.Good36_d1.failing_pairs",
+   "c_family_covariance.Good36_d1.symmetric_difference_masks",
+   "c_family_covariance.Good36_d2.sizes.0",
+   "c_family_covariance.Good36_d2.sizes.18",
+   "c_family_covariance.Good36_d2.sizes.28",
+   "c_family_covariance.Good36_d2.sizes.46",
+   "c_family_covariance.Good36_d2.sizes.54",
+   "c_family_covariance.Good36_d2.sizes.56",
+   "c_family_covariance.Good36_d2.covariant",
+   "c_family_covariance.Good36_d2.proper",
+   "c_family_covariance.Good36_d2.improper",
+   "c_family_covariance.Good36_d2.failing_pairs",
+   "c_family_covariance.Good36_d2.symmetric_difference_masks",
+   "c_family_covariance.Good36_d3.sizes.0",
+   "c_family_covariance.Good36_d3.sizes.18",
+   "c_family_covariance.Good36_d3.sizes.28",
+   "c_family_covariance.Good36_d3.sizes.46",
+   "c_family_covariance.Good36_d3.sizes.54",
+   "c_family_covariance.Good36_d3.sizes.56",
+   "c_family_covariance.Good36_d3.covariant",
+   "c_family_covariance.Good36_d3.proper",
+   "c_family_covariance.Good36_d3.improper",
+   "c_family_covariance.Good36_d3.failing_pairs",
+   "c_family_covariance.Good36_d3.symmetric_difference_masks",
+   "c_family_covariance.Good36_d4.sizes.0",
+   "c_family_covariance.Good36_d4.sizes.18",
+   "c_family_covariance.Good36_d4.sizes.28",
+   "c_family_covariance.Good36_d4.sizes.46",
+   "c_family_covariance.Good36_d4.sizes.54",
+   "c_family_covariance.Good36_d4.sizes.56",
+   "c_family_covariance.Good36_d4.covariant",
+   "c_family_covariance.Good36_d4.proper",
+   "c_family_covariance.Good36_d4.improper",
+   "c_family_covariance.Good36_d4.failing_pairs",
+   "c_family_covariance.Good36_d4.symmetric_difference_masks",
+   "c_family_covariance.Good36_d5.sizes.0",
+   "c_family_covariance.Good36_d5.sizes.18",
+   "c_family_covariance.Good36_d5.sizes.28",
+   "c_family_covariance.Good36_d5.sizes.46",
+   "c_family_covariance.Good36_d5.sizes.54",
+   "c_family_covariance.Good36_d5.sizes.56",
+   "c_family_covariance.Good36_d5.covariant",
+   "c_family_covariance.Good36_d5.proper",
+   "c_family_covariance.Good36_d5.improper",
+   "c_family_covariance.Good36_d5.failing_pairs",
+   "c_family_covariance.Good36_d5.symmetric_difference_masks",
+   "c_family_covariance.Good36_d6.sizes.0",
+   "c_family_covariance.Good36_d6.sizes.18",
+   "c_family_covariance.Good36_d6.sizes.28",
+   "c_family_covariance.Good36_d6.sizes.46",
+   "c_family_covariance.Good36_d6.sizes.54",
+   "c_family_covariance.Good36_d6.sizes.56",
+   "c_family_covariance.Good36_d6.covariant",
+   "c_family_covariance.Good36_d6.proper",
+   "c_family_covariance.Good36_d6.improper",
+   "c_family_covariance.Good36_d6.failing_pairs",
+   "c_family_covariance.Good36_d6.symmetric_difference_masks",
+   "c_family_covariance.Good36_d7.sizes.0",
+   "c_family_covariance.Good36_d7.sizes.18",
+   "c_family_covariance.Good36_d7.sizes.28",
+   "c_family_covariance.Good36_d7.sizes.46",
+   "c_family_covariance.Good36_d7.sizes.54",
+   "c_family_covariance.Good36_d7.sizes.56",
+   "c_family_covariance.Good36_d7.covariant",
+   "c_family_covariance.Good36_d7.proper",
+   "c_family_covariance.Good36_d7.improper",
+   "c_family_covariance.Good36_d7.failing_pairs",
+   "c_family_covariance.Good36_d7.symmetric_difference_masks",
+   "c_family_covariance.SafeGood6.sizes.0",
+   "c_family_covariance.SafeGood6.sizes.18",
+   "c_family_covariance.SafeGood6.sizes.28",
+   "c_family_covariance.SafeGood6.sizes.46",
+   "c_family_covariance.SafeGood6.sizes.54",
+   "c_family_covariance.SafeGood6.sizes.56",
+   "c_family_covariance.SafeGood6.covariant",
+   "c_family_covariance.SafeGood6.proper",
+   "c_family_covariance.SafeGood6.improper",
+   "c_family_covariance.SafeGood6.failing_pairs",
+   "c_family_covariance.SafeGood6.symmetric_difference_masks",
+   "c_family_covariance.SwitchSafe6.sizes.0",
+   "c_family_covariance.SwitchSafe6.sizes.18",
+   "c_family_covariance.SwitchSafe6.sizes.28",
+   "c_family_covariance.SwitchSafe6.sizes.46",
+   "c_family_covariance.SwitchSafe6.sizes.54",
+   "c_family_covariance.SwitchSafe6.sizes.56",
+   "c_family_covariance.SwitchSafe6.covariant",
+   "c_family_covariance.SwitchSafe6.proper",
+   "c_family_covariance.SwitchSafe6.improper",
+   "c_family_covariance.SwitchSafe6.failing_pairs",
+   "c_family_covariance.SwitchSafe6.symmetric_difference_masks",
+   "c_family_covariance.SS6full.sizes.0",
+   "c_family_covariance.SS6full.sizes.18",
+   "c_family_covariance.SS6full.sizes.28",
+   "c_family_covariance.SS6full.sizes.46",
+   "c_family_covariance.SS6full.sizes.54",
+   "c_family_covariance.SS6full.sizes.56",
+   "c_family_covariance.SS6full.covariant",
+   "c_family_covariance.SS6full.proper",
+   "c_family_covariance.SS6full.improper",
+   "c_family_covariance.SS6full.failing_pairs",
+   "c_family_covariance.SS6full.symmetric_difference_masks",
+   "c_family_covariance.SS6_complete.sizes.0",
+   "c_family_covariance.SS6_complete.sizes.18",
+   "c_family_covariance.SS6_complete.sizes.28",
+   "c_family_covariance.SS6_complete.sizes.46",
+   "c_family_covariance.SS6_complete.sizes.54",
+   "c_family_covariance.SS6_complete.sizes.56",
+   "c_family_covariance.SS6_complete.covariant",
+   "c_family_covariance.SS6_complete.proper",
+   "c_family_covariance.SS6_complete.improper",
+   "c_family_covariance.SS6_complete.failing_pairs",
+   "c_family_covariance.SS6_complete.symmetric_difference_masks",
+   "c_family_covariance.SS5.sizes.0",
+   "c_family_covariance.SS5.sizes.18",
+   "c_family_covariance.SS5.sizes.28",
+   "c_family_covariance.SS5.sizes.46",
+   "c_family_covariance.SS5.sizes.54",
+   "c_family_covariance.SS5.sizes.56",
+   "c_family_covariance.SS5.covariant",
+   "c_family_covariance.SS5.proper",
+   "c_family_covariance.SS5.improper",
+   "c_family_covariance.SS5.failing_pairs",
+   "c_family_covariance.SS5.symmetric_difference_masks",
+   "c_family_covariance.distinct_(Phi,c,c')_computations",
+   "d_H3_and_flip_merge.H3_OBTM_moves",
+   "d_H3_and_flip_merge.H3_OBTM_closed_under_D4h",
+   "d_H3_and_flip_merge.H3_OBTM_closed_symmetries_equal_D4h",
+   "d_H3_and_flip_merge.D4h_reflections",
+   "d_H3_and_flip_merge.flip_merge_square_in_H3_D4h_rotations",
+   "d_H3_and_flip_merge.flip_merge_square_in_H3_all_rotations",
+   "T_physical_realisation.g_k_unique_per_symmetry",
+   "T_physical_realisation.g_k_bijective",
+   "T_physical_realisation.g_k_properness_matches_r54_flag",
+   "T_physical_realisation.mu.matrix",
+   "T_physical_realisation.mu.in_D4h",
+   "T_physical_realisation.mu.proper",
+   "T_physical_realisation.mu_colour_map",
+   "T_physical_realisation.mu_fixes_colour_pairs",
+   "T_physical_realisation.rotation_wing_actions_even",
+   "T_physical_realisation.all_O_h_wing_parities.proper_even",
+   "T_physical_realisation.all_O_h_wing_parities.improper_even",
+   "T_physical_realisation.relative_rank_complement_invariant.c_in_a_patterns",
+   "T_physical_realisation.relative_rank_complement_invariant.b_in_complement_patterns",
+   "T_physical_realisation.regression_coord_T_k_equals_S_k",
+   "T_physical_realisation.regression_word_transport_identity",
+   "K_colour_complement_preimages.K_elements.id.matrix",
+   "K_colour_complement_preimages.K_elements.x.matrix",
+   "K_colour_complement_preimages.K_elements.y2.matrix",
+   "K_colour_complement_preimages.K_elements.y2x.matrix",
+   "K_colour_complement_preimages.K_size",
+   "K_colour_complement_preimages.K_in_D4h_and_rotations",
+   "K_colour_complement_preimages.K_wing_actions_even",
+   "K_colour_complement_preimages.K_colour_maps",
+   "K_colour_complement_preimages.K_action_on_BC_choice.id",
+   "K_colour_complement_preimages.K_action_on_BC_choice.x",
+   "K_colour_complement_preimages.K_action_on_BC_choice.y2",
+   "K_colour_complement_preimages.K_action_on_BC_choice.y2x",
+   "K_colour_complement_preimages.K_fixes_A",
+   "K_colour_complement_preimages.K_simply_transitive_on_4_choices",
+   "K_colour_complement_preimages.D4h_rotations",
+   "K_colour_complement_preimages.D4h_rotations_fix_A",
+   "K_colour_complement_preimages.kernel_on_choices",
+   "K_colour_complement_preimages.K_transversal_of_kernel",
+   "K_colour_complement_preimages.K_is_subgroup",
+   "K_colour_complement_preimages.order4_subgroups_of_D4h_rotations",
+   "K_colour_complement_preimages.order4_subgroups_simply_transitive",
+   "K_colour_complement_preimages.relative_rank_fibres_are_complement_pairs.c_in_a",
+   "K_colour_complement_preimages.relative_rank_fibres_are_complement_pairs.b_in_complement",
+   "K_colour_complement_preimages.regression_sX_colour_sets",
+   "K_colour_complement_preimages.regression_four_preimages_same_raw_state",
+   "K_colour_complement_preimages.regression_word_identity_X_W_s",
+   "SS_switchshift_regression.cases",
+   "SS_switchshift_regression.key_equal",
+   "SS_switchshift_regression.alpha_beta_parity_identity_and_bijective",
+   "SS_switchshift_regression.relabelling_cases",
+   "SS_switchshift_regression.relabelling_ok",
+   "sigtab_opened",
+   "checks_pass.a",
+   "checks_pass.b",
+   "checks_pass.c",
+   "checks_pass.d",
+   "checks_pass.T",
+   "checks_pass.K",
+   "checks_pass.SS",
+   "e3_r_d4h_invariance.status",
+   "e3_r_d4h_invariance.summary.D4h_elements",
+   "e3_r_d4h_invariance.summary.reflections",
+   "e3_r_d4h_invariance.summary.wing_structure_preserved",
+   "e3_r_d4h_invariance.summary.LOW_to_LOW",
+   "e3_r_d4h_invariance.summary.LOW_to_HIGH",
+   "e3_r_d4h_invariance.summary.centre_axis_consistent",
+   "e3_r_d4h_invariance.summary.centre_key_checks",
+   "e3_r_d4h_invariance.summary.C3_membership_violations",
+   "e3_r_d4h_invariance.summary.solved_key_fixed",
+   "e3_r_d4h_invariance.summary.E3_invariant",
+   "e3_r_d4h_invariance.summary.R_invariant",
+   "e3_r_d4h_invariance.summary.outside_D4h_wing_and_centre_structure.LOW_mixed",
+   "e3_r_d4h_invariance.summary.outside_D4h_wing_and_centre_structure.count",
+   "e3:C3_size",
+   "e3:one_LOW_one_HIGH_per_edge",
+   "e3:partner_swaps_LOW_HIGH",
+   "e3:summary.D4h_elements",
+   "e3:summary.reflections",
+   "e3:summary.wing_structure_preserved",
+   "e3:summary.LOW_to_LOW",
+   "e3:summary.LOW_to_HIGH",
+   "e3:summary.centre_axis_consistent",
+   "e3:summary.centre_key_checks",
+   "e3:summary.C3_membership_violations",
+   "e3:summary.solved_key_fixed",
+   "e3:summary.E3_invariant",
+   "e3:summary.R_invariant",
+   "e3:summary.outside_D4h_wing_and_centre_structure",
+   "e3:sigtab_opened",
+   "e3:symmetries (multiset of 48 per-symmetry records without k)",
+   "status",
+   "e3:status"
+  ],
+  "n_compared": 296,
+  "mismatches": [],
+  "n_mismatches": 0,
+  "excluded_fields": [
+   {
+    "field": "theorem",
+    "reason": "descriptive text, not a computed value"
+   },
+   {
+    "field": "b_targets_frames_parity.r54_action_keeps_parity_bit",
+    "reason": "descriptive text (parity kept by definition of transform_state); re-checked as F18/F13 instead"
+   },
+   {
+    "field": "c_family_covariance.Good36_d0.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.Good36_d1.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.Good36_d2.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.Good36_d3.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.Good36_d4.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.Good36_d5.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.Good36_d6.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.Good36_d7.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.SafeGood6.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.SwitchSafe6.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.SS6full.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.SS6_complete.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "c_family_covariance.SS5.dir",
+    "reason": "input file path"
+   },
+   {
+    "field": "T_physical_realisation.relative_rank_complement_invariant.note",
+    "reason": "descriptive text"
+   },
+   {
+    "field": "K_colour_complement_preimages.K_elements.id.index",
+    "reason": "index in the first implementation's private cube3d element numbering"
+   },
+   {
+    "field": "K_colour_complement_preimages.K_elements.x.index",
+    "reason": "index in the first implementation's private cube3d element numbering"
+   },
+   {
+    "field": "K_colour_complement_preimages.K_elements.y2.index",
+    "reason": "index in the first implementation's private cube3d element numbering"
+   },
+   {
+    "field": "K_colour_complement_preimages.K_elements.y2x.index",
+    "reason": "index in the first implementation's private cube3d element numbering"
+   },
+   {
+    "field": "SS_switchshift_regression.cases_with_flipped_wings",
+    "reason": "depends on the random stream"
+   },
+   {
+    "field": "files_read",
+    "reason": "run-dependent (timing / file paths)"
+   },
+   {
+    "field": "e3_r_d4h_invariance.file",
+    "reason": "run-dependent (timing / file paths)"
+   },
+   {
+    "field": "seconds",
+    "reason": "run-dependent (timing / file paths)"
+   },
+   {
+    "field": "e3:group",
+    "reason": "descriptive text"
+   },
+   {
+    "field": "e3:seconds",
+    "reason": "run-dependent (timing)"
+   },
+   {
+    "field": "e3:symmetries[*].k",
+    "reason": "symmetry index; records compared as a multiset"
+   }
+  ],
+  "n_excluded": 27,
+  "info_per_symmetry_records_equal_when_k_read_as_r54_index": "8/48",
+  "status": "PASS"
+ },
+ "failed_checks": [],
+ "sigtab_opened": false,
+ "files_read": [
+  "third_party/4x4x4-obtm-54-research/research/phase1/full_orbit_index.cpp",
+  "third_party/4x4x4-obtm-54-research/research/phase1/enhanced_dense_bfs_mt.cpp",
+  "artifacts/E012/r54_moves.json",
+  "results/E013/sym_tables.txt",
+  "artifacts/E028/obtm_clean_targets.bin",
+  "artifacts/E020/good36/d0/good_masks_code0.txt",
+  "artifacts/E020/good36/d0/good_masks_code18.txt",
+  "artifacts/E020/good36/d0/good_masks_code28.txt",
+  "artifacts/E020/good36/d0/good_masks_code46.txt",
+  "artifacts/E020/good36/d0/good_masks_code54.txt",
+  "artifacts/E020/good36/d0/good_masks_code56.txt",
+  "artifacts/E020/good36/d1/good_masks_code0.txt",
+  "artifacts/E020/good36/d1/good_masks_code18.txt",
+  "artifacts/E020/good36/d1/good_masks_code28.txt",
+  "artifacts/E020/good36/d1/good_masks_code46.txt",
+  "artifacts/E020/good36/d1/good_masks_code54.txt",
+  "artifacts/E020/good36/d1/good_masks_code56.txt",
+  "artifacts/E020/good36/d2/good_masks_code0.txt",
+  "artifacts/E020/good36/d2/good_masks_code18.txt",
+  "artifacts/E020/good36/d2/good_masks_code28.txt",
+  "artifacts/E020/good36/d2/good_masks_code46.txt",
+  "artifacts/E020/good36/d2/good_masks_code54.txt",
+  "artifacts/E020/good36/d2/good_masks_code56.txt",
+  "artifacts/E020/good36/d3/good_masks_code0.txt",
+  "artifacts/E020/good36/d3/good_masks_code18.txt",
+  "artifacts/E020/good36/d3/good_masks_code28.txt",
+  "artifacts/E020/good36/d3/good_masks_code46.txt",
+  "artifacts/E020/good36/d3/good_masks_code54.txt",
+  "artifacts/E020/good36/d3/good_masks_code56.txt",
+  "artifacts/E020/good36/d4/good_masks_code0.txt",
+  "artifacts/E020/good36/d4/good_masks_code18.txt",
+  "artifacts/E020/good36/d4/good_masks_code28.txt",
+  "artifacts/E020/good36/d4/good_masks_code46.txt",
+  "artifacts/E020/good36/d4/good_masks_code54.txt",
+  "artifacts/E020/good36/d4/good_masks_code56.txt",
+  "artifacts/E020/good36/d5/good_masks_code0.txt",
+  "artifacts/E020/good36/d5/good_masks_code18.txt",
+  "artifacts/E020/good36/d5/good_masks_code28.txt",
+  "artifacts/E020/good36/d5/good_masks_code46.txt",
+  "artifacts/E020/good36/d5/good_masks_code54.txt",
+  "artifacts/E020/good36/d5/good_masks_code56.txt",
+  "artifacts/E020/good36/d6/good_masks_code0.txt",
+  "artifacts/E020/good36/d6/good_masks_code18.txt",
+  "artifacts/E020/good36/d6/good_masks_code28.txt",
+  "artifacts/E020/good36/d6/good_masks_code46.txt",
+  "artifacts/E020/good36/d6/good_masks_code54.txt",
+  "artifacts/E020/good36/d6/good_masks_code56.txt",
+  "artifacts/E020/good36/d7/good_masks_code0.txt",
+  "artifacts/E020/good36/d7/good_masks_code18.txt",
+  "artifacts/E020/good36/d7/good_masks_code28.txt",
+  "artifacts/E020/good36/d7/good_masks_code46.txt",
+  "artifacts/E020/good36/d7/good_masks_code54.txt",
+  "artifacts/E020/good36/d7/good_masks_code56.txt",
+  "artifacts/E020/safegood6/d6/good_masks_code0.txt",
+  "artifacts/E020/safegood6/d6/good_masks_code18.txt",
+  "artifacts/E020/safegood6/d6/good_masks_code28.txt",
+  "artifacts/E020/safegood6/d6/good_masks_code46.txt",
+  "artifacts/E020/safegood6/d6/good_masks_code54.txt",
+  "artifacts/E020/safegood6/d6/good_masks_code56.txt",
+  "artifacts/E022/switchsafe6/d6/good_masks_code0.txt",
+  "artifacts/E022/switchsafe6/d6/good_masks_code18.txt",
+  "artifacts/E022/switchsafe6/d6/good_masks_code28.txt",
+  "artifacts/E022/switchsafe6/d6/good_masks_code46.txt",
+  "artifacts/E022/switchsafe6/d6/good_masks_code54.txt",
+  "artifacts/E022/switchsafe6/d6/good_masks_code56.txt",
+  "artifacts/E023/switchsafe6full/d6/good_masks_code0.txt",
+  "artifacts/E023/switchsafe6full/d6/good_masks_code18.txt",
+  "artifacts/E023/switchsafe6full/d6/good_masks_code28.txt",
+  "artifacts/E023/switchsafe6full/d6/good_masks_code46.txt",
+  "artifacts/E023/switchsafe6full/d6/good_masks_code54.txt",
+  "artifacts/E023/switchsafe6full/d6/good_masks_code56.txt",
+  "artifacts/E027/ss6_complete/d6/good_masks_code0.txt",
+  "artifacts/E027/ss6_complete/d6/good_masks_code18.txt",
+  "artifacts/E027/ss6_complete/d6/good_masks_code28.txt",
+  "artifacts/E027/ss6_complete/d6/good_masks_code46.txt",
+  "artifacts/E027/ss6_complete/d6/good_masks_code54.txt",
+  "artifacts/E027/ss6_complete/d6/good_masks_code56.txt",
+  "artifacts/E026/ss5/d5/good_masks_code0.txt",
+  "artifacts/E026/ss5/d5/good_masks_code18.txt",
+  "artifacts/E026/ss5/d5/good_masks_code28.txt",
+  "artifacts/E026/ss5/d5/good_masks_code46.txt",
+  "artifacts/E026/ss5/d5/good_masks_code54.txt",
+  "artifacts/E026/ss5/d5/good_masks_code56.txt",
+  "results/E034/obtm_transport_check.json",
+  "results/E034/e3_r_d4h_invariance.json"
+ ],
+ "seconds": 10.4,
+ "status": "PASS"
+}

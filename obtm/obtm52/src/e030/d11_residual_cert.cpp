@@ -17,6 +17,29 @@
 //   (env E30_SIGDUMP=<prefix>: diagnostics, the admitted signature list of each row to <prefix>_<id>.txt)
 #include "../../build/e029/d12_indep.inc"
 #include "../../src/e014/unsat_pc.hpp"
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <ctime>
+#include <exception>
+#include <fstream>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <set>
+#include <sstream>
+#include <string>
+#include <thread>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
+#include <vector>
 
 namespace p30 {
 using namespace c28;

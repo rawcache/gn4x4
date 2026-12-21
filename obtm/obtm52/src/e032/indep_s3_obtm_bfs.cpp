@@ -21,7 +21,7 @@
 //
 // Layout and passes as in E017: depths 0..disk_from-1 as sorted uint64 cell lists in RAM; deeper layers in three
 // row bitsets on disk (U = unvisited, X/Y = ping-pong frontiers), one row per class (460 words, 3,680 bytes), split into
-// --shards shards of 512-row-aligned class ranges, F_NOCACHE, "for target shard t: for source shard s" passes.
+// --shards shards of 512-row-aligned class ranges, uncached I/O on macOS, "for target shard t: for source shard s" passes.
 //
 // Usage:  indep_s3_obtm_bfs --tables DIR --out JSON [--workdir DIR] [--threads N] [--max-depth D(16)] [--shards K]
 //                           [--disk-from D0] [--pull-from P] [--b16-out FILE] [--window W] [--keep-files] ...
@@ -45,13 +45,20 @@
 #include <set>
 #include <sstream>
 #include <string>
-#include <sys/mount.h>
 #include <sys/resource.h>
 #include <sys/stat.h>
 #include <thread>
 #include <unistd.h>
 #include <vector>
+#ifdef __APPLE__
 #include <mach/mach.h>
+#include <sys/mount.h>
+#else
+#include <sys/statvfs.h>
+#endif
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
+#include <utility>
 
 namespace {
 
@@ -99,14 +106,55 @@ void say(const char* fmt, ...) {
 uint64_t peak_rss() {
     struct rusage ru;
     getrusage(RUSAGE_SELF, &ru);
+#ifdef __APPLE__
     return uint64_t(ru.ru_maxrss);  // bytes on macOS
+#else
+    return uint64_t(ru.ru_maxrss) * 1024;  // KiB on Linux
+#endif
 }
 
+#ifdef __APPLE__
 uint64_t cur_rss() {
     mach_task_basic_info_data_t info;
     mach_msg_type_number_t cnt = MACH_TASK_BASIC_INFO_COUNT;
     if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO, (task_info_t)&info, &cnt) != KERN_SUCCESS) return 0;
     return info.resident_size;
+}
+#else
+uint64_t cur_rss() {  // Linux: VmRSS of /proc/self/status (0 where /proc is absent)
+    FILE* f = fopen("/proc/self/status", "r");
+    if (!f) return 0;
+    char line[256];
+    uint64_t kb = 0;
+    while (fgets(line, sizeof line, f))
+        if (strncmp(line, "VmRSS:", 6) == 0) { kb = strtoull(line + 6, nullptr, 10); break; }
+    fclose(f);
+    return kb * 1024;
+}
+#endif
+
+// uncached bitset I/O: F_NOCACHE on macOS; elsewhere an advisory posix_fadvise (the page cache is not bypassed)
+int nocache(int f) {
+#ifdef __APPLE__
+    return fcntl(f, F_NOCACHE, 1);
+#else
+    (void)posix_fadvise(f, 0, 0, POSIX_FADV_DONTNEED);
+    return 0;
+#endif
+}
+
+// free bytes for the unprivileged user in dir: statfs on macOS (unchanged), statvfs elsewhere
+bool free_bytes(const std::string& dir, uint64_t& avail) {
+#ifdef __APPLE__
+    struct statfs sf;
+    if (statfs(dir.c_str(), &sf) != 0) return false;
+    avail = uint64_t(sf.f_bavail) * sf.f_bsize;
+#else
+    struct statvfs sf;
+    if (statvfs(dir.c_str(), &sf) != 0) return false;
+    avail = uint64_t(sf.f_bavail) * sf.f_frsize;
+#endif
+    return true;
 }
 
 int NT = 4;
@@ -673,7 +721,7 @@ struct Disk {
             for (int s = 0; s < nsh; s++) {
                 int f = open(fname(set, s).c_str(), O_RDWR | O_CREAT | O_TRUNC, 0644);
                 if (f < 0) die("open " + fname(set, s) + ": " + strerror(errno));
-                if (fcntl(f, F_NOCACHE, 1) != 0) die("F_NOCACHE");
+                if (nocache(f) != 0) die("uncached open (fcntl)");
                 if (ftruncate(f, off_t(rps * RB)) != 0) die("ftruncate");
                 fd[set][s] = f;
             }
@@ -1284,7 +1332,7 @@ int main(int argc, char** argv) {
     selftest(CFG.tables);
     if (!ALL_OK) fail("selftest");
     if (CFG.selftest_only) { write_json("PASS"); return 0; }
-    if (CFG.iobench_bytes) {  // F_NOCACHE sequential write + 3 reads of one file in the workdir, then delete
+    if (CFG.iobench_bytes) {  // uncached sequential write + 3 reads of one file in the workdir, then delete
         mkdir(CFG.workdir.c_str(), 0755);
         std::string fn = CFG.workdir + "/indep_iobench.bin";
         uint64_t n = CFG.iobench_bytes / PAGE * PAGE;
@@ -1292,7 +1340,7 @@ int main(int argc, char** argv) {
         if (posix_memalign(&p, PAGE, n) != 0) die("alloc");
         memset(p, 0x5A, n);
         int f = open(fn.c_str(), O_RDWR | O_CREAT | O_TRUNC, 0644);
-        if (f < 0 || fcntl(f, F_NOCACHE, 1) != 0) die("iobench open");
+        if (f < 0 || nocache(f) != 0) die("iobench open");
         double t = now();
         for (uint64_t off = 0; off < n;) { ssize_t r = pwrite(f, (char*)p + off, std::min<uint64_t>(n - off, 256ull << 20), off_t(off)); if (r <= 0) die("w"); off += r; }
         fsync(f);
@@ -1455,10 +1503,9 @@ int main(int argc, char** argv) {
     DK.nsh = int((DK.nrows + DK.rps - 1) / DK.rps);
     const uint64_t disk_need = 3ull * DK.nsh * DK.rps * RB;
     {
-        struct statfs sf;
         mkdir(CFG.workdir.c_str(), 0755);
-        if (statfs(CFG.workdir.c_str(), &sf) != 0) die("statfs " + CFG.workdir);
-        uint64_t avail = uint64_t(sf.f_bavail) * sf.f_bsize;
+        uint64_t avail = 0;
+        if (!free_bytes(CFG.workdir, avail)) die("statfs " + CFG.workdir);
         say("disk: %d shards x %" PRIu64 " rows, 3 bitsets = %.2f GiB, available %.1f GiB", DK.nsh, DK.rps,
              disk_need / 1073741824.0, avail / 1073741824.0);
         if (CFG.plan_only) {

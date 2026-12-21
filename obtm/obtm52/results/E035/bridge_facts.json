@@ -1,0 +1,320 @@
+{
+ "note": "E035 local checks (one implementation, on the E017 sticker model) behind Appendix C and the Section 6.1 domain statements; the clean-room checker scripts/e035_indep_transport_check.py re-derives (A), (B) and C3 = C3' x {0,1} independently.",
+ "A_wing_orbits_relabellings": {
+  "orbit_kinds_sizes": [
+   [
+    "centre",
+    24
+   ],
+   [
+    "corner",
+    24
+   ],
+   [
+    "wing",
+    24
+   ],
+   [
+    "wing",
+    24
+   ]
+  ],
+  "wing_orbits": 2,
+  "twin_slot_in_other_orbit": "48/48",
+  "wing_positions_with_one_slot_per_orbit": "24/24",
+  "relabellings_not_in_G": "4095/4095",
+  "relabellings_colour_preserving": "4095/4095"
+ },
+ "B_low_cut_legality": {
+  "H_low_mask": "0xfff000",
+  "H_low_canonical": "0xfff",
+  "solved_pairing_pairs": 12,
+  "f_P0_H_low": 0,
+  "f_P0_H_high": 0,
+  "seed_wing_mask_is_canonical_H_low": true
+ },
+ "C_seed_centre_entry": {
+  "A_slots_are_R_L_faces": true,
+  "seeds": 6,
+  "literal_readings_per_seed": 4,
+  "cases": 117600,
+  "cases_entering_E3_after_some_rotation": 117600,
+  "rotations_that_work_histogram": {
+   "4": 117600
+  },
+  "rotations_used": [
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "rotations_used_in_D4h": "8/8",
+  "C3_size": 29400,
+  "C3_centre_normal_forms": 14700,
+  "C3_is_C3prime_times_both_bits": true
+ },
+ "D_K4_alignment": {
+  "rotations_with_solved_centre_normal_form": 4,
+  "matrices": [
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "corner_edge_parities_equal": "4/4",
+  "masks_equal_K4_orbit_of_solved": true,
+  "face_permutations_even": "4/4"
+ },
+ "E_collapse_commutation": {
+  "outer_face_turn_checks": 1728,
+  "outer_violations": 0,
+  "rotation_checks": 2304,
+  "rotation_violations": 0,
+  "rotations_with_even_edge_flip_sum": "24/24",
+  "wide_moves_not_commuting": "18/18"
+ },
+ "F_corner_actions": {
+  "obtm_moves_act_on_corners_as_outer_face_turn": "36/36",
+  "quarter_rotations_on_corners": {
+   "x": "R' L",
+   "y": "U' D",
+   "z": "F' B"
+  },
+  "rotations_generated_by_x_y_z": "24/24",
+  "group_size": 24
+ },
+ "G_collapse_regression": {
+  "states": 1000,
+  "collapse_defined": 1000,
+  "flip_parity_equals_nu": 1000,
+  "legal_iff_bit0_flip0_twist0": 1000,
+  "states_in_R": 1000,
+  "R_states_legal": 1000
+ },
+ "H_definitions_with_H3_OBTM_only": {
+  "least_wing_position": [
+   -3,
+   -3,
+   -1
+  ],
+  "LOW_from_H3_OBTM_equals_LOW": true,
+  "C3_from_H3_OBTM_size": 29400,
+  "C3_from_H3_OBTM_equals_C3": true
+ },
+ "checks_pass": {
+  "A": true,
+  "B": true,
+  "C": true,
+  "D": true,
+  "E": true,
+  "F": true,
+  "G": true,
+  "H": true
+ },
+ "inputs_sha256": {
+  "artifacts/E020/p2_tables.txt": "c044a0810514faec21a2d06146f8723a2715529704cb72b33e64b53ff4972c72",
+  "artifacts/E012/r54_moves.json": "26a9dd07185bbfdf35587d95dcf2bf72bf8f971d70c61bad5eeba153470c83ec",
+  "results/E013/sym_tables.txt": "0c0b3c6335ce27b4571d32d12f3f90ebad63f86f8186f88190aca1eaf03d6ab6",
+  "artifacts/E028/obtm_clean_targets.bin": "480e2212e3bc92a48ba15fa3a3b397fcf0bb36e9418c6947c322a3bd04099a3e"
+ },
+ "inputs_pinned": true,
+ "sigtab_opened": false,
+ "status": "PASS",
+ "seconds": 6.1
+}

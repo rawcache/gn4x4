@@ -37,6 +37,10 @@
 #include <tuple>
 #include <unordered_set>
 #include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
+#include <iterator>
+#include <utility>
 
 using u64 = uint64_t;
 using u32 = uint32_t;

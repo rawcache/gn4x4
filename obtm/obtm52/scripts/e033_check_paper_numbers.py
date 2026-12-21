@@ -16,7 +16,12 @@ Four independent checks; any failure exits 1.
  4. No untagged number: after removing \\dv payloads, comments, labels, citations, file names and layout lengths, any
     remaining number with >= 3 digits, a thousands separator or a decimal point is an error, except the documented
     constants in ALLOWED (years of cited works; 1,023 / 1,024 = 2^10 - 1 / 2^10, the number of legal cuts).
-Usage: python3 -I scripts/e033_check_paper_numbers.py [paper/obtm52_paper.tex] [results/E034/paper_number_audit.json]"""
+Usage: python3 -I scripts/e033_check_paper_numbers.py [paper/obtm52_paper.tex] [results/E036/paper_number_audit.json]
+E035: the TCB and certificate are read from results/E035 (O15 INDEPENDENTLY_REPRODUCED, counts 6/4/6/1); claim checks
+add the self-contained Appendix C, the T_k wording and the author's-classification wording.
+E036: the TCB and certificate are read from results/E036 (O4, O6 INDEPENDENTLY_REPRODUCED, counts 6/6/4/1, 0 SAMPLED);
+the switch table is re-derived from results/E032 (SS5) and results/E036/indep_switch_complete.json (SS6 layer 6,
+SwitchSafe_7 layer 7), every row COMPLETE; no TCB row may say SAMPLED."""
 import hashlib
 import json
 import os
@@ -155,7 +160,8 @@ def main(texpath, outpath):
     if seen != 6:
         errs.append("tab:d11 statuses")
     # composition
-    gc = R("E034/obtm52_global_certificate.json")
+    gc = R("E036/obtm52_global_certificate.json")
+    gc34 = R("E034/obtm52_global_certificate.json")
     gc32 = R("E032/obtm52_global_certificate.json")
     d12 = R("E029/d12_full_certified.json")
     rows = table_rows(tex, "tab:composition")
@@ -167,7 +173,7 @@ def main(texpath, outpath):
             [(x["stratum"], x["classes"], x["stage12_max"]) for x in gc32["strata"]]:
         errs.append(f"tab:composition {got} != {exp}")
     # TCB
-    tcb = {c["id"]: c["tag"] for c in R("E034/obtm52_proof_tcb_audit.json")["components"]}
+    tcb = {c["id"]: c["tag"] for c in R("E036/obtm52_proof_tcb_audit.json")["components"]}
     rows = table_rows(tex, "tab:tcb")
     for r in rows:
         t_checked += 1
@@ -176,17 +182,23 @@ def main(texpath, outpath):
     if sorted(r[0] for r in rows) != sorted(tcb):
         errs.append("tab:tcb component set")
     o6 = [r for r in rows if r[0] == "O6"][0][3]
-    if "full" not in o6 or o6.count("SAMPLED") != 1:
-        errs.append("tab:tcb O6 must mark SS5 full and SS6/SwitchSafe7 SAMPLED")
-    # switch table: verdict splits sum to the masks, zero mismatches
+    if not o6.startswith("full") or any("SAMPLED" in r[3] for r in rows):
+        errs.append("tab:tcb: O6 must be full and no row may be SAMPLED (E036)")
+    # switch table: verdict splits sum to the masks, zero mismatches, every row COMPLETE (E032 SS5 + E036 SS6 / SW7)
     sw = R("E032/indep_switch_stream_audit.json")["runs"]
+    s36 = R("E036/indep_switch_complete.json")
+    t36 = s36["totals"]
+    runs = [("SS5_complete", sw["SS5_complete"]["masks"], sw["SS5_complete"]["verdicts"],
+             sw["SS5_complete"]["reference"]["verdict_mismatches"]),
+            ("E036_SS6_layer6", s36["layers"]["sw6"]["masks"], s36["layers"]["sw6"]["verdicts"], t36["verdict_mismatches"]),
+            ("E036_SW7_layer7", s36["layers"]["sw7"]["masks"], s36["layers"]["sw7"]["verdicts"], t36["verdict_mismatches"])]
     rows = table_rows(tex, "tab:switch")
-    for r, run, cov in zip(rows, ("SS5_complete", "SS6_sample", "SwitchSafe7_c0_sample"), ("complete", "SAMPLED", "SAMPLED")):
+    if len(rows) != len(runs):
+        errs.append("tab:switch row count")
+    for r, (run, masks, v, mism) in zip(rows, runs):
         t_checked += 1
-        v = sw[run]["verdicts"]
-        if one(r[1]) != sw[run]["masks"] or cells(r[2]) != [v["SAFE"], v["SWITCH_SAFE"], v["UNSAFE_UNDISCHARGED"]] or \
-                sum(v.values()) != sw[run]["masks"] or sw[run]["reference"]["verdict_mismatches"] != 0 or \
-                not r[3].startswith(cov):
+        if one(r[1]) != masks or cells(r[2]) != [v["SAFE"], v["SWITCH_SAFE"], v["UNSAFE_UNDISCHARGED"]] or \
+                sum(v.values()) != masks or mism != 0 or not r[3].startswith("COMPLETE"):
             errs.append(f"tab:switch {run}")
     # hashes
     b46, b18 = R("E028/b46_exact.json"), R("E030/b18_exact.json")
@@ -214,7 +226,10 @@ def main(texpath, outpath):
     # headline arithmetic, from the raw files
     s12 = max(s["stage12_max"] for s in gc["strata"])
     s3d = max(x["depth"] for x in s32["layers"] if x["cells"] > 0)
-    tc = R("E034/obtm52_proof_tcb_audit.json")
+    tc = R("E036/obtm52_proof_tcb_audit.json")
+    tc35 = R("E035/obtm52_proof_tcb_audit.json")
+    s2, bi = R("E036/indep_stage2_obtm36.json"), R("E036/indep_bridge_facts.json")
+    it, bf = R("E035/indep_transport_check.json"), R("E035/bridge_facts.json")
     tt, ti = R("E034/obtm_transport_check.json"), R("E034/e3_r_d4h_invariance.json")
     ss = sw["SS5_complete"]["verdicts"]
     rel = {
@@ -225,10 +240,11 @@ def main(texpath, outpath):
         "stage-3 diameter 16 (both searches)": s3d == 16 == s19["diameter"] == s32["diameter"],
         "17 + 15 = 16 + 16 = 32": s12 + (s3d - 1) == (s12 - 1) + s3d == 32,
         "32 + 20 = 52 = certificate": max(s12 + s3d - 1, s12 - 1 + s3d) + 20 == 52 == gc["bound"]["total"],
-        "label GLOBAL_CERTIFIED (E034)": gc["label"] == "GLOBAL_CERTIFIED" and gc["status"] == "PASS",
+        "label GLOBAL_CERTIFIED (E036, = E034)": gc["label"] == gc34["label"] == "GLOBAL_CERTIFIED" and gc["status"] == "PASS"
+                                                and gc["bound"] == gc34["bound"] and gc["strata"] == gc34["strata"],
         "PO-9 the only external citation": sorted(gc["external_citation"]) == ["PO-9"],
         "PO-13d, PO-15b, SwitchShift discharged": sorted(gc["discharged_conditions"]) == ["PO-13d", "PO-15b",
-                                                                                         "SwitchShift"]
+                                                                                         "SwitchShift", "self-containment"]
                                                   and all(v.startswith("PROVED") for v in
                                                           gc["discharged_conditions"].values()),
         "E032 record kept conditional": gc32["label"] == "GLOBAL_LITERATURE_CONDITIONAL",
@@ -253,11 +269,30 @@ def main(texpath, outpath):
         "SS5 complete 31,278 masks": sum(ss.values()) == sw["SS5_complete"]["masks"] == 31278,
         "B16 set equality": s32["b16_xmap"]["b16_set_equal"] and s32["b16_xmap"]["only_in_indep"] == 0
                             and s32["b16_xmap"]["only_in_e019_mapped"] == 0,
-        "TCB tag counts": tc["tag_counts"] == {"CITED_EXTERNAL": 1, "INDEPENDENTLY_REPRODUCED": 3,
-                                               "LOCAL_CERTIFIED": 7, "PROVED": 6} and tc["status"] == "PASS"
-                          and tc["literature_conditions"] == [] and tc["cited_external"] == ["R"],
+        "TCB tag counts (E036)": tc["tag_counts"] == {"CITED_EXTERNAL": 1, "INDEPENDENTLY_REPRODUCED": 6,
+                                                      "LOCAL_CERTIFIED": 4, "PROVED": 6} and tc["status"] == "PASS"
+                          and tc["literature_conditions"] == [] and tc["cited_external"] == ["R"]
+                          and tc["sampled_second_implementation_checks"] == 0
+                          and tc["single_implementation_components"] == [],
+        "TCB tag counts (E035 record)": tc35["tag_counts"] == {"CITED_EXTERNAL": 1, "INDEPENDENTLY_REPRODUCED": 4,
+                                                               "LOCAL_CERTIFIED": 6, "PROVED": 6},
+        "E036 O4: 48/48 stage-2 layers equal": s2["status"] == "PASS" and s2["totals"]["layers_equal"] == 48
+                                              == s2["totals"]["files_bit_for_bit"] and s2["totals"]["missing_masks"]
+                                              == s2["totals"]["extra_masks"] == 0,
+        "E036 F23-F26 second program agrees": bi["status"] == "PASS" and bi["comparison"]["mismatches"] == 0,
+        "E036 switch complete": s36["status"] == "PASS" and t36["errors"] == t36["verdict_mismatches"]
+                                == t36["survivor_count_mismatches"] == t36["undischarged_in_scope"] == 0
+                                and t36["masks"] == t36["masks_in_scope"] == s36["layers"]["sw6"]["masks"]
+                                + s36["layers"]["sw7"]["masks"]
+                                and t36["switch_witnesses_checked"] == t36["switch_witnesses_reproduced"]
+                                and all(f.get("set_equal", f.get("equal")) for f in s36["family_rebuild"].values()),
         "former conditions proved": (tcb["O7"], tcb["O13"], tcb["O14"], tcb["O15"], tcb["R"]) ==
-                                    ("PROVED", "PROVED", "PROVED", "LOCAL_CERTIFIED", "CITED_EXTERNAL"),
+                                    ("PROVED", "PROVED", "PROVED", "INDEPENDENTLY_REPRODUCED", "CITED_EXTERNAL")
+                                    and (tcb["O4"], tcb["O6"]) == ("INDEPENDENTLY_REPRODUCED",) * 2,
+        "E035 clean-room checker agrees with E034": it["status"] == "PASS" and it["sigtab_opened"] is False
+                                                   and it["agreement_with_E034"]["n_mismatches"] == 0
+                                                   and it["facts"]["F9"]["centre_key_checks"] == ti["summary"]["centre_key_checks"],
+        "E035 bridge facts pass": bf["status"] == "PASS" and all(bf["checks_pass"].values()) and bf["sigtab_opened"] is False,
     }
     errs += [f"relation failed: {k}" for k, ok in rel.items() if not ok]
     # ---------------------------------------------------------------- 3. claim discipline
@@ -272,7 +307,16 @@ def main(texpath, outpath):
             for m in re.finditer(r"GLOBAL\\_LITERATURE\\_CONDITIONAL", flat)),
         "proofs present": all(r"\label{" + x + "}" in tex for x in (
             "thm:transport", "lem:d", "cor:t11", "cor:t12", "lem:b1a", "lem:ss", "thm:good17", "tab:facts_t1",
-            "tab:facts_cov", "rem:canon", "app:switchshift", "app:t1r")) and tex.count(r"\begin{proof}") >= 12,
+            "tab:facts_cov", "rem:canon", "app:switchshift", "app:t1r", "app:bridges", "tab:facts_c", "lem:L",
+            "lem:track", "lem:actualcut", "lem:lowcut", "lem:sign", "prop:entry", "lem:e3closed", "prop:b2", "lem:rl",
+            "cor:physical", "rem:tk", "tab:attribution", "fig:deps")) and tex.count(r"\begin{proof}") >= 20,
+        "T_k never called an automorphism": all(re.search(r"\bnot\b", m.group(0)) for m in
+                                                re.finditer(r"T_k[^.]{0,80}?\bautomorphism", flat))
+                                            and "cost-preserving bijection of the labelled cube group" in flat
+                                            and r"T_k(\mathrm{id})" in flat,
+        "Appendix C before the hashes appendix": 0 < tex.find(r"\label{app:bridges}") < tex.find(r"\label{app:hashes}"),
+        "GLOBAL_CERTIFIED is the author's classification": "author's classification" in flat
+                                                           and "peer review remain open" in flat,
         "author-reported, review invited": "author-reported" in flat and "independent review is invited" in flat
                                            and "not been independently reviewed" in flat,
         "only PO-9 cited externally": "cites only~\\cite{rokicki2013}" in tex,
@@ -280,7 +324,7 @@ def main(texpath, outpath):
         "PO-13d / PO-15b / PO-9 all named": all(x in tex for x in ("PO-13d", "PO-15b", "PO-9")),
         "author and affiliation": "Satchit Seth" in tex and "Independent Researcher" in tex,
         "release DOIs, repository and licences": all(x in tex for x in (
-            r"\url{https://doi.org/10.5281/zenodo.25441265}", r"\url{https://doi.org/10.5281/zenodo.25182569}",
+            r"\url{https://doi.org/10.5281/zenodo.25441265}", r"\url{https://doi.org/10.5281/zenodo.25441264}", r"\url{https://doi.org/10.5281/zenodo.25182569}",
             r"\url{https://github.com/rawcache/gn4x4}", "MIT License", "CC~BY~4.0")),
         "no owner TODO left": "TODO" + "(owner)" not in raw_tex,
     }
@@ -326,4 +370,4 @@ def main(texpath, outpath):
 if __name__ == "__main__":
     a = sys.argv[1:] + [None, None]
     sys.exit(main(a[0] or os.path.join(ROOT, "paper/obtm52_paper.tex"),
-                  a[1] or os.path.join(ROOT, "results/E034/paper_number_audit.json")))
+                  a[1] or os.path.join(ROOT, "results/E036/paper_number_audit.json")))

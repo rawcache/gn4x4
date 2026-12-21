@@ -25,6 +25,9 @@
 #include <cstdint>
 #include <thread>
 #include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <algorithm>
+#include <cstddef>
 
 namespace upc {
 using u64 = uint64_t;

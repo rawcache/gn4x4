@@ -1,0 +1,485 @@
+{
+ "experiment": "E036-1 clean-room second implementation of Appendix C facts F23-F26",
+ "tool": "scripts/e036_indep_bridge_facts.py (standard library only; no import from scripts/ or src/; shares no code with scripts/e035_bridge_facts.py, e034_transport_check.py, e017_cube3d.py, e017_cube3d_key.py)",
+ "facts": {
+  "F23": "C_seed_centre_entry",
+  "F24": "D_K4_alignment",
+  "F25": "E_collapse_commutation + F_corner_actions",
+  "F26": "H_definitions_with_H3_OBTM_only"
+ },
+ "numbering": {
+  "tpr_fit_solutions": {
+   "clockwise": 1,
+   "counterclockwise": 0
+  },
+  "turn_convention": "clockwise",
+  "tpr_moves_used": 28,
+  "r54_moves_consistent": "36/36"
+ },
+ "seeds_from_definition": [
+  [
+   0,
+   16711680,
+   255,
+   983040
+  ],
+  [
+   18,
+   16711680,
+   255,
+   3342336
+  ],
+  [
+   28,
+   16711680,
+   255,
+   3932160
+  ],
+  [
+   46,
+   16711680,
+   255,
+   5898240
+  ],
+  [
+   54,
+   16711680,
+   255,
+   6684672
+  ],
+  [
+   56,
+   16711680,
+   255,
+   6881280
+  ]
+ ],
+ "seed_lines_equal_p2_tables": true,
+ "H3_OBTM_moves": 20,
+ "H3_BT_moves": 29,
+ "LOW_size": 12,
+ "C_seed_centre_entry": {
+  "A_slots_are_R_L_faces": true,
+  "seeds": 6,
+  "literal_readings_per_seed": 4,
+  "cases": 117600,
+  "cases_entering_E3_after_some_rotation": 117600,
+  "rotations_that_work_histogram": {
+   "4": 117600
+  },
+  "rotations_used": [
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "rotations_used_in_D4h": "8/8",
+  "C3_size": 29400,
+  "C3_centre_normal_forms": 14700,
+  "C3_is_C3prime_times_both_bits": true
+ },
+ "D_K4_alignment": {
+  "rotations_with_solved_centre_normal_form": 4,
+  "matrices": [
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ]
+  ],
+  "corner_edge_parities_equal": "4/4",
+  "masks_equal_K4_orbit_of_solved": true,
+  "face_permutations_even": "4/4"
+ },
+ "E_collapse_commutation": {
+  "outer_face_turn_checks": 1728,
+  "outer_violations": 0,
+  "rotation_checks": 2304,
+  "rotation_violations": 0,
+  "rotations_with_even_edge_flip_sum": "24/24",
+  "wide_moves_not_commuting": "18/18"
+ },
+ "F_corner_actions": {
+  "obtm_moves_act_on_corners_as_outer_face_turn": "36/36",
+  "quarter_rotations_on_corners": {
+   "x": "R' L",
+   "y": "U' D",
+   "z": "F' B"
+  },
+  "rotations_generated_by_x_y_z": "24/24",
+  "group_size": 24
+ },
+ "H_definitions_with_H3_OBTM_only": {
+  "least_wing_position": [
+   -3,
+   -3,
+   -1
+  ],
+  "LOW_from_H3_OBTM_equals_LOW": true,
+  "C3_from_H3_OBTM_size": 29400,
+  "C3_from_H3_OBTM_equals_C3": true
+ },
+ "checks_pass": {
+  "C": true,
+  "D": true,
+  "E": true,
+  "F": true,
+  "H": true
+ },
+ "comparison": {
+  "reference": "results/E035/bridge_facts.json",
+  "fields_compared": 35,
+  "mismatches": 0,
+  "rows": [
+   {
+    "field": "C_seed_centre_entry.A_slots_are_R_L_faces",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.seeds",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.literal_readings_per_seed",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.cases",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.cases_entering_E3_after_some_rotation",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.rotations_that_work_histogram",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.rotations_used",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.rotations_used_in_D4h",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.C3_size",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.C3_centre_normal_forms",
+    "equal": true
+   },
+   {
+    "field": "C_seed_centre_entry.C3_is_C3prime_times_both_bits",
+    "equal": true
+   },
+   {
+    "field": "D_K4_alignment.rotations_with_solved_centre_normal_form",
+    "equal": true
+   },
+   {
+    "field": "D_K4_alignment.matrices",
+    "equal": true
+   },
+   {
+    "field": "D_K4_alignment.corner_edge_parities_equal",
+    "equal": true
+   },
+   {
+    "field": "D_K4_alignment.masks_equal_K4_orbit_of_solved",
+    "equal": true
+   },
+   {
+    "field": "D_K4_alignment.face_permutations_even",
+    "equal": true
+   },
+   {
+    "field": "E_collapse_commutation.outer_face_turn_checks",
+    "equal": true
+   },
+   {
+    "field": "E_collapse_commutation.outer_violations",
+    "equal": true
+   },
+   {
+    "field": "E_collapse_commutation.rotation_checks",
+    "equal": true
+   },
+   {
+    "field": "E_collapse_commutation.rotation_violations",
+    "equal": true
+   },
+   {
+    "field": "E_collapse_commutation.rotations_with_even_edge_flip_sum",
+    "equal": true
+   },
+   {
+    "field": "E_collapse_commutation.wide_moves_not_commuting",
+    "equal": true
+   },
+   {
+    "field": "F_corner_actions.obtm_moves_act_on_corners_as_outer_face_turn",
+    "equal": true
+   },
+   {
+    "field": "F_corner_actions.quarter_rotations_on_corners",
+    "equal": true
+   },
+   {
+    "field": "F_corner_actions.rotations_generated_by_x_y_z",
+    "equal": true
+   },
+   {
+    "field": "F_corner_actions.group_size",
+    "equal": true
+   },
+   {
+    "field": "H_definitions_with_H3_OBTM_only.least_wing_position",
+    "equal": true
+   },
+   {
+    "field": "H_definitions_with_H3_OBTM_only.LOW_from_H3_OBTM_equals_LOW",
+    "equal": true
+   },
+   {
+    "field": "H_definitions_with_H3_OBTM_only.C3_from_H3_OBTM_size",
+    "equal": true
+   },
+   {
+    "field": "H_definitions_with_H3_OBTM_only.C3_from_H3_OBTM_equals_C3",
+    "equal": true
+   },
+   {
+    "field": "checks_pass.C",
+    "equal": true
+   },
+   {
+    "field": "checks_pass.D",
+    "equal": true
+   },
+   {
+    "field": "checks_pass.E",
+    "equal": true
+   },
+   {
+    "field": "checks_pass.F",
+    "equal": true
+   },
+   {
+    "field": "checks_pass.H",
+    "equal": true
+   }
+  ]
+ },
+ "inputs_sha256": {
+  "artifacts/E012/p2_moves.json": "80af3080e9f430604abd229e18754661be403d8f550747a8699ca3f8e2c8fb04",
+  "artifacts/E012/r54_moves.json": "26a9dd07185bbfdf35587d95dcf2bf72bf8f971d70c61bad5eeba153470c83ec",
+  "artifacts/E020/p2_tables.txt": "c044a0810514faec21a2d06146f8723a2715529704cb72b33e64b53ff4972c72"
+ },
+ "opened": [
+  "artifacts/E012/p2_moves.json",
+  "artifacts/E012/r54_moves.json",
+  "artifacts/E020/p2_tables.txt",
+  "results/E035/bridge_facts.json"
+ ],
+ "sigtab_opened": false,
+ "status": "PASS",
+ "seconds": 5.2
+}

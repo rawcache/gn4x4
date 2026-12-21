@@ -1,0 +1,156 @@
+{
+ "experiment": "E035 Linux-portability lint of the shipped OBTM <= 52 C++ sources",
+ "tool": "scripts/e035_portability_lint.py (standard library only)",
+ "layout": "repository",
+ "makefile": "release/obtm52/Makefile",
+ "r54_dir": "third_party/4x4x4-obtm-54-research/research/phase1",
+ "generated_prefixes": {
+  "build/e020/obtm52_engine.inc": "src/e015/obtm52_u5_bench.cpp",
+  "build/e027/d11_comb_engine.inc": "src/e026/d11_comb.cpp",
+  "build/e028/indep_peel.inc": "src/e022/indep_peel.cpp",
+  "build/e029/dual_anchor.inc": "src/e028/d11_dual_anchor.cpp",
+  "build/e029/d12_indep.inc": "src/e028/d12_indep_cert.cpp"
+ },
+ "tokens": [
+  "<mach/mach.h>",
+  "<sys/qos.h>",
+  "<sys/mount.h>",
+  "F_NOCACHE",
+  "pthread_set_qos_class_self_np",
+  "mach_task_basic_info",
+  "task_info(",
+  "mach_task_self",
+  "QOS_CLASS_",
+  "f_mntonname",
+  "struct statfs"
+ ],
+ "rule": "a token is guarded iff it lies in a preprocessor branch implying __APPLE__ (comments ignored; the #else of an __APPLE__ test is not guarded)",
+ "files_scanned": 32,
+ "files": [
+  "src/e007/e007.cpp",
+  "src/e010/s3_core.hpp",
+  "src/e012/r54_bt_bfs.cpp",
+  "src/e013/bt10_cert.cpp",
+  "src/e014/unsat_pc.hpp",
+  "src/e015/obtm52_u5_bench.cpp",
+  "src/e016/build_s3_tables.cpp",
+  "src/e016/s3bt.hpp",
+  "src/e019/obtm_s3_bfs.cpp",
+  "src/e020/p2_obtm36.cpp",
+  "src/e022/indep_peel.cpp",
+  "src/e023/switch_stream.cpp",
+  "src/e024/peel_cert.cpp",
+  "src/e026/d11_comb.cpp",
+  "src/e027/enum_bset.cpp",
+  "src/e028/d11_dual_anchor.cpp",
+  "src/e028/d12_indep_cert.cpp",
+  "src/e029/b46_indep_enum.cpp",
+  "src/e029/d12_cert_verify.cpp",
+  "src/e029/d12_peel_cert.cpp",
+  "src/e030/bset_indep_enum.cpp",
+  "src/e030/d11_residual_cert.cpp",
+  "src/e030/d11_residual_verify.cpp",
+  "src/e031/d11_dual_v3.cpp",
+  "src/e031/d11_dual_verify_v3.cpp",
+  "src/e032/b16_xmap.cpp",
+  "src/e032/indep_s3_obtm_bfs.cpp",
+  "src/e032/indep_switch_verify.cpp",
+  "src/e032/po13c_nosigtab.cpp",
+  "src/e036/indep_obtm36_stage2.cpp",
+  "third_party/4x4x4-obtm-54-research/research/phase1/enhanced_dense_bfs_mt.cpp",
+  "third_party/4x4x4-obtm-54-research/research/phase1/full_orbit_index.cpp"
+ ],
+ "third_party_files": [
+  "third_party/4x4x4-obtm-54-research/research/phase1/enhanced_dense_bfs_mt.cpp",
+  "third_party/4x4x4-obtm-54-research/research/phase1/full_orbit_index.cpp"
+ ],
+ "files_with_tokens": [
+  "src/e007/e007.cpp",
+  "src/e019/obtm_s3_bfs.cpp",
+  "src/e032/indep_s3_obtm_bfs.cpp"
+ ],
+ "occurrences": 11,
+ "guarded": 11,
+ "unguarded": 0,
+ "unresolved": [],
+ "occurrence_list": [
+  {
+   "file": "src/e007/e007.cpp",
+   "line": 25,
+   "token": "<sys/qos.h>",
+   "guarded": true,
+   "text": "#include <sys/qos.h>  // macOS only: QoS class hint for the bench workers (no-op elsewhere)"
+  },
+  {
+   "file": "src/e007/e007.cpp",
+   "line": 944,
+   "token": "pthread_set_qos_class_self_np",
+   "guarded": true,
+   "text": "pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);  // prefer performance cores (macOS hint only)"
+  },
+  {
+   "file": "src/e007/e007.cpp",
+   "line": 944,
+   "token": "QOS_CLASS_",
+   "guarded": true,
+   "text": "pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);  // prefer performance cores (macOS hint only)"
+  },
+  {
+   "file": "src/e019/obtm_s3_bfs.cpp",
+   "line": 60,
+   "token": "F_NOCACHE",
+   "guarded": true,
+   "text": "fcntl(fd, F_NOCACHE, 1);"
+  },
+  {
+   "file": "src/e032/indep_s3_obtm_bfs.cpp",
+   "line": 54,
+   "token": "<mach/mach.h>",
+   "guarded": true,
+   "text": "#include <mach/mach.h>"
+  },
+  {
+   "file": "src/e032/indep_s3_obtm_bfs.cpp",
+   "line": 55,
+   "token": "<sys/mount.h>",
+   "guarded": true,
+   "text": "#include <sys/mount.h>"
+  },
+  {
+   "file": "src/e032/indep_s3_obtm_bfs.cpp",
+   "line": 118,
+   "token": "mach_task_basic_info",
+   "guarded": true,
+   "text": "mach_task_basic_info_data_t info;"
+  },
+  {
+   "file": "src/e032/indep_s3_obtm_bfs.cpp",
+   "line": 120,
+   "token": "task_info(",
+   "guarded": true,
+   "text": "if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO, (task_info_t)&info, &cnt) != KERN_SUCCESS) return 0;"
+  },
+  {
+   "file": "src/e032/indep_s3_obtm_bfs.cpp",
+   "line": 120,
+   "token": "mach_task_self",
+   "guarded": true,
+   "text": "if (task_info(mach_task_self(), MACH_TASK_BASIC_INFO, (task_info_t)&info, &cnt) != KERN_SUCCESS) return 0;"
+  },
+  {
+   "file": "src/e032/indep_s3_obtm_bfs.cpp",
+   "line": 139,
+   "token": "F_NOCACHE",
+   "guarded": true,
+   "text": "return fcntl(f, F_NOCACHE, 1);"
+  },
+  {
+   "file": "src/e032/indep_s3_obtm_bfs.cpp",
+   "line": 149,
+   "token": "struct statfs",
+   "guarded": true,
+   "text": "struct statfs sf;"
+  }
+ ],
+ "status": "PASS"
+}

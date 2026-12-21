@@ -77,11 +77,14 @@ by residual peeling over the \dv{p2.masks}{1{,}352{,}078} balanced cut masks; ev
 stage-3 distribution over \dv{s3.raw}{7{,}041{,}323{,}520{,}000} raw states was computed by two exhaustive searches that share no search,
 dynamic-programming or indexing code, and their depth-\dv{bound.s3all}{16} sets agree as sets. Certificates computed for one
 representative of each class are transferred to the whole class by a transport theorem proved here: each symmetry of
-the class index is realised by an automorphism of the cube group that maps solutions to solutions of the same length and
-preserves the stage-3 sets, and its finite hypotheses are checked exhaustively. This removes the dependence of an earlier
-version on an unproved class-transport lemma, and the evidence label of the result is \lbl{\dv{label}{GLOBAL\_CERTIFIED}}, the standard of
-the companion block-turn bound. The proof is author-reported and has not been independently reviewed; we invite review
-and reproduction.
+the class index is realised by a cost-preserving bijection of the labelled cube group, the conjugation by a mirror or
+the identity followed by right translation by a whole-cube rotation, which maps solutions to solutions of the same
+length and preserves the stage-3 sets; its finite hypotheses are checked exhaustively by two implementations that
+share no code. This removes the dependence of an earlier version on an unproved class-transport lemma. The paper is
+self-contained apart from the cited theorem. In the author's classification the result is \lbl{\dv{label}{GLOBAL\_CERTIFIED}}, the standard
+of the companion block-turn bound: the composition is complete and only the cited theorem is external. This label
+describes the structure of the argument, not its review status. The proof is author-reported, and independent
+reproduction and peer review remain open; we invite both.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -115,9 +118,48 @@ trusted computing base (Section~\ref{sec:tcb}) has \dv{tcb.conditions}{0} report
 cited theorem. An earlier version of this work was \lbl{GLOBAL\_LITERATURE\_CONDITIONAL}: it assumed Byun's
 Lemma~2~\cite{byun2026obtm} (class transport, PO-13d) and its extension to non-shortest phase-1 words (PO-15b). Both
 are now consequences of Theorem~\ref{thm:transport} (Section~\ref{sec:transport}), and the switch rule of the
-$\Bsix$-safe families, previously only audited, is Lemma~\ref{lem:ss} (Appendix~\ref{app:switchshift}). The label
-describes the structure of the argument, not its review status: the proofs and programs are the author's, and the result
-has not been peer reviewed or independently reproduced.
+$\Bsix$-safe families, previously only audited, is Lemma~\ref{lem:ss} (Appendix~\ref{app:switchshift}).
+\lbl{GLOBAL\_CERTIFIED} is the author's classification under this policy. It describes the structure of the argument,
+not its review status: the proofs and programs are the author's, and the result has not been peer reviewed or
+independently reproduced. Both remain open, and independent review is invited. Figure~\ref{fig:deps} shows how the
+components depend on each other.
+
+\paragraph{Attribution.} Table~\ref{tab:attribution} separates the contributions of earlier work from those of this
+project. Only Theorem~\ref{thm:rokicki} enters the proof as a cited theorem. The $r54$ index enters as audited
+third-party code, and published layer counts enter only as cross-checks.
+
+\begin{table}[ht]
+\centering
+\caption{Attribution. ``Used as'' states how each contribution enters the proof of Theorem~\ref{thm:main}.}\label{tab:attribution}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}}
+\toprule
+Source & Contribution & Used as \\
+\midrule
+Chen~\cite{chen2013} & four-stage reduction (centres and edges paired into a $3\times3\times3$-like position, then a
+$3\times3\times3$ finish); the OBTM bounds 57 and 55 & method; no code or data \\
+\addlinespace[2pt]Rokicki, Kociemba, Davidson, Dethridge~\cite{rokicki2013}; Rokicki~\cite{rokicki2015} & $3\times3\times3$
+diameter 20 in the half-turn metric (PO-9); replication of 57 and the counting lower bounds & cited theorem (the only
+one); lower bounds reported, not used \\
+\addlinespace[2pt]Kuznetsov~\cite{r54} & phase-1 dense index $r54$ (raw encoding, symmetry tables, target ranks); the
+OBTM bound 54 & third-party code and tables, audited exhaustively and read as data \\
+\addlinespace[2pt]Byun~\cite{byun2026obtm} & $17+16+20$ architecture of the bound 53; published stage-3 distribution;
+Lemma~2 (class transport) & architecture; counts as cross-checks only; Lemma~2 not used (replaced by
+Theorem~\ref{thm:transport}); his code and target table not opened \\
+\addlinespace[2pt]This project & $\Bsix$-safe families and the switch rule (Lemma~\ref{lem:ss}); depth-11 dual and
+residual certificates; depth-12 peeling certificates; the clean-room target table G4OBTM1; two independent stage-3
+searches; transport (Theorem~\ref{thm:transport}, Lemma~\ref{lem:d}); Appendix~\ref{app:bridges}; independent
+checkers and the trusted-computing-base audit & the proof \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_proof_deps.pdf}
+\caption{Proof dependencies of Theorem~\ref{thm:main}. Boxes are results of this paper; arrows point from each
+ingredient to the results that use it. The only external input is Theorem~\ref{thm:rokicki}
+(PO-9).}\label{fig:deps}
+\end{figure}
 
 \paragraph{History.} Table~\ref{tab:history} lists the published bounds. None of the earlier $4\times4\times4$ upper
 bounds is peer reviewed; they are forum posts, a code repository and self-verified preprints, recorded as reported.
@@ -245,12 +287,14 @@ of $P$ is a set of 12 slots containing one slot of each pair; its canonical mask
 \]
 where $q(P)$ is the parity of the number of crossing pairs of pairs. Every pairing has exactly 1,024 canonical masks of
 legal cuts for each bit $\beta$ ($f=\beta$), and $f(\pi P\pi^{-1},\pi H)=f(P,H)\oplus\mathrm{sign}(\pi)$ for every slot
-permutation $\pi$ (Lemma L of the companion paper; its finite hypotheses were re-checked on \dv{l2.move_checks}{114{,}000} move
-checks and \dv{l2.transp}{3{,}000} transpositions with \dv{l2.fail}{0} failures).
+permutation $\pi$ (Lemma~\ref{lem:L}, proved in Appendix~\ref{app:bridges}; re-checked on \dv{l2.move_checks}{114{,}000} move
+checks and \dv{l2.transp}{3{,}000} transpositions with \dv{l2.fail}{0} failures). A cut $H$ of the pairing of a labelled state $Y$ is
+\emph{legal} if $f(P(Y),H)=p(Y)$, the wing parity of $Y$ (Section~\ref{sec:transport}).
 
 \paragraph{Stage-2 tables, families and signatures.} $\Good_b(c)$ is the set of canonical masks whose stage-2 abstract
-state reaches a seed of code $c$ within $b$ moves of $\Ob$ (Lemma~2 of the companion paper, with the same proof for
-$\Ob$). A \emph{family} $F(c)$ is a set of canonical masks of code $c$ with a stage-2 word for each. For a class
+state reaches a seed of code $c$ within $b$ moves of $\Ob$, and $\Good_{\le b}(c)=\bigcup_{b'\le b}\Good_{b'}(c)$; its
+meaning for cubes is Lemma~\ref{lem:track} (Appendix~\ref{app:bridges}). A \emph{family} $F(c)$ is a set of canonical
+masks of code $c$ with a stage-2 word for each. For a class
 representative $x_0$ and a literal phase-1 word $u$ from $x_0$ to a target $t$, the \emph{signature} of $u$ is the wing
 slot map $\varphi_u$ (the slot map of $u$ followed by $\rho_t$) together with the code $c_t$; the masks covered by $u$ are
 $\varphi_u^{-1}(F(c_t))$. A \emph{row} is the union $M$ of the covered masks over a set of signatures, and a pairing $P$ of
@@ -345,8 +389,8 @@ For each depth-1 class $z$, every position $X$ whose raw state is $\mathrm{rep}(
 \begin{proof}
 The closed family $A(z)$ contains, for every pairing and either legality bit, a legal cut whose word $W$ (phase-1 word,
 finish reorientation, stage-2 word and final rotation) has cost at most 8 and ends in $\Ethree$ (Lemma~\ref{lem:b1a}).
-When its cost is 8 the cut is $\Bsix$-safe, so by Lemmas~\ref{lem:b1b} and~\ref{lem:b1c} a word of the same cost ends in
-$\Ethree\setminus\Bsix$.
+When its cost is 8 the cut is $\Bsix$-safe, so Lemma~\ref{lem:b1c} gives $\Good(X,8)$: either a shorter word ends in
+$\Ethree$, or a word of length 8 ends in $\Ethree\setminus\Bsix$.
 \end{proof}
 
 By descent and class transport, Theorem~\ref{thm:good17} extends this to every position at phase-1 depth $d\le10$, at
@@ -566,21 +610,21 @@ $d$ & cells & raw states \\
 
 \subsection{Bridge 1: domain entry, flip merge and escape}
 
+The objects $G$, $\Ethree$, $\Bsix$ and $\Good(X,L)$ used from here on are defined in Section~\ref{sec:transport}.
+
 \begin{lemma}[B1a, domain]\label{lem:b1a}
-Let $Z$ be a cube at the canonical stage-2 start of code $c$ (after a phase-1 word to a literal target $t$ and its finish
-reorientation $\rho_t$), let $M\in\Good_b(c)$ be a legal cut of its pairing, and let $v$ be an $\Ob$ word of $M$ of
-minimal length. Then there is \emph{some} rotation $r$ with $Z\cdot v\cdot r\in\Ethree$; in particular
+Let $Z\in G$ be a labelled cube at the canonical stage-2 start of code $c$ (after a phase-1 word to a literal target $t$
+and its finish reorientation $\rho_t$), let $M\in\Good_{\le b}(c)$ be a legal cut of its pairing, and let $v$ be an $\Ob$
+word of $M$ of minimal length. Then there is \emph{some} rotation $r$ with $Z\cdot v\cdot r\in\Ethree$; in particular
 $\psi(Z\cdot v\cdot r)$ is even.
 \end{lemma}
 
 \begin{proof}
-By the definition of $\Good_b(c)$, the abstract stage-2 state of $Z\cdot v$ (canonical wing mask, full centre state and
-wing parity) is one of the seed states, which are the rotation images of the six canonical seeds, so some rotation $r$
-carries it to a canonical seed. The canonical seeds have their centres in the orbit $C_3$, by the definition of the six
-codes. By the domain argument of the companion paper (Bridge~1 there), a stage-2 end at a legal cut has $f(P,H)=0$ at
-its low-class cut, and on a structural state the legality value of the low-class cut equals $\parity(\psi)$; the sign
-lemma makes the number of reversed pairs even. This argument concerns only the end state, not the move alphabet, so it
-applies verbatim to $\Ob$ words. Hence $Z\cdot v\cdot r\in\Ethree$.
+This is Proposition~\ref{prop:entry} of Appendix~\ref{app:bridges}, which proves it from the sticker model: the cut
+tracked along $v$ ends on the $\Low$ positions and stays legal (Lemmas~\ref{lem:L} and~\ref{lem:track}); legality of
+the $\Low$ cut is the parity of $\psi$ (Lemma~\ref{lem:lowcut}); the wing sign lemma (Lemma~\ref{lem:sign}) makes the
+number of reversed pairs even; and a rotation puts the seed centres on their axes inside $C_3$ (F23). The argument
+concerns only the end state, not the move alphabet.
 \end{proof}
 
 \begin{remark}
@@ -602,23 +646,44 @@ $X\cdot w\cdot m^2\cdot r=(X\cdot w\cdot r)(r^{-1}m^2r)=Y\cdot g$. A quarter tur
 \end{proof}
 
 \begin{definition}[$\Bsix$-safe masks]\label{def:safe}
-Let $M$ be a mask of code $c$ whose minimal $\Ob$ words $w_1,\dots,w_k$ end at $Y_i=Y_1\cdot h_i$ for an end $Y_1$ of the base
-word $w_1$. $M$ is SAFE if no $Y_1$ of the base end-code slice has $Y_i\in\Bsix$ and $Y_i\cdot g\in\Bsix$ for all $i$ and
-all flips $g$ of $w_i$. $M$ is SWITCH\_SAFE if each surviving $Y_1$ has another legal cut $M_2\in\Good_{\le b}(c)$ of the
-same physical pairing whose base-word end $Y_2$, with the key computed from $Y_1$ by Lemma~\ref{lem:ss}, either lies
-outside $\Bsix$ or has a flip
-$g$ with $Y_2\cdot g\notin\Bsix$.
+Let $b\ge1$ and let $M\in\Good_b(c)$ be a mask of layer exactly $b$, with minimal $\Ob$ words $w_1,\dots,w_k$ (all of
+length $b$; $w_1$ is the \emph{base word}). For an end $Y_1\in\Ethree$ of $w_1$ write the end of $w_i$ as $Y_1\cdot h_i$
+with $h_i\in G$ fixed by the words (Appendix~\ref{app:switchshift}). $M$ is SAFE if no end $Y_1$ of the base end-code slice
+has $Y_1\cdot h_i\in\Bsix$ and $Y_1\cdot h_ig\in\Bsix$ for all $i$ and all flips $g$ of $w_i$ (Lemma~\ref{lem:b1b}).
+$M$ is SWITCH\_SAFE if for each surviving $Y_1$ some other legal cut $M_2\in\Good_{\le b}(c)$ of the same pairing has a
+base word $w'$ of length $b'\le b$ whose end $Y_2$ satisfies: $b'<b$, or $Y_2\notin\Bsix$, or $Y_2\cdot g\notin\Bsix$ for
+a flip $g$ of $w'$, where the key of $Y_2$ is computed from $\key(Y_1)$ by Lemma~\ref{lem:ss}. For a family of masks of
+budget $b$ (for example $\SSf$ with $b=5$, or $\SSc$ with $b=6$), the shorter layers $\Good_{\le b-1}(c)$ are included
+unconditionally, and the masks of layer $b$ are the SAFE and SWITCH\_SAFE ones.
 \end{definition}
 
 \begin{lemma}[B1c, escape]\label{lem:b1c}
-Every cube whose certified cut is a SAFE or SWITCH\_SAFE mask has a word of the base length ending in
-$\Ethree\setminus\Bsix$; for SWITCH\_SAFE this uses Lemma~\ref{lem:ss} (Appendix~\ref{app:switchshift}).
+Let $X_0\in G$, let $u$ be a phase-1 word of length $\ell$ from $\mathbf x(X_0)$ to a literal target $t$ of code $c$, let
+$Z=X_0\cdot u\cdot\rho_t$, and put $L=\ell+b$. Suppose the pairing of $Z$ has a legal cut $M$ with
+$M\in\Good_{\le b-1}(c)\cup\mathrm{SAFE}_b(c)\cup\mathrm{SWITCH\_SAFE}_b(c)$. Then $\Good(X_0,L)$ holds: there is a word
+$W$ with $X_0\cdot W\in\Ethree$ and either $|W|\le L-1$, or $|W|=L$ and $X_0\cdot W\notin\Bsix$.
 \end{lemma}
 
 \begin{proof}
-For SAFE masks this is the definition together with Lemma~\ref{lem:b1b}. For SWITCH\_SAFE masks the second cut $M_2$
-of the same pairing is used with its own base word (or a flip of it), whose end is $Y_2$; the keys of $Y_2$ and of
-its flips are the ones computed from $Y_1$ by Lemma~\ref{lem:ss} and Corollary~\ref{cor:ss}.
+Rotations are free, so a word $(u,\rho_t,v,r)$ with an $\Ob$ word $v$ costs $\ell+|v|$. There are three cases.
+\begin{enumerate}
+\item $M\in\Good_{b'}(c)$ with $b'\le b-1$ (a shorter-layer cut of the family). Lemma~\ref{lem:b1a} gives an $\Ob$ word
+$v$ of length $b'$ and a rotation $r$ with $Z\cdot v\cdot r\in\Ethree$. Then $W=(u,\rho_t,v,r)$ has
+$|W|=\ell+b'\le L-1$, the first alternative.
+\item $M\in\mathrm{SAFE}_b(c)$. Let $Y_1=Z\cdot w_1\cdot r_1\in\Ethree$ (Lemma~\ref{lem:b1a}). By the definition some
+$i$, and either no flip or one flip $g$ of $w_i$, give an end $Y_1\cdot h_i$ or $Y_1\cdot h_ig$ outside $\Bsix$. This
+end lies in $\Ethree$, because $\Ethree$ is closed under $\Hthree$ (Lemma~\ref{lem:e3closed}). It is the end of $w_i$, or
+of the flip-merged word of Lemma~\ref{lem:b1b}, and both have length $b$. So $|W|=L$ and $X_0\cdot W\in\Ethree\setminus\Bsix$.
+\item $M\in\mathrm{SWITCH\_SAFE}_b(c)$. If some end of $M$'s words or of their flips lies outside $\Bsix$, case 2
+applies. Otherwise $Y_1$ survives; let $M_2$, $w'$ and
+$b'$ be as in Definition~\ref{def:safe}. $M_2$ is a legal cut of the pairing of the same labelled cube $Z$, so
+Lemma~\ref{lem:b1a} applies to it: $Y_2=Z\cdot w'\cdot r'\in\Ethree$ for a rotation $r'$. Its key is the one computed
+from $\key(Y_1)$, by Lemma~\ref{lem:ss} and Corollary~\ref{cor:physical}, and so are the keys of its flips
+(Corollary~\ref{cor:ss}). If $b'<b$, the word $(u,\rho_t,w',r')$ has length $\le L-1$, which is the first alternative.
+Otherwise $b'=b$, and $Y_2$ or a flip $Y_2\cdot g$ lies in $\Ethree\setminus\Bsix$, reached by a word of length exactly
+$L$.
+\end{enumerate}
+In every case $\Good(X_0,L)$ holds.
 \end{proof}
 
 \subsection{The switch-safe families and their independent re-check}
@@ -630,52 +695,62 @@ specification and the statement of the switch rule only: it builds $\Bsix$ from 
 no neighbour masks), enumerates all \dv{sw5.b16raw}{1{,}909{,}413{,}996} raw $\Bsix$ states to build exact failure sets, and implements
 the switch rule in a second algebraic form whose parity is asserted equal to the first on every call (the two forms
 are equal by Lemma~\ref{lem:ss}).
-Table~\ref{tab:switch} gives the coverage; the distinction between complete and sampled re-checks is essential.
+Table~\ref{tab:switch} gives the coverage: every load-bearing verdict is re-checked.
 
 \begin{table}[ht]
 \centering
-\caption{Independent re-check of the switch-safe verdicts (SAFE / SWITCH\_SAFE / UNDISCHARGED). Every re-checked verdict equals the production verdict; witnesses were replayed for every re-checked mask.}\label{tab:switch}
+\caption{Independent re-check of the switch-safe verdicts (SAFE / SWITCH\_SAFE / UNDISCHARGED). Every re-checked verdict and survivor count equals the production record, every recorded witness was replayed, and the family files were rebuilt exactly. $\SSf$ includes its UNDISCHARGED masks; for $\SSc$ and $\SWs$ the re-check covers every admitted mask.}\label{tab:switch}
 \small
-\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrll}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{>{\raggedright\arraybackslash}p{0.42\textwidth}rll}
 \toprule
 family (used at) & masks re-checked & verdicts & coverage \\
 \midrule
-$\SSf$ (depths 11, 12) & \dv{sw5.masks}{31{,}278} & \dv{sw5.safe}{8{,}414} / \dv{sw5.switch}{1{,}672} / \dv{sw5.und}{21{,}192} & complete, family rebuilt exactly \\
-$\SSc$ (depth 11, depth-1 closures) & \dv{sw6.masks}{350} & \dv{sw6.safe}{60} / \dv{sw6.switch}{220} / \dv{sw6.und}{70} & SAMPLED \\
-$\SWs$, code 0 (depth-1 closures) & \dv{sw7.masks}{200} & \dv{sw7.safe}{50} / \dv{sw7.switch}{150} / \dv{sw7.und}{0} & SAMPLED \\
+$\SSf$ (depths 11, 12) & \dv{sw5.masks}{31{,}278} & \dv{sw5.safe}{8{,}414} / \dv{sw5.switch}{1{,}672} / \dv{sw5.und}{21{,}192} & COMPLETE \\
+$\SSc$, admitted layer 6 (depth 11, depth-1 closures) & \dv{e36.sw6.masks}{230{,}042} & \dv{e36.sw6.safe}{81{,}982} / \dv{e36.sw6.switch}{148{,}060} / \dv{e36.sw6.und}{0} & COMPLETE \\
+$\SWs$, code 0, used layer 7 (depth-1 closures) & \dv{e36.sw7.masks}{124{,}488} & \dv{e36.sw7.safe}{86{,}520} / \dv{e36.sw7.switch}{37{,}968} / \dv{e36.sw7.und}{0} & COMPLETE \\
 \bottomrule
 \end{tabular}\end{adjustbox}
 \end{table}
 
-For $\SSf$, which is load-bearing at depths 11 and 12, the re-check is complete: all \dv{sw5.masks}{31{,}278} verdicts equal
-(\dv{sw5.mism}{0} mismatches), \dv{sw5.sw_wit}{80{,}509} SWITCH and \dv{sw5.und_wit}{21{,}192} UNDISCHARGED witnesses replayed, \dv{sw5.fail}{95{,}576{,}488}
-failure-set entries, and the family files rebuilt exactly (\dv{sw5.rebuilt}{15{,}450} masks, \dv{sw5.codes_equal}{6} codes). For $\SSc$
-and $\SWs$ the re-check is a seeded sample (seed \dv{sw.seed}{20261229}): the remaining \dv{sw.nc_rows}{172{,}459} $\SSc$ rows with
-$k_{\mathrm{eff}}\ge2$, \dv{sw.nc_masks}{58{,}536} masks with $k_{\mathrm{eff}}=1$ and the $\SWs$ / $\mathrm{SwitchSafe}_6$ verdicts
-outside the samples rest on the production program, its physical replays and these samples. They are \emph{not}
-re-checked by a second implementation in full.
+For $\SSf$, which is load-bearing at depths 11 and 12, all \dv{sw5.masks}{31{,}278} verdicts are equal
+(\dv{sw5.mism}{0} mismatches), \dv{sw5.sw_wit}{80{,}509} SWITCH and \dv{sw5.und_wit}{21{,}192} UNDISCHARGED witnesses were replayed, the failure
+sets have \dv{sw5.fail}{95{,}576{,}488} entries, and the family files are rebuilt exactly (\dv{sw5.rebuilt}{15{,}450} masks, \dv{sw5.codes_equal}{6}
+codes). For $\SSc$ the second program re-checks every admitted layer-6 mask of all six codes
+(\dv{e36.sw6.masks}{230{,}042} masks); this set contains every layer-6 mask of $\mathrm{SwitchSafe}_6$, the $L=2$ source of the
+depth-1 closures. For $\SWs$ it re-checks every layer-7 mask that the depth-1 closures use (\dv{e36.sw7.masks}{124{,}488} masks of
+code 0, the only $L=1$ landing code with layer-7 verdicts). The results: \dv{e36.sw.mism}{0} verdict mismatches,
+\dv{e36.sw.smism}{0} survivor-count mismatches, \dv{e36.sw.err}{0} errors, all \dv{e36.sw.wit}{4{,}425{,}520} recorded SWITCH witnesses replayed,
+and \dv{e36.sw.fams}{22} family files rebuilt exactly. The $k_{\mathrm{eff}}=1$ verdicts of codes 54 and 56, which were derived
+by a mirror symmetry, are now checked directly. Masks with an UNSAFE verdict belong to no family, so leaving them out
+of the re-check is conservative: it can only remove masks, never admit one.
 
 \subsection{Bridge 2}
 \begin{lemma}[B2*]\label{lem:b2}
-Every state of $R$ collapses to a legal $3\times3\times3$ position, and the collapse commutes with the outer face turns.
+Every state of $R\cap G$ collapses to a legal $3\times3\times3$ position, and the collapse commutes with the outer face turns.
 \end{lemma}
-This is the companion paper's Lemma B2*, which depends only on the stage-3 target, the same here. Its legality predicate
-was checked against the $3\times3\times3$ group (Schreier--Sims order $\dv{b2.order}{43{,}252{,}003{,}274{,}489{,}856{,}000}\approx\dv{b2.order_sci}{4.325\times 10^{19}}$) on
-\dv{b2.states}{5{,}000} random states, with \dv{b2.comm_checks}{1{,}728} commutation checks for the \dv{b2.outer}{18} outer face turns and
-\dv{b2.lift_checks}{5{,}400} lift checks (\dv{b2.viol}{0} violations). Each face turn lifts to one outer $4\times4\times4$ face turn of
-OBTM cost one.
+Appendix~\ref{app:bridges} proves the lemma from the sticker model (Proposition~\ref{prop:b2}). It uses three facts:
+the collapse is well defined on paired states, because twins carry their colours on the same faces (F20); the centres
+of $R$ are aligned by a rotation of $K_4$ (F24); and the collapse commutes with the outer face turns and the rotations
+(F25). As corroboration, the legality predicate was checked against the $3\times3\times3$ group (Schreier--Sims order
+$\dv{b2.order}{43{,}252{,}003{,}274{,}489{,}856{,}000}\approx\dv{b2.order_sci}{4.325\times 10^{19}}$) on \dv{b2.states}{5{,}000} random states, with \dv{b2.comm_checks}{1{,}728} commutation checks for
+the \dv{b2.outer}{18} outer face turns and \dv{b2.lift_checks}{5{,}400} lift checks (\dv{b2.viol}{0} violations). Each face turn lifts to
+one outer $4\times4\times4$ face turn of OBTM cost one.
 
 \FloatBarrier
 \section{Class transport}\label{sec:transport}
 
 The certificates of Section~\ref{sec:stage12} are computed for the representative raw state of each phase-1 class. This
 section proves that they apply to every position of the class, for words of every length
-(Theorem~\ref{thm:transport}). Each of the 48 symmetries of the class index is realised by an automorphism of the
+(Theorem~\ref{thm:transport}). Each of the 48 symmetries of the class index is realised by a map $T_k$ of the
 labelled cube group that sends a solution of one position to a solution of the image position, of the same OBTM cost,
-whose end lies in the same stage-3 sets. No certificate is re-run; the only finite inputs are the facts of
-Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov}, each checked exhaustively. Apart from the model of Section~\ref{sec:model} and Bridge~1 of the
-companion paper (used in Lemma~\ref{lem:b1a}), the section is self-contained. It replaces the conditions PO-13d (Byun's
-Lemma~2~\cite{byun2026obtm}) and PO-15b of an earlier version of this work.
+whose end lies in the same stage-3 sets. $T_k$ is a cost-preserving bijection of the labelled cube group, not a group
+automorphism. It is the conjugation automorphism $X\mapsto H_k^{-1}XH_k$ by $H_k\in\{\mathrm{id},\mu\}$ followed by the
+right translation by the rotation $R_k=H_k^{-1}g_k$, so $T_k(\mathrm{id})=R_k$, which is not the identity unless
+$g_k\in\{\mathrm{id},\mu\}$. No certificate is re-run. The only finite inputs are the facts of
+Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov} and of Appendix~\ref{app:bridges}; each was checked exhaustively, F1--F19
+by two implementations that share no code. The section uses only the model of Section~\ref{sec:model} and
+Appendix~\ref{app:bridges}. It replaces the conditions PO-13d (Byun's Lemma~2~\cite{byun2026obtm}) and PO-15b of an
+earlier version of this work.
 
 \subsection{Notation}
 
@@ -689,16 +764,39 @@ $\{1\},\{4\},\{1,2\},\{3,4\}$, three powers), $\mathcal R$ the \dv{c3.proper}{24
 $D_{4h}\subset O_h$ the \dv{c3.d4h}{16} symmetries that fix the $R/L$ axis as a line, and $\mu=\mathrm{diag}(-1,1,1)$ the
 mirror that exchanges the $R$ and $L$ faces. For $s\in O_h$ put $\varphi_s(Y)=s^{-1}\cdot Y\cdot s$.
 
-\paragraph{States and words.} $G=\langle\mathcal M\cup\mathcal R\rangle$ is the group of labelled states: every
-position, in every orientation, with its identical pieces labelled. For $X\in G$, $X[j]$ is the home slot of the sticker
-in slot $j$, and $\home_X=\pos(X)$ sends a position to the home position of the cubie standing there. A centre's colour
-is determined by its home position. Two wings are \emph{twins} if their home positions are the two wing positions of one
-edge, so that they carry the same colours; $\partner(q)$ is the wing position $q$ with its $\pm1$ coordinate negated, the
-other wing position of its edge. A \emph{relabelling} $\lambda$ exchanges, for each edge in a set $P$ of edges, the labels
-of its two wings: it is a permutation of the home slots, and $\lambda X=(\lambda[X[j]])_j$. It is \emph{even} if $|P|$ is
-even. All relabellings of $X$ represent the same physical cube, and $(\lambda X)\cdot g=\lambda(X\cdot g)$. A
-\emph{word} $W=(w_1,\dots,w_n)$ has letters $w_i\in\mathcal M\cup\mathcal R$; its cost $|W|$ is the number of letters in
-$\mathcal M$ (rotations are free), and $X\cdot W=X\cdot w_1\cdots w_n$.
+\paragraph{Labelled configurations and physical cubes.} Two sets of permutations of the 96 slots are used, and they
+must not be confused.
+\begin{itemize}
+\item The ambient group is $\mathrm{Sym}(96)$. A \emph{labelled configuration} is any $Y\in\mathrm{Sym}(96)$, read as
+``slot $j$ holds the sticker whose home slot is $Y[j]$''. Its \emph{colouring} is $j\mapsto$ (colour of $Y[j]$), where
+the colour of a home slot $(q,n)$ is the face of its normal $n$. A \emph{physical cube} is a colouring; two labelled
+configurations represent the same physical cube iff they have the same colouring. $\Sigma\subset\mathrm{Sym}(96)$ is the
+subgroup of the configurations that map the slots of each cubie position onto the slots of one cubie position. $\pos$
+is defined on $\Sigma$, and it is a homomorphism there.
+\item $G=\langle\mathcal M\cup\mathcal R\rangle\subset\Sigma$ is the group of \emph{reachable labelled states}: every
+position, in every orientation, reached from the solved cube with every piece labelled. Solutions, words, the raw
+coordinate and $\Good$ are defined for $X\in G$.
+\end{itemize}
+For $Y\in\Sigma$, $Y[j]$ is the home slot of the sticker in slot $j$, and $\home_Y=\pos(Y)$ sends a position to the home
+position of the cubie standing there. A centre's colour is determined by its home position. Two wings are
+\emph{twins} if their home positions are the two wing positions of one edge, so that they carry the same colours;
+$\partner(q)$ is the wing position $q$ with its $\pm1$ coordinate negated, the other wing position of its edge.
+
+A \emph{twin relabelling} $\lambda=\lambda_P$, for a set $P$ of edges, is the permutation of the home slots that sends
+$(q,n)\mapsto(\partner(q),n)$ for both wing positions $q$ of every edge in $P$ and fixes every other slot; it is
+\emph{even} if $|P|$ is even. It acts on configurations by $\lambda Y=(\lambda[Y[j]])_j$, so $\lambda\Sigma=\Sigma$ and
+$(\lambda Y)\cdot g=\lambda(Y\cdot g)$. Since $(q,n)$ and $(\partner(q),n)$ have the same colour, $\lambda Y$ and $Y$
+represent the same physical cube. But $\lambda_P\notin G$ for every $P\ne\emptyset$. Indeed, $G$ has four orbits on
+the 96 slots: the centre slots, the corner slots, and two orbits of 24 wing slots. Every wing position carries one slot
+of each wing orbit, and $(q,n)$ and $(\partner(q),n)$ always lie in different wing orbits (F20, checked on all
+\dv{bf.relab}{4{,}095} nonempty $P$). An element of $G$ maps every slot into its own orbit, but $\lambda_P$ does not. Hence for
+$X\in G$ and $P\ne\emptyset$ the configuration $\lambda_PX$ lies in $\Sigma\setminus G$. Relabellings are therefore never
+applied as moves: they only change how one physical cube is represented, and they are used only through the relabelling
+invariance of the key (Lemma~\ref{lem:rl}, Appendix~\ref{app:switchshift}). In particular, every reachable physical cube
+has exactly one reachable labelling of its wings.
+
+A \emph{word} $W=(w_1,\dots,w_n)$ has letters $w_i\in\mathcal M\cup\mathcal R$; its cost $|W|$ is the number of letters
+in $\mathcal M$ (rotations are free), and $X\cdot W=X\cdot w_1\cdots w_n$.
 
 \paragraph{The raw coordinate.} Let $\gamma$ be the unique bijection from the model's centre slots to the $r54$ centre
 slots that carries the centre actions of $\mathcal M$ onto the $r54$ centre move tables. For $X\in G$ let
@@ -710,10 +808,11 @@ symmetries $S_k$ of the index have centre arrays $s_k$ and act by $S_k(A,B,C,p)=
 $s^*M=\{x:s[x]\in M\}$; the parity is kept by definition. The class of a raw state $y$ is $\{S_k(y)\}$,
 $\mathrm{rep}(q)$ is the index representative of the class $q$, and the depth of $q$ is its value in the phase-1 table.
 
-\paragraph{Stage-3 objects.} Fix the set $\Low$ of 12 wing positions of the companion paper (the orbit of one wing
-position under its stage-3 moves) and let $\High$ be its complement. Each edge $e$ has exactly one wing position
-$\Low_e$ in $\Low$ and one, $\High_e$, in $\High$, and $\partner$ exchanges them (F10). A state $Y\in G$ is
-\emph{structural} if every pair of twins occupies one $\Low$ and one $\High$ position, the number $\nu(Y)$ of $\Low$
+\paragraph{Stage-3 objects.} Let $\Low$ be the orbit of the wing position $(-3,-3,-1)$ under the moves of $\Hthree$
+(12 positions), and let $\High$ be its complement. These are the sets that the companion paper defines with its larger
+block-turn stage-3 alphabet (F26). Each edge $e$ has exactly one wing position $\Low_e$ in $\Low$ and one, $\High_e$, in
+$\High$, and $\partner$ exchanges them (F10). The following are defined on the ambient group: a configuration
+$Y\in\mathrm{Sym}(96)$ is \emph{structural} if $Y\in\Sigma$ and every pair of twins occupies one $\Low$ and one $\High$ position, the number $\nu(Y)$ of $\Low$
 positions holding a wing whose home is in $\High$ is even, and every centre stands on a face of its own colour's axis.
 For structural $Y$:
 \begin{itemize}
@@ -729,14 +828,18 @@ $u=1$ if bit 0 of $m_{ud}$ is clear and $v=1$ if bit 0 of $m_{fb}$ is clear,
 $N(m)=(m_{ud}\oplus u\mathbf 1,\;m_{fb}\oplus v\mathbf 1,\;m_{rl}\oplus(u\oplus v)\mathbf 1)$, where
 $\mathbf 1$ is the all-ones mask.
 \end{itemize}
-The key is $\key(Y)=(\psi_Y,N(m(Y)),\mathit{bit}(Y))$ for structural $Y$ and is undefined otherwise. $C_3$ is the orbit
-of the solved centre key under the stage-3 moves of the companion paper (\dv{d4h.c3}{29{,}400} elements), and
+The key is $\key(Y)=(\psi_Y,N(m(Y)),\mathit{bit}(Y))$ for structural $Y$ and is undefined for every other
+$Y\in\mathrm{Sym}(96)$. $C_3$ is the set of the values $(N(m(Y)),\mathit{bit}(Y))$ over the states
+$Y=h_1\cdots h_n$ with $h_i\in\Hthree$, $n\ge0$ (\dv{d4h.c3}{29{,}400} elements; the companion paper's larger alphabet gives the
+same set, F26). Every centre normal form in $C_3$ occurs with both bits (F22), and
 \begin{align*}
-  \Ethree&=\{Y:\ Y\text{ structural},\ \psi_Y\text{ even},\ (N(m(Y)),\mathit{bit}(Y))\in C_3\},\\
-  R&=\{Y:\ Y\text{ structural},\ \key(Y)=\key(\mathrm{id})\}.
+  \Ethree&=\{Y\in\mathrm{Sym}(96):\ Y\text{ structural},\ \psi_Y\text{ even},\ (N(m(Y)),\mathit{bit}(Y))\in C_3\},\\
+  R&=\{Y\in\mathrm{Sym}(96):\ Y\text{ structural},\ \key(Y)=\key(\mathrm{id})\}.
 \end{align*}
 For $Y\in\Ethree$, $d_3(Y)$ is the least $n$ with $Y\cdot h_1\cdots h_n\in R$ for some $h_i\in\Hthree$, and
-$\Bsix=\{Y\in\Ethree: d_3(Y)=\dv{bound.s3all}{16}\}$ (Theorem~\ref{thm:s3}).
+$\Bsix=\{Y\in\Ethree: d_3(Y)=\dv{bound.s3all}{16}\}$ (Theorem~\ref{thm:s3}). All of these are defined on the ambient group,
+so they apply equally to reachable states and to relabelled configurations $\lambda X\notin G$. $\Good$ is defined for
+reachable states only.
 
 \begin{definition}\label{def:good}
 For $X\in G$ and $L\ge1$, $\Good(X,L)$ holds if there is a word $W$ with $X\cdot W\in\Ethree$ such that either
@@ -751,8 +854,11 @@ $\Good(X,L)$ holds: put $m$ in front of the witness, which raises its cost by on
 Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov} list the finite facts used below: F1--F10 and F19
 (Table~\ref{tab:facts_t1}) are the hypotheses of Lemma~\ref{lem:d}, Theorem~\ref{thm:transport} and
 Remark~\ref{rem:canon}, and F11--F18 (Table~\ref{tab:facts_cov}) those of Appendix~\ref{app:t1r} and of the composition.
-Each was checked exhaustively, on the whole finite set it names, by one program that reads the sticker model, the $r54$ move and symmetry tables, G4OBTM1 and the family files,
-and that refuses Byun's table before opening any file (\texttt{sigtab\_opened} $=$ \dv{t1.sigtab_opened}{False}). F11--F15 are
+Each was checked exhaustively, on the whole finite set it names, by two programs that share no code. Each reads the
+sticker model, the $r54$ move and symmetry tables, G4OBTM1 and the family files, and refuses Byun's table before opening
+any file (\texttt{sigtab\_opened} $=$ \dv{t1.sigtab_opened}{False} and \dv{e35.sigtab_opened}{False}). The second program rebuilds the
+model from its own geometry and agrees with the first on every recorded count, set and verdict (\dv{e35.agree}{296} compared
+values, \dv{e35.mismatch}{0} mismatches), including the \dv{e35.d4h_checks}{10{,}976{,}000} centre-key checks of F9. F11--F15 are
 used only by the coverage form of Appendix~\ref{app:t1r}.
 
 \begin{table}[tp]
@@ -855,7 +961,8 @@ $\varphi_s(\Bsix)=\Bsix$.
 \begin{proof}
 Let $f=\pos(s)$, so that $\pos(s^{-1})=f^{-1}$, and let $\ell_s$, $\bar f$, $\tau$ and $\epsilon$ be as in F8. Since $s$
 fixes the $R/L$ axis, $\tau$ fixes it, and a permutation of three axes that fixes one of them is an involution:
-$\tau\circ\tau=\mathrm{id}$. Let $Y\in G$ and $Y'=\varphi_s(Y)$.
+$\tau\circ\tau=\mathrm{id}$. Let $Y\in\Sigma$ and $Y'=\varphi_s(Y)\in\Sigma$; every configuration outside $\Sigma$ is
+outside $\Ethree$ and $R$ by definition, and $\varphi_s$ maps $\Sigma$ onto itself.
 
 \emph{Step 1 (homes).} $\home_{Y'}=f^{-1}\circ\home_Y\circ f$, because $\pos$ is a homomorphism. For a centre position
 $q$, $Y'[j]=s^{-1}[Y[s[j]]]$ for the slot $j$ at $q$, and $s[j]$ is the slot at $f(q)$; so the colour of $Y'$ at $q$ is
@@ -904,7 +1011,8 @@ $\psi_{Y'}=\mathrm{id}$ (step 5), the centre part of $\key(Y')$ is the solved on
 $\mathit{bit}(Y')=\mathit{bit}(Y)=\mathit{bit}(\mathrm{id})$ (step 6), so $Y'\in R$. Since $D_{4h}$ is a group and
 $\varphi_s^{-1}=\varphi_{s^{-1}}$, $\varphi_s(\Ethree)=\Ethree$ and $\varphi_s(R)=R$.
 
-\emph{Step 9 ($d_3$ and $\Bsix$).} $\varphi_s$ is an automorphism, $\varphi_s(Y\cdot h)=\varphi_s(Y)\cdot\varphi_s(h)$,
+\emph{Step 9 ($d_3$ and $\Bsix$).} $\varphi_s$ is a conjugation, hence an automorphism of $\mathrm{Sym}(96)$, so
+$\varphi_s(Y\cdot h)=\varphi_s(Y)\cdot\varphi_s(h)$,
 and $\varphi_s(\Hthree)=\Hthree$ (F7). So $Y\cdot h_1\cdots h_n\in R$ implies
 $\varphi_s(Y)\cdot\varphi_s(h_1)\cdots\varphi_s(h_n)\in R$ with $\varphi_s(h_i)\in\Hthree$, which gives
 $d_3(\varphi_sY)\le d_3(Y)$. Applying this to $s^{-1}$ gives equality, and therefore $\varphi_s(\Bsix)=\Bsix$.
@@ -919,6 +1027,15 @@ $R_k=H_k^{-1}g_k$, and
 \]
 $R_k$ is a rotation: it lies in $O_h$ and $\det(\mu^{-1}g_k)=(-1)(-1)=1$ when $g_k$ is improper. For a word
 $W=(w_1,\dots,w_n)$ put $W^{(k)}=(g_k^{-1}w_1g_k,\dots,g_k^{-1}w_ng_k,\ g_k^{-1}H_k)$.
+
+\begin{remark}[what kind of map $T_k$ is]\label{rem:tk}
+$T_k$ is the composite of two maps of $G$ onto itself. The first is the conjugation $X\mapsto H_k^{-1}XH_k$, a group
+automorphism of $G$ because $H_k\in\{\mathrm{id},\mu\}$ normalises $G$ (F1, F2). The second is the right translation
+$X\mapsto X\cdot R_k$ by the rotation $R_k$, a bijection of $G$ that is not a homomorphism unless $R_k=\mathrm{id}$.
+Hence $T_k$ is a bijection of $G$ with $T_k(\mathrm{id})=R_k$, and it is \emph{not} a group automorphism unless
+$g_k\in\{\mathrm{id},\mu\}$. What the proofs use is that $T_k$ preserves cost: a solution $W$ of $X$ is carried to a
+solution $W^{(k)}$ of $T_k(X)$ with the same number of letters in $\mathcal M$, rotations being free (part 2 below).
+\end{remark}
 
 \begin{theorem}[transport]\label{thm:transport}
 For every $k$, every $X\in G$, every word $W$ and every $L\ge1$:
@@ -1078,14 +1195,15 @@ engine passes target-covariance self-tests.
 
 \subsection{Trusted computing base}
 Table~\ref{tab:tcb} lists the \dv{tcb.n}{17} components with their labels: \dv{tcb.count.PROVED}{6} PROVED,
-\dv{tcb.count.INDEPENDENTLY_REPRODUCED}{3} INDEPENDENTLY\_REPRODUCED, \dv{tcb.count.LOCAL_CERTIFIED}{7} LOCAL\_CERTIFIED and
+\dv{tcb.count.INDEPENDENTLY_REPRODUCED}{6} INDEPENDENTLY\_REPRODUCED, \dv{tcb.count.LOCAL_CERTIFIED}{4} LOCAL\_CERTIFIED and
 \dv{tcb.count.CITED_EXTERNAL}{1} CITED\_EXTERNAL (the $3\times3\times3$ diameter, PO-9); \dv{tcb.count.AUDITED}{0} components are
 AUDITED, \dv{tcb.count.REPORTED_CONDITION}{0} are REPORTED\_CONDITION and \dv{tcb.count.ARGUED_CONDITION}{0} are
 ARGUED\_CONDITION. Components O13 and O14, the former conditions PO-13d and PO-15b, and O7, the switch rule, are PROVED
 by Theorem~\ref{thm:transport}, its corollaries and Lemma~\ref{lem:ss}; O15 records the exhaustive finite checks of
-Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov}. The last column
-states how far a second implementation re-checks each component: \emph{full} means every output, \emph{sampled} means a
-seeded subset. An automated audit re-reads the evidence files of every component (status \dv{tcb.status}{PASS},
+Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov}, which two programs that share no code reproduce exactly
+(Section~\ref{sec:transport}). The last column
+states how far a second implementation re-checks each component; \emph{full} means every output. No component is
+re-checked only on a sample (\dv{tcb.sampled}{0} SAMPLED second-implementation checks). An automated audit re-reads the evidence files of every component (status \dv{tcb.status}{PASS},
 \dv{tcb.forbidden}{0} forbidden tags such as single-implementation or imported-unverified).
 
 \begin{table}[ht]
@@ -1098,38 +1216,36 @@ ID & component & label & second implementation \\
 \midrule
 O0 & sticker model, symmetries, collapse & \dv{tcb.O0}{PROVED} & full: unique colour-preserving model bijection \\
 \addlinespace[2pt]O1 & $r54$ phase-1 index & \dv{tcb.O1}{INDEPENDENTLY\_REPRODUCED} & full: own orbit enumeration of \dv{r54.raw_enum}{7{,}018{,}911{,}900} raw states \\
-\addlinespace[2pt]O2 & OBTM phase-1 depth table & \dv{tcb.O2}{LOCAL\_CERTIFIED} & full re-check of descent (same algorithm, two runs) and an independent census \\
+\addlinespace[2pt]O2 & OBTM phase-1 depth table & \dv{tcb.O2}{LOCAL\_CERTIFIED} & full re-check of descent (same algorithm, three runs, the last with the hardened build) and an independent census \\
 \addlinespace[2pt]O3 & 18 targets and frames (G4OBTM1) & \dv{tcb.O3}{INDEPENDENTLY\_REPRODUCED} & full: family inputs rebuilt byte for byte \\
-\addlinespace[2pt]O4 & stage-2 tables $\Good_{0..7}$ of $\Ob$ & \dv{tcb.O4}{LOCAL\_CERTIFIED} & partial: the MOVE2 subset of layers 0--6 equals an independent program's tables; layer 7 none \\
+\addlinespace[2pt]O4 & stage-2 tables $\Good_{0..7}$ of $\Ob$ & \dv{tcb.O4}{INDEPENDENTLY\_REPRODUCED} & full: a clean-room generator reproduces all \dv{e36.s2.layers}{48} layers (0--7, six codes) bit for bit \\
 \addlinespace[2pt]O5 & depth 0--10 composition (PO-13c) & \dv{tcb.O5}{LOCAL\_CERTIFIED} & full: second C++ peeler and Python replay of every removal \\
-\addlinespace[2pt]O6 & $\Bsix$-safe families & \dv{tcb.O6}{LOCAL\_CERTIFIED} & $\SSf$ full (\dv{sw5.masks}{31{,}278} masks); $\SSc$, $\SWs$ SAMPLED (\dv{sw6.masks}{350} and \dv{sw7.masks}{200} masks) \\
+\addlinespace[2pt]O6 & $\Bsix$-safe families & \dv{tcb.O6}{INDEPENDENTLY\_REPRODUCED} & full: $\SSf$ (\dv{sw5.masks}{31{,}278} masks), $\SSc$ (\dv{e36.sw6.masks}{230{,}042}) and $\SWs$ (\dv{e36.sw7.masks}{124{,}488} masks), families rebuilt \\
 \addlinespace[2pt]O7 & switch rule (Lemma~\ref{lem:ss}) & \dv{tcb.O7}{PROVED} & proof; two forms, one per implementation, equal by step 4; regression on \dv{ss.cases}{1{,}200} state pairs \\
-\addlinespace[2pt]O8 & depth 11 (PO-13b) & \dv{tcb.O8}{LOCAL\_CERTIFIED} & full: independent verifier on every row; Python SAMPLED (\dv{d11.py_rows}{100} rows) \\
-\addlinespace[2pt]O9 & depth 12 (PO-13e) & \dv{tcb.O9}{LOCAL\_CERTIFIED} & full: independent checker on every row; Python SAMPLED (\dv{d12.py}{5} rows) \\
-\addlinespace[2pt]O10 & Bridge 1 (B1a restated, B1b, B1c) & \dv{tcb.O10}{PROVED} & proof; physical replays SAMPLED \\
+\addlinespace[2pt]O8 & depth 11 (PO-13b) & \dv{tcb.O8}{LOCAL\_CERTIFIED} & full: independent verifier on every row; extra Python replay of \dv{d11.py_rows}{100} rows \\
+\addlinespace[2pt]O9 & depth 12 (PO-13e) & \dv{tcb.O9}{LOCAL\_CERTIFIED} & full: independent checker on every row (re-run with the hardened build); extra Python replay of \dv{d12.py}{5} rows \\
+\addlinespace[2pt]O10 & Bridge 1 (B1a restated, B1b, B1c) & \dv{tcb.O10}{PROVED} & proof; facts F20--F26 checked by two programs; end-to-end test of \dv{e36.e2e.n}{1{,}000} scrambles \\
 \addlinespace[2pt]O11 & stage 3 and $\Bsix$ & \dv{tcb.O11}{INDEPENDENTLY\_REPRODUCED} & full: second exhaustive search, $\Bsix$ equal as sets \\
-\addlinespace[2pt]O12 & Bridge 2 (B2*) & \dv{tcb.O12}{PROVED} & proof; Schreier--Sims check of the predicate \\
+\addlinespace[2pt]O12 & Bridge 2 (B2*) & \dv{tcb.O12}{PROVED} & proof; Schreier--Sims check of the predicate; F24--F26 checked by two programs \\
 \addlinespace[2pt]O13 & PO-13d, class transport (Thm.~\ref{thm:transport}, Cor.~\ref{cor:t11}, Lemma~\ref{lem:d}) & \dv{tcb.O13}{PROVED} & proof; finite hypotheses exhaustive (O15); coverage form re-derived (App.~\ref{app:t1r}) \\
 \addlinespace[2pt]O14 & PO-15b, non-shortest words (Cor.~\ref{cor:t12}) & \dv{tcb.O14}{PROVED} & proof; no further hypothesis \\
-\addlinespace[2pt]O15 & finite facts F1--F19 (Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov}) & \dv{tcb.O15}{LOCAL\_CERTIFIED} & exhaustive, one program; F18 and parts of F1, F13 also checked by earlier programs \\
+\addlinespace[2pt]O15 & finite facts F1--F19 (Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov}) & \dv{tcb.O15}{INDEPENDENTLY\_REPRODUCED} & full: second clean-room program (no shared code), \dv{e35.agree}{296}/\dv{e35.agree}{296} compared fields equal, \dv{e35.mismatch}{0} mismatches \\
 \addlinespace[2pt]R & PO-9, $3\times3\times3$ diameter 20~\cite{rokicki2013} & \dv{tcb.R}{CITED\_EXTERNAL} & none: cited \\
 \bottomrule
 \end{tabular}\end{adjustbox}
 \end{table}
 
 \paragraph{Residual trust.} Beyond the cited theorem, the proof trusts compilers, interpreters, the operating system and
-the hardware; the production programs of the LOCAL\_CERTIFIED components together with their independent checkers;
-layer 7 of the $\Ob$ stage-2 tables, which has no second implementation; the $\SSc$ and $\SWs$ verdicts outside the
-samples of Table~\ref{tab:switch}, whose second-implementation checks are SAMPLED; the single program that checks the
-finite facts of Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov} (O15), several of which were also checked earlier by other programs; and the
-proofs of Section~\ref{sec:transport} and Appendices~\ref{app:switchshift} and~\ref{app:t1r}, which are the author's and
-have not been independently reviewed. Third-party sources are read as data; the compiled $r54$ index is audited
+the hardware; the exhaustive production runs of the LOCAL\_CERTIFIED components together with the independent
+checkers that re-check every output; and the proofs of Section~\ref{sec:transport} and Appendices~\ref{app:switchshift},
+\ref{app:t1r} and~\ref{app:bridges}, which are the author's and have not been independently reviewed. Third-party sources are read as data; the compiled $r54$ index is audited
 exhaustively.
 
 \subsection{Compute}
 All computations ran on one Apple M4 Mac mini (10 cores, 32\,GiB memory) under resource guards that record the CPU time
-of every job. Table~\ref{tab:compute} gives the recorded CPU time and peak memory by session; the total is
-\dv{cpu.total.h}{987.6} CPU-hours (\dv{cpu.total.days}{41.15} CPU-days), dominated by the depth-11 production, which used
+of every job, except 11 of the 17 shards of the E036 switch verification (Table~\ref{tab:switch}), which ran on a second
+Apple Silicon machine (Apple M4 Pro, 12 cores, 24\,GiB memory) under the same resource guard and ledger format. Table~\ref{tab:compute} gives the recorded CPU time and peak memory by session; the total is
+\dv{cpu.total.h}{1103.2} CPU-hours (\dv{cpu.total.days}{45.97} CPU-days), dominated by the depth-11 production, which used
 \dv{d11.cpu.total}{803.0} CPU-hours (\dv{d11.wall_days}{3.84} days of summed step wall time). The totals include exploratory and failed
 runs.
 
@@ -1156,7 +1272,9 @@ E029 & depth 12, fast dual & \dv{cpu.E029.h}{13.5} & \dv{cpu.E029.rss}{12.9} \\
 E030 & secondary anchor $B(18,0)$, residual certificates & \dv{cpu.E030.h}{8.4} & \dv{cpu.E030.rss}{6.9} \\
 E031 & depth-11 production and audits & \dv{cpu.E031.h}{821.6} & \dv{cpu.E031.rss}{8.9} \\
 E032 & hardening, second stage-3 search, re-checks & \dv{cpu.E032.h}{12.1} & \dv{cpu.E032.rss}{11.8} \\
-\midrule total & & \dv{cpu.total.h}{987.6} &  \\
+E035 & audit hardening, clean-room transport checker (re-timed) & \dv{cpu.E035.h}{0.1} & \dv{cpu.E035.rss}{3.4} \\
+E036 & clean-room stage-2, switch and Appendix~C re-checks & \dv{cpu.E036.h}{115.5} & \dv{cpu.E036.rss}{10.7} \\
+\midrule total & & \dv{cpu.total.h}{1103.2} &  \\
 \bottomrule
 \end{tabular}\end{adjustbox}
 \end{table}
@@ -1167,13 +1285,17 @@ paper; a quick verification script (minutes) rebuilds the programs, re-derives t
 runs the independent stage-3 search to depth 7 against the recorded layers, re-checks the coordinate bridge
 $\psi=\pi^{-1}$ in plain Python, checks that the verifiers refuse Byun's table, re-runs the exhaustive checks of the
 finite facts of the transport theorem and the trusted-computing-base audit, re-derives the composition and the label from
-the result files and re-hashes every shipped file; a second script documents and runs the full reproduction. The certificates
+the result files and re-hashes every shipped file; a second script runs the full reproduction in stages, each of
+which asserts its exact recorded counts, statuses and hashes. The programs build on Linux (GCC, Clang) and macOS
+(Apple Clang), and a negative-test suite checks that every verifier exits with a nonzero status on missing, truncated,
+duplicated or corrupted input. The certificates
 (depth-11 residual and audit certificates, depth-12 certificates, the families, B-sets and targets) are deposited separately
 with the SHA-256 hashes of Appendix~\ref{app:hashes}. The \dv{p1.table_gb}{3.45}\,GB phase-1 table and the $\Bsix$ cell lists are
 not deposited: they are rebuilt deterministically by the release scripts and checked against the pinned hashes.
 
 \paragraph{Availability and licence.} The release of this paper (manuscript, verification bundle and certificate
-data) is archived at \url{https://doi.org/10.5281/zenodo.25441265}; the companion BT release~\cite{seth2026bt50} at
+data) is archived under the concept DOI \url{https://doi.org/10.5281/zenodo.25441264}, which resolves to the latest
+version; version~1 is archived at \url{https://doi.org/10.5281/zenodo.25441265}. The companion BT release~\cite{seth2026bt50} is archived at
 \url{https://doi.org/10.5281/zenodo.25182569}. The source repository is \url{https://github.com/rawcache/gn4x4}.
 Code and scripts are released under the MIT License; the manuscript, figures and certificate data under the
 Creative Commons Attribution licence CC~BY~4.0.
@@ -1194,17 +1316,50 @@ open licence.
 This appendix proves the rule by which the $\Bsix$-safe families compute the stage-3 key of the end of a second cut
 (Definition~\ref{def:safe}, Lemma~\ref{lem:b1c}). Notation is that of Section~\ref{sec:transport}.
 
-\paragraph{Setting.} $X$ is at the stage-2 start of code $c$, and $M_1\ne M_2$ are two legal cuts of its pairing. Legal
-cuts of one cube share the cube's legality bit, and changing the chosen end of one pair flips the bit (it changes the
-number of pairs cut at their larger end by one and nothing else in $f(P,H)$), so $M_1$ and $M_2$ differ on an even number
-of pairs; complementation changes all 12 pairs, also an even number. Hence the relabellings $X_1$ and $X_2$ of $X$ with
-the cuts $M_1$ and $M_2$ satisfy $X_2=\lambda X_1$ for an even relabelling $\lambda$. Let $w_i$ be the base word of $M_i$,
-$E_i$ its cube element and $r_i$ its final rotation, with $Y_i=X_i\cdot E_i\cdot r_i\in\Ethree$ (Lemma~\ref{lem:b1a}),
-and put $h=(E_1r_1)^{-1}(E_2r_2)\in G$. Then $Y_2=\lambda(X_1\cdot E_2r_2)=\lambda(Y_1\cdot h)$.
+\paragraph{Setting.} Let $X\in G$ be the reachable labelled state at the stage-2 start of code $c$, that is, the
+solved cube followed by a phase-1 word and the finish reorientation $\rho_t$. Let $M_1\ne M_2$ be two legal cuts of its
+pairing ($f(P(X),M_i)=p(X)$). Both witness words act on this same state $X$. Let $w_i$ be the base word of $M_i$, $E_i$
+its cube element and $r_i$ its final rotation. By Lemma~\ref{lem:b1a}, applied to $X$ and each cut,
+\[
+  Y_1=X\cdot E_1\cdot r_1\in\Ethree\cap G,\qquad Z=X\cdot E_2\cdot r_2=Y_1\cdot h\in\Ethree\cap G,\qquad
+  h=(E_1r_1)^{-1}(E_2r_2)\in G .
+\]
+The switch rule computes $\key(Z)$ from $\key(Y_1)$ and $h$ alone. The verdict programs work with the stage-2
+abstraction, in which a cut $M$ designates the wings standing in $M$ as the low-class wings. In the language of
+Section~\ref{sec:transport} this is the relabelled configuration $\lambda_MX$, where $\lambda_M$ is the twin relabelling
+over the edges whose wing in $M$ has its home in $\High$. Then $\lambda_MX\in\Sigma$, and $\lambda_MX\notin G$ unless
+$\lambda_M=\mathrm{id}$ (F20). Three facts make this harmless. The cut of $X$ by its $\Low$-home wings is legal
+(Lemma~\ref{lem:actualcut}), and two legal cuts differ on an even number of pairs, so every $\lambda_M$ is even. The key is
+invariant under even relabellings (Lemma~\ref{lem:rl}). And $\lambda_M(X\cdot g)=(\lambda_MX)\cdot g$. Hence the key of
+the abstraction's end $\lambda_{M_i}(X\cdot E_ir_i)$ equals the key of the physical end $X\cdot E_ir_i$. The lemma below
+is stated for an arbitrary even relabelling, which covers both readings.
+
+\begin{lemma}[relabelling invariance, RL]\label{lem:rl}
+Let $Y\in\Sigma$ and let $\lambda=\lambda_P$ be a twin relabelling. If $|P|$ is even, then $\lambda Y$ is structural iff $Y$
+is, and then $\key(\lambda Y)=\key(Y)$. Hence $\lambda Y\in\Ethree\iff Y\in\Ethree$, $\lambda Y\in R\iff Y\in R$,
+$d_3(\lambda Y)=d_3(Y)$, and $\lambda Y\in\Bsix\iff Y\in\Bsix$. If $|P|$ is odd, $Y$ and $\lambda Y$ are not both
+structural.
+\end{lemma}
+
+\begin{proof}
+Let $\iota$ exchange each wing position of an edge in $P$ with its partner, so that $\home_{\lambda Y}=\iota\circ\home_Y$
+on wing positions, and $\lambda$ does not change centre or corner homes. The map $\iota$ preserves edges and commutes
+with $\partner$, so positions $q,q'$ hold twins in $\lambda Y$ iff they hold twins in $Y$. Hence
+$\theta_{\lambda Y}=\theta_Y$; the span condition and $\psi$ agree, and so do $\delta$, the corner permutation and the
+centre colours. Suppose the twin pairs span $\Low$ and $\High$. For an edge $e\in P$ the two wings with home on $e$ stand
+at one $\Low$ and one $\High$ position, and $\iota$ changes the home type of the wing at the $\Low$ position, because
+$\partner$ exchanges $\Low$ and $\High$ (F10). No other $\Low$ position is affected by $e$, so
+$\nu(\lambda Y)\equiv\nu(Y)+|P|\pmod 2$. So the parities of $\nu(\lambda Y)$ and $\nu(Y)$ agree for even $|P|$ and differ for odd $|P|$. This proves the
+structural statements, and $\key(\lambda Y)=\key(Y)$ for even
+$|P|$. The membership statements follow, since $\Ethree$, $R$ and $\Bsix$ are defined through the key and
+$\lambda(Y\cdot h)=(\lambda Y)\cdot h$, so that $\lambda Y\cdot h_1\cdots h_n\in R$ iff $Y\cdot h_1\cdots h_n\in R$.
+\end{proof}
 
 \begin{lemma}[SS]\label{lem:ss}
-Let $Y_1\in\Ethree$, $h\in G$ and $\lambda$ an even relabelling with $Y_2=\lambda(Y_1\cdot h)\in\Ethree$. Let
-$\src=\pos(h)$ and write $\key(Y_1)=(\psi_1,N_1,\mathit{bit}_1)$. Then $\key(Y_2)=(\psi_2,N_2,\mathit{bit}_2)$ with:
+Let $Y_1\in\Ethree$ (so $Y_1\in\Sigma$), $h\in G$, and let $\lambda$ be an even twin relabelling with
+$Y_2=\lambda(Y_1\cdot h)\in\Ethree$; here $Y_1\cdot h$ and $Y_2$ lie in $\Sigma$, and in $G$ when $Y_1\in G$ and
+$\lambda=\mathrm{id}$. Let $\src=\pos(h)$ and write $\key(Y_1)=(\psi_1,N_1,\mathit{bit}_1)$. Then
+$\key(Y_2)=(\psi_2,N_2,\mathit{bit}_2)$ with:
 \begin{enumerate}
 \item (pairing) $\theta_{Y_2}=\src^{-1}\circ\theta_{Y_1}\circ\src$, where $\theta_{Y_1}$ is determined by $\psi_1$ through
 $\theta_{Y_1}(\High_j)=\Low_{\psi_1(j)}$, and $\psi_2(i)=\edge(\src^{-1}(\theta_{Y_1}(\src(\High_i))))$;
@@ -1223,16 +1378,8 @@ Each right-hand side is a function of $\key(Y_1)$ and $h$ alone.
 \begin{proof}
 Put $Z=Y_1\cdot h$, so that $Y_2=\lambda Z$. Every element of $G$ maps wing positions to wing positions, so $\src$ does.
 
-\emph{Step 0 (relabelling).} Let $\lambda$ exchange the twins of the edges in $P$, $|P|$ even, and let $\iota$ exchange
-each wing home position of an edge in $P$ with its partner, so that $\home_{\lambda Z}=\iota\circ\home_Z$. The map
-$\iota$ is injective, preserves edges and commutes with $\partner$. So positions $q,q'$ hold twins in $\lambda Z$ iff
-they hold twins in $Z$, and $\theta_{\lambda Z}=\theta_Z$; the span condition and $\psi$ agree. Since $\iota$ preserves
-edges, $\delta_{\lambda Z}=\delta_Z$, and centres and corners are untouched. For an edge $e\in P$ its two wings stand at
-one $\Low$ and one $\High$ position, since twin pairs span $\Low$ and $\High$ in $Y_2$ and hence in $Z$. The wing at the
-$\Low$ position changes its home type, because $\partner$ exchanges $\Low$ and $\High$ (F10), and no other $\Low$
-position is affected by $e$; so each $e\in P$ changes $\nu$ by exactly one, and $\nu(\lambda Z)\equiv\nu(Z)+|P|\equiv
-\nu(Z)\pmod 2$. Hence $Z$ is structural, $\psi_Z=\psi_{Y_2}$ is even, and $Z$ has the centres and the bit of $Y_2$: $Z\in
-\Ethree$ and $\key(Z)=\key(Y_2)$. It remains to compute $\key(Z)$.
+\emph{Step 0 (relabelling).} By Lemma~\ref{lem:rl}, $Z$ is structural, $\psi_Z=\psi_{Y_2}$ is even, and
+$\key(Z)=\key(Y_2)$; so $Z\in\Ethree$. It remains to compute $\key(Z)$.
 
 \emph{Step 1 (pairing).} $\home_Z=\home_{Y_1}\circ\src$, so $Z$ has at $q$ the wing that $Y_1$ has at $\src(q)$. Its twin
 stands in $Y_1$ at $\theta_{Y_1}(\src q)$, hence in $Z$ at $\src^{-1}(\theta_{Y_1}(\src q))$; this gives
@@ -1270,7 +1417,7 @@ $\beta=\psi_1^{-1}\circ\alpha\circ\psi_2$ and $\parity(\beta)=\parity(\psi_1)\op
 \end{proof}
 
 \begin{corollary}[flips]\label{cor:ss}
-Let $g\in\Hthree$. Since $\Ethree$ is closed under $\Hthree$ (the domain of the stage-3 searches), $Y_2\cdot g\in
+Let $g\in\Hthree$. Since $\Ethree$ is closed under $\Hthree$ (Lemma~\ref{lem:e3closed}), $Y_2\cdot g\in
 \Ethree$, and $Y_2\cdot g=\lambda(Y_1\cdot hg)$; so $\key(Y_2\cdot g)$ is given by Lemma~\ref{lem:ss} with $h$ replaced by
 $hg$. Moreover $d_3$ is a function of the key: by Lemma~\ref{lem:ss} with $\lambda=\mathrm{id}$ and $h$ a move of
 $\Hthree$, the key of $Y\cdot h$ depends only on $\key(Y)$ and $h$, so by induction the key of $Y\cdot h_1\cdots h_n$, and
@@ -1278,6 +1425,22 @@ whether it lies in $R$, depends only on $\key(Y)$ and the word. Hence $\Bsix$ is
 $Y_2\notin\Bsix$ or $Y_2\cdot g\notin\Bsix$ for a flip $g$ of the base word of $M_2$ is decided by $\key(Y_1)$, $h$ and
 $hg$ alone. This is what SWITCH\_SAFE verdicts test.
 \end{corollary}
+
+\begin{corollary}[physical reading]\label{cor:physical}
+In the setting, let $X\in G$ be the labelled start and $M_1,M_2$ two legal cuts of its pairing. The escape witness for
+$M_2$ is the word $(w_2,r_2)$, or its flip-merged variant, applied to $X$ itself. Its end $Z=Y_1\cdot h$ lies in
+$\Ethree\cap G$, and its key, and the key of $Z\cdot g$ for every flip $g$, are the values that Lemma~\ref{lem:ss} and
+Corollary~\ref{cor:ss} compute from $\key(Y_1)$ and $h$, with $\lambda=\mathrm{id}$. If the computation is done instead
+on the abstraction's representatives $\lambda_{M_1}Y_1$ and $\lambda_{M_2}Z$, it gives the same keys (Lemma~\ref{lem:rl},
+since $\lambda_{M_2}\lambda_{M_1}^{-1}=\lambda_{M_1\triangle M_2}$ is even). So no relabelled configuration is ever
+reached by a move, and the cube that is solved is the physical start $X$.
+\end{corollary}
+
+\begin{proof}
+$X\cdot E_2r_2=Y_1\cdot h$ by the definition of $h$, and Lemma~\ref{lem:b1a} gives $Z\in\Ethree$. Lemma~\ref{lem:ss}
+with $\lambda=\mathrm{id}$ and Corollary~\ref{cor:ss} compute the keys. For the abstraction, apply Lemma~\ref{lem:rl} to
+$\lambda_{M_1}$ and to $\lambda_{M_2}$, which are even by Lemma~\ref{lem:actualcut}.
+\end{proof}
 
 \paragraph{Implementations.} The two verdict programs implement the two forms of part 3: the streaming program uses
 $\alpha$, and the independent verifier uses $\beta$ and asserts their parity identity on every call. Step 4 proves the
@@ -1329,6 +1492,220 @@ hypotheses T (targets, F13), C (covariance, F15), E (evenness, F13) and W (the w
 bijection $\sigma_k$ is the one induced by the conjugation of Theorem~\ref{thm:transport}, so the two routes agree move by
 move. The $\Bsix$-safe families carry verdicts about end states; they are covered by Theorem~\ref{thm:transport} and
 Corollary~\ref{cor:t13}, not by Proposition~\ref{prop:t1r}.
+
+\section{Bridges 1 and 2 from the sticker model}\label{app:bridges}
+
+This appendix proves Lemma~\ref{lem:b1a} (Bridge~1) and Lemma~\ref{lem:b2} (Bridge~2) from the 96-sticker model, so
+that the paper does not depend on the companion paper. The notation is that of Section~\ref{sec:transport}. Wing
+positions are numbered $0,\dots,23$ as in the stage-2 tables, and $H_{\mathrm{low}}$ denotes the set of $\Low$ positions.
+For $Y\in\Sigma$, $P(Y)$ is the pairing of the positions that hold twins, and $p(Y)$ is the sign of $\home_Y$ on the
+wing positions. Table~\ref{tab:facts_c} lists the finite facts used. Every fact was checked exhaustively by two
+programs that share no code: F20--F22 by both transport checkers (Section~\ref{sec:transport}), and F23--F26 by two
+further programs, the second written clean-room from the definitions (\dv{e36.bf.fields}{35} compared fields,
+\dv{e36.bf.mism}{0} mismatches).
+
+\begin{table}[ht]
+\centering
+\caption{Finite facts of Appendix~\ref{app:bridges} and of the domain statements of Section~\ref{sec:transport}, each
+checked on its whole finite set by two programs that share no code.}\label{tab:facts_c}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{l>{\raggedright\arraybackslash}p{0.62\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}}
+\toprule
+Id & Fact & Checked \\
+\midrule
+F20 & $G$ has four orbits of 24 on the slots (centres, corners, two wing orbits); every wing position carries one slot of
+each wing orbit, and $(q,n)$, $(\partner(q),n)$ lie in different wing orbits. Hence no twin relabelling $\lambda_P$,
+$P\ne\emptyset$, lies in $G$ & all 48 wing slots; \dv{bf.relab}{4{,}095} sets $P$ \\
+\addlinespace[2pt]F21 & $H_{\mathrm{low}}$ has the mask \texttt{\dv{bf.hlow}{0xfff000}}, whose canonical form \texttt{\dv{bf.hlow_canon}{0xfff}} is the
+wing mask of the stage-2 seeds; for the solved pairing $P_0$, $f(P_0,H_{\mathrm{low}})=0$ & one pairing \\
+\addlinespace[2pt]F22 & Each of the \dv{bf.c3c}{14{,}700} centre normal forms occurring in $C_3$ occurs with both bits:
+$C_3=C_3'\times\{0,1\}$ & \dv{d4h.c3}{29{,}400} elements \\
+\addlinespace[2pt]F23 & For each of the six seeds of the stage-2 tables, each of its four literal readings (the $U/D$ set or its
+complement among the 16 non-$R/L$ slots; the $R$ set or its complement in the $R/L$ slots) and each placement of the
+$U$ and $F$ colours on the slots of their pairs, some rotation of $D_{4h}$ puts every centre on its own axis with centre
+normal form in $C_3'$ & \dv{bf.seed_cases}{117{,}600} cases \\
+\addlinespace[2pt]F24 & Exactly four rotations, the identity and the half turns about the three axes ($K_4$), have
+the solved centre normal form; their centre masks form the $K_4$-orbit of the solved masks; each permutes the corners
+and the edges with equal parity & all 24 rotations \\
+\addlinespace[2pt]F25 & The collapse commutes with the 18 outer face turns and the 24 rotations; each of the 36 OBTM moves
+acts on the corner slots as the outer face turn of its face; the quarter turns about the three axes act on corners as
+$R'L$, $U'D$, $F'B$ and generate the rotations; every rotation has even edge-flip sum & \dv{bf.comm_outer}{1{,}728} and
+\dv{bf.comm_rot}{2{,}304} slot checks \\
+\addlinespace[2pt]F26 & $\Low$ and $C_3$ are the same sets for the moves of $\Hthree$ and for the larger block-turn
+stage-3 alphabet of the companion paper & both sets \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+
+\subsection*{Bridge 1: domain entry}
+
+\begin{lemma}[legality invariant, L]\label{lem:L}
+For every permutation $\pi$ of the 24 wing positions, every pairing $P$ and every cut $H$ of $P$,
+$f(\pi P\pi^{-1},\pi H)=f(P,H)\oplus\mathrm{sign}(\pi)$, and $f(P,\bar H)=f(P,H)$.
+\end{lemma}
+
+\begin{proof}
+List $H$ as $h_1<\dots<h_{12}$ with partners $p_i=P(h_i)$, and let $\tau(P,H)$ be the sequence
+$(h_1,p_1,\dots,h_{12},p_{12})$ read as a permutation of $0,\dots,23$. Relabelling by $\pi$ gives
+$(\pi h_1,\pi p_1,\dots)$ up to a reordering of the blocks of two, which is an even permutation of places; hence
+$\mathrm{sign}\,\tau(\pi P\pi^{-1},\pi H)=\mathrm{sign}\,\pi\cdot\mathrm{sign}\,\tau(P,H)$. Choosing the other end of one
+pair transposes $h_i$ and $p_i$, which flips $\mathrm{sign}\,\tau$, and changes the count in $f$ by one; so
+$\mathrm{sign}\,\tau\cdot(-1)^{f}$ does not depend on $H$. For the set $H_0$ of smaller ends, $f(P,H_0)=q(P)$. Two pairs
+contribute 0 (disjoint), 1 (crossing) or 2 (nested) inversions to $\tau(P,H_0)$, so
+$\mathrm{sign}\,\tau(P,H_0)=(-1)^{q(P)}$. Hence $(-1)^{f(P,H)}=\mathrm{sign}\,\tau(P,H)$ for every cut, which gives the
+first claim. Replacing $H$ by $\bar H$ changes the ends of all 12 pairs, an even number.
+\end{proof}
+
+\begin{lemma}[tracking]\label{lem:track}
+Let $Y\in\Sigma$, $g\in G$ and $\pi_g=\pos(g)^{-1}$ on the wing positions. The wing at position $q$ of $Y$ stands at
+$\pi_g(q)$ in $Y\cdot g$; $P(Y\cdot g)=\pi_gP(Y)\pi_g^{-1}$; $p(Y\cdot g)=p(Y)\oplus\mathrm{sign}(\pi_g)$; and for every cut
+$H$ of $P(Y)$, the \emph{tracked} cut $\pi_gH$ satisfies $f(P(Y\cdot g),\pi_gH)\oplus p(Y\cdot g)=f(P(Y),H)\oplus p(Y)$.
+In particular a legal cut is carried to a legal cut. The stage-2 abstract state (canonical tracked mask, centre sets, $p$)
+of $Y\cdot g$ is the image of that of $Y$ under the tables of $g$, so $M\in\Good_{b}(c)$ means that tracking $M$
+along a word of length $b$ from the canonical start of code $c$ ends at a seed state.
+\end{lemma}
+
+\begin{proof}
+$(Y\cdot g)[j]=Y[g[j]]$ gives $\home_{Y\cdot g}=\home_Y\circ\pos(g)$, which proves the first three claims (the sign of
+$\pos(g)$ equals that of its inverse). The invariance of $f\oplus p$ is Lemma~\ref{lem:L} with $\pi=\pi_g$. The stage-2
+tables are the actions of the moves on exactly these objects (Section~\ref{sec:model}).
+\end{proof}
+
+\begin{lemma}[the $\Low$-home cut is legal]\label{lem:actualcut}
+For $Y\in G$ let $H^*(Y)$ be the set of wing positions holding a wing whose home is in $\Low$. It is a legal cut of
+$P(Y)$: $f(P(Y),H^*(Y))=p(Y)$. Hence for every legal cut $M$ of $P(Y)$ the twin relabelling $\lambda_M$ of
+Appendix~\ref{app:switchshift} is even.
+\end{lemma}
+
+\begin{proof}
+Twins have their homes at $\Low_e$ and $\High_e$ of one edge (F10), so $H^*(Y)$ contains one position of each pair. The
+wings are carried by moves, so $H^*(Y\cdot g)=\pi_gH^*(Y)$, and by Lemma~\ref{lem:track} the value
+$f(P(Y),H^*(Y))\oplus p(Y)$ is the same for all $Y\in G$. At the identity it is $f(P_0,H_{\mathrm{low}})\oplus0=0$ (F21).
+A legal cut $M$ has the same value of $f$ as $H^*(Y)$. Changing the chosen end of one pair changes $f$ by one, so $M$ and
+$H^*(Y)$ differ on an even number of pairs. These are exactly the edges of $\lambda_M$.
+\end{proof}
+
+\begin{lemma}[$\Low$ cut and $\psi$]\label{lem:lowcut}
+If every pair of twins of $Y\in\Sigma$ spans $\Low$ and $\High$, then $f(P(Y),H_{\mathrm{low}})=\parity(\psi_Y)$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma$ be the identity on $\High$ and send $\Low_i\mapsto\Low_{\psi_Y(i)}$. Then $\sigma P_0\sigma^{-1}$ pairs
+$\High_i$ with $\Low_{\psi_Y(i)}=\theta_Y(\High_i)$, so it equals $P(Y)$. Also $\sigma H_{\mathrm{low}}=H_{\mathrm{low}}$, and
+$\mathrm{sign}\,\sigma=\parity(\psi_Y)$. Lemma~\ref{lem:L} and F21 give
+$f(P(Y),H_{\mathrm{low}})=f(P_0,H_{\mathrm{low}})\oplus\parity(\psi_Y)=\parity(\psi_Y)$.
+\end{proof}
+
+\begin{lemma}[wing sign]\label{lem:sign}
+If every pair of twins of $Y\in\Sigma$ spans $\Low$ and $\High$, then $p(Y)=\parity(\psi_Y)\oplus\nu(Y)\pmod 2$.
+\end{lemma}
+
+\begin{proof}
+For each $i$ the wing at $\High_i$ has its home on the edge $\delta_Y(i)$, and its twin at $\Low_{\psi_Y(i)}$ has the
+other home on that edge. Let $\pi_0$ send $\High_i\mapsto\High_{\delta_Y(i)}$ and $\Low_{\psi_Y(i)}\mapsto\Low_{\delta_Y(i)}$.
+Its sign is $\mathrm{sign}(\delta_Y)\,\mathrm{sign}(\delta_Y\psi_Y^{-1})=\mathrm{sign}(\psi_Y)$. Then
+$\home_Y=\tau\circ\pi_0$, where $\tau$ is the product of the transpositions $(\Low_e\,\High_e)$ over the edges $e$ whose
+$\High$-home wing stands at a $\Low$ position. There are $\nu(Y)$ such edges, so
+$\mathrm{sign}(\home_Y)=\mathrm{sign}(\psi_Y)\,(-1)^{\nu(Y)}$.
+\end{proof}
+
+\begin{proposition}[domain entry; Lemma~\ref{lem:b1a}]\label{prop:entry}
+Let $Z\in G$ be at the canonical stage-2 start of code $c$, let $M\in\Good_{b}(c)$ be a legal cut of $P(Z)$, and let $v$
+be an $\Ob$ word of $M$ of length $b$. Then $Z\cdot v\cdot r\in\Ethree$ for some rotation $r$.
+\end{proposition}
+
+\begin{proof}
+At the stage-2 start, $p(Z)=0$: the raw state of the target has parity bit 0, the parity bit follows the moves (F18),
+and $\rho_t$ is even (F13). So $f(P(Z),M)=0$.
+
+\emph{Wings.} By Lemma~\ref{lem:track} and the definition of $\Good_b(c)$, the abstract state of $Z\cdot v$ is a rotation
+image of a canonical seed. So for some rotation $r_0$ the state $Y_0=Z\cdot v\cdot r_0$ has the abstract state of a
+canonical seed: its tracked cut $M'$ has the canonical mask of $H_{\mathrm{low}}$ (F21), and $p(Y_0)=0$. Hence
+$M'\in\{H_{\mathrm{low}},\overline{H_{\mathrm{low}}}\}$. Every pair of $P(Y_0)$ contains one position of $M'$, so it spans
+$\Low$ and $\High$. Lemma~\ref{lem:track} gives $f(P(Y_0),M')=f(P(Z),M)\oplus p(Z)\oplus p(Y_0)=0$. So
+$\parity(\psi_{Y_0})=f(P(Y_0),H_{\mathrm{low}})=0$ (Lemmas~\ref{lem:L} and~\ref{lem:lowcut}), and $\nu(Y_0)$ is even
+(Lemma~\ref{lem:sign} with $p(Y_0)=0$).
+
+\emph{Centres.} The centre sets of $Y_0$ are a literal reading of those of the canonical seed, since the abstract state
+records them only up to complement. By F23 there is a rotation $r_1\in D_{4h}$ that puts every centre of
+$Y=Y_0\cdot r_1$ on its own axis, with centre normal form in $C_3'$. Right multiplication by $r_1$ keeps the wing
+conditions. With $f=\pos(r_1)$ we have $\theta_Y=f^{-1}\theta_{Y_0}f$, and $f$ maps $\Low$ onto $\Low$ or onto $\High$
+(F8), so the pairs still span $\Low$ and $\High$. $\psi_Y$ is conjugate to $\psi_{Y_0}^{\pm1}$, as in step 5 of
+Lemma~\ref{lem:d}, so it is even. $p(Y)=p(Y_0)=0$ (F5), so $\nu(Y)$ is even by Lemma~\ref{lem:sign}.
+
+\emph{Conclusion.} $Y$ is structural, $\psi_Y$ is even, and $(N(m(Y)),\mathit{bit}(Y))\in C_3'\times\{0,1\}=C_3$ (F22).
+So $Z\cdot v\cdot r\in\Ethree$ with $r=r_0r_1$.
+\end{proof}
+
+\begin{lemma}[$\Ethree$ is closed under $\Hthree$]\label{lem:e3closed}
+If $Y\in\Ethree$ and $g\in\Hthree$, then $Y\cdot g\in\Ethree$.
+\end{lemma}
+
+\begin{proof}
+Let $f=\pos(g)$. $\Low$ is an orbit of $\Hthree$ (F26), so $f(\Low)=\Low$. Hence the pairs of $Y\cdot g$ span $\Low$ and
+$\High$, $\psi_{Y\cdot g}=\bar f^{-1}\psi_Y\bar f$ is even, and $\nu(Y\cdot g)=\nu(Y)$. Every move of $\Hthree$ is a half
+turn or a face quarter turn, so it maps each centre position to a position on the same axis. Hence $Y\cdot g$ is
+structural. Steps 2 and 3 of the proof of Lemma~\ref{lem:ss} use only that $Y_1$ and $Y_1\cdot h$ are structural. With
+$h=g$ and $\src=f$, which maps $\High$ to $\High$ (so $\beta=\bar f$ does not involve $\psi_Y$), they show that
+$(N(m(Y\cdot g)),\mathit{bit}(Y\cdot g))$ is a function of $(N(m(Y)),\mathit{bit}(Y))$ and $g$. The same function sends the
+centre key of $h_1\cdots h_n$ to that of $h_1\cdots h_ng$. So by the definition of $C_3$ the centre key of $Y\cdot g$
+lies in $C_3$.
+\end{proof}
+
+\subsection*{Bridge 2: collapse to the \texorpdfstring{$3\times3\times3$}{3x3x3}}
+
+The \emph{collapse} sends each coordinate $\pm3\mapsto\pm2$ and $\pm1\mapsto0$ and keeps normals, which gives a map
+$\kappa$ from the 96 slots onto the 54 slots of the $3\times3\times3$ cube. Under $\kappa$, four centre slots go to one
+centre slot, two wing slots to one edge slot, and corner slots one to one. The coordinate map is odd and is applied to
+each coordinate separately, so it commutes with every signed permutation matrix, and $\kappa$ commutes with every
+outer face turn and rotation (F25). We say $Y\in\Sigma$ \emph{collapses} if $\kappa(Y)[\kappa(j)]:=\kappa(Y[j])$ does not
+depend on the choice of $j$ in the fibre of $\kappa(j)$. Let $\hat G_3$ be the group generated by the $3\times3\times3$ face
+turns and rotations.
+
+\begin{proposition}[Lemma~\ref{lem:b2}]\label{prop:b2}
+Let $Y\in R\cap G$. Then $Y$ collapses and $\kappa(Y)\in\hat G_3$. If $Y'\in G$ collapses and $m$ is an outer face turn
+or a rotation, then $Y'\cdot m$ collapses and $\kappa(Y'\cdot m)=\kappa(Y')\cdot\kappa(m)$. Consequently $Y$ is solved, up to
+a free rotation, by at most \dv{bound.rokicki}{20} outer face turns.
+\end{proposition}
+
+\begin{proof}
+\emph{The collapse is defined.} $\psi_Y=\mathrm{id}$, so the wings at $\Low_e$ and $\High_e$ are twins for every edge
+$e$. The slots $(\Low_e,n)$ and $(\High_e,n)$ lie in different wing orbits (F20), and $Y\in G$ preserves orbits, so
+their homes lie in different orbits. These homes sit at twin positions $q$ and $\partner(q)$, and each position carries
+one slot of each orbit (F20), so the homes are $(q,n')$ and $(\partner(q),n')$ for the same $n'$. Both collapse to
+$(\edge(q),n')$. Since $N(m(Y))$ is solved, each axis mask of $Y$ is the solved mask or its complement, by an element of
+$K_4$. So every face carries four centres of one colour, arranged as one of the rotations $\varrho\in K_4$ (F24).
+Corners collapse one to one.
+
+\emph{Legality.} Put $\kappa'=\kappa(Y)\cdot\varrho^{-1}$; its centres are fixed. By the classical characterisation of
+the $3\times3\times3$ group~\cite{bandelow1982,joyner2008}, a configuration with fixed centres lies in $\hat G_3$ iff its
+corner twist sum is $0\bmod 3$, its edge flip sum is even, and its corner and edge permutations have the same sign. The
+predicate is also checked against the group by Schreier--Sims (Lemma~\ref{lem:b2}).
+\begin{itemize}
+\item \emph{Twist.} By F25 every generator of $G$, and $\varrho^{-1}$, acts on the corner slots as a product of face turns.
+So $\kappa'$ acts on corners as an element of the face-turn group, and its twist sum is $0\bmod 3$.
+\item \emph{Flip.} The parity of the flip sum does not depend on the choice of reference stickers: changing the reference
+of one edge position changes the status of that position and of the position holding its home piece. Choose as
+reference of the edge $e$ the collapse of the slot of $\Low_e$ in the first wing orbit. By F20, the edge at position $e$
+of $\kappa(Y)$ is flipped iff the wing at $\Low_e$ has its home in $\High$. So the flip sum is $\nu(Y)$, which is even.
+The flip parity is additive, and $\varrho^{-1}$ has even flip sum (F25), so the flip sum of $\kappa'$ is even.
+\item \emph{Parity.} The corner permutation of $\kappa(Y)$ is $\cperm_Y$, and its edge permutation is $\delta_Y$ (both
+wings at edge $i$ have their homes on $\delta_Y(i)$). Since $\mathit{bit}(Y)=0$ on $R$,
+$\parity(\cperm_Y)=\parity(D_Y)=\parity(\delta_Y)$. The rotation $\varrho^{-1}$ permutes corners and edges with equal
+parity (F24), so the two parities of $\kappa'$ agree.
+\end{itemize}
+Hence $\kappa'\in\hat G_3$, and $\kappa(Y)=\kappa'\varrho\in\hat G_3$.
+
+\emph{Commutation.} An outer face turn $m$ moves both wings of every edge in its layer together, and it moves centres
+only within its face. A rotation moves whole cubies. So $Y'\cdot m$ collapses, and
+$\kappa(Y'\cdot m)[\kappa(j)]=\kappa(Y'[m[j]])=\kappa(Y')[\kappa(m[j])]=\kappa(Y')[\kappa(m)[\kappa(j)]]$ by F25.
+
+\emph{Solving.} By Theorem~\ref{thm:rokicki}, $\kappa'$ is solved by a word $w_3$ of at most \dv{bound.rokicki}{20} face turns.
+Let $\hat\varrho$ be the $4\times4\times4$ rotation with the matrix of $\varrho$, and $\hat w_3$ the word of outer face
+turns with the faces and powers of $w_3$. Then $Y''=Y\cdot\hat\varrho^{-1}\hat w_3$ collapses to the identity. So its
+corners are solved, its centres show their own colours, and the edge at each position $e$ has home edge $e$ and is not
+flipped. That is, the wing at $\Low_e$ has home $\Low_e$, and its twin has home $\High_e$. $Y''$ is the solved cube up
+to the labels of identical centres. Rotations are free, and each outer face turn costs one OBTM move.
+\end{proof}
 
 \clearpage
 \section{SHA-256 of the load-bearing artifacts}\label{app:hashes}

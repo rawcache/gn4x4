@@ -1,0 +1,361 @@
+{
+ "tool": "scripts/e036_e2e_physical_test.py (E036-C deliverable 4; physical regression test, not a proof component)",
+ "status": "PASS",
+ "scrambles": 1000,
+ "passed": 1000,
+ "headline": "1000/1000 PASS",
+ "max_stage12_cost": 17,
+ "cost_histogram": {
+  "7": 2,
+  "8": 31,
+  "9": 53,
+  "10": 33,
+  "11": 46,
+  "12": 40,
+  "13": 41,
+  "14": 41,
+  "15": 46,
+  "16": 61,
+  "17": 606
+ },
+ "cost17_ends": 606,
+ "cost17_b16_hits": 0,
+ "strata": {
+  "d0": {
+   "n": 12,
+   "passed": 12
+  },
+  "d1": {
+   "n": 27,
+   "passed": 27
+  },
+  "d2": {
+   "n": 40,
+   "passed": 40
+  },
+  "d3": {
+   "n": 40,
+   "passed": 40
+  },
+  "d4": {
+   "n": 40,
+   "passed": 40
+  },
+  "d5": {
+   "n": 40,
+   "passed": 40
+  },
+  "d6": {
+   "n": 40,
+   "passed": 40
+  },
+  "d7": {
+   "n": 40,
+   "passed": 40
+  },
+  "d8": {
+   "n": 40,
+   "passed": 40
+  },
+  "d9": {
+   "n": 40,
+   "passed": 40
+  },
+  "d10": {
+   "n": 141,
+   "passed": 141
+  },
+  "d12": {
+   "n": 200,
+   "passed": 200
+  },
+  "d11res": {
+   "n": 100,
+   "passed": 100
+  },
+  "d11dual": {
+   "n": 200,
+   "passed": 200
+  }
+ },
+ "d11_dual_status_counts": {
+  "1": 118,
+  "2": 30,
+  "3": 2,
+  "4": 30,
+  "5": 18,
+  "6": 2
+ },
+ "d11_residual_verdicts": {
+  "PIG": 50,
+  "PEEL": 50
+ },
+ "route_types": {
+  "SAFE_own_word": 921,
+  "shorter_layer": 79
+ },
+ "route_types_by_stratum": {
+  "d0": {
+   "SAFE_own_word": 12
+  },
+  "d1": {
+   "SAFE_own_word": 25,
+   "shorter_layer": 2
+  },
+  "d10": {
+   "SAFE_own_word": 128,
+   "shorter_layer": 13
+  },
+  "d11dual": {
+   "SAFE_own_word": 198,
+   "shorter_layer": 2
+  },
+  "d11res": {
+   "SAFE_own_word": 95,
+   "shorter_layer": 5
+  },
+  "d12": {
+   "SAFE_own_word": 185,
+   "shorter_layer": 15
+  },
+  "d2": {
+   "SAFE_own_word": 34,
+   "shorter_layer": 6
+  },
+  "d3": {
+   "SAFE_own_word": 33,
+   "shorter_layer": 7
+  },
+  "d4": {
+   "SAFE_own_word": 40
+  },
+  "d5": {
+   "SAFE_own_word": 35,
+   "shorter_layer": 5
+  },
+  "d6": {
+   "SAFE_own_word": 35,
+   "shorter_layer": 5
+  },
+  "d7": {
+   "SAFE_own_word": 35,
+   "shorter_layer": 5
+  },
+  "d8": {
+   "SAFE_own_word": 32,
+   "shorter_layer": 8
+  },
+  "d9": {
+   "SAFE_own_word": 34,
+   "shorter_layer": 6
+  }
+ },
+ "depth1_family_provenance": {
+  "S6": 256,
+  "SW": 107,
+  "SAFE": 80,
+  "U7": 57
+ },
+ "frames": {
+  "used": "48/48",
+  "improper_scrambles": 496,
+  "proper_scrambles": 504,
+  "per_frame_min": 20,
+  "depth1_transport_frames_used": 18,
+  "solver_frame_equal_construction_d11_d12": 499
+ },
+ "K_elements": {
+  "used": "4/4",
+  "per_element": {
+   "0": 250,
+   "1": 250,
+   "2": 250,
+   "3": 250
+  },
+  "depth1_normalisation": {
+   "0": 139,
+   "1": 125,
+   "2": 123,
+   "3": 113
+  },
+  "solver_K_equal_construction_d11_d12": 500
+ },
+ "coverage": {
+  "cpp_phi_checked": 1800,
+  "cpp_phi_agree_physical": 1800,
+  "covered_cuts_d11_d12": {
+   "min": 40,
+   "median": 958,
+   "max": 1024
+  },
+  "covered_cuts_depth1_families": {
+   "min": 78,
+   "max": 395
+  }
+ },
+ "failures": {},
+ "collapse_R_and_G": {
+  "target": 500,
+  "sampled": 12244,
+  "in_G": 2044,
+  "in_R_and_G": 500,
+  "legal": 500,
+  "aligned_by_K4": 500,
+  "illegal_examples": [],
+  "contrast_G_not_R_bit1": 501,
+  "contrast_bit1_illegal": 501,
+  "contrast_nu_odd": 1043,
+  "seed": 20261220043,
+  "K4_rotations": 4,
+  "status": "PASS"
+ },
+ "negative_controls": {
+  "corrupt_move": {
+   "checked": 40,
+   "detected": 40
+  },
+  "untransported_word": {
+   "checked": 40,
+   "detected": 40
+  },
+  "wrong_symmetry": {
+   "checked": 40,
+   "detected": 40
+  },
+  "planted_b16_states": {
+   "checked": 7,
+   "detected": 7
+  }
+ },
+ "b16_lookup_validation": {
+  "seed": 20261220041,
+  "file_bytes": 956881184,
+  "file_sha256": "bd02062cc74a50400f574e78fde35ad1e7db37279b4990b084165a6f5c14a5b9",
+  "file_sha256_expected": "bd02062cc74a50400f574e78fde35ad1e7db37279b4990b084165a6f5c14a5b9",
+  "cells": 119610148,
+  "strictly_sorted": true,
+  "max_cell_lt_classes_x_29400": true,
+  "e017_classes": 14999140,
+  "class_min_checks": "1000/1000 + 1000/1000",
+  "e017_h3_names_match": true,
+  "move_homomorphism": "3000/3000",
+  "solved_coord_ok": true,
+  "solved_in_b16": false,
+  "short_word_states_checked": 3000,
+  "short_word_states_in_b16": 0,
+  "sampled_cells_found": "2000/2000",
+  "sampled_cell_images_found": "2000/2000",
+  "coordinate_walks": 400000,
+  "physical_b16_states_found": 7,
+  "physical_b16_states_confirmed": 7,
+  "physical_b16_states_with_non_b16_neighbour": 7,
+  "status": "PASS"
+ },
+ "b16_lookups": 407155,
+ "seeds": {
+  "prep": 20261220036,
+  "walks": 20261220036,
+  "controls": 20261220039,
+  "b16_validation": 20261220041,
+  "collapse": 20261220043,
+  "cube_seed_rule": "prep_seed * 10000 + n"
+ },
+ "prep": {
+  "seed": 20261220036,
+  "n_total": 1000,
+  "e017reps": {
+   "classes": 14999140,
+   "orbit_sum": 239500800
+  },
+  "sample": {
+   "layers0_5": [
+    4,
+    9,
+    41,
+    406,
+    4421,
+    54523
+   ],
+   "rejection_draws": 403999,
+   "nib_lookups": 579733
+  },
+  "d11_dual_pool": {
+   "1": 786880,
+   "2": 4817,
+   "3": 3,
+   "4": 7938,
+   "5": 215,
+   "6": 2
+  },
+  "d11_dual_chunks_read": 80,
+  "d11_res_pool": {
+   "PIG": 6621,
+   "PEEL": 28843
+  },
+  "d12_id_pool": 17370,
+  "strata": {
+   "d0": 12,
+   "d1": 27,
+   "d2": 40,
+   "d3": 40,
+   "d4": 40,
+   "d5": 40,
+   "d6": 40,
+   "d7": 40,
+   "d8": 40,
+   "d9": 40,
+   "d10": 141,
+   "d11dual": 200,
+   "d11res": 100,
+   "d12": 200
+  },
+  "seconds": 113.0
+ },
+ "word_rounds": 1,
+ "inputs": {
+  "b16": "artifacts/E036/b16/indep_b16_cells.u64",
+  "b16_sha256": "bd02062cc74a50400f574e78fde35ad1e7db37279b4990b084165a6f5c14a5b9",
+  "nib": "artifacts/E015/obtm_r54_depth.nib",
+  "g4obtm1": "artifacts/E028/obtm_clean_targets.bin",
+  "symtab": "results/E013/sym_tables.txt",
+  "s3coord": "artifacts/E017/s3coord",
+  "ss5": "artifacts/E026/ss5/d5",
+  "ss6_complete": "artifacts/E027/ss6_complete/d6",
+  "good36": "artifacts/E020/good36",
+  "depth1_families": "artifacts/E021, artifacts/E022, artifacts/E023",
+  "d11_dual": "artifacts/E031/d11/chunk_*/audit.cert",
+  "d11_residual": "artifacts/E031/d11/chunk_*/res.json.cert",
+  "d12_ids": "artifacts/E029/c2/ids_s*.txt"
+ },
+ "wall_s_run": 1127.0,
+ "cpu_s_run_parent": 1017.7,
+ "cpu_s_run_children": 42.0,
+ "cpu_note": "run step only; prep and the two C++ word dumps are recorded in results/E036/cpu_ledger.tsv (stage E036-C)",
+ "rescue_path_exercise": {
+  "scope": "every passed scramble whose certified end has cost 17 (606)",
+  "scrambles": 606,
+  "scrambles_ok": 606,
+  "failures": {},
+  "minimal_word_and_flip_variant_ends": 13624,
+  "ends_in_E3": 13624,
+  "ends_in_B16": 0,
+  "scrambles_with_capped_ends": 0,
+  "max_ends_per_scramble": 3000,
+  "minimal_words_ending_in_B16": 0,
+  "rescues_by_type": {},
+  "rescues_replayed_ok": 0,
+  "forced_switch_partners": 1750,
+  "forced_switch_partners_ok": 1750,
+  "forced_switch_partner_cost_hist": {
+   "16": 28,
+   "17": 1722
+  },
+  "forced_switch_partner_ends_in_B16": 1,
+  "note": "(B) is a counterfactual: the certificate only needs one admissible word per cut; here every minimal word that ends in B16 is treated as if it were the only one and the flip-merge / switch rule is applied. (C) exercises SwitchShift transport even when no rescue is needed, so a partner end in B16 is recorded, not a failure.",
+  "word_rounds": 2,
+  "wall_s": 88.0,
+  "cpu_s_parent": 1.4,
+  "cpu_s_children": 172.6,
+  "status": "PASS"
+ }
+}

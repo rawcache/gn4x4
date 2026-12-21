@@ -33,6 +33,28 @@
 //       depth-5 representative and its signatures with one 5-move word each) and row_<id>.cov.u32 (the canonical
 //       row-frame masks covered by the hit, sorted) and row_<id>.rfin.u32 (the final residual, sorted).
 #include "../../build/e020/obtm52_engine.inc"
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <exception>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <random>
+#include <set>
+#include <sstream>
+#include <string>
+#include <unordered_set>
+#include <utility>
+#include <vector>
 
 namespace e26 {
 using namespace e13;

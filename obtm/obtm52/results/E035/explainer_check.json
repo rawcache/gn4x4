@@ -1,0 +1,23 @@
+{
+ "unsourced_numbers": 0,
+ "examples": [],
+ "claims": {
+  "former conditions named": true,
+  "label named": true,
+  "author-reported, review invited": true,
+  "transport theorem explained": true,
+  "SAMPLED disclosed": true,
+  "no junction lemma": true,
+  "tex up to date": true,
+  "author and affiliation": true,
+  "release DOIs, repository and licences": true,
+  "author's classification (E035)": true,
+  "no T_k automorphism claim (E035)": true,
+  "no owner TODO left": true
+ },
+ "lint_errors": [],
+ "words_md": 2725,
+ "figures": 4,
+ "compiled": false,
+ "status": "PASS"
+}

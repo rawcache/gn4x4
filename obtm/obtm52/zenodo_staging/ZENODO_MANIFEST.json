@@ -17696,6 +17696,8 @@
  "license": "CC-BY-4.0 (manuscript, figures, certificate data); code and scripts MIT",
  "doi": "10.5281/zenodo.25441265",
  "doi_url": "https://doi.org/10.5281/zenodo.25441265",
+ "concept_doi": "10.5281/zenodo.25441264",
+ "concept_doi_url": "https://doi.org/10.5281/zenodo.25441264",
  "companion_bt50_doi": "10.5281/zenodo.25182569",
  "repository": "https://github.com/rawcache/gn4x4",
  "creators": [

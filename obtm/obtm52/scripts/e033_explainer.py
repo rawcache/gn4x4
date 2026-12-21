@@ -93,13 +93,16 @@ def check(out=None):
               "author-reported, review invited": "not yet been independently reviewed" in md and
                                                  "we invite review and reproduction" in md,
               "transport theorem explained": "## From one representative to the whole class" in md,
-              "SAMPLED disclosed": "These are samples (labelled SAMPLED), not a full second check" in md,
+              "no sampled re-check (E036)": "No re-check is a sample" in md and "SAMPLED" not in md,
               "no junction lemma": "no \"junction\" lemma of any kind is used" in md,
               "tex up to date": open(TEX).read() == md_to_tex(md),
               "author and affiliation": "Satchit Seth" in md and "Independent Researcher" in md,
               "release DOIs, repository and licences": all(x in md for x in (
-                  "https://doi.org/10.5281/zenodo.25441265", "https://doi.org/10.5281/zenodo.25182569",
+                  "https://doi.org/10.5281/zenodo.25441265", "https://doi.org/10.5281/zenodo.25441264", "https://doi.org/10.5281/zenodo.25182569",
                   "https://github.com/rawcache/gn4x4", "MIT License", "CC BY 4.0")),
+              "author's classification (E035)": "This is the author's classification" in md
+                                                 and "peer review remain open" in md,
+              "no T_k automorphism claim (E035)": "automorphism" not in md and "fig_proof_deps" in md,
               "no owner TODO left": "TODO" + "(owner)" not in md}
     tex = open(TEX).read()
     body = re.sub(r"(?<!\\)%.*", "", tex)

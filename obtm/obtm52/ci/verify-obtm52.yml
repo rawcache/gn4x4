@@ -1,0 +1,99 @@
+# GitHub Actions workflow for the OBTM <= 52 verification bundle (E035; E036 adds the clean-room stage-2 and Appendix C checks to the quick script).
+# Copy to .github/workflows/verify-obtm52.yml at the root of a repository that contains this bundle at its top level
+# (the Zenodo bundle layout).  It needs no secrets and downloads nothing beyond the checkout and the runner images.
+#
+# Matrix: Linux with GCC and with Clang (ubuntu-latest), macOS with Apple Clang (macos-latest).
+# Each job: compile every program, check RELEASE_MANIFEST.sha256, run the negative tests (every verifier must exit
+# nonzero on corrupted or incomplete input), run both transport checkers (E034 and the clean-room E035 one, which share
+# no code) against the recorded results, and run the quick verification (PASS required).
+name: verify-obtm52
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.os }} / ${{ matrix.cxx }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            cxx: g++
+          - os: ubuntu-latest
+            cxx: clang++
+          - os: macos-latest
+            cxx: clang++          # Apple Clang
+    env:
+      CXX: ${{ matrix.cxx }}
+      PYTHON: python3
+      THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Toolchain
+        run: |
+          uname -a
+          ${CXX} --version
+          python3 --version
+          make --version | head -1
+
+      - name: Compile (portable flags, then native)
+        run: |
+          make -j4 CXX="${CXX}" ARCH=
+          make clean >/dev/null 2>&1 || rm -rf build
+          make -j4 CXX="${CXX}"
+
+      - name: Release manifest
+        run: |
+          if command -v sha256sum >/dev/null; then sha256sum -c --quiet RELEASE_MANIFEST.sha256
+          else shasum -a 256 -c --quiet RELEASE_MANIFEST.sha256; fi
+
+      - name: Linux-portability lint
+        run: |
+          mkdir -p out_ci
+          python3 -I -B scripts/e035_portability_lint.py out_ci/linux_portability_audit.json
+
+      - name: Negative tests (nonzero exits on corrupted or incomplete input)
+        run: python3 -I -B scripts/e035_negative_tests.py --fast out_ci/negative_tests.json
+
+      - name: Transport checker 1 (E034)
+        run: |
+          python3 -I -B scripts/e034_transport_check.py out_ci/obtm_transport_check.json out_ci/e3_r_d4h_invariance.json 300
+          python3 -I -B scripts/rel_quick_checks.py transport out_ci
+
+      - name: Transport checker 2 (E035, clean room, no shared code)
+        run: |
+          python3 -I -B scripts/e035_indep_transport_check.py out_ci/indep_transport_check.json
+          python3 -I -B scripts/rel_quick_checks.py indep out_ci
+
+      - name: Quick verification
+        run: bash verify_obtm52_quick.sh
+
+      - name: Full-verification plan and light stages
+        run: |
+          bash verify_obtm52_full.sh
+          bash verify_obtm52_full.sh --run --skip-heavy --threads 4 --work out_full_ci
+
+      - name: Keep logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ matrix.os }}-${{ matrix.cxx }}
+          path: |
+            out/logs
+            out/summary.jsonl
+            out_ci
+            out_full_ci/logs
+          if-no-files-found: ignore

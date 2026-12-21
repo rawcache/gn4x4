@@ -1,0 +1,33 @@
+{
+ "dest_name": "project-g4-obtm52-release",
+ "files": 590,
+ "bytes": 48727069,
+ "cpp_sources": 30,
+ "third_party_files": 3,
+ "path_leaks": [],
+ "zenodo_path_leaks": [],
+ "zenodo_files": 2943,
+ "zenodo_bytes": 459430221,
+ "zenodo_pins_checked": 1731,
+ "not_included": {
+  "obtm_r54_depth.nib": {
+   "bytes": 3451245855,
+   "sha256": "28a9b10c0f5c29543b44cb75a9d6cbf7d7d36d8e68e206588d283d656b1b7002",
+   "sha256_recomputed_at_build": true
+  },
+  "obtm_b16_cells.bin": {
+   "bytes": 956881184,
+   "sha256": "fcbfb3bf6628c5bb9d952f58ffa51c410bd12b3c89c7f815591c9db2917653bd",
+   "sha256_recomputed_at_build": true
+  },
+  "dw_clean/": {
+   "bytes": 330444697,
+   "tree_sha256": "1002d148ddde7aa5d1bab9c944ae394dba4b0362ad6b14de2383fc81aece7866"
+  },
+  "reach678.bin": {
+   "bytes": 295985558,
+   "sha256": "3a272ecc2b9549ccbdfe841267a358bf8fcb43bcc97af1624e223753896b39d0"
+  }
+ },
+ "status": "PASS"
+}

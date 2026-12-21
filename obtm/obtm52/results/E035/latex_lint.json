@@ -1,0 +1,33 @@
+{
+ "tex": "paper/obtm52_paper.tex",
+ "errors": [],
+ "error_count": 0,
+ "labels": 69,
+ "citations": [
+  "bandelow1982",
+  "bloom1970",
+  "byun2026bt",
+  "byun2026obtm",
+  "chen2013",
+  "joyner2008",
+  "r54",
+  "rokicki2013",
+  "rokicki2015",
+  "seth2026bt50",
+  "zobrist1970"
+ ],
+ "unused_bib_entries": [],
+ "tabulars": 15,
+ "floats": 20,
+ "words_estimate": 12604,
+ "page_estimate_UNCOMPILED": 35.2,
+ "tex_engine": "installed: tectonic",
+ "status": "PASS",
+ "tex_engines_found": {
+  "latexmk": false,
+  "pdflatex": false,
+  "tectonic": true,
+  "xelatex": false,
+  "lualatex": false
+ }
+}

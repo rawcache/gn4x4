@@ -462,7 +462,9 @@ The total then follows as before (docs/obtm52_theorem.md §7):
 
 **Why E032's obstacle does not arise.** E032 §8 estimated that a machine discharge of PO-13d would have to run the
 certificate on all Σ 48/|Stab| = 331,292,911,950 symmetric images. T1 avoids this: it transports solutions through
-the cube-group automorphism X ↦ H⁻¹Xg, so the certificate is never re-run. The only finite inputs are F1–F10 and F19,
+the map T_k(X) = H⁻¹Xg, a cost-preserving bijection of the labelled cube group (E035 wording; it is the
+conjugation automorphism X ↦ H⁻¹XH followed by right translation by the rotation R = H⁻¹g, so T_k(id) = R ≠ id in
+general and T_k is not itself a group automorphism), so the certificate is never re-run. The only finite inputs are F1–F10 and F19,
 about the 96-sticker model and the r54 tables.
 
 ## 8. Scope and trust
@@ -481,3 +483,28 @@ about the 96-sticker model and the r54 tables.
   * the physical model (O0);
   * PO-9 (Rokicki et al. 2013).
 * **Review:** these proofs are author-written. Independent review and reproduction are invited.
+
+## 9. E035 addendum (audit hardening; the paper is the reference text)
+
+* **What kind of map T_k is.** T_k(X) = H_k⁻¹ X g_k = (H_k⁻¹ X H_k) · R_k with R_k = H_k⁻¹ g_k a whole-cube rotation.
+  The first factor is the conjugation automorphism by H_k ∈ {id, μ}; the second is right translation by R_k. So T_k
+  is a cost-preserving bijection of the labelled cube group, not a group automorphism: T_k(id) = R_k ≠ id unless
+  g_k ∈ {id, μ}. Every use of T_k above needs only bijectivity, cost preservation and the transport identity.
+* **Sym(96) versus G.** G = ⟨36 OBTM moves ∪ 24 rotations⟩ has four orbits of 24 on the 96 slots (centres, corners,
+  two wing orbits), every wing position carries one slot of each wing orbit, and (q, n), (partner q, n) lie in
+  different orbits (F20, results/E035). Hence no nonempty twin relabelling λ_P lies in G (4,095/4,095), and λX ∉ G
+  for X ∈ G. Lemma SS is therefore stated on the cubie-respecting subgroup Σ ⊂ Sym(96): Y₁ = X·E₁·r₁ ∈ E₃, h ∈ G,
+  Y₂ = λ(Y₁·h) ∈ Σ, with X ∈ G the one physical start carrying both witness words; Corollary "physical reading"
+  shows that no relabelled configuration is ever reached by a move. Relabellings of legal cuts are even (the
+  LOW-home cut is legal, f(P₀, H_low) = 0, F21).
+* **Definition 11 / Lemma 12.** The conclusion is Good(X, L). The families SS5 / SS6* include the shorter-layer cuts
+  of Good_{≤b−1}(c) unconditionally, and partner cuts M₂ ∈ Good_{≤b}(c) of word length b' ≤ b are allowed: the
+  escape condition is b' < b, or Y₂ ∉ B₁₆, or a flip escapes.
+* **Self-containment.** Bridge 1 (domain entry, f(P, H_low) = par(ψ), wing sign lemma, even reversed-wing count) and
+  Bridge 2 (collapse legality, K₄ centre alignment, commutation with outer face turns) are proved from the 96-sticker
+  model in Appendix C of the paper, using the finite facts F20-F26 (results/E035/bridge_facts.json and
+  results/E035/indep_transport_check.json).
+* **Second implementation.** F1-F19 are re-derived by scripts/e035_indep_transport_check.py (zero shared code,
+  standard library only, sigtab refused before any file is opened); results/E035/indep_transport_check.json agrees
+  with both E034 records on every compared field. O15 becomes INDEPENDENTLY_REPRODUCED
+  (results/E035/obtm52_proof_tcb_audit.json).

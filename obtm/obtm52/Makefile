@@ -1,11 +1,29 @@
-# Builds every program used by the proof of D4^OBTM <= 52.  Plain C++20: the standard library, pthreads
-# and (for the stage-3 searches) the macOS headers <mach/mach.h> and <sys/mount.h>.  Tested with Apple clang on arm64.
-# Override CXX / OPT / ARCH if needed, e.g.  make CXX=clang++ ARCH="-march=native".
+# Builds every program used by the proof of D4^OBTM <= 52.  Plain C++20: the standard library, POSIX and pthreads.
+# Portable across Linux (GCC, Clang) and macOS (Apple Clang): every macOS-only header or call in the shipped sources
+# (<mach/mach.h>, <sys/qos.h>, <sys/mount.h>, F_NOCACHE, ...) sits under #ifdef __APPLE__ with a POSIX #else branch
+# (scripts/e035_portability_lint.py checks this).  The OS (uname -s) and CPU (uname -m) are detected:
+#   arm64 / aarch64 -> ARCH = -mcpu=native;  x86_64 -> ARCH = -march=native;  other -> ARCH empty.
+# Overrides on the make command line, e.g.  make CXX=g++   make CXX=clang++   make ARCH=   (portable build, no
+# -m*=native)   make OPT=-O2.  An ARCH variable set in the environment is ignored (some build environments export
+# ARCH=x86_64 etc.); pass it on the command line.
 # Program paths and the generated *.inc prefixes keep the paths of the research repository, because sources include
 # them by relative path (each .inc is the part of a source file before its main(), cut by sed).
-CXX ?= c++
+UNAME_S := $(shell uname -s 2>/dev/null)
+UNAME_M := $(shell uname -m 2>/dev/null)
+ifeq ($(origin CXX),default)
+CXX := c++
+endif
 OPT ?= -O3
-ARCH ?= -mcpu=native
+ifeq ($(UNAME_M),x86_64)
+ARCH_DEFAULT := -march=native
+else ifneq ($(filter arm64 aarch64,$(UNAME_M)),)
+ARCH_DEFAULT := -mcpu=native
+else
+ARCH_DEFAULT :=
+endif
+ifneq ($(origin ARCH),command line)
+ARCH := $(ARCH_DEFAULT)
+endif
 CXXFLAGS = -std=c++20 $(OPT) -pthread
 R54P1 = third_party/4x4x4-obtm-54-research/research/phase1
 ENG = build/e020/obtm52_engine.inc src/e014/unsat_pc.hpp src/e013/bt10_cert.cpp src/e007/e007.cpp
@@ -16,7 +34,8 @@ BINS = build/e012/r54_bt_bfs build/e032/po13c_nosigtab \
        build/e031/d11_dual_v3 build/e031/d11_dual_verify_v3 build/e030/d11_residual_cert build/e030/d11_residual_verify \
        build/e029/d12_peel_cert build/e029/d12_cert_verify \
        build/e016/build_s3_tables build/e019/obtm_s3_bfs build/e032/indep_s3_obtm_bfs build/e032/b16_xmap \
-       build/e023/switch_stream build/e032/indep_switch_verify
+       build/e023/switch_stream build/e032/indep_switch_verify \
+       build/e036/indep_obtm36_stage2
 
 all: $(BINS)
 
@@ -83,8 +102,14 @@ build/e023/switch_stream: src/e023/switch_stream.cpp src/e016/s3bt.hpp
 	@mkdir -p build/e023; $(CXX) $(CXXFLAGS) $(ARCH) -o $@ $<
 build/e032/indep_switch_verify: src/e032/indep_switch_verify.cpp src/e016/s3bt.hpp
 	@mkdir -p build/e032; $(CXX) $(CXXFLAGS) $(ARCH) -o $@ $<
+# ---- E036: clean-room OBTM36 stage-2 generator (second implementation of Good_0..7) ----
+build/e036/indep_obtm36_stage2: src/e036/indep_obtm36_stage2.cpp
+	@mkdir -p build/e036; $(CXX) $(CXXFLAGS) $(ARCH) -o $@ $<
+
+info:
+	@echo "OS=$(UNAME_S) CPU=$(UNAME_M) CXX=$(CXX) OPT=$(OPT) ARCH=$(ARCH)"; $(CXX) --version 2>/dev/null | sed -n 1p
 
 clean:
 	rm -rf build out
 
-.PHONY: all clean
+.PHONY: all clean info

@@ -39,6 +39,27 @@
 #include "../../build/e029/dual_anchor.inc"
 
 #include <filesystem>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <exception>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <random>
+#include <sstream>
+#include <string>
+#include <unordered_map>
+#include <utility>
+#include <vector>
 
 namespace v2 {
 using namespace e13;

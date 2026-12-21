@@ -25,7 +25,10 @@ from e018_paper_values import f_int, f_raw, f_pct3, f_gb2, f_tb2, f_gib1, f_cpuh
 ROOT = os.path.dirname(HERE)
 CODES = [0, 18, 28, 46, 54, 56]
 SESSIONS = ["E015", "E019", "E020", "E021", "E022", "E023", "E024", "E025", "E026", "E027", "E028", "E029", "E030",
-            "E031", "E032"]
+            "E031", "E032", "E035", "E036"]
+# E035 kept no guard ledger: its compute jobs were re-run and timed under the E036 guard (stage E035-R, outputs in
+# scratch); those rows form the E035 row and are excluded from the E036 row.
+LEDGER_SRC = {"E035": ("E036", lambda st: st == "E035-R"), "E036": ("E036", lambda st: st != "E035-R")}
 
 
 @functools.lru_cache(maxsize=None)
@@ -39,11 +42,12 @@ def ledger(sess):
     rule of the session guards (live_cpu_s also counts children that were still running when a cap fired)."""
     cpu = 0.0
     rss = 0
-    with open(os.path.join(ROOT, "results", sess, "cpu_ledger.tsv")) as f:
+    src, keep = LEDGER_SRC.get(sess, (sess, lambda st: True))
+    with open(os.path.join(ROOT, "results", src, "cpu_ledger.tsv")) as f:
         hdr = f.readline().rstrip("\n").split("\t")
         for line in f:
             r = dict(zip(hdr, line.rstrip("\n").split("\t")))
-            if not r.get("user_s"):
+            if not r.get("user_s") or not keep(r.get("stage", "")):
                 continue
             cpu += max(float(r["user_s"]) + float(r["sys_s"]), float(r.get("live_cpu_s") or 0))
             rss = max(rss, int(float(r["maxrss_bytes"] or 0)), int(float(r["peak_agg_rss_bytes"] or 0)))
@@ -104,7 +108,7 @@ for _k in SHARED:
 add("bt50.total", V18.VALUES["bound.total"][0], f_raw)          # the companion BT <= 50 bound, from E012-E017
 
 # ------------------------------------------------------------------ the global certificate and the headline bound
-GC = "E034/obtm52_global_certificate.json"      # E034: GLOBAL_CERTIFIED (E032's conditional one is kept as a record)
+GC = "E036/obtm52_global_certificate.json"      # E036 (same composition as E034; E032/E034/E035 kept as records)
 S32 = "E032/indep_obtm_stage3_exact.json"
 S19 = "E019/obtm_stage3_exact.json"
 
@@ -138,7 +142,7 @@ for _i, _n in enumerate(("0..10", "11", "12")):
 add("gc.strata_sum", lambda: sum(s["classes"] for s in J(GC)["strata"]))
 
 # ------------------------------------------------------------------ TCB (E034; supersedes E032-D)
-TC = "E034/obtm52_proof_tcb_audit.json"
+TC = "E036/obtm52_proof_tcb_audit.json"   # E036: O4, O6 INDEPENDENTLY_REPRODUCED (E035: O15)
 TCB_IDS = [f"O{i}" for i in range(16)] + ["R"]
 
 
@@ -263,6 +267,7 @@ add("d4h.reg", lambda: (lambda v: v[0] if len(set(v)) == 1 else None)(
 add("d4h.c3", lambda: J(TI)["C3_size"])
 add("tcb.forbidden", lambda: J(TC)["forbidden_tags_present"], f_raw)
 add("tcb.status", lambda: J(TC)["status"], f_raw)
+add("tcb.sampled", lambda: J(TC)["sampled_second_implementation_checks"], f_raw)
 
 # ------------------------------------------------------------------ phase 1 (E015, E017, E028, E032)
 OB = "E015/obtm_phase1_exact.json"
@@ -512,6 +517,103 @@ add("xm.only19", lambda: XM()["only_in_e019_mapped"], f_raw)
 add("xm.onlyindep", lambda: XM()["only_in_indep"], f_raw)
 add("xm.classes", lambda: XM()["e017_classes"])
 add("xm.syms", lambda: len(XM()["sym_map_geom_to_e017"]), f_raw)
+
+# ------------------------------------------------------------------ E035: Appendix C bridge facts (F20-F26)
+BF = "E035/bridge_facts.json"
+_BF = lambda part: J(BF)[part]  # noqa: E731
+
+
+def bf_ok():
+    d = J(BF)
+    if d["status"] != "PASS" or not all(d["checks_pass"].values()) or d["sigtab_opened"]:
+        raise ValueError("E035 bridge facts did not all pass")
+    return d
+
+
+add("bf.status", lambda: bf_ok()["status"], f_raw)
+add("bf.relab", lambda: full(_BF("A_wing_orbits_relabellings")["relabellings_not_in_G"])
+    if full(_BF("A_wing_orbits_relabellings")["twin_slot_in_other_orbit"]) == 48 else None)
+add("bf.hlow", lambda: _BF("B_low_cut_legality")["H_low_mask"] if _BF("B_low_cut_legality")["f_P0_H_low"] == 0
+    and _BF("B_low_cut_legality")["seed_wing_mask_is_canonical_H_low"] else None, f_raw)
+add("bf.hlow_canon", lambda: _BF("B_low_cut_legality")["H_low_canonical"], f_raw)
+add("bf.seed_cases", lambda: _BF("C_seed_centre_entry")["cases_entering_E3_after_some_rotation"]
+    if _BF("C_seed_centre_entry")["cases_entering_E3_after_some_rotation"] == _BF("C_seed_centre_entry")["cases"]
+    and full(_BF("C_seed_centre_entry")["rotations_used_in_D4h"]) else None)
+add("bf.c3c", lambda: _BF("C_seed_centre_entry")["C3_centre_normal_forms"]
+    if _BF("C_seed_centre_entry")["C3_is_C3prime_times_both_bits"] else None)
+add("bf.comm_outer", lambda: _BF("E_collapse_commutation")["outer_face_turn_checks"]
+    if _BF("E_collapse_commutation")["outer_violations"] == 0 else None)
+add("bf.comm_rot", lambda: _BF("E_collapse_commutation")["rotation_checks"]
+    if _BF("E_collapse_commutation")["rotation_violations"] == 0 else None)
+
+# ------------------------------------------------------------------ E035: clean-room second transport checker
+IT = "E035/indep_transport_check.json"
+
+
+def e35():
+    d = J(IT)
+    ag = d["agreement_with_E034"]
+    if d["status"] != "PASS" or d["failed_checks"] or d["sigtab_opened"] or ag["status"] != "PASS" \
+            or ag["n_mismatches"] != 0 or len(ag["mismatches"]) != 0:
+        raise ValueError("E035 independent transport check did not pass")
+    return d
+
+
+add("e35.status", lambda: e35()["status"], f_raw)
+add("e35.sigtab_opened", lambda: e35()["sigtab_opened"], f_raw)
+add("e35.agree", lambda: e35()["agreement_with_E034"]["n_compared"], f_raw)
+add("e35.mismatch", lambda: e35()["agreement_with_E034"]["n_mismatches"], f_raw)
+add("e35.excluded", lambda: e35()["agreement_with_E034"]["n_excluded"], f_raw)
+add("e35.d4h_checks", lambda: e35()["facts"]["F9"]["centre_key_checks"]
+    if e35()["facts"]["F9"]["C3_membership_violations"] == 0
+    and e35()["facts"]["F9"]["centre_key_checks"] == J(TI)["summary"]["centre_key_checks"] else None)
+
+# ------------------------------------------------------------------ E036: zero-SAMPLED closeout
+S2I = "E036/indep_stage2_obtm36.json"
+
+
+def s2i():
+    d = J(S2I)
+    t = d["totals"]
+    if d["status"] != "PASS" or t["layers_equal"] != t["layers_compared"] or t["missing_masks"] or t["extra_masks"]:
+        raise ValueError("E036 clean-room stage-2 tables do not equal E020")
+    return d
+
+
+add("e36.s2.layers", lambda: s2i()["totals"]["layers_equal"], f_raw)
+add("e36.s2.files", lambda: s2i()["totals"]["files_bit_for_bit"], f_raw)
+add("e36.s2.masks", lambda: s2i()["totals"]["masks_compared"])
+add("e36.s2.l7", lambda: sum(v["indep_layer"] for v in s2i()["layer7"].values()))
+BF2 = "E036/indep_bridge_facts.json"
+add("e36.bf.fields", lambda: J(BF2)["comparison"]["fields_compared"] if J(BF2)["status"] == "PASS" else None, f_raw)
+add("e36.bf.mism", lambda: J(BF2)["comparison"]["mismatches"], f_raw)
+SWC = "E036/indep_switch_complete.json"
+
+
+def swc():
+    d = J(SWC)
+    if d["status"] != "PASS":
+        raise ValueError("E036 complete switch re-check did not pass")
+    return d
+
+
+for _p in ("sw6", "sw7"):
+    add(f"e36.{_p}.masks", (lambda p: lambda: swc()["layers"][p]["masks"])(_p))
+    for _k, _v in (("safe", "SAFE"), ("switch", "SWITCH_SAFE"), ("und", "UNSAFE_UNDISCHARGED")):
+        add(f"e36.{_p}.{_k}", (lambda p, v: lambda: swc()["layers"][p]["verdicts"].get(v, 0))(_p, _v))
+add("e36.sw.masks", lambda: swc()["totals"]["masks"])
+add("e36.sw.mism", lambda: swc()["totals"]["verdict_mismatches"], f_raw)
+add("e36.sw.smism", lambda: swc()["totals"]["survivor_count_mismatches"], f_raw)
+add("e36.sw.err", lambda: swc()["totals"]["errors"], f_raw)
+add("e36.sw.wit", lambda: swc()["totals"]["switch_witnesses_reproduced"]
+    if swc()["totals"]["switch_witnesses_reproduced"] == swc()["totals"]["switch_witnesses_checked"] else None)
+add("e36.sw.fams", lambda: sum(v["equal"] for v in swc()["family_rebuild"].values()), f_raw)
+add("e36.sw.cpu_h", lambda: swc()["totals"]["cpu_s"], f_cpuh1)
+E2E = "E036/e2e_physical_test.json"
+add("e36.e2e.n", lambda: J(E2E)["scrambles"] if J(E2E)["status"] == "PASS" and J(E2E)["passed"] == J(E2E)["scrambles"]
+    else None)
+add("e36.e2e.maxcost", lambda: J(E2E)["max_stage12_cost"], f_raw)
+add("e36.e2e.b16", lambda: J(E2E)["cost17_b16_hits"], f_raw)
 
 # ------------------------------------------------------------------ compute (guard ledgers)
 for _s in SESSIONS:

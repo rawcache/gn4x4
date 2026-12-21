@@ -21,6 +21,25 @@
 #include <map>
 #include <mutex>
 #include <unordered_map>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <array>
+#include <atomic>
+#include <chrono>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <exception>
+#include <fstream>
+#include <memory>
+#include <set>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <thread>
+#include <unordered_set>
+#include <utility>
+#include <vector>
 
 namespace c28 {
 using u8 = uint8_t;

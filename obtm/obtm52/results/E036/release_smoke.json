@@ -1,0 +1,52 @@
+{
+ "experiment": "E036 clean-environment verification of the rebuilt OBTM <= 52 bundle (../project-g4-obtm52-release, outside git)",
+ "environment": "env -i HOME=/tmp/nohome PATH=/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin; system python3 (Python 3.9.6); Apple clang 21.0.0; THREADS=4",
+ "release_manifest_sha256": "a832543b332d9b1ec30bcc98a73bc3b7d1d5a7c799188fcbee3ae271545f80c7",
+ "release_files": 590,
+ "quick": {
+  "command": "bash verify_obtm52_quick.sh",
+  "exit_code": 0,
+  "verdict": "verify_obtm52_quick: PASS",
+  "steps": {
+   "s3coord": "PASS",
+   "bfs7": "PASS",
+   "bridge": "PASS",
+   "d11audit": "PASS",
+   "d11mutate": "PASS",
+   "refusal": "PASS",
+   "negative": "PASS",
+   "transport": "PASS",
+   "indep": "PASS",
+   "bridgefacts": "PASS",
+   "tcb": "PASS",
+   "stage2indep": "PASS",
+   "bridgeindep": "PASS",
+   "tcb36": "PASS",
+   "recorded": "PASS",
+   "paper": "PASS",
+   "zenodo": "PASS",
+   "build": "PASS",
+   "cube3d": "PASS",
+   "stage2gen": "PASS",
+   "stage2cmp": "PASS"
+  },
+  "wall": "3:45.13"
+ },
+ "full_light": {
+  "command": "bash verify_obtm52_full.sh --run --skip-heavy --threads 4",
+  "exit_code": 0,
+  "verdict": "verify_obtm52_full: PASS",
+  "stages": "preflight build model transport negative",
+  "assertions_ok": 16,
+  "wall": "1:39.23"
+ },
+ "zenodo_archive_mode_unstaged": {
+  "command": "python3 -I -B scripts/rel_quick_checks.py zenodo out --mode archive",
+  "exit_code": 1,
+  "missing": 2943,
+  "note": "expected: the 2,943 Zenodo files are not staged locally; archive mode must fail"
+ },
+ "path_leaks": 0,
+ "owner_todos": 0,
+ "status": "PASS"
+}

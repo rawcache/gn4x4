@@ -51,6 +51,15 @@
 #include <unordered_map>
 
 #include "../e016/s3bt.hpp"
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <iterator>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace {
 using u64 = uint64_t;

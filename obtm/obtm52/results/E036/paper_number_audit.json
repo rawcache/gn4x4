@@ -1,0 +1,15 @@
+{
+ "tex": "paper/obtm52_paper.tex",
+ "tex_sha256": "7ae6b1e2902b8ed55566ab927f69fb93f9e8a6256134e6af0fd0e2e1dd5048d2",
+ "dv_tags": 560,
+ "distinct_keys": 411,
+ "registry_keys": 528,
+ "table_rows_and_hashes_rederived": 76,
+ "relations_checked": 32,
+ "claim_checks": 14,
+ "untagged_numbers": 0,
+ "ledger_file_checked": true,
+ "mismatches": 0,
+ "errors": [],
+ "status": "PASS"
+}

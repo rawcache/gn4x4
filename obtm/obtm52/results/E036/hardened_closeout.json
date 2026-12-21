@@ -1,0 +1,86 @@
+{
+ "experiment": "E036-3 hardened E035 binaries on full data (po13c depths 1..10, d12 census + check, B(18,s))",
+ "inputs": {
+  "nib": "artifacts/E015/obtm_r54_depth.nib",
+  "targets": "artifacts/E028/obtm_clean_targets.bin",
+  "d12_certificates": "artifacts/E029/c2/{pilot,s00a,s01..s22}.json.cert",
+  "family": "artifacts/E027/ss6_complete/d6/good_masks_code18.txt"
+ },
+ "steps": {
+  "po13c": {
+   "tool": "build/e032/po13c_nosigtab (E035 hardened build)",
+   "exit_code": 0,
+   "cpu_s": 4899.4,
+   "wall_s": 1276.41,
+   "max_rss_gib": 4.07,
+   "guard_status": "OK",
+   "classes_depth1_to_10": 6042144518,
+   "dmax": 10,
+   "missing_descent_total": 0,
+   "lipschitz_violations": 0,
+   "depth_counts_equal_published": true,
+   "sigtab_opened": false,
+   "spot_checks": "900/900",
+   "tool_status": "PASS",
+   "output_sha256": "886b241ccddc28f815e5b3a3aa87f9da252cc9d6ac0bb3ef69f3490637771b12",
+   "equal_to_E032_record": true,
+   "status": "PASS"
+  },
+  "d12_census": {
+   "tool": "build/e029/d12_cert_verify census (E035 hardened build)",
+   "exit_code": 0,
+   "cpu_s": 20.9,
+   "wall_s": 11.37,
+   "max_rss_gib": 3.27,
+   "guard_status": "OK",
+   "depth12_classes": 17470,
+   "certificate_rows": 17470,
+   "distinct_ids": 17470,
+   "missing": 0,
+   "extra": 0,
+   "duplicates": 0,
+   "tool_status": "PASS",
+   "certificate_files": 24,
+   "status": "PASS"
+  },
+  "d12_check": {
+   "tool": "build/e029/d12_cert_verify check (E035 hardened build)",
+   "exit_code": 0,
+   "cpu_s": 27338.8,
+   "wall_s": 7577.66,
+   "max_rss_gib": 3.55,
+   "guard_status": "OK",
+   "counts": {
+    "CERTIFIED_PEEL": 17365,
+    "CERTIFIED_PIG": 105
+   },
+   "certified": 17470,
+   "certificate_rows": 17470,
+   "rejected": 0,
+   "masks_tested": 1036109155,
+   "tool_status": "PASS",
+   "status": "PASS"
+  },
+  "b18": {
+   "tool": "build/e030/bset_indep_enum run (SS6_complete(18))",
+   "exit_code": 0,
+   "cpu_s": 9897.1,
+   "wall_s": 2486.25,
+   "max_rss_gib": 0.35,
+   "guard_status": "OK",
+   "pairings": [
+    995192,
+    1004838
+   ],
+   "tool_status": "DONE",
+   "p0_sha256": "f8e2f56e0267153c95da8dea0d0c9edec4155a5f47551fc10fda79d0dfa5a6e0",
+   "p1_sha256": "acb2af07c64944760905455aeaf38bd74d0e95aa157c76f9f666a4ddb9618a72",
+   "p1_sha256_equal_table14": true,
+   "p0_sha256_equal_E030": true,
+   "byte_identical_E030": true,
+   "status": "PASS"
+  }
+ },
+ "cpu_s": 42156.2,
+ "status": "PASS"
+}

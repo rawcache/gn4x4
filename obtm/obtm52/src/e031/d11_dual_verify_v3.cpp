@@ -37,17 +37,39 @@
 //                      [--b18 F --sigma F] [--trials N] [--dump-phis F (check: per certificate x0 and each word's replayed code / phi)]
 //     mutate: 5 kinds on the first N certificates (drop the last word, corrupt a move, flip the parity bit, anchor word
 //     from another row, wrong class id); every mutated certificate must be rejected.
+// Exit status (E035 audit hardening): 0 = PASS; 3 = verification FAIL (status "FAIL" and a "reason" in --out: a
+// rejected or duplicate certificate, a mutation accepted); 1 = FATAL input error (missing, unreadable, empty,
+// truncated or malformed file, bad magic, trailing bytes, out-of-range id / status / move, a family or B-set whose size
+// differs from the recorded one; --out is still written with status "FAIL" where the path is known).  The target
+// table and the certificate file are validated before the families and B-sets are loaded.
 #define ENHANCED_DENSE_BFS_MT_NO_MAIN
 #include "enhanced_dense_bfs_mt.cpp"
 
 #include <algorithm>
-#include <random>
+#include <array>
 #include <atomic>
+#include <chrono>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <exception>
 #include <fstream>
+#include <iostream>
 #include <map>
+#include <memory>
 #include <mutex>
+#include <random>
+#include <set>
 #include <sstream>
+#include <stdexcept>
+#include <string>
 #include <thread>
+#include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <bit>
+#include <cstddef>
+#include <utility>
 
 namespace v30 {
 using u8 = uint8_t;
@@ -56,6 +78,9 @@ using u32 = uint32_t;
 using u64 = uint64_t;
 using Mate = std::array<u8, 24>;
 const int kCode[6] = {0, 18, 28, 46, 54, 56};
+// number of OBTM classes (the dense index size, checked when the index is built); certificate ids are range-checked
+// against it before the (slow) index is built
+constexpr u64 kClasses = 6902491710ull;
 constexpr int C18 = 1, C46 = 3, C56 = 5;
 
 [[noreturn]] void die(const std::string& m) { throw std::runtime_error(m); }
@@ -81,9 +106,10 @@ struct Targets {  // G4OBTM1: LM[36][24], u32 n = 18, n x (u64 raw, u8 code, u8 
   u8 rho[18][24];
   explicit Targets(const std::string& p) {
     std::ifstream f(p, std::ios::binary);
+    need(bool(f), "cannot open target table " + p);
     char mg[8];
     f.read(mg, 8);
-    need(bool(f) && std::memcmp(mg, "G4OBTM1\0", 8) == 0, "not a G4OBTM1 table");
+    need(bool(f) && std::memcmp(mg, "G4OBTM1\0", 8) == 0, "not a G4OBTM1 table (bad magic or empty file): " + p);
     f.read(reinterpret_cast<char*>(LM), sizeof LM);
     u32 n = 0;
     f.read(reinterpret_cast<char*>(&n), 4);
@@ -98,6 +124,21 @@ struct Targets {  // G4OBTM1: LM[36][24], u32 n = 18, n x (u64 raw, u8 code, u8 
     need(bool(f), "table read");
     f.peek();
     need(f.eof(), "table trailing bytes");
+    // value ranges, validated before any use (sign_of loops forever on a non-permutation)
+    auto perm = [](const u8* q) { u32 s = 0; for (int i = 0; i < 24; ++i) { if (q[i] >= 24) return false; s |= 1u << q[i]; } return s == 0xFFFFFFu; };
+    for (int m = 0; m < 36; ++m) need(perm(LM[m]), "target table: LM row not a permutation of 0..23");
+    std::set<u64> distinct;
+    for (int t = 0; t < 18; ++t) {
+      need(perm(rho[t]), "target table: rho not a permutation of 0..23");
+      bool known = false;
+      for (int k = 0; k < 6; ++k) known |= kCode[k] == code[t];
+      need(known, "target table: code outside {0,18,28,46,54,56}");
+      // the literal targets are raw_encode(a, b, c, parity 0) by construction (scripts/e028_gen_obtm_targets.py); the
+      // parity bit is bit 0 of the raw id (tail = (b, c rank) << 1 | parity, kTail even)
+      need((raw[t] & 1) == 0, "target table: target parity bit set");
+      distinct.insert(raw[t]);
+    }
+    need(distinct.size() == 18, "target table: raw target ids not distinct");
   }
   int find(u64 r) const { for (int t = 0; t < 18; ++t) if (raw[t] == r) return t; return -1; }
 };
@@ -110,6 +151,11 @@ struct Fam {  // 2^24-bit membership, a mask and its complement
   bool in(u32 h) const { return bits[h >> 6] >> (h & 63) & 1; }
   u64 count() const { u64 n = 0; for (u64 w : bits) n += std::popcount(w); return n; }
 };
+// expected |SS6_complete(code)| (artifacts/E027/ss6_complete/d6) and |SS5(code)| (artifacts/E026/ss5/d5), codes 0, 18, 28,
+// 46, 54, 56, and the B-set sizes |B(46, 0)| = 592, |B(18, 0)| = 995,192 (recorded in every E030 / E031 run)
+const size_t kSS6Size[6] = {38062, 39920, 34626, 79530, 34626, 39920};
+const size_t kSS5Size[6] = {2616, 2234, 2456, 3454, 2456, 2234};
+constexpr size_t kB46 = 592, kB18 = 995192;
 size_t load_fam(const std::string& p, Fam& F) {
   refuse(p);
   std::ifstream f(p);
@@ -117,9 +163,15 @@ size_t load_fam(const std::string& p, Fam& F) {
   std::string line;
   size_t n = 0;
   while (std::getline(f, line)) {
+    if (!line.empty() && line.back() == '\r') line.pop_back();
     if (line.empty() || line[0] == '#') continue;
-    const u32 h = u32(std::stoul(line, nullptr, 16));
-    need(h <= 0xFFFFFFu && std::popcount(h) == 12, "family mask not a 12-subset");
+    size_t used = 0;
+    unsigned long x = 0;
+    try { x = std::stoul(line, &used, 16); } catch (const std::exception&) { die("family mask not hexadecimal in " + p); }
+    need(used == line.size(), "family mask line has trailing characters in " + p);
+    const u32 h = u32(x);
+    need(x <= 0xFFFFFFu && std::popcount(h) == 12, "family mask not a 12-subset");
+    need(!F.in(h) || std::find(F.raw.begin(), F.raw.end(), h) == F.raw.end(), "duplicate family mask in " + p);
     F.put(h);
     ++n;
   }
@@ -217,32 +269,50 @@ struct Ctx {
 
 struct Cert { u64 id; int status; std::vector<std::vector<u8>> words; };
 
-std::vector<Cert> read_certs(const std::string& p) {
+// strict framing: the whole file must be complete rows (no partial row, no trailing bytes); ids < ncls, status 1..6,
+// word length 11 or 12, moves < 36; an empty file, a bad magic or a file without rows is an error
+std::vector<Cert> read_certs(const std::string& p, u64 ncls) {
   refuse(p);
-  std::ifstream f(p, std::ios::binary);
+  std::ifstream f(p, std::ios::binary | std::ios::ate);
+  need(bool(f), "cannot open certificate file: " + p);
+  const std::streamoff fsz = f.tellg();
+  need(fsz > 0, "empty certificate file: " + p);
+  need(fsz >= 8, "truncated certificate file (no magic): " + p);
+  f.seekg(0);
   char mg[8];
   f.read(mg, 8);
   need(bool(f) && std::memcmp(mg, "G4D11C1\0", 8) == 0, "not a G4D11C1 certificate file");
+  std::streamoff pos = 8;
+  auto rd = [&](void* dst, std::streamoff n, const char* what) {
+    need(n <= fsz - pos, "truncated certificate file " + p + " (" + what + " at byte " + std::to_string(pos) + ")");
+    f.read(reinterpret_cast<char*>(dst), n);
+    need(bool(f) && f.gcount() == n, "read error in certificate file " + p);
+    pos += n;
+  };
   std::vector<Cert> v;
-  for (;;) {
+  while (pos < fsz) {
     Cert c;
-    if (!f.read(reinterpret_cast<char*>(&c.id), 8)) break;
     u8 st;
     u16 nw;
-    f.read(reinterpret_cast<char*>(&st), 1);
-    f.read(reinterpret_cast<char*>(&nw), 2);
+    rd(&c.id, 8, "row id");
+    rd(&st, 1, "status");
+    rd(&nw, 2, "word count");
+    need(c.id < ncls, "certificate id " + std::to_string(c.id) + " out of range");
+    need(st >= 1 && st <= 6, "certificate status " + std::to_string(int(st)) + " out of range");
     c.status = st;
     for (int i = 0; i < nw; ++i) {
       u8 len;
-      f.read(reinterpret_cast<char*>(&len), 1);
+      rd(&len, 1, "word length");
       need(len == 11 || len == 12, "word length");
       std::vector<u8> w(len);
-      f.read(reinterpret_cast<char*>(w.data()), len);
+      rd(w.data(), len, "word");
+      for (u8 m : w) need(m < 36, "move out of range");
       c.words.push_back(w);
     }
-    need(bool(f), "truncated certificate");
     v.push_back(std::move(c));
   }
+  need(pos == fsz, "trailing bytes in certificate file " + p);
+  need(!v.empty(), "certificate file has no rows: " + p);
   return v;
 }
 
@@ -481,6 +551,42 @@ std::string quant(std::vector<double> v) {
     << ",\"p99\":" << (n ? v[n * 99 / 100] : 0) << ",\"max\":" << (n ? v[n - 1] : 0) << "}";
   return o.str();
 }
+// ---- E035: failure reporting (status "FAIL" + reason in the output JSON, nonzero exit) ----
+std::string jesc(const std::string& s) {
+  std::string o;
+  for (const char ch : s) {
+    if (ch == '"' || ch == '\\') { o += '\\'; o += ch; }
+    else if (u8(ch) < 0x20) o += ' ';
+    else o += ch;
+  }
+  return o;
+}
+std::string g_out, g_tool;  // set once the argument paths passed the refusal check
+void write_fatal(const std::string& why) {
+  if (g_out.empty()) return;
+  std::ofstream f(g_out);
+  f << "{\"tool\":\"" << jesc(g_tool) << "\",\"status\":\"FAIL\",\"reason\":\"FATAL: " << jesc(why) << "\"}\n";
+}
+// run f(q) for q < n on th threads; the first exception of any worker is re-thrown on the calling thread
+template <class F>
+void par_run(int th, size_t n, F f) {
+  std::atomic<size_t> next{0};
+  std::mutex mu;
+  std::exception_ptr err;
+  std::vector<std::thread> pool;
+  for (int t = 0; t < th; ++t)
+    pool.emplace_back([&] {
+      try {
+        for (size_t q; (q = next++) < n;) f(q);
+      } catch (...) {
+        std::lock_guard<std::mutex> g(mu);
+        if (!err) err = std::current_exception();
+        next = n;
+      }
+    });
+  for (auto& p : pool) p.join();
+  if (err) std::rethrow_exception(err);
+}
 }  // namespace v30
 
 int main(int argc, char** argv) {
@@ -498,26 +604,45 @@ int main(int argc, char** argv) {
       opt[k.substr(2)] = argv[a + 1];
     }
     auto O = [&](const std::string& k) { need(opt.count(k) > 0, "missing --" + k); return opt[k]; };
+    if (opt.count("out")) { g_out = opt["out"]; g_tool = "d11_dual_verify_v3 " + cmd + " (src/e031/d11_dual_verify_v3.cpp)"; }
     const std::string mode = O("mode");
     need(mode == "hash" || mode == "cuts", "--mode hash|cuts");
     const int th = std::stoi(O("threads"));
+    need(th >= 1 && th <= 1024, "--threads");
     const std::string outp = O("out");
     const double T0 = tnow();
     const Targets T(O("tab"));
+    auto par_run = [&](size_t n, auto f) { v30::par_run(th, n, f); };
+    std::ostringstream js;
+    js << "{\"tool\":\"d11_dual_verify_v3 " << cmd << " --mode " << mode
+       << " (src/e031/d11_dual_verify_v3.cpp: r54 + G4OBTM1 + B(46,0) + B(18,0) + checked sigma + SS6_complete/SS5; no G4 engine code)\"";
+    // a verification failure: the JSON so far + status FAIL + reason, exit 3
+    auto fail_out = [&](const std::string& why) {
+      js << ",\"status\":\"FAIL\",\"reason\":\"" << jesc(why) << "\",\"wall_s\":" << tnow() - T0 << "}";
+      std::ofstream(outp) << js.str() << "\n";
+      std::cout << js.str() << "\n";
+      std::cerr << "FAIL " << why << "\n";
+      return 3;
+    };
+    // the certificate file is read and validated (framing, id range, duplicates) before the index, families, B-sets
+    const std::vector<Cert> C = read_certs(O("cert"), kClasses);
+    u64 dup = 0;
+    {
+      std::vector<u64> ids;
+      for (const auto& c : C) ids.push_back(c.id);
+      std::sort(ids.begin(), ids.end());
+      for (size_t i = 1; i < ids.size(); ++i) dup += ids[i] == ids[i - 1];
+    }
+    if (dup && cmd == "check") {
+      js << ",\"certificates\":" << C.size() << ",\"duplicates\":" << dup;
+      return fail_out("duplicate certificate ids: " + std::to_string(dup));
+    }
     Ctx X;
     X.sym = enumerate_symmetries();
     for (const auto& s : X.sym) X.tr.emplace_back(s);
     X.ai = std::make_unique<AOrbitIndex>(X.sym, X.tr);
     X.idx = std::make_unique<DenseFullOrbitIndex>(X.tr, *X.ai);
-    auto par_run = [&](size_t n, auto f) {
-      std::atomic<size_t> next{0};
-      std::vector<std::thread> pool;
-      for (int t = 0; t < th; ++t) pool.emplace_back([&] { for (size_t q; (q = next++) < n;) f(q); });
-      for (auto& p : pool) p.join();
-    };
-    std::ostringstream js;
-    js << "{\"tool\":\"d11_dual_verify_v3 " << cmd << " --mode " << mode
-       << " (src/e031/d11_dual_verify_v3.cpp: r54 + G4OBTM1 + B(46,0) + B(18,0) + checked sigma + SS6_complete/SS5; no G4 engine code)\"";
+    need(X.idx->total_orbits == kClasses, "dense index size differs from the number of OBTM classes");
     int lm = 0;
     for (int m = 0; m < 36; ++m) {
       Permutation w;
@@ -531,21 +656,31 @@ int main(int argc, char** argv) {
     for (int t = 0; t < 18; ++t) need(sign_of(T.rho[t]) == 0 && raw_encode(raw_decode(T.raw[t])) == T.raw[t], "target table entry");
     std::array<Fam, 6> F6, F5;
     js << ",\"LM_equal_r54_move_edges\":\"36/36\",\"ss6c_sizes\":[";
-    for (int k = 0; k < 6; ++k) js << (k ? "," : "") << load_fam(O("d6") + "/good_masks_code" + std::to_string(kCode[k]) + ".txt", F6[k]);
+    for (int k = 0; k < 6; ++k) {
+      const size_t n = load_fam(O("d6") + "/good_masks_code" + std::to_string(kCode[k]) + ".txt", F6[k]);
+      need(n == kSS6Size[k], "|SS6_complete(" + std::to_string(kCode[k]) + ")| = " + std::to_string(n) + " != " + std::to_string(kSS6Size[k]));
+      js << (k ? "," : "") << n;
+    }
     js << "],\"ss5_sizes\":[";
-    for (int k = 0; k < 6; ++k) js << (k ? "," : "") << load_fam(O("d5") + "/good_masks_code" + std::to_string(kCode[k]) + ".txt", F5[k]);
+    for (int k = 0; k < 6; ++k) {
+      const size_t n = load_fam(O("d5") + "/good_masks_code" + std::to_string(kCode[k]) + ".txt", F5[k]);
+      need(n == kSS5Size[k], "|SS5(" + std::to_string(kCode[k]) + ")| = " + std::to_string(n) + " != " + std::to_string(kSS5Size[k]));
+      js << (k ? "," : "") << n;
+    }
     js << "]";
     u8 id[24];
     for (int i = 0; i < 24; ++i) id[i] = u8(i);
-    auto load_b = [&](const std::string& p, int ci, BSet& B, const char* name) {
+    auto load_b = [&](const std::string& p, int ci, BSet& B, const char* name, size_t expect) {
       refuse(p);
       std::ifstream f(p, std::ios::binary | std::ios::ate);
       need(bool(f), std::string(name) + " file");
       const size_t n = size_t(f.tellg());
       need(n % 8 == 0, std::string(name) + " size");
+      need(n / 8 == expect, std::string(name) + " has " + std::to_string(n / 8) + " pairings, expected " + std::to_string(expect));
       B.rk.resize(n / 8);
       f.seekg(0);
       f.read(reinterpret_cast<char*>(B.rk.data()), std::streamsize(n));
+      need(bool(f) && f.gcount() == std::streamsize(n), std::string(name) + " read");
       B.P.resize(B.rk.size());
       B.m0.resize(B.rk.size());
       B.E.resize(B.rk.size());
@@ -610,13 +745,15 @@ int main(int argc, char** argv) {
       js << ",\"cross_fast_vs_definition_random\":\"1000000/1000000\",\"cross_image_vs_definition_random\":\"1000000/1000000\"";
     }
     BSet B46, B18;
-    load_b(O("b46"), C46, B46, "b46_0");
+    load_b(O("b46"), C46, B46, "b46_0", kB46);
     u8 sigma[24];
     bool have_sigma = false;
     if (opt.count("b18")) {
-      load_b(O("b18"), C18, B18, "b18_0");
+      load_b(O("b18"), C18, B18, "b18_0", kB18);
       std::ifstream f(O("sigma"));
+      need(bool(f), "cannot open sigma file");
       for (int j = 0; j < 24; ++j) { int x; need(bool(f >> x) && x >= 0 && x < 24, "sigma file"); sigma[j] = u8(x); }
+      { std::string rest; need(!(f >> rest), "sigma file has trailing content"); }
       bool perm[24] = {};
       for (int j = 0; j < 24; ++j) { need(!perm[sigma[j]], "sigma not a permutation"); perm[sigma[j]] = true; }
       need(sign_of(sigma) == 0, "sigma is odd");
@@ -630,7 +767,6 @@ int main(int argc, char** argv) {
       have_sigma = true;
       js << ",\"sigma\":\"even; sigma(SS6_complete(18)) = SS6_complete(56) (" << F6[C18].count() << " masks with complements)\"";
     }
-    const std::vector<Cert> C = read_certs(O("cert"));
     std::array<u64, 7> st{};
     for (const auto& c : C) if (c.status >= 0 && c.status <= 6) ++st[c.status];
     js << ",\"certificates\":" << C.size() << ",\"by_status\":[" << st[1] << "," << st[2] << "," << st[3] << "," << st[4] << "," << st[5] << "," << st[6]
@@ -668,11 +804,12 @@ int main(int argc, char** argv) {
       js << ",\"counts\":{";
       bool first = true;
       for (auto& kv : cnt) { js << (first ? "" : ",") << "\"" << kv.first << "\":" << kv.second; first = false; }
-      pass = cnt["VERIFIED"] == C.size() && !C.empty();
+      pass = cnt["VERIFIED"] == C.size() && !C.empty() && dup == 0;
       js << "},\"verified_words_by_len_code\":{";
       for (int k = 0; k < 12; ++k) js << (k ? "," : "") << "\"" << 11 + k / 6 << ":" << kCode[k % 6] << "\":" << wc[k];
       js << "},\"words\":" << nw << ",\"cert_bytes\":" << nb << ",\"ms_per_cert\":" << quant(ms) << ",\"wall_rows_s\":" << tnow() - w0
          << ",\"status\":\"" << (pass ? "PASS" : "FAIL") << "\"";
+      if (!pass) js << ",\"reason\":\"" << C.size() - cnt["VERIFIED"] << " of " << C.size() << " certificates not VERIFIED\"";
     } else {
       const int nt = std::min<int>(std::stoi(O("trials")), int(C.size()) - 1);
       need(nt >= 1, "need at least 2 certificates");
@@ -705,13 +842,16 @@ int main(int argc, char** argv) {
       }
       pass = rej_all == 5 && nb == nt;
       js << "},\"mutations_rejected\":\"" << rej_all << "/5\",\"status\":\"" << (pass ? "PASS" : "FAIL") << "\"";
+      if (!pass) js << ",\"reason\":\"a mutation was accepted or an unmutated certificate was not VERIFIED\"";
     }
     js << ",\"wall_s\":" << tnow() - T0 << "}";
     std::ofstream(outp) << js.str() << "\n";
     std::cout << js.str() << "\n";
+    if (!pass) std::cerr << "FAIL " << (cmd == "check" ? "certificates not VERIFIED" : "mutation test failed") << " (see " << outp << ")\n";
     return pass ? 0 : 3;
   } catch (const std::exception& e) {
     std::cerr << "FATAL " << e.what() << "\n";
+    v30::write_fatal(e.what());
     return 1;
   }
 }

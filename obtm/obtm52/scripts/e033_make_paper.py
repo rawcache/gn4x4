@@ -79,14 +79,18 @@ def t_stage3():
 
 def t_switch():
     rows = [r"$\SSf$ (depths 11, 12) & " + dv("sw5.masks") + " & " + dv("sw5.safe") + " / " + dv("sw5.switch") + " / "
-            + dv("sw5.und") + r" & complete, family rebuilt exactly",
-            r"$\SSc$ (depth 11, depth-1 closures) & " + dv("sw6.masks") + " & " + dv("sw6.safe") + " / "
-            + dv("sw6.switch") + " / " + dv("sw6.und") + r" & SAMPLED",
-            r"$\SWs$, code 0 (depth-1 closures) & " + dv("sw7.masks") + " & " + dv("sw7.safe") + " / "
-            + dv("sw7.switch") + " / " + dv("sw7.und") + r" & SAMPLED"]
+            + dv("sw5.und") + r" & COMPLETE",
+            r"$\SSc$, admitted layer 6 (depth 11, depth-1 closures) & " + dv("e36.sw6.masks") + " & " + dv("e36.sw6.safe")
+            + " / " + dv("e36.sw6.switch") + " / " + dv("e36.sw6.und") + r" & COMPLETE",
+            r"$\SWs$, code 0, used layer 7 (depth-1 closures) & " + dv("e36.sw7.masks") + " & " + dv("e36.sw7.safe")
+            + " / " + dv("e36.sw7.switch") + " / " + dv("e36.sw7.und") + r" & COMPLETE"]
+    rag = r">{\raggedright\arraybackslash}"
     return table(r"Independent re-check of the switch-safe verdicts (SAFE / SWITCH\_SAFE / UNDISCHARGED). Every re-checked "
-                 r"verdict equals the production verdict; witnesses were replayed for every re-checked mask.",
-                 "tab:switch", "lrll", r"family (used at) & masks re-checked & verdicts & coverage", rows, r"\small")
+                 r"verdict and survivor count equals the production record, every recorded witness was replayed, and "
+                 r"the family files were rebuilt exactly. $\SSf$ includes its UNDISCHARGED masks; for $\SSc$ and $\SWs$ "
+                 r"the re-check covers every admitted mask.",
+                 "tab:switch", rag + r"p{0.42\textwidth}rll", r"family (used at) & masks re-checked & verdicts & coverage",
+                 rows, r"\small")
 
 
 def t_composition():
@@ -107,25 +111,30 @@ def tcb_rows():
     return [
         ("O0", "sticker model, symmetries, collapse", "full: unique colour-preserving model bijection"),
         ("O1", r"$r54$ phase-1 index", r"full: own orbit enumeration of " + dv("r54.raw_enum") + " raw states"),
-        ("O2", "OBTM phase-1 depth table", r"full re-check of descent (same algorithm, two runs) and an independent census"),
+        ("O2", "OBTM phase-1 depth table", r"full re-check of descent (same algorithm, three runs, the last with the "
+         r"hardened build) and an independent census"),
         ("O3", "18 targets and frames (G4OBTM1)", r"full: family inputs rebuilt byte for byte"),
-        ("O4", r"stage-2 tables $\Good_{0..7}$ of $\Ob$", r"partial: the MOVE2 subset of layers 0--6 equals an independent program's tables; layer 7 none"),
+        ("O4", r"stage-2 tables $\Good_{0..7}$ of $\Ob$", r"full: a clean-room generator reproduces all "
+         + dv("e36.s2.layers") + r" layers (0--7, six codes) bit for bit"),
         ("O5", "depth 0--10 composition (PO-13c)", r"full: second C++ peeler and Python replay of every removal"),
-        ("O6", r"$\Bsix$-safe families", r"$\SSf$ full (" + dv("sw5.masks") + r" masks); $\SSc$, $\SWs$ SAMPLED ("
-         + dv("sw6.masks") + " and " + dv("sw7.masks") + " masks)"),
+        ("O6", r"$\Bsix$-safe families", r"full: $\SSf$ (" + dv("sw5.masks") + r" masks), $\SSc$ ("
+         + dv("e36.sw6.masks") + r") and $\SWs$ (" + dv("e36.sw7.masks") + r" masks), families rebuilt"),
         ("O7", r"switch rule (Lemma~\ref{lem:ss})", r"proof; two forms, one per implementation, equal by step 4; "
          r"regression on " + dv("ss.cases") + " state pairs"),
-        ("O8", "depth 11 (PO-13b)", r"full: independent verifier on every row; Python SAMPLED (" + dv("d11.py_rows")
-         + " rows)"),
-        ("O9", "depth 12 (PO-13e)", r"full: independent checker on every row; Python SAMPLED (" + dv("d12.py") + " rows)"),
-        ("O10", "Bridge 1 (B1a restated, B1b, B1c)", r"proof; physical replays SAMPLED"),
+        ("O8", "depth 11 (PO-13b)", r"full: independent verifier on every row; extra Python replay of "
+         + dv("d11.py_rows") + " rows"),
+        ("O9", "depth 12 (PO-13e)", r"full: independent checker on every row (re-run with the hardened build); "
+         r"extra Python replay of " + dv("d12.py") + " rows"),
+        ("O10", "Bridge 1 (B1a restated, B1b, B1c)", r"proof; facts F20--F26 checked by two programs; "
+         r"end-to-end test of " + dv("e36.e2e.n") + " scrambles"),
         ("O11", r"stage 3 and $\Bsix$", r"full: second exhaustive search, $\Bsix$ equal as sets"),
-        ("O12", "Bridge 2 (B2*)", r"proof; Schreier--Sims check of the predicate"),
+        ("O12", "Bridge 2 (B2*)", r"proof; Schreier--Sims check of the predicate; F24--F26 checked by two programs"),
         ("O13", r"PO-13d, class transport (Thm.~\ref{thm:transport}, Cor.~\ref{cor:t11}, Lemma~\ref{lem:d})",
          r"proof; finite hypotheses exhaustive (O15); coverage form re-derived (App.~\ref{app:t1r})"),
         ("O14", r"PO-15b, non-shortest words (Cor.~\ref{cor:t12})", r"proof; no further hypothesis"),
         ("O15", r"finite facts F1--F19 (Tables~\ref{tab:facts_t1} and~\ref{tab:facts_cov})",
-         r"exhaustive, one program; F18 and parts of F1, F13 also checked by earlier programs"),
+         r"full: second clean-room program (no shared code), " + dv("e35.agree") + "/" + dv("e35.agree")
+         + " compared fields equal, " + dv("e35.mismatch") + " mismatches"),
         ("R", r"PO-9, $3\times3\times3$ diameter 20~\cite{rokicki2013}", "none: cited"),
     ]
 
@@ -146,7 +155,9 @@ WORK = [("E015", "phase-1 table and early OBTM experiments"), ("E019", "first st
         ("E024", "depth 0--10 composition, peel certificates"), ("E025", "SwitchShift replays, depth-12 oracle"),
         ("E026", r"$\SSf$"), ("E027", r"$\SSc$, B-set enumerator"), ("E028", "clean targets, dual anchor"),
         ("E029", "depth 12, fast dual"), ("E030", r"secondary anchor $B(18,0)$, residual certificates"),
-        ("E031", "depth-11 production and audits"), ("E032", "hardening, second stage-3 search, re-checks")]
+        ("E031", "depth-11 production and audits"), ("E032", "hardening, second stage-3 search, re-checks"),
+        ("E035", "audit hardening, clean-room transport checker (re-timed)"),
+        ("E036", r"clean-room stage-2, switch and Appendix~C re-checks")]
 
 
 def t_compute():

@@ -4,7 +4,7 @@
 // 0..19 are used (closure of 0..19 under the 16 symmetries and inverses is asserted at start-up).
 //   obtm_s3_bfs <geomdir> <tabdir> <workdir> <threads> <mini_cells_csv> <published.txt> <out.json> <b16_out.bin>
 // Phase 1 (RAM): depths 0..9 as sorted cell lists; depths 0..8 must equal the independent mini_obtm_s3_bfs counts.
-// Phase 2 (disk): 1-bit sets U, FA, FB (14,999,140 x 3,680 B each, F_NOCACHE); layers 10..16.
+// Phase 2 (disk): 1-bit sets U, FA, FB (14,999,140 x 3,680 B each, uncached on macOS); layers 10..16.
 // Every layer must equal Chen's cell count and Rokicki's raw count (published.txt, exported from the pinned
 // third_party audit JSON by scripts/e019_published.py).  Terminal: after layer 16 the unvisited set must be EMPTY
 // (diameter exactly 16); 100,000-sample Bellman checks at depth 15 (vs 14) and depth 16 (vs 15); the depth-16 cells
@@ -21,12 +21,25 @@
 #include <thread>
 
 #include "../e016/s3bt.hpp"
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <string>
+#include <vector>
 
 using namespace s3bt;
 static double now() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 static int T = 10;
 template <class F> static void par(F f) { std::vector<std::thread> th; for (int t = 0; t < T; t++) th.emplace_back(f, t); for (auto& x : th) x.join(); }
+#ifdef __APPLE__
 static double rss_gib() { rusage r; getrusage(RUSAGE_SELF, &r); return r.ru_maxrss / 1073741824.0; }  // macOS: bytes
+#else
+static double rss_gib() { rusage r; getrusage(RUSAGE_SELF, &r); return r.ru_maxrss * 1024.0 / 1073741824.0; }  // Linux / POSIX: KiB
+#endif
 static FILE* LOG = stderr;
 
 static const int NMU = 20;  // OBTM H3 = geom moves 0..19
@@ -43,7 +56,11 @@ static int open_big(const std::string& f, bool create) {
   int fd = open(f.c_str(), O_RDWR | (create ? O_CREAT : 0), 0644);
   if (fd < 0) { perror(f.c_str()); exit(3); }
   if (create && ftruncate(fd, (off_t)NCLS * SLICE_B)) { perror("ftruncate"); exit(3); }
+#ifdef __APPLE__
   fcntl(fd, F_NOCACHE, 1);
+#else
+  (void)posix_fadvise(fd, 0, 0, POSIX_FADV_DONTNEED);  // Linux / POSIX: advisory only (the page cache is not bypassed)
+#endif
   return fd;
 }
 static void rd(int fd, void* p, size_t n, off_t off) {

@@ -1,0 +1,992 @@
+{
+ "experiment": "E036-5 exhaustive independent switch verification (O6): SS6* admitted layer 6 (6 codes) and the SwitchSafe_7 / SwitchSafe_6 masks of the depth-1 closures",
+ "tool": "build/e032/indep_switch_verify (src/e032/indep_switch_verify.cpp; zero shared code with src/e023/switch_stream.cpp); B16 from the independent stage-3 search (artifacts/E036/b16/indep_b16_cells.u64, SHA-256 pinned bd02062c...)",
+ "scope": {
+  "prep": "artifacts/E036/sw/prep.json",
+  "landing_codes": {
+   "d1_z2": {
+    "1": [
+     0
+    ],
+    "2": [
+     0,
+     28,
+     54
+    ],
+    "3": [
+     0,
+     18,
+     28,
+     54,
+     56
+    ]
+   },
+   "d1_z6": {
+    "1": [
+     0,
+     28,
+     54
+    ],
+    "2": [
+     0,
+     18,
+     28,
+     54,
+     56
+    ],
+    "3": [
+     0,
+     18,
+     28,
+     46,
+     54,
+     56
+    ]
+   }
+  },
+  "L1_codes_with_switch_masks": [
+   0
+  ],
+  "lists": {
+   "s6_code0": "2a0512a37c3a1227a1bc89515152b51997c6a25c1b20f557dfb85a3f7d82bcb4",
+   "s6_code18": "eb4c5c10495d442789b6c0fcf401fd839089217e75ee02bb61a8b0ea2df31ba7",
+   "s6_code28": "a2d74398c2f727316eeeef2b2b3524de699d578be2ade8261b39a9deb3e05a4c",
+   "s6_code46": "a5d377c4be9de2238b34ce379d90c65e960aba56f117e6f9afe8144944dd3019",
+   "s6_code54": "6f99f94c538cb3eca3bfc69b1e20eeb2c2ed1c00ff02503616d101a82a81d48d",
+   "s6_code56": "5ace633f65706ac3a339f1c3f4e29c3806b9651c62a9f686592aa59405749ff2",
+   "s7_code0": "431756398f2bea12659f50a4d61f638778b2e4108d4f8022b086b27fba89b555"
+  },
+  "per_code": {
+   "0": {
+    "ss6_complete": 38062,
+    "good_le5": 6576,
+    "g5_subset_ss6_complete": true,
+    "admitted_layer6": 31486,
+    "admitted_in_layer6": true,
+    "layer6": 36510,
+    "e022_switchsafe6_layer6": 15846,
+    "e022_switchsafe6_layer6_in_admitted": true,
+    "e023_ss6_full_layer6": 25758,
+    "e023_ss6_full_layer6_in_admitted": true,
+    "admitted_keff1": 5728,
+    "admitted_keff_ge2": 25758,
+    "reference_verdicts": {
+     "SAFE": 13474,
+     "SWITCH_SAFE": 18012
+    },
+    "admitted_without_reference": 0,
+    "ss6_complete_sha256": "11591e843ccfd4f4a22ce872b8e56d3de67def1c83cd6dec4be39131d12ddb22",
+    "e022_switchsafe6_sha256": "34f966b7f9fddb732e1933ab9bb5dd43cf2c8e3f73a8fb5b84abe2d67c4854e8"
+   },
+   "18": {
+    "ss6_complete": 39920,
+    "good_le5": 5126,
+    "g5_subset_ss6_complete": true,
+    "admitted_layer6": 34794,
+    "admitted_in_layer6": true,
+    "layer6": 38666,
+    "e022_switchsafe6_layer6": 16930,
+    "e022_switchsafe6_layer6_in_admitted": true,
+    "e023_ss6_full_layer6": 26002,
+    "e023_ss6_full_layer6_in_admitted": true,
+    "admitted_keff1": 8792,
+    "admitted_keff_ge2": 26002,
+    "reference_verdicts": {
+     "SAFE": 12074,
+     "SWITCH_SAFE": 22720
+    },
+    "admitted_without_reference": 0,
+    "ss6_complete_sha256": "ed3ce06cf33ccaf2fc6c9e8627e8f7c4c5268d7be6f6a151a398a05331f5e058",
+    "e022_switchsafe6_sha256": "8dd6b7544c8a8b6e00264e3947052179a57e3fa479028b9f35c9ac70aebf9f3c"
+   },
+   "28": {
+    "ss6_complete": 34626,
+    "good_le5": 5600,
+    "g5_subset_ss6_complete": true,
+    "admitted_layer6": 29026,
+    "admitted_in_layer6": true,
+    "layer6": 34914,
+    "e022_switchsafe6_layer6": 14238,
+    "e022_switchsafe6_layer6_in_admitted": true,
+    "e023_ss6_full_layer6": 23554,
+    "e023_ss6_full_layer6_in_admitted": true,
+    "admitted_keff1": 5472,
+    "admitted_keff_ge2": 23554,
+    "reference_verdicts": {
+     "SAFE": 11258,
+     "SWITCH_SAFE": 17768
+    },
+    "admitted_without_reference": 0,
+    "ss6_complete_sha256": "63554bbfb93091ef285ed57f1a3bfa865d92d50863748f122c85455d2a4bf4dc",
+    "e022_switchsafe6_sha256": "6842c16a1658f77a3df7cbbdc47fe97807f5f0c9a08065518a5d422b44d88378"
+   },
+   "46": {
+    "ss6_complete": 79530,
+    "good_le5": 8614,
+    "g5_subset_ss6_complete": true,
+    "admitted_layer6": 70916,
+    "admitted_in_layer6": true,
+    "layer6": 70932,
+    "e022_switchsafe6_layer6": 39148,
+    "e022_switchsafe6_layer6_in_admitted": true,
+    "e023_ss6_full_layer6": 47508,
+    "e023_ss6_full_layer6_in_admitted": true,
+    "admitted_keff1": 23408,
+    "admitted_keff_ge2": 47508,
+    "reference_verdicts": {
+     "SAFE": 21844,
+     "SWITCH_SAFE": 49072
+    },
+    "admitted_without_reference": 0,
+    "ss6_complete_sha256": "c704d09c8727bbb692e47b9ed54879a3340fc19218e7bcc880f1c0a5f1a0a258",
+    "e022_switchsafe6_sha256": "617ef6c514819a5c1f1b8eac8e52b13576f9117a7413af74bdb44b5de7cf523e"
+   },
+   "54": {
+    "ss6_complete": 34626,
+    "good_le5": 5600,
+    "g5_subset_ss6_complete": true,
+    "admitted_layer6": 29026,
+    "admitted_in_layer6": true,
+    "layer6": 34914,
+    "e022_switchsafe6_layer6": 14238,
+    "e022_switchsafe6_layer6_in_admitted": true,
+    "e023_ss6_full_layer6": 23554,
+    "e023_ss6_full_layer6_in_admitted": true,
+    "admitted_keff1": 5472,
+    "admitted_keff_ge2": 23554,
+    "reference_verdicts": {
+     "SAFE": 11258,
+     "SWITCH_SAFE": 17768
+    },
+    "admitted_without_reference": 0,
+    "ss6_complete_sha256": "09d484e36ac7ec3a386ec09d5d31b3416ac4e54ebdf82038a17a854802dd2295",
+    "e022_switchsafe6_sha256": "a836e4a0c811e6715ff1421b01dd17fbb3e11787a8a1ec135c51ce0df71601af"
+   },
+   "56": {
+    "ss6_complete": 39920,
+    "good_le5": 5126,
+    "g5_subset_ss6_complete": true,
+    "admitted_layer6": 34794,
+    "admitted_in_layer6": true,
+    "layer6": 38666,
+    "e022_switchsafe6_layer6": 16930,
+    "e022_switchsafe6_layer6_in_admitted": true,
+    "e023_ss6_full_layer6": 26002,
+    "e023_ss6_full_layer6_in_admitted": true,
+    "admitted_keff1": 8792,
+    "admitted_keff_ge2": 26002,
+    "reference_verdicts": {
+     "SAFE": 12074,
+     "SWITCH_SAFE": 22720
+    },
+    "admitted_without_reference": 0,
+    "ss6_complete_sha256": "4cf02a6a7a31d5f770b72ec0d03ad7c8e34c53fdd9ec169424079a59be3cbb6f",
+    "e022_switchsafe6_sha256": "5b5bd3de3b3d83d6ddb86c4c6602a721ac8532fa19cebb6920f5020d76369230"
+   }
+  },
+  "s7": {
+   "e022_switchsafe7_family": 139166,
+   "good_le6": 43086,
+   "g6_subset": true,
+   "e022_layer7": 96080,
+   "e023_override_switch_safe": 28408,
+   "override_verdicts": {
+    "SWITCH_SAFE": 28408
+   },
+   "override_disjoint_from_e022": true,
+   "used_layer7": 124488,
+   "used_in_layer7": true,
+   "reference_verdicts": {
+    "SAFE": 86520,
+    "SWITCH_SAFE": 37968
+   },
+   "without_reference": 0,
+   "e022_switchsafe7_sha256": "94744d99452bce006677117475232948d72b7c24c2c00ffd95d46090a664bd6d"
+  }
+ },
+ "unsafe_exclusion": "UNSAFE_UNDISCHARGED / UNSAFE_CAP masks are not admitted to any family; leaving them out of the run can only shrink the verified families, so it is conservative",
+ "coverage": {
+  "scope_masks": 354530,
+  "verified": 354530,
+  "duplicates": 0,
+  "missing": 0,
+  "outside_scope": 0
+ },
+ "python_second_comparison": {
+  "compared": 354530,
+  "verdict_mismatches": 0,
+  "survivor_count_mismatches": 0
+ },
+ "mirror_derived_keff1_54_56": {
+  "54": {
+   "compared": 5472,
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0
+  },
+  "56": {
+   "compared": 8792,
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0
+  }
+ },
+ "witnesses": {
+  "production_switch_witness_lines_in_scope": 4425520,
+  "replayed": 4425520,
+  "switch_safe_masks": 186028,
+  "switch_safe_masks_with_recorded_witness": 171764,
+  "note": "every recorded production SWITCH witness of an in-scope mask is replayed; the mirror-derived k_eff = 1 verdicts of codes 54 / 56 carry no witness file, their SWITCH_SAFE verdicts are re-derived directly by the independent tool (every survivor rescued)"
+ },
+ "family_rebuild": {
+  "E022_SwitchSafe_6_code0": {
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code0.txt",
+   "masks": 22422,
+   "set_equal": true,
+   "sha256_production": "34f966b7f9fddb732e1933ab9bb5dd43cf2c8e3f73a8fb5b84abe2d67c4854e8",
+   "sha256_rebuilt": "34f966b7f9fddb732e1933ab9bb5dd43cf2c8e3f73a8fb5b84abe2d67c4854e8",
+   "equal": true
+  },
+  "E023_SwitchSafe_6_full_code0": {
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code0.txt",
+   "masks": 32334,
+   "set_equal": true,
+   "sha256_production": "a6268aea899e15b957b8c92dbc8f7e4a371255c9c4dc52bb7d32789a5f9218f9",
+   "sha256_rebuilt": "a6268aea899e15b957b8c92dbc8f7e4a371255c9c4dc52bb7d32789a5f9218f9",
+   "equal": true
+  },
+  "E027_SS6_complete_code0": {
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code0.txt",
+   "masks": 38062,
+   "set_equal": true,
+   "sha256_production": "11591e843ccfd4f4a22ce872b8e56d3de67def1c83cd6dec4be39131d12ddb22",
+   "sha256_rebuilt": "11591e843ccfd4f4a22ce872b8e56d3de67def1c83cd6dec4be39131d12ddb22",
+   "equal": true
+  },
+  "E022_SwitchSafe_6_code18": {
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code18.txt",
+   "masks": 22056,
+   "set_equal": true,
+   "sha256_production": "8dd6b7544c8a8b6e00264e3947052179a57e3fa479028b9f35c9ac70aebf9f3c",
+   "sha256_rebuilt": "8dd6b7544c8a8b6e00264e3947052179a57e3fa479028b9f35c9ac70aebf9f3c",
+   "equal": true
+  },
+  "E023_SwitchSafe_6_full_code18": {
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code18.txt",
+   "masks": 31128,
+   "set_equal": true,
+   "sha256_production": "b052d8a17c54757d92e4293377a0cde1002ca212813376afabe6a36560648d05",
+   "sha256_rebuilt": "b052d8a17c54757d92e4293377a0cde1002ca212813376afabe6a36560648d05",
+   "equal": true
+  },
+  "E027_SS6_complete_code18": {
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code18.txt",
+   "masks": 39920,
+   "set_equal": true,
+   "sha256_production": "ed3ce06cf33ccaf2fc6c9e8627e8f7c4c5268d7be6f6a151a398a05331f5e058",
+   "sha256_rebuilt": "ed3ce06cf33ccaf2fc6c9e8627e8f7c4c5268d7be6f6a151a398a05331f5e058",
+   "equal": true
+  },
+  "E022_SwitchSafe_6_code28": {
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code28.txt",
+   "masks": 19838,
+   "set_equal": true,
+   "sha256_production": "6842c16a1658f77a3df7cbbdc47fe97807f5f0c9a08065518a5d422b44d88378",
+   "sha256_rebuilt": "6842c16a1658f77a3df7cbbdc47fe97807f5f0c9a08065518a5d422b44d88378",
+   "equal": true
+  },
+  "E023_SwitchSafe_6_full_code28": {
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code28.txt",
+   "masks": 29154,
+   "set_equal": true,
+   "sha256_production": "7e2e33a7d7119e7af67e2444ac9e447f22d14c78c6dca96aedd33490a7487d95",
+   "sha256_rebuilt": "7e2e33a7d7119e7af67e2444ac9e447f22d14c78c6dca96aedd33490a7487d95",
+   "equal": true
+  },
+  "E027_SS6_complete_code28": {
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code28.txt",
+   "masks": 34626,
+   "set_equal": true,
+   "sha256_production": "63554bbfb93091ef285ed57f1a3bfa865d92d50863748f122c85455d2a4bf4dc",
+   "sha256_rebuilt": "63554bbfb93091ef285ed57f1a3bfa865d92d50863748f122c85455d2a4bf4dc",
+   "equal": true
+  },
+  "E022_SwitchSafe_6_code46": {
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code46.txt",
+   "masks": 47762,
+   "set_equal": true,
+   "sha256_production": "617ef6c514819a5c1f1b8eac8e52b13576f9117a7413af74bdb44b5de7cf523e",
+   "sha256_rebuilt": "617ef6c514819a5c1f1b8eac8e52b13576f9117a7413af74bdb44b5de7cf523e",
+   "equal": true
+  },
+  "E023_SwitchSafe_6_full_code46": {
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code46.txt",
+   "masks": 56122,
+   "set_equal": true,
+   "sha256_production": "7ec0bde699cbecb298cd268df6f050d77fe5d6a1187639cb7d6dd9829dcd4d75",
+   "sha256_rebuilt": "7ec0bde699cbecb298cd268df6f050d77fe5d6a1187639cb7d6dd9829dcd4d75",
+   "equal": true
+  },
+  "E027_SS6_complete_code46": {
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code46.txt",
+   "masks": 79530,
+   "set_equal": true,
+   "sha256_production": "c704d09c8727bbb692e47b9ed54879a3340fc19218e7bcc880f1c0a5f1a0a258",
+   "sha256_rebuilt": "c704d09c8727bbb692e47b9ed54879a3340fc19218e7bcc880f1c0a5f1a0a258",
+   "equal": true
+  },
+  "E022_SwitchSafe_6_code54": {
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code54.txt",
+   "masks": 19838,
+   "set_equal": true,
+   "sha256_production": "a836e4a0c811e6715ff1421b01dd17fbb3e11787a8a1ec135c51ce0df71601af",
+   "sha256_rebuilt": "a836e4a0c811e6715ff1421b01dd17fbb3e11787a8a1ec135c51ce0df71601af",
+   "equal": true
+  },
+  "E023_SwitchSafe_6_full_code54": {
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code54.txt",
+   "masks": 29154,
+   "set_equal": true,
+   "sha256_production": "11df782bc5f3ee52dc17e2c908c467e5f94a0e5785078686b25e29be33abbf24",
+   "sha256_rebuilt": "11df782bc5f3ee52dc17e2c908c467e5f94a0e5785078686b25e29be33abbf24",
+   "equal": true
+  },
+  "E027_SS6_complete_code54": {
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code54.txt",
+   "masks": 34626,
+   "set_equal": true,
+   "sha256_production": "09d484e36ac7ec3a386ec09d5d31b3416ac4e54ebdf82038a17a854802dd2295",
+   "sha256_rebuilt": "09d484e36ac7ec3a386ec09d5d31b3416ac4e54ebdf82038a17a854802dd2295",
+   "equal": true
+  },
+  "E022_SwitchSafe_6_code56": {
+   "file": "artifacts/E022/switchsafe6/d6/good_masks_code56.txt",
+   "masks": 22056,
+   "set_equal": true,
+   "sha256_production": "5b5bd3de3b3d83d6ddb86c4c6602a721ac8532fa19cebb6920f5020d76369230",
+   "sha256_rebuilt": "5b5bd3de3b3d83d6ddb86c4c6602a721ac8532fa19cebb6920f5020d76369230",
+   "equal": true
+  },
+  "E023_SwitchSafe_6_full_code56": {
+   "file": "artifacts/E023/switchsafe6full/d6/good_masks_code56.txt",
+   "masks": 31128,
+   "set_equal": true,
+   "sha256_production": "3304b39986d43c196a7953b9726318142491f309dbd5591e4b086069876fd6ea",
+   "sha256_rebuilt": "3304b39986d43c196a7953b9726318142491f309dbd5591e4b086069876fd6ea",
+   "equal": true
+  },
+  "E027_SS6_complete_code56": {
+   "file": "artifacts/E027/ss6_complete/d6/good_masks_code56.txt",
+   "masks": 39920,
+   "set_equal": true,
+   "sha256_production": "4cf02a6a7a31d5f770b72ec0d03ad7c8e34c53fdd9ec169424079a59be3cbb6f",
+   "sha256_rebuilt": "4cf02a6a7a31d5f770b72ec0d03ad7c8e34c53fdd9ec169424079a59be3cbb6f",
+   "equal": true
+  },
+  "E022_SwitchSafe_7_code0": {
+   "file": "artifacts/E022/switchsafe7/d7_switch_c0/good_masks_code0.txt",
+   "masks": 139166,
+   "set_equal": true,
+   "sha256_production": "94744d99452bce006677117475232948d72b7c24c2c00ffd95d46090a664bd6d",
+   "sha256_rebuilt": "94744d99452bce006677117475232948d72b7c24c2c00ffd95d46090a664bd6d",
+   "equal": true
+  },
+  "SwitchSafe_7_code0_with_E023_overrides": {
+   "masks": 167574,
+   "override_masks_confirmed": 28408,
+   "override_masks": 28408,
+   "equal": true
+  },
+  "A_sw_d1_z2": {
+   "file": "artifacts/E023/pivot/fam_stream/d1_z2_Asw/good_masks_code0.txt",
+   "masks": 238192,
+   "set_equal": true,
+   "sha256_production": "c94bf6440377b048f806bb040e9c87f29623323b6438ca74372f9368a30f12b9",
+   "sha256_rebuilt": "c94bf6440377b048f806bb040e9c87f29623323b6438ca74372f9368a30f12b9",
+   "equal": true
+  },
+  "A_sw_d1_z6": {
+   "file": "artifacts/E023/pivot/fam/d1_z6_Asw/good_masks_code0.txt",
+   "masks": 213956,
+   "set_equal": true,
+   "sha256_production": "cf6f4982701bb62b04f54c5d118499345a335cc4ed6dba6e644f222da6a2c3b5",
+   "sha256_rebuilt": "cf6f4982701bb62b04f54c5d118499345a335cc4ed6dba6e644f222da6a2c3b5",
+   "equal": true
+  }
+ },
+ "layers": {
+  "sw6": {
+   "masks": 230042,
+   "verdicts": {
+    "SAFE": 81982,
+    "SWITCH_SAFE": 148060,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "per_code": {
+    "0": {
+     "masks": 31486,
+     "SAFE": 13474,
+     "SWITCH_SAFE": 18012
+    },
+    "18": {
+     "masks": 34794,
+     "SAFE": 12074,
+     "SWITCH_SAFE": 22720
+    },
+    "28": {
+     "masks": 29026,
+     "SAFE": 11258,
+     "SWITCH_SAFE": 17768
+    },
+    "46": {
+     "masks": 70916,
+     "SAFE": 21844,
+     "SWITCH_SAFE": 49072
+    },
+    "54": {
+     "masks": 29026,
+     "SAFE": 11258,
+     "SWITCH_SAFE": 17768
+    },
+    "56": {
+     "masks": 34794,
+     "SAFE": 12074,
+     "SWITCH_SAFE": 22720
+    }
+   }
+  },
+  "sw7": {
+   "masks": 124488,
+   "verdicts": {
+    "SAFE": 86520,
+    "SWITCH_SAFE": 37968,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "per_code": {
+    "0": {
+     "masks": 124488,
+     "SAFE": 86520,
+     "SWITCH_SAFE": 37968
+    }
+   }
+  }
+ },
+ "totals": {
+  "errors": 0,
+  "verdict_mismatches": 0,
+  "survivor_count_mismatches": 0,
+  "masks_without_reference": 0,
+  "switch_witnesses_checked": 4425520,
+  "switch_witnesses_reproduced": 4425520,
+  "undischarged_witnesses_checked": 0,
+  "undischarged_witnesses_reproduced": 0,
+  "survivors_examined": 213226296256,
+  "f1_entries_scanned": 1365727709960,
+  "shards": 17,
+  "shards_pass": 17,
+  "cpu_s": 351134.9,
+  "guard_cpu_s": 3094.6900000000005,
+  "wall_s": 39506.67,
+  "build_s": 804.1546,
+  "max_rss_gib": 3.96,
+  "masks": 354530,
+  "capped_reference_lines_skipped": 83456,
+  "masks_in_scope": 354530,
+  "undischarged_in_scope": 0,
+  "cpu_h": 97.54,
+  "wall_h": 10.97
+ },
+ "shards": [
+  {
+   "name": "s6_c0_00",
+   "layer": 6,
+   "code": 0,
+   "masks": 15665,
+   "verdicts": {
+    "SAFE": 6587,
+    "SWITCH_SAFE": 9078,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    83182,
+    83182
+   ],
+   "survivors_examined": 16597198649,
+   "threads": 10,
+   "build_s": 47.5118,
+   "wall_s": 2120.08,
+   "cpu_s": 20286.6,
+   "max_rss_gib": 2.8,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c0_01",
+   "layer": 6,
+   "code": 0,
+   "masks": 15821,
+   "verdicts": {
+    "SAFE": 6887,
+    "SWITCH_SAFE": 8934,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    90874,
+    90874
+   ],
+   "survivors_examined": 15742688991,
+   "threads": 10,
+   "build_s": 41.129,
+   "wall_s": 2401,
+   "cpu_s": 22527.5,
+   "max_rss_gib": 3.07,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c18_00",
+   "layer": 6,
+   "code": 18,
+   "masks": 17504,
+   "verdicts": {
+    "SAFE": 6187,
+    "SWITCH_SAFE": 11317,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    252707,
+    252707
+   ],
+   "survivors_examined": 17469403722,
+   "threads": 10,
+   "build_s": 44.635,
+   "wall_s": 2374.23,
+   "cpu_s": 21843.5,
+   "max_rss_gib": 2.72,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c18_01",
+   "layer": 6,
+   "code": 18,
+   "masks": 17290,
+   "verdicts": {
+    "SAFE": 5887,
+    "SWITCH_SAFE": 11403,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    251293,
+    251293
+   ],
+   "survivors_examined": 17420834374,
+   "threads": 10,
+   "build_s": 46.0096,
+   "wall_s": 2394.31,
+   "cpu_s": 22391.0,
+   "max_rss_gib": 3.31,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c28_00",
+   "layer": 6,
+   "code": 28,
+   "masks": 14661,
+   "verdicts": {
+    "SAFE": 5789,
+    "SWITCH_SAFE": 8872,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    136612,
+    136612
+   ],
+   "survivors_examined": 13729459721,
+   "threads": 10,
+   "build_s": 40.7363,
+   "wall_s": 1813.23,
+   "cpu_s": 17757.9,
+   "max_rss_gib": 3.1,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c28_01",
+   "layer": 6,
+   "code": 28,
+   "masks": 14365,
+   "verdicts": {
+    "SAFE": 5469,
+    "SWITCH_SAFE": 8896,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    129444,
+    129444
+   ],
+   "survivors_examined": 13226348123,
+   "threads": 8,
+   "build_s": 57.4259,
+   "wall_s": 2637.07,
+   "cpu_s": 20954.8,
+   "max_rss_gib": 3.83,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c46_00",
+   "layer": 6,
+   "code": 46,
+   "masks": 24160,
+   "verdicts": {
+    "SAFE": 7526,
+    "SWITCH_SAFE": 16634,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    633796,
+    633796
+   ],
+   "survivors_examined": 18541118635,
+   "threads": 10,
+   "build_s": 40.0967,
+   "wall_s": 1594.58,
+   "cpu_s": 15615.7,
+   "max_rss_gib": 3.04,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c46_01",
+   "layer": 6,
+   "code": 46,
+   "masks": 22872,
+   "verdicts": {
+    "SAFE": 6886,
+    "SWITCH_SAFE": 15986,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    600567,
+    600567
+   ],
+   "survivors_examined": 19329847739,
+   "threads": 10,
+   "build_s": 40.0717,
+   "wall_s": 1618.82,
+   "cpu_s": 15891.5,
+   "max_rss_gib": 3.38,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c46_02",
+   "layer": 6,
+   "code": 46,
+   "masks": 23884,
+   "verdicts": {
+    "SAFE": 7432,
+    "SWITCH_SAFE": 16452,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    616613,
+    616613
+   ],
+   "survivors_examined": 19237675642,
+   "threads": 10,
+   "build_s": 39.729,
+   "wall_s": 1609.32,
+   "cpu_s": 15782.8,
+   "max_rss_gib": 3.45,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c54_00",
+   "layer": 6,
+   "code": 54,
+   "masks": 14362,
+   "verdicts": {
+    "SAFE": 5503,
+    "SWITCH_SAFE": 8859,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    116347,
+    116347
+   ],
+   "survivors_examined": 13983800666,
+   "threads": 10,
+   "build_s": 39.8841,
+   "wall_s": 1794.74,
+   "cpu_s": 17650.5,
+   "max_rss_gib": 3.45,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c54_01",
+   "layer": 6,
+   "code": 54,
+   "masks": 14664,
+   "verdicts": {
+    "SAFE": 5755,
+    "SWITCH_SAFE": 8909,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    127821,
+    127821
+   ],
+   "survivors_examined": 12972007178,
+   "threads": 8,
+   "build_s": 57.4083,
+   "wall_s": 2631.44,
+   "cpu_s": 20912.6,
+   "max_rss_gib": 3.81,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c56_00",
+   "layer": 6,
+   "code": 56,
+   "masks": 17129,
+   "verdicts": {
+    "SAFE": 5896,
+    "SWITCH_SAFE": 11233,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    226757,
+    226757
+   ],
+   "survivors_examined": 17998470908,
+   "threads": 10,
+   "build_s": 39.9047,
+   "wall_s": 2112.86,
+   "cpu_s": 20786.0,
+   "max_rss_gib": 3.49,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s6_c56_01",
+   "layer": 6,
+   "code": 56,
+   "masks": 17665,
+   "verdicts": {
+    "SAFE": 6178,
+    "SWITCH_SAFE": 11487,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    242075,
+    242075
+   ],
+   "survivors_examined": 16891767188,
+   "threads": 10,
+   "build_s": 39.9897,
+   "wall_s": 2199.71,
+   "cpu_s": 21661.1,
+   "max_rss_gib": 3.57,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s7_c0_00",
+   "layer": 7,
+   "code": 0,
+   "masks": 31099,
+   "verdicts": {
+    "SAFE": 21502,
+    "SWITCH_SAFE": 9597,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    240981,
+    240981
+   ],
+   "survivors_examined": 21512661,
+   "threads": 8,
+   "build_s": 57.347,
+   "wall_s": 3024.94,
+   "cpu_s": 24053.8,
+   "max_rss_gib": 3.83,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s7_c0_01",
+   "layer": 7,
+   "code": 0,
+   "masks": 30968,
+   "verdicts": {
+    "SAFE": 21446,
+    "SWITCH_SAFE": 9522,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    212835,
+    212835
+   ],
+   "survivors_examined": 20364761,
+   "threads": 8,
+   "build_s": 57.4607,
+   "wall_s": 3074.73,
+   "cpu_s": 24452.6,
+   "max_rss_gib": 3.8,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s7_c0_02",
+   "layer": 7,
+   "code": 0,
+   "masks": 31224,
+   "verdicts": {
+    "SAFE": 22073,
+    "SWITCH_SAFE": 9151,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    223230,
+    223230
+   ],
+   "survivors_examined": 21556500,
+   "threads": 8,
+   "build_s": 57.3862,
+   "wall_s": 3048.44,
+   "cpu_s": 24248.3,
+   "max_rss_gib": 3.96,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  },
+  {
+   "name": "s7_c0_03",
+   "layer": 7,
+   "code": 0,
+   "masks": 31197,
+   "verdicts": {
+    "SAFE": 21499,
+    "SWITCH_SAFE": 9698,
+    "UNSAFE_UNDISCHARGED": 0
+   },
+   "verdict_mismatches": 0,
+   "survivor_count_mismatches": 0,
+   "switch_witnesses": [
+    240386,
+    240386
+   ],
+   "survivors_examined": 22240798,
+   "threads": 8,
+   "build_s": 57.4289,
+   "wall_s": 3057.17,
+   "cpu_s": 24318.9,
+   "max_rss_gib": 3.8,
+   "b16_raw_1909413996": true,
+   "status": "PASS"
+  }
+ ],
+ "machines": {
+  "mac_mini_8_threads": {
+   "shards": [
+    "s6_c28_01",
+    "s6_c54_01",
+    "s7_c0_00",
+    "s7_c0_01",
+    "s7_c0_02",
+    "s7_c0_03"
+   ],
+   "masks": 153517,
+   "cpu_s": 138941.0,
+   "shard_wall_s_sum": 17473.8,
+   "threads": [
+    8
+   ]
+  },
+  "macbook_pro_10_threads": {
+   "shards": [
+    "s6_c0_00",
+    "s6_c0_01",
+    "s6_c18_00",
+    "s6_c18_01",
+    "s6_c28_00",
+    "s6_c46_00",
+    "s6_c46_01",
+    "s6_c46_02",
+    "s6_c54_00",
+    "s6_c56_00",
+    "s6_c56_01"
+   ],
+   "masks": 201013,
+   "cpu_s": 212194.1,
+   "shard_wall_s_sum": 22032.9,
+   "threads": [
+    10
+   ]
+  }
+ },
+ "driver_elapsed_this_host": {
+  "first": "2026-12-20 23:26:32",
+  "last": "2026-12-21 04:17:47",
+  "note": "from this host's artifacts/E036/logs/switch_run.log (Mac mini share only); the MacBook Pro share ran from its own driver"
+ },
+ "benchmark": {
+  "bench_s6.json": {
+   "masks": 390,
+   "threads": 8,
+   "build_s": 87.4654,
+   "scan_wall_s": 106.946,
+   "wall_s": 209.747,
+   "survivors_examined": 431275279,
+   "f1_entries_scanned": 1135652800,
+   "status": "PASS"
+  },
+  "bench_s7.json": {
+   "masks": 300,
+   "threads": 8,
+   "build_s": 87.7725,
+   "scan_wall_s": 49.8556,
+   "wall_s": 151.259,
+   "survivors_examined": 297780,
+   "f1_entries_scanned": 1270755510,
+   "status": "PASS"
+  }
+ },
+ "o6_upgrade": "LOCAL_CERTIFIED -> INDEPENDENTLY_REPRODUCED",
+ "status": "PASS"
+}

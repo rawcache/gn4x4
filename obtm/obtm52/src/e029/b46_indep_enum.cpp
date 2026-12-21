@@ -48,6 +48,11 @@
 #include <string>
 #include <thread>
 #include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cmath>
+#include <cstddef>
+#include <exception>
+#include <utility>
 
 namespace c29 {
 using u32 = uint32_t;

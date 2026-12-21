@@ -1,0 +1,419 @@
+{
+ "theorem": "D4^OBTM <= 52 (4x4x4, outer block turn metric)",
+ "session": "32 / E035",
+ "supersedes": "results/E034/obtm52_proof_tcb_audit.json (O15 LOCAL_CERTIFIED there; kept as the record); results/E032/obtm52_proof_tcb_audit.json (conditional label)",
+ "components": [
+  {
+   "id": "O0",
+   "claim": "Physical model (cube3d / geom.py, unique colour-preserving bijection), collapse map",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E017/cube3d_audit.json"
+   ],
+   "evidence_present": {
+    "results/E017/cube3d_audit.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "shared with BT <= 50 (docs/bt50_theorem.md section 1)",
+   "evidence_sha256": {
+    "results/E017/cube3d_audit.json": "3448f8de69ebf0ce8a486c9201be580fa956855d16e66e9408d270da98b72b0a"
+   }
+  },
+  {
+   "id": "O1",
+   "claim": "r54 dense phase-1 index (third_party Byun header)",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E017/r54_bijection_audit.json"
+   ],
+   "evidence_present": {
+    "results/E017/r54_bijection_audit.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "E017 exhaustive own-orbit enumeration of all 7,018,911,900 raw states",
+   "evidence_sha256": {
+    "results/E017/r54_bijection_audit.json": "87e1ec99d3d8e2b402b1793e2e3f6e36a25cad9f9947b858934516e981d6d4b1"
+   }
+  },
+  {
+   "id": "O2",
+   "claim": "OBTM phase-1 table: 13 layers = published histogram, sum = all 6,902,491,710 classes; depth-0 / depth-1 layers and descent property for every class at depths 1..10",
+   "tag": "LOCAL_CERTIFIED",
+   "evidence": [
+    "results/E032/po13c_nosigtab.json",
+    "results/E024/po13c_nib_check.json",
+    "results/E031/d11_census.json",
+    "results/E015/obtm_phase1_exact.json"
+   ],
+   "evidence_present": {
+    "results/E032/po13c_nosigtab.json": true,
+    "results/E024/po13c_nib_check.json": true,
+    "results/E031/d11_census.json": true,
+    "results/E015/obtm_phase1_exact.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "nib built by r54_bt_bfs obtm (E015, published histogram 13/13); descent checked exhaustively twice (E024 sigtab, E032 G4OBTM1, same algorithm); E031 census re-reads the nib independently; only upper-bound properties are used",
+   "evidence_sha256": {
+    "results/E032/po13c_nosigtab.json": "b95520003add16db16cf412cd3846358830bf0dcf10cb29e58f8a41503cb797d",
+    "results/E024/po13c_nib_check.json": "8e97051e4210728d0bb4d0d6e72e27c74825d63cb02c9935dd79246615603afc",
+    "results/E031/d11_census.json": "8022cea895b868c019d819cc9f7c7364d29866f9f4cbe372ebdde19000a286f0",
+    "results/E015/obtm_phase1_exact.json": "721d5d2bd89f41a4a4335c24bc4c815450cc40a439365741b2651d7a8d93297b"
+   }
+  },
+  {
+   "id": "O3",
+   "claim": "18 literal targets, LM, symmetries, finish frames (formerly sigtab.bin) and sigtab retirement",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E028/clean_obtm_targets.json",
+    "results/E032/obtm_sigtab_free_audit.json"
+   ],
+   "evidence_present": {
+    "results/E028/clean_obtm_targets.json": true,
+    "results/E032/obtm_sigtab_free_audit.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "G4OBTM1 derived from cube3d + r54 text; every sigtab-era family input of PO-13c re-built from G4OBTM1 byte for byte",
+   "evidence_sha256": {
+    "results/E028/clean_obtm_targets.json": "eb62730240a12f9e4fbc37f048b44e34082ce46b4482ab8340c1a2e984651855",
+    "results/E032/obtm_sigtab_free_audit.json": "63ffc9ad60f86d4ec5bc4db2c85e8e73e2a7fe84830a19b0568de9a33288e717"
+   }
+  },
+  {
+   "id": "O4",
+   "claim": "Stage-2 tables Good_0..7^OBTM36 (p2_obtm36)",
+   "tag": "LOCAL_CERTIFIED",
+   "evidence": [
+    "results/E020/p2_obtm36_stats.json",
+    "results/E020/p2_tables.json",
+    "results/E020/phys_check.json"
+   ],
+   "evidence_present": {
+    "results/E020/p2_obtm36_stats.json": true,
+    "results/E020/p2_tables.json": true,
+    "results/E020/phys_check.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "MOVE2 subset equal to E008's independent tables (42/42 files, b <= 6); rotation covariance 40,696,752 checks; B=6 and B=7 runs agree; physical start checks; layer 7 of OBTM36 has no second implementation",
+   "evidence_sha256": {
+    "results/E020/p2_obtm36_stats.json": "4b2e951f59d53de5d0e8ff0e06c9a159c8154d47e844a7cd3b777e591c7d20c9",
+    "results/E020/p2_tables.json": "5fbccb83632324fa013cb4fb1ebe3b38d4a7c977f1b209189d91a09f381c2ea3",
+    "results/E020/phys_check.json": "b3341569d84712bd34777da6d05851d1b68bb42b872746bb97c277718029a043"
+   }
+  },
+  {
+   "id": "O5",
+   "claim": "PO-13c: depth-1 families closed (E021 SafeU_1 / U7S6, E023 SwitchSafe pull-backs) and depth 0..10 composition",
+   "tag": "LOCAL_CERTIFIED",
+   "evidence": [
+    "results/E032/po13c_nosigtab.json",
+    "results/E024/depth1_py_peel_certs.json",
+    "results/E023/depth1_switch_closure.json",
+    "results/E024/po13c_audit.json"
+   ],
+   "evidence_present": {
+    "results/E032/po13c_nosigtab.json": true,
+    "results/E024/depth1_py_peel_certs.json": true,
+    "results/E023/depth1_switch_closure.json": true,
+    "results/E024/po13c_audit.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "bt7_pc + indep_peel (two C++ peelers) + Python peel certificates (every removal replayed); 600 physical cut replays",
+   "evidence_sha256": {
+    "results/E032/po13c_nosigtab.json": "b95520003add16db16cf412cd3846358830bf0dcf10cb29e58f8a41503cb797d",
+    "results/E024/depth1_py_peel_certs.json": "ab9456d2abf09e47ddc85b7823ef050ab7e49e249b12cc95d67b9ea486d15cb5",
+    "results/E023/depth1_switch_closure.json": "654d296bdd30bd9c18b0b3aa04db8fbdc8cb39d62e8a3acb9778f6a31ce34436",
+    "results/E024/po13c_audit.json": "13ed6f66e8c3ce6d22836330f01b0e0aa5f88b0141589a01dc67f967ee7eb466"
+   }
+  },
+  {
+   "id": "O6",
+   "claim": "B16-safe families SS5 / SS6_complete / SwitchSafe_7,6: switch_stream verdicts",
+   "tag": "LOCAL_CERTIFIED",
+   "evidence": [
+    "results/E032/indep_switch_stream_audit.json",
+    "results/E026/switchsafe5.json",
+    "results/E027/switchsafe6_complete.json",
+    "results/E026/switchsafe5_phys.json",
+    "results/E027/switchsafe6_complete_phys.json"
+   ],
+   "evidence_present": {
+    "results/E032/indep_switch_stream_audit.json": true,
+    "results/E026/switchsafe5.json": true,
+    "results/E027/switchsafe6_complete.json": true,
+    "results/E026/switchsafe5_phys.json": true,
+    "results/E027/switchsafe6_complete_phys.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "SS5: INDEPENDENTLY_REPRODUCED in full by indep_switch_verify (zero shared code); SS6_complete and SwitchSafe_7/6: switch_stream / switch_safegood with independent SAMPLED re-verification (E032) and physical replays",
+   "evidence_sha256": {
+    "results/E032/indep_switch_stream_audit.json": "ce0e6ec030a06f1147881ddd79ee89e67366e0a0ad9fe8fd1be0de1ef899bf4e",
+    "results/E026/switchsafe5.json": "55f9407e595efc7b042488bdbca7b77fc9ec30d53084efb82c3ff2a7dbaa9f49",
+    "results/E027/switchsafe6_complete.json": "0406fcd53d706893bd6f992e2f34db2425f7e48b5424b25cdba2311c16b7424d",
+    "results/E026/switchsafe5_phys.json": "2f22bc917da7d41be597c828a0c978fc6f14727299c2b869558befb0a7d1de62",
+    "results/E027/switchsafe6_complete_phys.json": "1dd71a60e6caf92bd9be84af80d7134c62689b2c132dc1061fb079f3bc7a114a"
+   }
+  },
+  {
+   "id": "O7",
+   "claim": "SwitchShift rule (key of the rescue cut's end from key(Y1) and h)",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E022/switch_shift_audit.json",
+    "results/E022/switch_phys_check.json",
+    "results/E025/po13c_switch_targeted.json",
+    "results/E034/obtm_transport_check.json",
+    "docs/e034_obtm_transport_math.md"
+   ],
+   "evidence_present": {
+    "results/E022/switch_shift_audit.json": true,
+    "results/E022/switch_phys_check.json": true,
+    "results/E025/po13c_switch_targeted.json": true,
+    "results/E034/obtm_transport_check.json": true,
+    "docs/e034_obtm_transport_math.md": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "Lemma SS (docs/e034_obtm_transport_math.md section 6): relabelling invariance, pairing src^-1 pi src, K4 normal form commutes with the position map, D(Y1 h) = D(Y1) o beta, alpha = beta form; regressions: E022 2,000 physical cases, E025 20 cubes, E034 1,200 literal replays; implemented twice (alpha / beta)",
+   "evidence_sha256": {
+    "results/E022/switch_shift_audit.json": "0dd81dd43653c12843752580b85c8bf02616fdec52c62bad582aab8fef994274",
+    "results/E022/switch_phys_check.json": "a4046e632d13ca7cabd56c5e4ae3be0df53fbbb7e9dccb43a27e12f7526449ca",
+    "results/E025/po13c_switch_targeted.json": "9071e612c304dc31da9916c789c6f72e600274e656fd88e48bda4a1159e5cebb",
+    "results/E034/obtm_transport_check.json": "8d57e826640c8df9549d92885e8c21618d2ccc18f7965cfdad62e22e8e282ba1",
+    "docs/e034_obtm_transport_math.md": "f82f2d442cc8573bd40fd31c364376d6ebbabaf5e994551fb62504484fdfde00"
+   }
+  },
+  {
+   "id": "O8",
+   "claim": "PO-13b: depth 11, 860,329,718 classes",
+   "tag": "LOCAL_CERTIFIED",
+   "evidence": [
+    "results/E031/d11_full_certified.json",
+    "results/E031/d11_census.json"
+   ],
+   "evidence_present": {
+    "results/E031/d11_full_certified.json": true,
+    "results/E031/d11_census.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "producer + independent C++ verifier on every row; independent census; 10,000 audit records; Python replays 100 rows",
+   "evidence_sha256": {
+    "results/E031/d11_full_certified.json": "8ba169e314f77de6b98b5bbfea8ee29a36bd31d3974374da066f43cc92bca27e",
+    "results/E031/d11_census.json": "8022cea895b868c019d819cc9f7c7364d29866f9f4cbe372ebdde19000a286f0"
+   }
+  },
+  {
+   "id": "O9",
+   "claim": "PO-13e: depth 12, 17,470 classes",
+   "tag": "LOCAL_CERTIFIED",
+   "evidence": [
+    "results/E029/d12_full_certified.json"
+   ],
+   "evidence_present": {
+    "results/E029/d12_full_certified.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "producer + checker sharing no code on every row; census; Python re-check 5 rows",
+   "evidence_sha256": {
+    "results/E029/d12_full_certified.json": "0c54960eaf62b312918bc41004f0d19577992082b3c12e7451f46922e990c020"
+   }
+  },
+  {
+   "id": "O10",
+   "claim": "Bridge 1: stage-2 end in E3 with even psi for some free rotation (B1a, restated in E034); flip merge keeps the length (B1b); escape semantics (B1c)",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E020/flip_twins_e019.json",
+    "results/E024/po13c_audit.json",
+    "results/E016/e2e_30bt_witnesses.json",
+    "docs/e034_obtm_transport_math.md",
+    "results/E035/bridge_facts.json",
+    "paper/src/obtm52_paper.tex.in"
+   ],
+   "evidence_present": {
+    "results/E020/flip_twins_e019.json": true,
+    "results/E024/po13c_audit.json": true,
+    "results/E016/e2e_30bt_witnesses.json": true,
+    "docs/e034_obtm_transport_math.md": true,
+    "results/E035/bridge_facts.json": true,
+    "paper/src/obtm52_paper.tex.in": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "docs/obtm52_theorem.md section 4 and docs/e034_obtm_transport_math.md section 5; physical replays end in E3; self-contained proof from the 96-sticker model in paper Appendix C (Lemmas L, tracking, actual cut, low cut, wing sign; Proposition C.entry), finite facts F20-F23",
+   "evidence_sha256": {
+    "results/E020/flip_twins_e019.json": "dbac958bb497a354f253afde2660ed6cc5577075b47e49b9a159470dac95e5b2",
+    "results/E024/po13c_audit.json": "13ed6f66e8c3ce6d22836330f01b0e0aa5f88b0141589a01dc67f967ee7eb466",
+    "results/E016/e2e_30bt_witnesses.json": "4f43e39eac8d172c0b8193dc24f752122e70718a009dc7875be7677ea9f45744",
+    "docs/e034_obtm_transport_math.md": "f82f2d442cc8573bd40fd31c364376d6ebbabaf5e994551fb62504484fdfde00",
+    "results/E035/bridge_facts.json": "dd1f553fa0d957f2b004a149b5ad68b8dd016e34b48afc9402c0763dc46754d4",
+    "paper/src/obtm52_paper.tex.in": "e580e94f8f528d0c3105e471fab657278ba2bc78c0e6c7118006f1ba8ea8afd8"
+   }
+  },
+  {
+   "id": "O11",
+   "claim": "Stage 3: OBTM H3 distance <= 16 on E3, B16 = depth-16 layer (119,610,148 cells / 1,909,413,996 raw), <= 15 outside B16",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E019/obtm_stage3_exact.json",
+    "results/E032/indep_obtm_stage3_exact.json"
+   ],
+   "evidence_present": {
+    "results/E019/obtm_stage3_exact.json": true,
+    "results/E032/indep_obtm_stage3_exact.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "E019 (E016 lineage) and E032 (E017 lineage, zero shared code) agree on all 17 layers and on B16 as a set; E032 checks descent exhaustively on every layer",
+   "evidence_sha256": {
+    "results/E019/obtm_stage3_exact.json": "30d9ed3a2e1c06fe9e71450ec39bdab5a4ef8e25f634a660dcf1fffdfcb9aff2",
+    "results/E032/indep_obtm_stage3_exact.json": "cd8e470f13d1fa1dc6d72bf2e2e37c149cae77ab921c420edf0250ea2b4588c9"
+   }
+  },
+  {
+   "id": "O12",
+   "claim": "Bridge 2: the stage-3 target collapses to a legal 3x3x3; outer face turns (OBTM cost 1) commute with collapse",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E016/collapse_audit.json",
+    "results/E017/cube3d_audit.json",
+    "results/E035/bridge_facts.json",
+    "paper/src/obtm52_paper.tex.in"
+   ],
+   "evidence_present": {
+    "results/E016/collapse_audit.json": true,
+    "results/E017/cube3d_audit.json": true,
+    "results/E035/bridge_facts.json": true,
+    "paper/src/obtm52_paper.tex.in": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "Lemma B2* + Schreier-Sims (E016); cube3d legality predicate (E017); self-contained proof in paper Appendix C (Proposition C.b2): collapse well defined (F20), K4 centre alignment (F24), commutation with outer face turns and rotations, corner actions, even rotation flips (F25)",
+   "evidence_sha256": {
+    "results/E016/collapse_audit.json": "1d4ef79b734e806f6f7a43b152df62ff04ab5375fbb5f01a2114911518cfc0fd",
+    "results/E017/cube3d_audit.json": "3448f8de69ebf0ce8a486c9201be580fa956855d16e66e9408d270da98b72b0a",
+    "results/E035/bridge_facts.json": "dd1f553fa0d957f2b004a149b5ad68b8dd016e34b48afc9402c0763dc46754d4",
+    "paper/src/obtm52_paper.tex.in": "e580e94f8f528d0c3105e471fab657278ba2bc78c0e6c7118006f1ba8ea8afd8"
+   }
+  },
+  {
+   "id": "O13",
+   "claim": "PO-13d: class transport (a representative's certificate applies to every raw state of its class)",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E034/obtm_transport_check.json",
+    "results/E034/e3_r_d4h_invariance.json",
+    "docs/e034_obtm_transport_math.md"
+   ],
+   "evidence_present": {
+    "results/E034/obtm_transport_check.json": true,
+    "results/E034/e3_r_d4h_invariance.json": true,
+    "docs/e034_obtm_transport_math.md": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "Theorem T1 + Corollary T1.1 + Lemma D (docs/e034_obtm_transport_math.md sections 2-3): physical realisation T_k(X) = H^-1 X g_k, word transport of equal cost, D4h invariance of E3 / R / d3 / B16; finite hypotheses exhaustive (O15)",
+   "evidence_sha256": {
+    "results/E034/obtm_transport_check.json": "8d57e826640c8df9549d92885e8c21618d2ccc18f7965cfdad62e22e8e282ba1",
+    "results/E034/e3_r_d4h_invariance.json": "e55dd046eb2e39c048c223bbe23a8409cd383cee0bac83513f122dab13773e52",
+    "docs/e034_obtm_transport_math.md": "f82f2d442cc8573bd40fd31c364376d6ebbabaf5e994551fb62504484fdfde00"
+   }
+  },
+  {
+   "id": "O14",
+   "claim": "PO-15b: transport for non-shortest phase-1 word sets",
+   "tag": "PROVED",
+   "evidence": [
+    "results/E034/obtm_transport_check.json",
+    "docs/e034_obtm_transport_math.md"
+   ],
+   "evidence_present": {
+    "results/E034/obtm_transport_check.json": true,
+    "docs/e034_obtm_transport_math.md": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "Corollary T1.2: T1 makes no assumption on word length, shortness or shape; coverage form T1-R (any fixed length) checked with squares 1728/1728, targets 864/864, 13 families 864/864",
+   "evidence_sha256": {
+    "results/E034/obtm_transport_check.json": "8d57e826640c8df9549d92885e8c21618d2ccc18f7965cfdad62e22e8e282ba1",
+    "docs/e034_obtm_transport_math.md": "f82f2d442cc8573bd40fd31c364376d6ebbabaf5e994551fb62504484fdfde00"
+   }
+  },
+  {
+   "id": "O15",
+   "claim": "E034 finite hypotheses of T1 / Lemma D / Lemma SS: O_h closure of the 36 moves, r54 squares (k' = k), realisation g_k, mu, rotation wing parity, encoding complement invariance, targets and frames, 13 family covariances, H3_OBTM D4h closure, flip merge, E3 / R key-level D4h invariance (10,976,000 centre-key checks)",
+   "tag": "INDEPENDENTLY_REPRODUCED",
+   "evidence": [
+    "results/E034/obtm_transport_check.json",
+    "results/E034/e3_r_d4h_invariance.json",
+    "results/E035/indep_transport_check.json"
+   ],
+   "evidence_present": {
+    "results/E034/obtm_transport_check.json": true,
+    "results/E034/e3_r_d4h_invariance.json": true,
+    "results/E035/indep_transport_check.json": true
+   },
+   "check": true,
+   "ok": true,
+   "note": "scripts/e034_transport_check.py, exhaustive on finite sets (cube3d 96-sticker model, r54 text tables, G4OBTM1, sym_tables, family files); cross-checked against E017 / E021 / E027 / E028 records; random replays are regressions only; reproduced exactly by scripts/e035_indep_transport_check.py (clean-room, standard library only, zero shared code; refuses sigtab before opening any file), which agrees with both E034 records on every compared field (results/E035/indep_transport_check.json)",
+   "evidence_sha256": {
+    "results/E034/obtm_transport_check.json": "8d57e826640c8df9549d92885e8c21618d2ccc18f7965cfdad62e22e8e282ba1",
+    "results/E034/e3_r_d4h_invariance.json": "e55dd046eb2e39c048c223bbe23a8409cd383cee0bac83513f122dab13773e52",
+    "results/E035/indep_transport_check.json": "4a952eaa4a74e8720ec8ccf3d6655b843dd8f6c4965b19013b84ea1172c01fa7"
+   }
+  },
+  {
+   "id": "R",
+   "claim": "PO-9: every legal 3x3x3 position is solved in <= 20 face turns",
+   "tag": "CITED_EXTERNAL",
+   "evidence": [],
+   "evidence_present": {},
+   "check": null,
+   "ok": true,
+   "note": "Rokicki, Kociemba, Davidson, Dethridge, The diameter of the Rubik's Cube group is twenty, SIAM J. Discrete Math. 27(2), 2013",
+   "evidence_sha256": {}
+  }
+ ],
+ "tag_counts": {
+  "CITED_EXTERNAL": 1,
+  "INDEPENDENTLY_REPRODUCED": 4,
+  "LOCAL_CERTIFIED": 6,
+  "PROVED": 6
+ },
+ "forbidden_tags_present": 0,
+ "literature_conditions": [],
+ "cited_external": [
+  "R"
+ ],
+ "second_implementation_checks": {
+  "SS5 (O6)": "FULL (indep_switch_verify, zero shared code)",
+  "SS6_complete, SwitchSafe_7/6 (O6)": "SAMPLED (350/350 SS6, 200/200 SwitchSafe_7 code 0, E032)",
+  "OBTM36 layers 0-6 (O4)": "FULL for the MOVE2 subset (E008, 42/42 files); rotation covariance",
+  "OBTM36 layer 7 (O4)": "NONE (single implementation; B=6 / B=7 runs agree on layers <= 6)",
+  "stage 3 (O11)": "FULL (E019 and E032, zero shared code)",
+  "depth 11 / 12 rows (O8, O9)": "FULL (independent C++ checker on every row)",
+  "E034 finite facts F1-F19 (O15)": "FULL (scripts/e035_indep_transport_check.py, zero shared code; 0 mismatches against E034)",
+  "Appendix C facts F20-F22": "FULL (both transport checkers)",
+  "Appendix C facts F23-F26": "NONE (scripts/e035_bridge_facts.py only)"
+ },
+ "residual_trust": [
+  "C++ compilers (Apple clang), Python 3 interpreters, OS and hardware",
+  "single-production-implementation components (O2, O4, O5, O6 beyond SS5, O8, O9) rely on their named independent checkers; O4 layer 7 of OBTM36 and the SS6_complete / SwitchSafe_7,6 verdicts outside the E032 samples have no second full implementation (second-implementation checks SAMPLED)",
+  "the engines implementing the SwitchShift rule (alpha form in switch_stream, beta form in indep_switch_verify) are computations (O6); the rule itself is proved (Lemma SS)",
+  "Theorem T1, Lemma D and Lemma SS are author-written proofs (docs/e034_obtm_transport_math.md), not yet independently reviewed",
+  "third_party sources are read as data only; the compiled r54 index is audited exhaustively (O1)",
+  "the E034 finite checks (O15) are reproduced by two implementations that share no code; both read the same raw inputs (r54 text tables, sym_tables, G4OBTM1, family files)",
+  "the finite facts F23-F26 of paper Appendix C (seed centre entry, K4 alignment, collapse commutation, H3_OBTM definitions) run in one Python implementation (scripts/e035_bridge_facts.py); F20-F22 run in both checkers",
+  "Appendix C and Appendix A proofs are author-written and not yet independently reviewed"
+ ],
+ "status": "PASS"
+}

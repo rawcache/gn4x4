@@ -15,8 +15,8 @@ preferred-citation:
       given-names: Satchit
       affiliation: "Independent Researcher"
   year: 2026
-  doi: "10.5281/zenodo.25441265"
-  url: "https://doi.org/10.5281/zenodo.25441265"
+  doi: "10.5281/zenodo.25441264"
+  url: "https://doi.org/10.5281/zenodo.25441264"
 references:
   - type: article
     title: "The 4×4×4 Cube Can Be Solved in 50 Block Turns"

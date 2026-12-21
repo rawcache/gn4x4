@@ -1,0 +1,49 @@
+{
+ "engine": "Tectonic 0.17.0",
+ "command": "tectonic -X compile --keep-logs",
+ "documents": [
+  {
+   "source": "paper/obtm52_paper.tex",
+   "tectonic_exit": 0,
+   "tex_errors": 0,
+   "undefined_citations": 0,
+   "undefined_references": 0,
+   "question_marks_in_log": 0,
+   "bibtex_warnings": 0,
+   "overfull_boxes": 0,
+   "overfull_hboxes": 0,
+   "overfull_vboxes": 0,
+   "floats_too_large": 0,
+   "underfull_boxes": 2,
+   "other_warnings": [],
+   "pdf": "paper/obtm52_paper.pdf",
+   "bytes": 408767,
+   "pages": 35,
+   "sha256": "55730ef61783fadfb39db99e3abffa9c245cea2d6280cc2a4a058a4dca9f1261",
+   "home_path_in_pdf": false,
+   "status": "PASS"
+  },
+  {
+   "source": "paper/explainer/obtm52_explainer.tex",
+   "tectonic_exit": 0,
+   "tex_errors": 0,
+   "undefined_citations": 0,
+   "undefined_references": 0,
+   "question_marks_in_log": 0,
+   "bibtex_warnings": 0,
+   "overfull_boxes": 0,
+   "overfull_hboxes": 0,
+   "overfull_vboxes": 0,
+   "floats_too_large": 0,
+   "underfull_boxes": 0,
+   "other_warnings": [],
+   "pdf": "paper/explainer/obtm52_explainer.pdf",
+   "bytes": 149439,
+   "pages": 8,
+   "sha256": "67bc93e0b69fc728f930cc50f6dbd2f31b23e2cb76eb44afbc599e1a08f4e3b7",
+   "home_path_in_pdf": false,
+   "status": "PASS"
+  }
+ ],
+ "status": "PASS"
+}

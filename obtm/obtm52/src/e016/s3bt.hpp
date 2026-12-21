@@ -15,6 +15,8 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
 
 namespace s3bt {
 constexpr int NM = 29, NSYM = 16, NC = 29400, SW = 460;  // SW = 64-bit words per Edge3 slice (29,440 bits)

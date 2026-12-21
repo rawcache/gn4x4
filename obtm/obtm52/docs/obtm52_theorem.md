@@ -18,9 +18,11 @@ whole-cube rotations cost 0.
 | SwitchShift | The key of the rescue cut's end is a function of key(Y₁) and h (Lemma B1c; formerly AUDITED) | **PROVED** (E034): Lemma SS |
 
 Everything else in the chain is computed and checked locally. The trust status of each component is in
-results/E034/obtm52_proof_tcb_audit.json. Some computed components have a single production implementation plus a
-sampled or partial independent check (§10). BT ≤ 50 has two full implementations for every computed component; this is
-where the two TCBs differ.
+results/E036/obtm52_proof_tcb_audit.json (E036; the E034 and E035 files are kept as records). `GLOBAL_CERTIFIED` is the
+author's classification under the project's label rule; peer review remains open. Since E036 no computed component
+is re-checked only on a sample, and every finite fact runs in two programs (§10). Four components are still
+LOCAL_CERTIFIED: one production implementation plus an exhaustive independent checker, rather than two full
+implementations as in BT ≤ 50.
 
 Not claimed: a lower bound, or any bound below 52.
 
@@ -212,7 +214,9 @@ and 12.
   Σ 48/|Stab| = 331,292,911,950 symmetric images is far outside the project's limits. That assessment stands for that
   route.
 * **What E034 does instead.** It transports solutions, not certificates.
-  * Every r54 symmetry is realised on physical cubes by the group automorphism X ↦ H⁻¹·X·g with H ∈ {id, μ}.
+  * Every r54 symmetry is realised on physical cubes by the cost-preserving bijection X ↦ H⁻¹·X·g of the labelled
+    cube group, with H ∈ {id, μ}: conjugation by H (an automorphism) followed by right translation by the rotation
+    R = H⁻¹·g. It is not a group automorphism, since it sends id to R (E035 wording).
   * This maps OBTM words to OBTM words of equal cost.
   * The end-state predicates E₃, R, d₃ and B₁₆ are invariant under conjugation by D4h (Lemma D).
   * So a representative's certificate never needs re-running.
@@ -238,8 +242,8 @@ and 12.
 | Independent stage 3 | 17/17 layers equal E019 and the published counts; exhaustive descent on layers 1..15 (0 failures); depth 16 = 119,610,148 / 1,909,413,996; 13,566 CPU-s | results/E032/indep_obtm_stage3_exact.json |
 | B₁₆ set equality | ψ = π⁻¹ unique fit, 0/588,000 γ edge failures, 16/16 symmetries, mapped E019 B₁₆ = independent B₁₆ (0 / 0 one-sided) | results/E032/b16_xmap.json |
 | SS5, complete | 31,278/31,278 verdicts equal (8,414 SAFE, 1,672 SWITCH_SAFE, 21,192 UNDISCHARGED), survivor counts equal, 80,509 SWITCH + 21,192 UNDISCHARGED witnesses replayed, family files rebuilt exactly (15,450) | results/E032/indep_switch_stream_audit.json |
-| SS6, sample | 350/350 equal (seed 20261229) | same |
-| SwitchSafe_7 code 0, sample | 200/200 equal (seed 20261229) | same |
+| SS6, sample | 350/350 equal (seed 20261229); complete since E036 | same |
+| SwitchSafe_7 code 0, sample | 200/200 equal (seed 20261229); complete since E036 | same |
 | TCB / composition | PASS; GLOBAL_LITERATURE_CONDITIONAL (superseded by E034) | results/E032/obtm52_proof_tcb_audit.json, obtm52_global_certificate.json |
 
 **E034 record (session 31).**
@@ -253,11 +257,21 @@ and 12.
 | realisation | g_k unique 48/48; μ ∈ D4h swaps R/L only; rotation wing actions even 24/24; encoding complement-invariant 70/70, 12,870/12,870 | same |
 | E₃ / R / B₁₆ under D4h | 16/16 elements (8 reflections): structure preserved, LOW → LOW 8 and LOW → HIGH 8; 10,976,000 centre-key checks, 0 violations; solved key fixed 16/16 | results/E034/e3_r_d4h_invariance.json |
 | sigtab | not opened | both files |
-| TCB / composition | PASS; GLOBAL_CERTIFIED | results/E034/obtm52_proof_tcb_audit.json, obtm52_global_certificate.json |
+| TCB / composition | PASS; GLOBAL_CERTIFIED | results/E034/obtm52_proof_tcb_audit.json, obtm52_global_certificate.json (E034); results/E035/ (E035); results/E036/ (E036, current) |
+
+**E036 record (session 33).**
+
+| Check | Result | File |
+|---|---|---|
+| Appendix C, second program | F23-F26 re-derived by scripts/e036_indep_bridge_facts.py (standard library only, no code shared with scripts/e035_bridge_facts.py); 35/35 compared fields equal, 0 mismatches | results/E036/indep_bridge_facts.json |
+| OBTM36 stage 2, second program (O4) | src/e036/indep_obtm36_stage2.cpp (own geometry, own BFS, no artifacts/E020 input) rebuilds Good_0..Good_7 for all six codes: 48/48 layers equal, 48/48 files bit-for-bit, 1,695,698 masks, 0 missing / 0 extra. Layer 7: 162,376 / 238,749 / 201,830 / 360,920 / 201,830 / 238,749 (codes 0/18/28/46/54/56) | results/E036/indep_stage2_obtm36.json |
+| Switch verdicts, complete (O6) | build/e032/indep_switch_verify on every in-scope mask: SS6 layer 6, six codes, 230,042 masks (81,982 SAFE, 148,060 SWITCH_SAFE); SwitchSafe_7 code 0, 124,488 masks (86,520 SAFE, 37,968 SWITCH_SAFE); 0 UNSAFE_UNDISCHARGED, 0 errors, 0 verdict / survivor-count mismatches; 4,425,520/4,425,520 witnesses replayed; 22/22 families rebuilt exactly; 97.5 CPU-h. Excluding UNSAFE masks is conservative: they are admitted to no family | results/E036/indep_switch_complete.json |
+| Hardened E035 binaries, full data | po13c (no sigtab) 6,042,144,518 classes at depths 1..10, 0 missing descent, exit 0; d12_cert_verify census 17,470 / 0 / 0 / 0 and full check 17,470/17,470 certified (17,365 PEEL + 105 PIG); B(18,1) = 1,004,838 pairings, SHA-256 equal to Table 14 and byte-identical to artifacts/E030 | results/E036/hardened_closeout.json |
+| End-to-end physical test (regression, not a proof component) | 1000/1000 random scrambles: the certified stage-1+2 word, composed as the proof composes it, replayed on the 96-sticker model ends in E₃ at cost ≤ 17; max cost 17; 0 of 606 cost-17 ends in B₁₆; 48/48 frames, 4/4 K elements; negative controls all detected | results/E036/e2e_physical_test.json |
 
 ## 10. Trusted computing base
 
-results/E034/obtm52_proof_tcb_audit.json tags every component (O0..O15, R) and re-reads every evidence file. The tags
+results/E036/obtm52_proof_tcb_audit.json (E036; the E034 and E035 files are kept as records) tags every component (O0..O15, R) and re-reads every evidence file. The tags
 are:
 * PROVED;
 * INDEPENDENTLY_REPRODUCED;
@@ -270,18 +284,28 @@ are:
 
 After E034:
 * O7 (SwitchShift), O13 (PO-13d) and O14 (PO-15b) are PROVED;
-* O15 (the E034 finite hypotheses) is LOCAL_CERTIFIED;
+* O15 (the E034 finite hypotheses) is LOCAL_CERTIFIED in E034 and INDEPENDENTLY_REPRODUCED since E035: the
+  clean-room checker scripts/e035_indep_transport_check.py (standard library only, no code shared with
+  scripts/e034_transport_check.py) re-derives F1-F19 and agrees with both E034 records on every compared field;
+* O4 (OBTM36 stage-2 tables) is INDEPENDENTLY_REPRODUCED since E036: src/e036/indep_obtm36_stage2.cpp rebuilds
+  every layer 0..7 for all six codes and agrees bit-for-bit with E020;
+* O6 (switch verdicts) is INDEPENDENTLY_REPRODUCED since E036: the independent verifier re-checks every in-scope
+  SS6 and SwitchSafe_7 mask (no sample) and the switch families are rebuilt exactly from its verdicts;
 * R (PO-9) is the only CITED_EXTERNAL component;
 * no REPORTED or ARGUED condition remains.
 
-results/E034/obtm52_global_certificate.json composes the strata and stages and assigns GLOBAL_CERTIFIED.
+Tag counts after E036: 6 PROVED, 6 INDEPENDENTLY_REPRODUCED, 4 LOCAL_CERTIFIED, 1 CITED_EXTERNAL; 0 components
+with a SAMPLED second-implementation check (E035: 6 / 4 / 6 / 1).
+
+results/E036/obtm52_global_certificate.json (identical composition to E034's) composes the strata and stages and assigns GLOBAL_CERTIFIED.
 
 **Residual trust.** This is stated in full in the TCB file.
-* Single-production-implementation components rely on their named independent checkers.
-* Layer 7 of the OBTM36 tables (O4) has no second implementation.
-* The SS6_complete and SwitchSafe_7/6 verdicts (O6) have a SAMPLED second-implementation check only. SS5 is reproduced
-  in full.
-* The E034 proofs are author-written and await independent review.
+* Compilers, the operating system, the hardware and the Python interpreter.
+* The four LOCAL_CERTIFIED components (O2, O5, O8, O9) each have one production implementation; they rely on their
+  named exhaustive independent checkers (for O2, O8 and O9 re-run on the full data with the hardened E035 binaries
+  in E036).
+* The E034 and E035 proofs (Section 6 and Appendices A-C of the paper) are author-written and await independent review.
+* PO-9 is cited, not re-proved.
 
 The E032 files are kept unchanged as the record of the conditional label.
 

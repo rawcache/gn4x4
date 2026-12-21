@@ -18,6 +18,8 @@
 #include <string>
 #include <utility>
 #include <vector>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
 
 namespace s3 {
 using V3 = std::array<int, 3>;

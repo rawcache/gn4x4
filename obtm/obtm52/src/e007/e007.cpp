@@ -21,9 +21,28 @@
 #include <unordered_set>
 #include <functional>
 #include <pthread.h>
-#include <sys/qos.h>
+#ifdef __APPLE__
+#include <sys/qos.h>  // macOS only: QoS class hint for the bench workers (no-op elsewhere)
+#endif
 #include <mutex>
 #include <atomic>
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <chrono>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <exception>
+#include <iostream>
+#include <memory>
+#include <set>
+#include <string>
+#include <thread>
+#include <utility>
+#include <vector>
 
 namespace e7 {
 using P24 = std::array<uint8_t, 24>;
@@ -921,7 +940,9 @@ int main(int argc, char** argv) {
       std::mutex mu;
       std::atomic<size_t> next{0};
       auto worker = [&]() {
+#ifdef __APPLE__
         pthread_set_qos_class_self_np(QOS_CLASS_USER_INTERACTIVE, 0);  // prefer performance cores (macOS hint only)
+#endif
         for (size_t idx; (idx = next.fetch_add(1)) < rows.size();) {
           const uint64_t dn = rows[idx];
           const auto r0 = std::chrono::steady_clock::now();

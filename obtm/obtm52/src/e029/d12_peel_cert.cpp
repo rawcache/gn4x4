@@ -14,6 +14,28 @@
 //   d12_peel_cert <nib> <ss5_d5_dir> <clean_tab> <ids_file> <threads> <node_cap> <out.json>   (certificates: <out.json>.cert)
 #include "../../build/e029/d12_indep.inc"
 #include "../../src/e014/unsat_pc.hpp"
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <bit>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <ctime>
+#include <exception>
+#include <fstream>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <set>
+#include <sstream>
+#include <string>
+#include <thread>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
+#include <vector>
 
 namespace p29 {
 using namespace c28;

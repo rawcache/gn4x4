@@ -27,6 +27,16 @@
 #include <unordered_map>
 
 #include "../e016/s3bt.hpp"
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <iterator>
+#include <string>
+#include <utility>
+#include <vector>
 
 using namespace s3bt;
 using u64 = uint64_t;

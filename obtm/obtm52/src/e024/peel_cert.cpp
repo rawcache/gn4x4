@@ -41,6 +41,11 @@
 #include <vector>
 
 #include "../e014/unsat_pc.hpp"
+// explicit standard headers (E035: no reliance on transitive includes; Linux GCC / Clang)
+#include <cstddef>
+#include <cstdint>
+#include <exception>
+#include <utility>
 
 namespace {
 using upc::u32;

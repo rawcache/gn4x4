@@ -1,0 +1,103 @@
+{
+ "theorem": "Every 4x4x4 position is solvable in at most 52 OBTM moves",
+ "label": "GLOBAL_CERTIFIED",
+ "label_rule": "GLOBAL_CERTIFIED iff composition complete, every component check passes, no REPORTED / ARGUED condition, PO-9 the single CITED_EXTERNAL component (as for BT <= 50)",
+ "external_citation": {
+  "PO-9": "CITED_EXTERNAL (Rokicki, Kociemba, Davidson, Dethridge, SIAM J. Discrete Math. 27(2), 2013)"
+ },
+ "discharged_conditions": {
+  "PO-13d": "PROVED (E034, Theorem T1 / Corollary T1.1)",
+  "PO-15b": "PROVED (E034, Corollary T1.2)",
+  "SwitchShift": "PROVED (E034, Lemma SS)",
+  "self-containment": "PROVED (E035, paper Appendix C: Bridges 1 and 2 from the 96-sticker model)"
+ },
+ "nature": "author-reported computer-assisted proof; GLOBAL_CERTIFIED is the author's classification under the project label rule; independent reproduction and peer review remain open and are invited",
+ "transport": {
+  "theorem": "docs/e034_obtm_transport_math.md",
+  "evidence": [
+   "O13",
+   "O14",
+   "O15"
+  ],
+  "second_implementation": "results/E035/indep_transport_check.json"
+ },
+ "phase1_classes": 6902491710,
+ "phase1_histogram": [
+  4,
+  9,
+  41,
+  406,
+  4421,
+  54523,
+  712560,
+  9349475,
+  118573717,
+  1242871835,
+  4670577531,
+  860329718,
+  17470
+ ],
+ "strata": [
+  {
+   "stratum": "0..10",
+   "classes": 6042144522,
+   "certificate": "PO-13c (E024 composition, E032 sigtab-free re-run), transported class by class by Corollary T1.1",
+   "component": "O5",
+   "stage12_max": 17,
+   "end_condition": "E3 \\ B16 at length 17, E3 at length <= 16"
+  },
+  {
+   "stratum": "11",
+   "classes": 860329718,
+   "certificate": "PO-13b (E031), transported by Corollaries T1.1-T1.2",
+   "component": "O8",
+   "stage12_max": 17,
+   "end_condition": "E3 \\ B16 at length 17 (SS6_complete / SS5), E3 at length <= 16"
+  },
+  {
+   "stratum": "12",
+   "classes": 17470,
+   "certificate": "PO-13e (E029), transported by Corollaries T1.1-T1.2",
+   "component": "O9",
+   "stage12_max": 17,
+   "end_condition": "E3 \\ B16 at length 17 (SS5), E3 at length <= 16"
+  }
+ ],
+ "strata_cover_all_classes": true,
+ "stage3": {
+  "max_outside_B16": 15,
+  "max_on_E3": 16,
+  "evidence": [
+   "O11"
+  ],
+  "diameter_indep": 16
+ },
+ "stage4": {
+  "max": 20,
+  "evidence": [
+   "R",
+   "O12"
+  ]
+ },
+ "bridges": {
+  "bridge1": "O10",
+  "bridge2": "O12"
+ },
+ "bound": {
+  "case_len_le_16": "16 + 16 + 20 = 52",
+  "case_len_17": "17 + 15 + 20 = 52",
+  "total": 52
+ },
+ "tcb_audit": {
+  "file": "results/E035/obtm52_proof_tcb_audit.json",
+  "status": "PASS",
+  "tag_counts": {
+   "CITED_EXTERNAL": 1,
+   "INDEPENDENTLY_REPRODUCED": 4,
+   "LOCAL_CERTIFIED": 6,
+   "PROVED": 6
+  }
+ },
+ "theorem_doc": "docs/obtm52_theorem.md",
+ "status": "PASS"
+}

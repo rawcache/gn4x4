@@ -1,0 +1,45 @@
+{
+ "experiment": "E035 reproduction of the false-success exit of d12_cert_verify census (100 certificates removed)",
+ "input": "the 24 depth-12 certificate files of verify_obtm52_full.sh (artifacts/E029/c2/{pilot,s00a,s01..s22}.json.cert) with the first 100 rows of s01.json.cert removed; nib artifacts/E015/obtm_r54_depth.nib",
+ "before_fix": {
+  "binary": "src/e029/d12_cert_verify.cpp at 33f0e5b",
+  "exit_code": 0,
+  "json": {
+   "nib_histogram_equal_published": "13/13",
+   "depth12_classes": 17470,
+   "certificate_rows": 17370,
+   "distinct_ids": 17370,
+   "missing": 100,
+   "extra": 0,
+   "duplicates": 0
+  }
+ },
+ "after_fix": {
+  "exit_code": 2,
+  "json": {
+   "nib_histogram_equal_published": "13/13",
+   "depth12_classes": 17470,
+   "certificate_rows": 17370,
+   "distinct_ids": 17370,
+   "missing": 100,
+   "extra": 0,
+   "duplicates": 0,
+   "status": "FAIL",
+   "reason": "100 depth-12 classes without a certificate"
+  }
+ },
+ "positive_after_fix": {
+  "exit_code": 0,
+  "json": {
+   "nib_histogram_equal_published": "13/13",
+   "depth12_classes": 17470,
+   "certificate_rows": 17470,
+   "distinct_ids": 17470,
+   "missing": 0,
+   "extra": 0,
+   "duplicates": 0,
+   "status": "PASS"
+  }
+ },
+ "status": "REPRODUCED_AND_FIXED"
+}
